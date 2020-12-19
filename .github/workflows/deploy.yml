@@ -51,6 +51,7 @@ jobs:
           script: |
             cp dotenv build/.env
             cd build
+            rm -fr .git
             composer install --no-dev
       - name: Do database migration
         uses: appleboy/ssh-action@master
@@ -59,7 +60,7 @@ jobs:
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.KEY }}
           port: ${{ secrets.PORT }}
-          script: php artisan migrate --force
+          script: cd build && php artisan migrate --force
       - name: Deploy project
         uses: appleboy/ssh-action@master
         with:
@@ -68,6 +69,7 @@ jobs:
           key: ${{ secrets.KEY }}
           port: ${{ secrets.PORT }}
           script: |
+            cd build
             chmod -R 777 storage
             cd -
             rm -r previous || echo No backup found
