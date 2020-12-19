@@ -18,9 +18,9 @@
                 </div>
 
                 <div class="mt-5 md:mt-0 md:col-span-2">
-                    <form id="banaan" method="POST" action="{{ route(config('routes.vaccinations').'.store') }}">
+                    <form id="banaan" method="POST" action="{{ route(config('routes.vaccinations').'.store') }}" autocomplete="off">
                         @csrf
-                        <input type="hidden" name="pubkey" id="pubkey" value="{{ env('PUBKEY_CLIENT') }}">
+                        <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                         <div class="shadow overflow-hidden sm:rounded-md">
                             <div class="px-4 py-5 bg-white sm:p-6">
                                 <div class="grid grid-cols-6 gap-6">
@@ -29,7 +29,7 @@
                                             {{ __('BSN') }}
                                         </label>
 
-                                        <input class="form-input rounded-md shadow-sm mt-1 block w-full" id="bsn" name="bsn" type="number" autofocus="autofocus">
+                                        <input class="form-input rounded-md shadow-sm mt-1 block w-full" id="bsn" name="bsn" type="number" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" autocomplete="off">
                                         @error('bsn') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
@@ -38,7 +38,7 @@
                                             {{  __('Serial') }}
                                         </label>
 
-                                        <input class="form-input rounded-md shadow-sm mt-1 block w-full" id="serial" name="serial" type="text">
+                                        <input class="form-input rounded-md shadow-sm mt-1 block w-full" id="serial" name="serial" type="text" autocomplete="off">
                                         @error('serial') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
@@ -47,7 +47,7 @@
                                             {{  __('Location') }}
                                         </label>
 
-                                        <input class="form-input rounded-md shadow-sm mt-1 block w-full" id="location" name="location" type="text">
+                                        <input class="form-input rounded-md shadow-sm mt-1 block w-full" id="location" name="location" type="text" autocomplete="off">
                                         @error('location') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
@@ -56,7 +56,7 @@
                                             {{ __('Note') }}
                                         </label>
 
-                                        <textarea class="form-input rounded-md shadow-sm mt-1 block w-full" id="note" name="note"></textarea>
+                                        <textarea class="form-input rounded-md shadow-sm mt-1 block w-full" id="note" name="note" autocomplete="off"></textarea>
                                         @error('note') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>

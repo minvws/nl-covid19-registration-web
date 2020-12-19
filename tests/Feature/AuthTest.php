@@ -49,7 +49,24 @@ class AuthTest extends TestCase
                 'email'    => $user->email,
                 'password' => $password,
             ]);
-        $response->assertStatus(302)->assertRedirect('/');
+        $response->assertStatus(302)
+            ->assertRedirect('/'.config('routes.vaccinations').'/create');
+    }
+
+    /**
+     * Login, go to home.
+     */
+    public function testLoginAdmin(): void
+    {
+        $password = $this->faker->password;
+        $user = User::factory()->create(['password' => bcrypt($password), 'is_admin' => true]);
+        $response = $this
+            ->post('/'.config('routes.login'), [
+                'email'    => $user->email,
+                'password' => $password,
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/'.config('routes.users').'/create');
     }
 
     /**

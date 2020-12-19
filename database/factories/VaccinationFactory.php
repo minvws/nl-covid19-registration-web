@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\User;
 use App\Models\Vaccination;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -23,13 +22,9 @@ class VaccinationFactory extends Factory
     public function definition()
     {
         return [
-            'bsn' => $this->faker->sha256,
-            'serial' => $this->faker->sha256,
-            'location' => $this->faker->sha256,
-            'note' => $this->faker->sha256,
+            'registration' => $this->faker->sha256,
             'keyid_client' => $this->faker->sha256,
             'keyid_server' => $this->faker->sha256,
-            'user_id' => User::factory(),
         ];
     }
 }

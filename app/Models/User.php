@@ -46,8 +46,6 @@ use Laravel\Sanctum\PersonalAccessToken;
  * @property-read int|null $teams_count
  * @property-read Collection|PersonalAccessToken[] $tokens
  * @property-read int|null $tokens_count
- * @property-read Collection|Vaccination[] $vaccinations
- * @property-read int|null $vaccinations_count
  * @method static Builder|User newModelQuery()
  * @method static Builder|User newQuery()
  * @method static Builder|User query()
@@ -114,14 +112,6 @@ class User extends Authenticatable
     protected $appends = [
         'profile_photo_url',
     ];
-
-    /**
-     * @return HasMany
-     */
-    public function vaccinations(): HasMany
-    {
-        return $this->hasMany(Vaccination::class);
-    }
 
     /**
      * Get the two factor authentication QR code URL.

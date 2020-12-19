@@ -2,10 +2,11 @@
 
 namespace App\Http\Middleware;
 
-use App\Providers\RouteServiceProvider;
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Redirect;
 
 class RedirectIfAuthenticated
 {
@@ -23,7 +24,12 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                return redirect()->route('dashboard');
+                /** @var User $user */
+                $user = Auth::user();
+                if ($user->is_admin) {
+                    return Redirect::route(config('routes.users').'.create');
+                }
+                return Redirect::route(config('routes.vaccinations').'.create');
             }
         }
 

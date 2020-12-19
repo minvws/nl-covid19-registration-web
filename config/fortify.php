@@ -61,7 +61,7 @@ return [
     |
     */
 
-    'home' => '/'.config('routes.dashboard'),
+    'home' => RouteServiceProvider::HOME,
 
     /*
     |--------------------------------------------------------------------------

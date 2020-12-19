@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\RedirectController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
@@ -36,17 +37,14 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth:sanctum', 'verified'])->group(function() {
-    Route::get('/'.config('routes.dashboard'), function () {
-        return view('dashboard');
-    })->name('dashboard');
-
-    Route::resource(config('routes.vaccinations'), VaccinationController::class)->only([
-        'create',
-        'store'
-    ])->parameters([
-        config('routes.vaccinations') => 'vaccination'
-    ]);
-
+    Route::middleware(['not.admin'])->group(function() {
+        Route::resource(config('routes.vaccinations'), VaccinationController::class)->only([
+            'create',
+            'store'
+        ])->parameters([
+            config('routes.vaccinations') => 'vaccination'
+        ]);
+    });
     Route::middleware(['admin'])->group(function() {
         Route::resource(config('routes.users'), UserController::class)->only([
             'create',

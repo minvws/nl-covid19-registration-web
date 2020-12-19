@@ -29,6 +29,19 @@ class VaccinationTest extends TestCase
 
     /**
      * Check the vaccination create page functions.
+     * Not available for admins.
+     */
+    public function testVaccinationCreateAdminUser(): void
+    {
+        $user = $this->setupUser(['is_admin' => true]);
+        $response = $this
+            ->actingAs($user)
+            ->get('/'.config('routes.vaccinations').'/create');
+        $response->assertStatus(403);
+    }
+
+    /**
+     * Check the vaccination create page functions.
      */
     public function testVaccinationCreate(): void
     {
@@ -98,7 +111,7 @@ class VaccinationTest extends TestCase
     /**
      * Check the vaccination are stored double encrypted.
      */
-    public function testVaccinationStoreCheckForGPGArmor(): void
+    public function testVaccinationStoreCheckForGnuPGArmor(): void
     {
         $user = $this->setupUser();
         $this->actingAs($user)
@@ -109,10 +122,7 @@ class VaccinationTest extends TestCase
                 'note' => base64_encode($this->faker->paragraph),
             ]);
         $vaccination = Vaccination::firstOrFail();
-        $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->bsn);
-        $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->serial);
-        $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->location);
-        $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->note);
+        $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->registration);
     }
 
     /**

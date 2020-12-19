@@ -18,21 +18,26 @@
                 </div>
 
                 <div class="mt-5 md:mt-0 md:col-span-2">
-                    <form method="POST" action="{{ route(config('routes.users').'.store') }}">
+                    <form method="POST" action="{{ route(config('routes.users').'.store') }}" autocomplete="off">
                         @csrf
                         <div class="shadow overflow-hidden sm:rounded-md">
                             <div class="px-4 py-5 bg-white sm:p-6">
                                 <div class="grid grid-cols-6 gap-6">
                                     <div class="col-span-6 sm:col-span-4">
                                         <x-jet-label for="name" value="{{ __('Name') }}" />
-                                        <x-jet-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus />
+                                        <x-jet-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="off" />
                                         @error('name') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                     </div>
 
                                     <div class="col-span-6 sm:col-span-4">
                                         <x-jet-label for="email" value="{{ __('Email') }}" />
-                                        <x-jet-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required />
-                                        @error('email') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                                        <x-jet-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="off" />
+                                        @error('email')
+                                            <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>
+                                            @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->exists())
+                                            <a class="underline block mt-2" href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">{{__('Finish onboarding user') }}</a>.
+                                            @endif
+                                        @enderror
                                     </div>
                                 </div>
                             </div>

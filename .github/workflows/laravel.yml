@@ -53,6 +53,8 @@ jobs:
         DB_PASSWORD: postgres
         PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
         PUBKEY_SERVER: ${{ secrets.PUBKEY_SERVER }}
+        PUBKEY_TEST: ${{ secrets.PUBKEY_TEST }}
+        PRIVKEY_TEST: ${{ secrets.PRIVKEY_TEST }}
       run: vendor/bin/pest
     - name: Static analysis with PHPStan
       env:

@@ -26,7 +26,7 @@ class Base64 implements Rule
     public function passes($attribute, $value)
     {
         if (preg_match('%^[a-zA-Z0-9/+]*={0,2}$%', $value)) {
-            if (mb_check_encoding(base64_decode($value), 'UTF-8')) {
+            if (base64_decode($value, true)) {
                 return true;
             }
         }

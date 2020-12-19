@@ -5,5 +5,4 @@ return [
     'logout' => 'doei',
     'vaccinations' => 'bananen',
     'users' => 'personeel',
-    'dashboard' => 'magie',
 ];

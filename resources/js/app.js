@@ -44,7 +44,6 @@ const encrypt = [
 
 /**
  * Validate the registration form, encrypt the values and submit it.
- *
  **/
 window.register = (async (event) => {
     'use strict';
@@ -95,4 +94,51 @@ window.register = (async (event) => {
     let form = document.getElementById('banaan');
     form.setAttribute('class', 'hidden');
     form.submit();
+});
+
+/**
+ * Show logout warning dialog.
+ */
+window.logoutCountdown = (() => {
+    'use strict';
+    const timeout = document.getElementById('countdown').value;
+    let timeleft = timeout;
+    document.getElementById('idleWarning').setAttribute('class', 'block');
+    let downloadTimer = setInterval(() => {
+        if(timeleft <= 0){
+            clearInterval(downloadTimer);
+            document.getElementById('logoutForm').submit();
+        }
+        document.getElementById('progressBar').value = timeout - timeleft;
+        timeleft -= 1;
+    }, 1000);
+});
+
+/**
+ * Reset idle timer.
+ */
+window.resetTimeout = (() => {
+    'use strict';
+    clearInterval(window.idleTimer);
+    window.initTimeout();
+    document.getElementById('idleWarning').setAttribute('class', 'hidden');
+});
+
+/**
+ * Start idle timer
+ */
+window.initTimeout = (() => {
+    'use strict';
+    let timeout = document.getElementById('timeout').value;
+    window.idleTimer = setTimeout(() => {
+        window.logoutCountdown();
+    }, timeout * 1000);
+});
+
+/**
+ * Start idle timer at page load
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+    window.initTimeout();
 });

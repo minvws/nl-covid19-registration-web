@@ -5,22 +5,18 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-jet-application-mark class="block h-9 w-auto" />
-                    </a>
+                    <x-jet-application-mark class="block h-9 w-auto" />
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    <x-jet-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-jet-nav-link>
-                    <x-jet-nav-link href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'.*')">
-                        {{ __('Vaccinations') }}
-                    </x-jet-nav-link>
                     @if(Auth::user()->is_admin)
                     <x-jet-nav-link href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
                         {{ __('Users') }}
+                    </x-jet-nav-link>
+                    @else
+                    <x-jet-nav-link href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'.*')">
+                        {{ __('Vaccinations') }}
                     </x-jet-nav-link>
                     @endif
                 </div>
@@ -97,7 +93,7 @@
                         @endif
 
                         <!-- Authentication -->
-                        <form method="POST" action="{{ route('logout') }}">
+                        <form method="POST" action="{{ route('logout') }}" id="logoutForm">
                             @csrf
 
                             <x-jet-dropdown-link href="{{ route('logout') }}"
@@ -125,15 +121,13 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-jet-responsive-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-jet-responsive-nav-link>
-            <x-jet-responsive-nav-link href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'*')">
-                {{ __('Vaccinations') }}
-            </x-jet-responsive-nav-link>
             @if(Auth::user()->is_admin)
             <x-jet-responsive-nav-link href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
                 {{ __('Users') }}
+            </x-jet-responsive-nav-link>
+            @else
+            <x-jet-responsive-nav-link href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'*')">
+                {{ __('Vaccinations') }}
             </x-jet-responsive-nav-link>
             @endif
         </div>
