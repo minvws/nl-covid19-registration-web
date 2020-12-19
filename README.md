@@ -1,0 +1,100 @@
+# Braniebananie
+
+Based on Laravel 8 Jetstream Livewire
+
+## Requirements
+
+* PHP >= 7.3 < 8
+* GnuPG >= 2
+* GpgME >= 1
+* PHP GnuPG
+* Node.js >= 6
+* Yarn >= 1
+
+See also [project requirements](docs/REQUIREMENTS.md).
+
+## Client requirements
+
+* Chrome >= 16
+* Edge >= 0.11
+* Firefox >= 21
+* Mobile Safari on iOS >= 8.0 (older versions produce incorrect encryption results)
+* NodeJS
+* Opera >= 15
+* Safari >= 6 (older versions produce incorrect encryption results)
+
+## Installation
+
+For `ext-gnupg`
+```bash
+sudo apt install libgpgme-dev
+sudo pecl install gnupg
+```
+
+```bash
+composer install
+cp .env.example .env
+# change DB credentials etc
+php artisan key:generate
+php artisan migrate
+yarn
+yarn build
+```
+
+## Testing
+
+### Static Analysis
+
+Basic static analysis:
+
+`vendor/bin/phpstan anaylyse`
+
+Note this is also done as a pre-commit hook.
+
+More advanced analysis:
+
+`vendor/bin/psalm`
+
+Note: This needs the `_ide_helper.php` file.
+
+`php artisan ide-helper:generate`
+
+### Unit testing
+
+Run all the tests:
+
+```bash
+vendor/bin/pest --no-coverage
+```
+
+Run a test suite (for a list of available suites, see `/phpunit.xml`)
+
+```bash
+vendor/bin/pest --testsuite <suite_name>
+```
+
+Run a specific test file
+
+```bash
+vendor/bin/pest tests/<optional_folders>/TestFileName
+```
+
+Run a specific test case
+
+```bash
+vendor/bin/pest --filter <test_case_name>
+```
+
+Generate code coverage as HTML
+
+```bash
+vendor/bin/pest --coverage-html docs/coverage
+```
+
+This will create the code coverage docs in `docs/coverage/index.html`
+
+Note: It's always smart to clear caches before testing
+
+```bash
+php artisan route:clear && php artisan config:clear
+```

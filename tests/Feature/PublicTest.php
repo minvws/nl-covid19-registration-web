@@ -1,0 +1,20 @@
+<?php
+
+namespace Tests\Feature;
+
+use Tests\TestCase;
+
+class PublicTest extends TestCase
+{
+    /**
+     * A basic test example.
+     *
+     * @return void
+     */
+    public function testGetFrontpage()
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+    }
+}
