@@ -68,11 +68,11 @@ jobs:
           key: ${{ secrets.KEY }}
           port: ${{ secrets.PORT }}
           script: |
-          chmod -R 777 storage
-          cd -
-          rm -r previous || echo No backup found
-          mkdir previous
-          mv /var/www/html/* previous/
-          mv build/* /var/www/html/
-          rm -r build
-          date > build
+            chmod -R 777 storage
+            cd -
+            rm -r previous || echo No backup found
+            mkdir previous
+            mv /var/www/html/* previous/
+            mv build/* /var/www/html/
+            rm -r build
+            date > build
