@@ -5,8 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use Laravel\Fortify\TwoFactorAuthenticationProvider;
-use PragmaRX\Google2FA\Google2FA;
+use App\Providers\Google2FA;
 use Tests\TestCase;
 
 /**

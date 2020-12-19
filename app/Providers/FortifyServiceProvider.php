@@ -7,8 +7,15 @@ use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider as TwoFactorAuthenticationProviderContract;
 use Laravel\Fortify\Fortify;
 
+/**
+ * Class FortifyServiceProvider.
+ *
+ * @package App\Providers
+ * @author annejan@noprotocol.nl
+ */
 class FortifyServiceProvider extends ServiceProvider
 {
     /**
@@ -28,6 +35,10 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        $this->app->singleton(
+            TwoFactorAuthenticationProviderContract::class,
+            TwoFactorAuthenticationProvider::class
+        );
         Fortify::createUsersUsing(CreateNewUser::class);
         Fortify::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
