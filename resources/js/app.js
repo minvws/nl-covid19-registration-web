@@ -42,6 +42,11 @@ const encrypt = [
     'bsn', 'serial', 'location', 'note'
 ];
 
+// Fields to remember and pre-fill
+const remember = [
+    'location'
+];
+
 /**
  * Validate the registration form, encrypt the values and submit it.
  **/
@@ -72,6 +77,12 @@ window.register = (async (event) => {
     // Check whether or not to submit the form
     if (!valid) {
         return;
+    }
+    // Iterate through fields to remember
+    for (const field of remember) {
+        let input = document.getElementById(field);
+        // Update local storage
+        localStorage.setItem(field, input.value);
     }
     if (!sodium) {
         sodium = await SodiumPlus.auto();
@@ -136,9 +147,22 @@ window.initTimeout = (() => {
 });
 
 /**
- * Start idle timer at page load
+ * Start idle timer and if possible pre-fil fields at page load
  */
 document.addEventListener('DOMContentLoaded', () => {
     'use strict';
     window.initTimeout();
+    // Iterate through fields
+    for (const field of remember) {
+        // Get data from localStorage
+        let data = localStorage.getItem(field);
+        if (data) {
+            // Get fields
+            let input = document.getElementById(field);
+            if (input) {
+                // Update field with data
+                input.value = data;
+            }
+        }
+    }
 });
