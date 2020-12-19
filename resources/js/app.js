@@ -56,6 +56,10 @@ window.register = (async (event) => {
     event.preventDefault();
     // Reset the flag
     valid = true;
+    // Stop auto-disappearing messages
+    if (window.clearValidation) {
+        clearInterval(window.clearValidation);
+    }
     // Iterate through the form fields to validate
     for (const field in rules) {
         // Locate the field's input and validation span
@@ -76,6 +80,13 @@ window.register = (async (event) => {
     }
     // Check whether or not to submit the form
     if (!valid) {
+        // Automatically hide warnings after 3 seconds
+        window.clearValidation = setTimeout(() => {
+            for (const field in rules) {
+                let message = document.getElementById(field).nextElementSibling;
+                message.classList.add('hidden');
+            }
+        }, 3000);
         return;
     }
     // Iterate through fields to remember
