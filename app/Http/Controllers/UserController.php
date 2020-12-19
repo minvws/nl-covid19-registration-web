@@ -103,7 +103,7 @@ class UserController extends Controller
             return redirect()->route(config('routes.users').'.create')
                 ->with('success', __('User onboarded.'));
         }
-        if ($user->two_factor_secret) {
+        if ($user->two_factor_secret === null) {
             $this->set2Fa($user);
         }
         return redirect()->back()

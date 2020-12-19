@@ -10,11 +10,11 @@ use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 /**
- * Class UsersTest.
+ * Class AuthTest.
  *
  * @author annejan@badge.team
  */
-class UsersTest extends TestCase
+class AuthTest extends TestCase
 {
     use RefreshDatabase;
     use WithFaker;
@@ -25,18 +25,15 @@ class UsersTest extends TestCase
     public function testLoginFail(): void
     {
         $response = $this
-            ->withSession(['_token' => 'test'])
             ->post('/'.config('routes.login'), [
                 'email'    => 'annejan@noprotocol.nl',
                 'password' => 'badPass',
-                '_token'   => 'test',
             ]);
         $response->assertStatus(302)
             ->assertRedirect('')
             ->assertSessionHasErrors()
             ->assertSessionHas('_old_input', [
                 'email'  => 'annejan@noprotocol.nl',
-                '_token' => 'test',
             ]);
     }
 
@@ -48,11 +45,9 @@ class UsersTest extends TestCase
         $password = $this->faker->password;
         $user = User::factory()->create(['password' => bcrypt($password)]);
         $response = $this
-            ->withSession(['_token' => 'test'])
             ->post('/'.config('routes.login'), [
                 'email'    => $user->email,
                 'password' => $password,
-                '_token'   => 'test',
             ]);
         $response->assertStatus(302)->assertRedirect('/');
     }
@@ -70,63 +65,14 @@ class UsersTest extends TestCase
             ->assertRedirect('');
     }
 
-//    /**
-//     * Test a password change and login (full flow).
-//     */
-//    public function testUserResetPassword(): void
-//    {
-//        Notification::fake();
-//
-//        $user = User::factory()->create();
-//
-//        $response = $this
-//            ->withSession(['_token' => 'test'])
-//            ->post('/forgot-password', [
-//                'email'  => $user->email,
-//                '_token' => 'test',
-//            ]);
-//        $response->assertStatus(302)
-//            ->assertRedirect('/');
-//
-//        $token = null;
-//
-//        Notification::assertSentTo(
-//            [$user],
-//            ResetPassword::class,
-//            function ($notification, $channels) use (&$token) {
-//                $token = $notification->token;
-//
-//                return true;
-//            }
-//        );
-//
-//        $this->assertNotNull($token);
-//
-//        $response = $this->get('/reset-password/'.$token);
-//        $response->assertStatus(200);
-//
-//        $password = $this->faker->password(8, 20);
-//
-//        $response = $this
-//            ->withSession(['_token' => 'test'])
-//            ->post('/reset-password', [
-//                'email'                 => $user->email,
-//                'token'                 => $token,
-//                'password'              => $password,
-//                'password_confirmation' => $password,
-//                '_token'                => 'test',
-//            ]);
-//        $response->assertStatus(302)->assertRedirect('/login');
-//
-//        $response = $this
-//            ->withSession(['_token' => 'test'])
-//            ->post('/login', [
-//                'email'    => $user->email,
-//                'password' => $password,
-//                '_token'   => 'test',
-//            ]);
-//        $response->assertStatus(302)->assertRedirect('/dashboard');
-//    }
+    /**
+     * No password reset.
+     */
+    public function testUserCanNotResetPassword()
+    {
+        $response = $this->get('/forgot-password');
+        $response->assertStatus(404);
+    }
 
     /**
      * No registration allowed
@@ -137,13 +83,11 @@ class UsersTest extends TestCase
         $password = $this->faker->password(8, 20);
         $email = $this->faker->email;
         $response = $this
-            ->withSession(['_token' => 'test'])
             ->post('/whoep', [
                 'name'                  => $this->faker->name,
                 'email'                 => $email,
                 'password'              => $password,
                 'password_confirmation' => $password,
-                '_token'                => 'test',
             ]);
         $response->assertStatus(404);
         $this->assertEmpty(User::all());

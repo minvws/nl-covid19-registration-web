@@ -17,12 +17,13 @@ abstract class TestCase extends BaseTestCase
     use CreatesApplication;
 
     /**
+     * @param array $attributes
      * @return User
      */
-    protected function setupUser(): User
+    protected function setupUser($attributes = []): User
     {
         /** @var User $user */
-        $user = User::factory()->create();
+        $user = User::factory()->create($attributes);
         $user->ownedTeams()->save(Team::forceCreate([
             'user_id' => $user->id,
             'name' => explode(' ', $user->name, 2)[0]."'s test team",

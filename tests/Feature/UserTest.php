@@ -1,0 +1,145 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\WithFaker;
+use Tests\TestCase;
+
+/**
+ * Class UserTest.
+ *
+ * @author annejan@badge.team
+ */
+class UserTest extends TestCase
+{
+    use RefreshDatabase;
+    use WithFaker;
+
+    /**
+     * Check the user create page functions.
+     */
+    public function testUserCreateNotAuthenticated(): void
+    {
+        $response = $this
+            ->get('/'.config('routes.users').'/create');
+        $response->assertStatus(302);
+    }
+
+    /**
+     * Check the user create page functions.
+     */
+    public function testUserCreateNotAdmin(): void
+    {
+        $user = $this->setupUser();
+        $response = $this
+            ->actingAs($user)
+            ->get('/'.config('routes.users').'/create');
+        $response->assertStatus(403);
+    }
+
+    /**
+     * Check the user create page functions.
+     */
+    public function testUserCreate(): void
+    {
+        $user = $this->setupUser(['is_admin' => true]);
+        $response = $this
+            ->actingAs($user)
+            ->get('/'.config('routes.users').'/create');
+        $response->assertStatus(200);
+    }
+
+    /**
+     * Check the user can be stored.
+     */
+    public function testUserStore(): void
+    {
+        $user = $this->setupUser(['is_admin' => true]);
+        $response = $this
+            ->actingAs($user)
+            ->call('post', '/'.config('routes.users'), [
+                'name' => $this->faker->name,
+                'email' => $this->faker->unique()->email,
+            ]);
+        $response->assertRedirect('/'.config('routes.users').'/'.User::get()->last()->id.'/edit/')
+            ->assertSessionHas('password'); // for printing
+        $this->assertCount(2, User::all());
+    }
+
+    /**
+     * Check the user field validations.
+     */
+    public function testUserStoreValidation(): void
+    {
+        $user = $this->setupUser(['is_admin' => true]);
+        $response = $this
+            ->actingAs($user)
+            ->call('post', '/' . config('routes.users'));
+        $response->assertRedirect('')
+            ->assertSessionHasErrors('name')
+            ->assertSessionHasErrors('email');
+        $this->assertCount(1, User::all());
+    }
+
+    /**
+     * Check the user create page functions.
+     */
+    public function testUserEdit(): void
+    {
+        $user = $this->setupUser(['is_admin' => true]);
+        $this
+            ->actingAs($user)
+            ->call('post', '/'.config('routes.users'), [
+                'name' => $this->faker->name,
+                'email' => $this->faker->unique()->email,
+            ]);
+        $response = $this
+            ->actingAs($user)
+            ->get('/'.config('routes.users').'/'.User::get()->last()->id.'/edit');
+        $response->assertStatus(200);
+    }
+
+    /**
+     * Check the user create page functions.
+     */
+    public function testUserEditOnboarded(): void
+    {
+        $user = $this->setupUser(['is_admin' => true]);
+        $this
+            ->actingAs($user)
+            ->call('post', '/'.config('routes.users'), [
+                'name' => $this->faker->name,
+                'email' => $this->faker->unique()->email,
+            ]);
+        /** @var User $newUser */
+        $newUser = User::get()->last();
+        $newUser->onboarded = true;
+        $newUser->save();
+        $response = $this
+            ->actingAs($user)
+            ->get('/'.config('routes.users').'/'.User::get()->last()->id.'/edit');
+        $response->assertStatus(302);
+    }
+
+    /**
+     * Check the user create page functions.
+     */
+    public function testUserUpdateValidation(): void
+    {
+        $user = $this->setupUser(['is_admin' => true]);
+        $this
+            ->actingAs($user)
+            ->call('post', '/'.config('routes.users'), [
+                'name' => $this->faker->name,
+                'email' => $this->faker->unique()->email,
+            ]);
+        $response = $this
+            ->actingAs($user)
+            ->call('put', '/'.config('routes.users').'/'.User::get()->last()->id, [
+                'code' => $this->faker->numerify('######')
+            ]);
+        $response->assertRedirect('')->assertSessionHasErrors();
+    }
+}
