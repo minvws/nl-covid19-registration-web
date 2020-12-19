@@ -41,7 +41,7 @@ jobs:
           REMOTE_USER: ${{ secrets.USERNAME }}
           REMOTE_PORT: ${{ secrets.PORT }}
           TARGET: build
-      - name: Deploy project
+      - name: Install configuration and PHP dependencies
         uses: appleboy/ssh-action@master
         with:
           host: ${{ secrets.HOST }}
@@ -52,12 +52,27 @@ jobs:
             cp dotenv build/.env
             cd build
             composer install --no-dev
-            php artisan migrate --force
-            chmod -R 777 storage
-            cd -
-            rm -r previous || echo No backup found
-            mkdir previous
-            mv /var/www/html/* previous/
-            mv build/* /var/www/html/
-            rm -r build
-            date > build
+      - name: Do database migration
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.KEY }}
+          port: ${{ secrets.PORT }}
+          script: php artisan migrate --force
+      - name: Deploy project
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.KEY }}
+          port: ${{ secrets.PORT }}
+          script: |
+          chmod -R 777 storage
+          cd -
+          rm -r previous || echo No backup found
+          mkdir previous
+          mv /var/www/html/* previous/
+          mv build/* /var/www/html/
+          rm -r build
+          date > build
