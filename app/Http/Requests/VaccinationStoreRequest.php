@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\Base64;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
@@ -30,9 +31,9 @@ class VaccinationStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'bsn' => ['required', 'base64'],
-            'serial' => ['required', 'base64'],
-            'location' => ['required', 'base64'],
+            'bsn' => ['required', new Base64],
+            'serial' => ['required', new Base64],
+            'location' => ['required', new Base64],
         ];
     }
 }

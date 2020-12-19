@@ -1,0 +1,136 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Vaccination;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\WithFaker;
+use Tests\TestCase;
+
+/**
+ * Class VaccinationTest.
+ *
+ * @author annejan@badge.team
+ */
+class VaccinationTest extends TestCase
+{
+    use RefreshDatabase;
+    use WithFaker;
+
+    /**
+     * Check the vaccination create page functions.
+     */
+    public function testVaccinationCreateNotAuthenticated(): void
+    {
+        $response = $this
+            ->get('/'.config('routes.vaccinations').'/create');
+        $response->assertStatus(302);
+    }
+
+    /**
+     * Check the vaccination create page functions.
+     */
+    public function testVaccinationCreate(): void
+    {
+        $user = $this->setupUser();
+        $response = $this
+            ->actingAs($user)
+            ->get('/'.config('routes.vaccinations').'/create');
+        $response->assertStatus(200);
+    }
+
+    /**
+     * Check the vaccination can be stored.
+     */
+    public function testVaccinationStore(): void
+    {
+        $user = $this->setupUser();
+        $response = $this
+            ->actingAs($user)
+            ->call('post', '/'.config('routes.vaccinations'), [
+                'bsn' => base64_encode($this->faker->bankAccountNumber),
+                'serial' => base64_encode($this->faker->uuid),
+                'location' => base64_encode($this->faker->city),
+                'note' => base64_encode($this->faker->paragraph),
+            ]);
+        $response->assertRedirect('/'.config('routes.vaccinations').'/create')->assertSessionHasNoErrors();
+        $this->assertCount(1, Vaccination::all());
+    }
+
+    /**
+     * Check the vaccination field validations.
+     */
+    public function testVaccinationStoreValidation(): void
+    {
+        $user = $this->setupUser();
+        $response = $this
+            ->actingAs($user)
+            ->call('post', '/' . config('routes.vaccinations'));
+        $response->assertRedirect('')
+            ->assertSessionHasErrors('bsn')
+            ->assertSessionHasErrors('serial')
+            ->assertSessionHasErrors('location');
+        $this->assertEmpty(Vaccination::all());
+    }
+
+    /**
+     * Check the vaccination field validations.
+     * This ensures nothing can be saved if front-end encryption is broken.
+     */
+    public function testVaccinationStoreBase64Validation(): void
+    {
+        $user = $this->setupUser();
+        $response = $this
+            ->actingAs($user)
+            ->call('post', '/'.config('routes.vaccinations'), [
+                'bsn' => $this->faker->bankAccountNumber,
+                'serial' => $this->faker->uuid,
+                'location' => $this->faker->city,
+            ]);
+        $response->assertRedirect('')
+            ->assertSessionHasErrors('bsn')
+            ->assertSessionHasErrors('serial')
+            ->assertSessionHasErrors('location');
+        $this->assertEmpty(Vaccination::all());
+    }
+
+    /**
+     * Check the vaccination are stored double encrypted.
+     */
+    public function testVaccinationStoreCheckForGPGArmor(): void
+    {
+        $user = $this->setupUser();
+        $this->actingAs($user)
+            ->call('post', '/'.config('routes.vaccinations'), [
+                'bsn' => base64_encode($this->faker->bankAccountNumber),
+                'serial' => base64_encode($this->faker->uuid),
+                'location' => base64_encode($this->faker->city),
+                'note' => base64_encode($this->faker->paragraph),
+            ]);
+        $vaccination = Vaccination::firstOrFail();
+        $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->bsn);
+        $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->serial);
+        $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->location);
+        $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->note);
+    }
+
+    /**
+     * Check the used pubkey fingerprints are stored in vaccination.
+     */
+    public function testVaccinationStoreKeyIds(): void
+    {
+        $user = $this->setupUser();
+        $this->actingAs($user)
+            ->call('post', '/'.config('routes.vaccinations'), [
+                'bsn' => base64_encode($this->faker->bankAccountNumber),
+                'serial' => base64_encode($this->faker->uuid),
+                'location' => base64_encode($this->faker->city),
+                'note' => base64_encode($this->faker->paragraph),
+            ]);
+        $vaccination = Vaccination::firstOrFail();
+        $this->assertNotEmpty($vaccination->keyid_server);
+        $this->assertNotEmpty($vaccination->keyid_client);
+        $this->assertEquals(64, strlen($vaccination->keyid_client));
+        $this->assertEquals(40, strlen($vaccination->keyid_server));
+    }
+}
