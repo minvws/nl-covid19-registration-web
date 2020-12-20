@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Rules\Base64;
+use App\Rules\Pubkey;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
@@ -34,6 +35,7 @@ class VaccinationStoreRequest extends FormRequest
             'bsn' => ['required', new Base64],
             'serial' => ['required', new Base64],
             'location' => ['required', new Base64],
+            'pubkey' => ['required', new Pubkey],
         ];
     }
 }

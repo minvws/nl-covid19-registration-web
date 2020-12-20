@@ -21,6 +21,7 @@
                     <form id="banaan" method="POST" action="{{ route(config('routes.vaccinations').'.store') }}" autocomplete="off">
                         @csrf
                         <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
+                        @error('pubkey') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <div class="shadow overflow-hidden sm:rounded-md">
                             <div class="px-4 py-5 bg-white sm:p-6">
                                 <div class="grid grid-cols-6 gap-6">

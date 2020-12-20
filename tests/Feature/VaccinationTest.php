@@ -65,6 +65,7 @@ class VaccinationTest extends TestCase
                 'serial' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
+                'pubkey' => config('crypto.pubkey_client'),
             ]);
         $response->assertRedirect('/'.config('routes.vaccinations').'/create')->assertSessionHasNoErrors();
         $this->assertCount(1, Vaccination::all());
@@ -82,7 +83,8 @@ class VaccinationTest extends TestCase
         $response->assertRedirect('')
             ->assertSessionHasErrors('bsn')
             ->assertSessionHasErrors('serial')
-            ->assertSessionHasErrors('location');
+            ->assertSessionHasErrors('location')
+            ->assertSessionHasErrors('pubkey');
         $this->assertEmpty(Vaccination::all());
     }
 
@@ -99,6 +101,7 @@ class VaccinationTest extends TestCase
                 'bsn' => $this->faker->bankAccountNumber,
                 'serial' => $this->faker->uuid,
                 'location' => $this->faker->city,
+                'pubkey' => config('crypto.pubkey_client'),
             ]);
         $response->assertRedirect('')
             ->assertSessionHasErrors();
@@ -120,6 +123,7 @@ class VaccinationTest extends TestCase
                 'serial' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
+                'pubkey' => config('crypto.pubkey_client'),
             ]);
         $vaccination = Vaccination::firstOrFail();
         $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->registration);
@@ -137,11 +141,31 @@ class VaccinationTest extends TestCase
                 'serial' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
+                'pubkey' => config('crypto.pubkey_client'),
             ]);
         $vaccination = Vaccination::firstOrFail();
         $this->assertNotEmpty($vaccination->keyid_server);
         $this->assertNotEmpty($vaccination->keyid_client);
         $this->assertEquals(64, strlen($vaccination->keyid_client));
         $this->assertEquals(40, strlen($vaccination->keyid_server));
+    }
+
+    /**
+     * Check the vaccination can be stored.
+     */
+    public function testVaccinationPubkeyValidation(): void
+    {
+        $user = $this->setupUser();
+        $response = $this
+            ->actingAs($user)
+            ->call('post', '/'.config('routes.vaccinations'), [
+                'bsn' => base64_encode($this->faker->bankAccountNumber),
+                'serial' => base64_encode($this->faker->uuid),
+                'location' => base64_encode($this->faker->city),
+                'note' => base64_encode($this->faker->paragraph),
+                'pubkey' => $this->faker->sha256,
+            ]);
+        $response->assertRedirect('')->assertSessionHasErrors('pubkey');
+        $this->assertEmpty(Vaccination::all());
     }
 }

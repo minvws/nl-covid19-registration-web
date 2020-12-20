@@ -4,6 +4,12 @@ namespace App\Rules;
 
 use Illuminate\Contracts\Validation\Rule;
 
+/**
+ * Class Base64
+ *
+ * @package App\Rules
+ * @author brouwer@annejan.com
+ */
 class Base64 implements Rule
 {
     /**
@@ -40,6 +46,6 @@ class Base64 implements Rule
      */
     public function message()
     {
-        return 'Not valid base64 post.';
+        return 'Not valid base64 post. Please re-enter data!';
     }
 }

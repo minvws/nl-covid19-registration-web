@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use gnupg;
-use Illuminate\Support\Facades\Crypt;
 
 /**
  * App\Models\Vaccination
@@ -19,7 +18,6 @@ use Illuminate\Support\Facades\Crypt;
  * @property string $registration
  * @property string $keyid_server
  * @property string $keyid_client
- * @property Carbon|null $created_at
  * @property Carbon|null $synchronised_at
  * @method static Builder|Vaccination newModelQuery()
  * @method static Builder|Vaccination newQuery()
@@ -28,7 +26,6 @@ use Illuminate\Support\Facades\Crypt;
  * @method static Builder|Vaccination whereRegistration($value)
  * @method static Builder|Vaccination whereKeyidClient($value)
  * @method static Builder|Vaccination whereKeyidServer($value)
- * @method static Builder|Vaccination whereCreatedAt($value)
  * @method static Builder|Vaccination whereSynchronisedAt($value)
  * @mixin Eloquent
  */
@@ -49,16 +46,6 @@ class Vaccination extends Model
      * @var array
      */
     private $info;
-
-    /**
-     * The attributes that are to be encrypted at rest but available in the model.
-     *
-     * @var string[]
-     */
-    protected $encrypt = [
-        'created_at',
-        'synchronised_at',
-    ];
 
     /**
      * The attributes that should be mutated to dates.
@@ -108,7 +95,6 @@ class Vaccination extends Model
                 $gpg = new gnupg();
                 $info = $gpg->import(config('crypto.pubkey_server'));
                 $vaccination->keyid_server = $info['fingerprint'];
-                $vaccination->created_at = $vaccination->freshTimestamp();
             }
         );
     }
@@ -120,32 +106,5 @@ class Vaccination extends Model
     public function setRegistrationAttribute(string $value) {
         $this->gpg->addencryptkey($this->info['fingerprint']);
         $this->attributes['registration'] = $this->gpg->encrypt($value);
-    }
-
-    /**
-     * @param string $key
-     * @return mixed
-     */
-    public function getAttribute($key)
-    {
-        $value = parent::getAttribute($key);
-        if (in_array($key, $this->encrypt) && $value !== null) {
-            $value = Crypt::decrypt($value);
-            return $value;
-        }
-        return $value;
-    }
-
-    /**
-     * @param string $key
-     * @param mixed $value
-     * @return mixed
-     */
-    public function setAttribute($key, $value)
-    {
-        if (in_array($key, $this->encrypt)) {
-            $value = Crypt::encrypt($value);
-        }
-        return parent::setAttribute($key, $value);
     }
 }

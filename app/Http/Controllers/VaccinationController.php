@@ -50,7 +50,8 @@ class VaccinationController extends Controller
             Vaccination::create([
                 'registration' => json_encode(
                     array_merge($request->only(self::FIELDS), [
-                        'registrant' => $user->email
+                        'registrant' => $user->email,
+                        'datetime' => now()->toIso8601String(),
                     ]), JSON_THROW_ON_ERROR),
             ]);
         } catch (JsonException $e) {

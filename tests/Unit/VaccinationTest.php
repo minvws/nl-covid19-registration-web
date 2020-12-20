@@ -67,49 +67,4 @@ class VaccinationTest extends TestCase
         $plain = $gpg->decrypt($vaccination->registration);
         $this->assertEquals('DUMMY', $plain);
     }
-
-    /**
-     * Store a vaccination.
-     *
-     * @return void
-     */
-    public function testVaccinationCreatedAt()
-    {
-        $user = User::factory()->create();
-        $this->be($user);
-        $vaccination = Vaccination::create([
-            'registration' => 'DUMMY',
-        ]);
-        $this->assertNotEquals($vaccination->getOriginal('created_at'), $vaccination->created_at);
-        $this->assertEquals(now()->format('Y-m-d'), $vaccination->created_at->format('Y-m-d'));
-        $data = json_decode(base64_decode($vaccination->getOriginal('created_at')));
-        $this->assertObjectHasAttribute('iv', $data);
-        $this->assertObjectHasAttribute('value', $data);
-        $this->assertObjectHasAttribute('mac', $data);
-    }
-
-    /**
-     * Store a vaccination.
-     *
-     * @return void
-     */
-    public function testVaccinationSynchronisedAt()
-    {
-        $user = User::factory()->create();
-        $this->be($user);
-        $vaccination = Vaccination::create([
-            'registration' => 'DUMMY',
-        ]);
-        $this->assertNull($vaccination->synchronised_at);
-        $this->assertEquals($vaccination->getOriginal('synchronised_at'), $vaccination->synchronised_at);
-        $vaccination->synchronised_at = now();
-        $vaccination->save();
-        $vaccination = Vaccination::findOrFail($vaccination->id);
-        $this->assertNotEquals($vaccination->getOriginal('synchronised_at'), $vaccination->synchronised_at);
-        $this->assertEquals(now()->format('Y-m-d'), $vaccination->synchronised_at->format('Y-m-d'));
-        $data = json_decode(base64_decode($vaccination->getOriginal('synchronised_at')));
-        $this->assertObjectHasAttribute('iv', $data);
-        $this->assertObjectHasAttribute('value', $data);
-        $this->assertObjectHasAttribute('mac', $data);
-    }
 }

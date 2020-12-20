@@ -36,6 +36,7 @@ class CryptoTest extends TestCase
                 'serial' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
+                'pubkey' => config('crypto.pubkey_client'),
             ]);
         $vaccination = Vaccination::firstOrFail();
         $this->assertEquals(sodium_bin2hex(
@@ -61,12 +62,14 @@ class CryptoTest extends TestCase
         $note = base64_encode($this->faker->paragraph);
         Config::set('crypto.pubkey_server', env('PUBKEY_TEST'));
         $user = $this->setupUser();
+        $time = now();
         $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => $bsn,
                 'serial' => $serial,
                 'location' => $location,
                 'note' => $note,
+                'pubkey' => config('crypto.pubkey_client'),
             ]);
         $vaccination = Vaccination::firstOrFail();
         $gpg = new gnupg();
@@ -80,6 +83,7 @@ class CryptoTest extends TestCase
             "location" => $location,
             "note" => $note,
             "registrant" => $user->email,
+            "datetime" => $time->toIso8601String(),
         ]), $plain);
     }
 }
