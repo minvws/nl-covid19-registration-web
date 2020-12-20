@@ -35,7 +35,7 @@ Het bestand .env levert de gegevens
 - Automatische deployment zodat ambachtelijk systeembeheer dit niet per ongeluk kan slopen
 
 # Website / Portaal
-- login met 2FA. 
+- Login met 2FA. 
 - Doel van het product mag op geen enkele manier duidelijk zijn. 
 - Niet voor nu  en later ook zo min mogelijk.
 - Verschillende user rollen, zodat later ook uit te breiden is dat meer mensen andere dingen mogen.
@@ -47,7 +47,7 @@ Het bestand .env levert de gegevens
 - Client doet check
 
 ## 2FA
-- eerst succesvolle login, daarna 2FA bevestigen, na foute 2FA opnieuw inloggen.
+- Eerst succesvolle login, daarna 2FA bevestigen, na foute 2FA opnieuw inloggen.
 
 # User management
 - Users die worden aangemaakt voor het bestellingen deel worden ge-onboard door wachtwoord uit te printen en 2FA token te syncen. 
@@ -70,12 +70,12 @@ Het bestand .env levert de gegevens
 - Geen root login
 - Geen login voor root
 - sudo met logging
-- database user mag bijna niks (b.v. geen delete / update van aangemaakte velden met data)
+- Database user mag bijna niks (b.v. geen delete / update of zelfs select van aangemaakte velden met data)
 
 # Gebruikte Techniek
 - Lavaral (PHP)
 - PHP 7.3
-- Bootstrap (HTML / CSS)
+- Bootstrap + TailwindCSS (HTML / CSS)
 - GnuPG
 - Libsodium (php-sodium, sodium-plus)
 - Debian 10 buster

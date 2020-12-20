@@ -41,6 +41,14 @@ yarn
 yarn build
 ```
 
+### PostgreSQL hardening
+
+Make `vaccinations` a write-only table.
+```postgresql
+REVOKE ALL ON TABLE vaccinations FROM user_name;
+GRANT INSERT ON TABLE vaccinations TO user_name;
+```
+
 ## Testing
 
 ### Static Analysis

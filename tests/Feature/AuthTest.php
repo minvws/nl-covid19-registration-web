@@ -109,4 +109,18 @@ class AuthTest extends TestCase
         $response->assertStatus(404);
         $this->assertEmpty(User::all());
     }
+
+    /**
+     * An other basic test example.
+     *
+     * @return void
+     */
+    public function testAuthGetJs()
+    {
+        $user = $this->setupUser();
+        $response = $this->actingAs($user)
+            ->get('/js/app.js');
+
+        $response->assertStatus(200);
+    }
 }

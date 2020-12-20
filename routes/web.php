@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AssetController;
 use App\Http\Controllers\RedirectController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -36,7 +37,13 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/css/app.css', [AssetController::class, 'css']);
+
 Route::middleware(['auth:sanctum', 'verified'])->group(function() {
+
+    Route::get('/js/app.js', [AssetController::class, 'js']);
+
+
     Route::middleware(['not.admin'])->group(function() {
         Route::resource(config('routes.vaccinations'), VaccinationController::class)->only([
             'create',
@@ -45,6 +52,7 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function() {
             config('routes.vaccinations') => 'vaccination'
         ]);
     });
+
     Route::middleware(['admin'])->group(function() {
         Route::resource(config('routes.users'), UserController::class)->only([
             'create',
@@ -57,6 +65,7 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function() {
     });
 });
 
+// Imported from Fortify
 Route::group(['middleware' => config('fortify.middleware', ['web'])], function () {
     $enableViews = config('fortify.views', true);
 

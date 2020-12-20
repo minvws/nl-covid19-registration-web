@@ -18,3 +18,4 @@ _ide_helper.php
 public/css/
 public/js/
 docs/coverage
+dist
