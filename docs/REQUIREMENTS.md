@@ -1,41 +1,82 @@
-# Concept:
+# Vraagstelling
+Een app die competent veilig besteldata kan opslaan
+Het aantal velden en de validators zijn nog niet precies bekend maar dat zou niet al teveel mogen uitmaken.
+Meer velden toevoegen met controles moet efficieent kunnen.
 
-Data opsturen vanuit de webbrowser naar backend.
+Ook moet de data veilig opgeslagen worden waarbij
+de voorkant van de applicatie niet bij de opgestuurde data kan.
 
-Op de frontend veilig opslaan.
+# Concept
+- Data opsturen vanuit de webbrowser naar backend
+- Op de frontend veilig opslaan
+- Hidden URL's zijn geen security
+- Minimal knowledge: er is geen kennis van de data mogelijk tenzij expliciet nodig.
 
-De afhandeling daarna valt nu niet in de scope.
+# Definities
+**Backend**: Applicatie die de gegevens kan uitlezen
+**Frontend**: Applicatie die de website serveert
+**Portaal**: Applicatie die in de webbrowser draait
 
-## Eisen:
-Paar velden met data met controle van soort inhoud
-bijvoorbeeld datum, nummertje, serienummer en opmerkingen.
-
-In de browser encrypten tegen de public key van de backend aan
-waarbij de private key niet bekend is op de frontend en niet
-in de webbrowser.
-
-Op de frontend nogmaals encrypten met GPG naar een public key
-van de backend. (private key van gpg niet te vinden op de frontend).
+# Eisen
+- Paar velden met data met controle van soort inhoud bijvoorbeeld datum, nummertje, serienummer en opmerkingen.
+- In de browser encrypten tegen de public key van de backend aan waarbij de private key niet bekend is op de frontend en niet in de webbrowser.
 Gebruik hiervoor bij voorkeur libsodium seal boxes.
-
-Opslaan in postgresQL. Metadata zoals welke userID dit deed
-en wanneer dit binnengekomen is encrypten en opslaan in de database
-met Xsalsa20, elk veld een unieke nonce/IV voor encryptie.
+- Op de frontend nogmaals encrypten met GPG naar een public key van de backend. (private key van gpg niet te vinden op de frontend).
+- Opslaan in postgresQL. Metadata zoals welke userID dit deed en wanneer dit binnengekomen is encrypten en opslaan in de database met Xsalsa20, elk veld een unieke nonce/IV voor encryptie.
 Gebruik hiervoor bij voorkeur libsodium secretbox.
+- encryptie key komt uit memory en staat niet in een file binnen het product.
+Het bestand .env levert de gegevens
+- Data die niet op de frontend nodig is (timestamps aanmaken, ....) wordt in het GPG encrypted veld gestopt. (Kennis minimalisatie op de frontend)
+- Timestamps in data in ISO8601 formaat
+- Controle op het uiterlijk van encrypte data uit de browser (is het valide base64)
 
-encryptie key komt uit memory en staat niet in een file binnen het product.
-(php.ini bijvoorbeeld mag wel)
+# Software ontwikkeling
+- Gebruik unittests voor alles
+- Automatische deployment zodat ambachtelijk systeembeheer dit niet per ongeluk kan slopen
 
-Frontend: login met 2FA. Doel van het product mag op
-geen enkele manier duidelijk zijn. Niet voor nu  en later
-ook zo min mogelijk. Als login naam in QR code alleen het deel voor @.
+# Website / Portaal
+- login met 2FA. 
+- Doel van het product mag op geen enkele manier duidelijk zijn. 
+- Niet voor nu  en later ook zo min mogelijk.
+- Verschillende user rollen, zodat later ook uit te breiden is dat meer mensen andere dingen mogen.
+- De frontend javascript en html moeten door de middleware geserveerd worden na login. Niet public.
+- Geen indexing door robots (robots.txt)
+- Autoinfill uitgeschakeld
+- Login en password zijn wel autoinfill. Omdat browser login storage beter is dan post-its.
+- Velden die onthouden moeten worden (herhalend hetzelfde) staan in Local Storage
+- Client doet check
 
-2FA: eerst succesvolle login, daarna 2FA bevestigen, na
-foute 2FA opnieuw inloggen.
+## 2FA
+- eerst succesvolle login, daarna 2FA bevestigen, na foute 2FA opnieuw inloggen.
 
-Na meerdere (configureerbaar)
+# User management
+- Users die worden aangemaakt voor het bestellingen deel worden ge-onboard door wachtwoord uit te printen en 2FA token te syncen. 
+- Onboarding pas geslaagd na succesvolle 2FA controle.
+- Management users die andere users kunnen aanmaken kunnen geen bestellingen doen
 
-Verschillende user rollen, zodat later ook uit te breiden
-is dat meer mensen andere dingen mogen.
+# Keyrolover support
+- Bij elk bericht wordt opgeslagen voor welke public key het bericht bedoeld is
+- Bij keyrolover wordt er in de applicatie een nieuwe public key gepubliceerd
+- Frontend controleert of de public key supported is
 
-Disk encryptie met luks.
+# Systeem maatregelen
+- SSL configuratie met TLS 1.3 en alleen de beste (niet weak op ssllabs.com) cipher suites
+- A+ op ssllabs
+- DNS CAA
+- DNSSEC
+- HTST voor lange tijd
+- Disk encryptie met luks.
+- SSH key only
+- Geen root login
+- Geen login voor root
+- sudo met logging
+- database user mag bijna niks (b.v. geen delete / update van aangemaakte velden met data)
+
+# Gebruikte Techniek
+- Lavaral (PHP)
+- PHP 7.3
+- Bootstrap (HTML / CSS)
+- GnuPG
+- Libsodium (php-sodium, sodium-plus)
+- Debian 10 buster
+- PostgresQL 11

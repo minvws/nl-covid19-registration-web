@@ -37,6 +37,14 @@ class Vaccination extends Model
      * @var bool
      */
     public $timestamps = false;
+    /**
+     * @var integer
+     */
+    protected $primaryKey = null;
+    /**
+     * @var bool
+     */
+    public $incrementing = false;
 
     /**
      * @var gnupg
