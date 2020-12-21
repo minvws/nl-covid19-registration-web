@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Models;
+
+use Eloquent;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+
+/**
+ * App\Models\UserNotification
+ *
+ * @author annejan@noprotocol.nl
+ * @property int $id
+ * @property int $user_id
+ * @property string $message
+ * @property Carbon $registered_at
+ * @property Carbon|null $read_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read User $user
+ * @method static Builder|UserNotification newModelQuery()
+ * @method static Builder|UserNotification newQuery()
+ * @method static Builder|UserNotification query()
+ * @method static Builder|UserNotification whereCreatedAt($value)
+ * @method static Builder|UserNotification whereId($value)
+ * @method static Builder|UserNotification whereMessage($value)
+ * @method static Builder|UserNotification whereReadAt($value)
+ * @method static Builder|UserNotification whereRegisteredAt($value)
+ * @method static Builder|UserNotification whereUpdatedAt($value)
+ * @method static Builder|UserNotification whereUserId($value)
+ * @mixin Eloquent
+ */
+class UserNotification extends Model
+{
+    use HasFactory;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'user_id',
+        'message',
+        'registered_at',
+    ];
+
+    /**
+     * The attributes that should be mutated to dates.
+     *
+     * @var array
+     */
+    protected $dates = [
+        'registered_at',
+        'read_at',
+    ];
+
+    /**
+     * @return BelongsTo
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}

@@ -1,4 +1,4 @@
-# Braniebananie
+# Branie
 
 Based on Laravel 8 Jetstream Livewire
 
@@ -69,10 +69,12 @@ Note: This needs the `_ide_helper.php` file.
 
 ### Unit testing
 
+Please create a separate `.env.testing` for testing.
+
 Run all the tests:
 
 ```bash
-vendor/bin/pest --no-coverage
+vendor/bin/pest
 ```
 
 Run a test suite (for a list of available suites, see `/phpunit.xml`)

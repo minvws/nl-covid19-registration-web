@@ -46,6 +46,8 @@ use Laravel\Sanctum\PersonalAccessToken;
  * @property-read int|null $teams_count
  * @property-read Collection|PersonalAccessToken[] $tokens
  * @property-read int|null $tokens_count
+ * @property-read Collection|UserNotification[] $userNotifications
+ * @property-read int|null $user_notifications_count
  * @method static Builder|User newModelQuery()
  * @method static Builder|User newQuery()
  * @method static Builder|User query()
@@ -126,5 +128,13 @@ class User extends Authenticatable
             substr($this->email, 0, (int)strpos($this->email,'@')),
             decrypt((string)$this->two_factor_secret)
         );
+    }
+
+    /**
+     * @return HasMany
+     */
+    public function userNotifications(): HasMany
+    {
+        return $this->hasMany(UserNotification::class);
     }
 }

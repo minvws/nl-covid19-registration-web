@@ -14,6 +14,7 @@ use gnupg;
 /**
  * App\Models\Vaccination
  *
+ * @author annejan@noprotocol.nl
  * @property int $id
  * @property string $registration
  * @property string $keyid_server
@@ -56,21 +57,6 @@ class Vaccination extends Model
     private $info;
 
     /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = [
-    ];
-
-    public function __construct(array $attributes = [])
-    {
-        $this->gpg = new gnupg();
-        $this->info = $this->gpg->import(config('crypto.pubkey_server'));
-        parent::__construct($attributes);
-    }
-
-    /**
      * The attributes that are mass assignable.
      *
      * @var array
@@ -80,6 +66,22 @@ class Vaccination extends Model
         'keyid_client',
         'keyid_server',
     ];
+
+    /**
+     * The attributes that should be mutated to dates.
+     *
+     * @var array
+     */
+    protected $dates = [
+        'synchronised_at'
+    ];
+
+    public function __construct(array $attributes = [])
+    {
+        $this->gpg = new gnupg();
+        $this->info = $this->gpg->import(config('crypto.pubkey_server'));
+        parent::__construct($attributes);
+    }
 
     /**
      * Attach user and crypto info when created.
