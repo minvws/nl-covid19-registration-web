@@ -79,6 +79,7 @@ jobs:
           script: |
             cd build
             chmod -R 777 storage
+            chmod -R 777 bootstrap/cache
             cd -
             rm -r previous || echo No backup found
             mkdir previous

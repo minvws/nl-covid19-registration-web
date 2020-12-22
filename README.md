@@ -1,4 +1,13 @@
-# Branie
+# Branie aka harrie-3
+
+Use: Registering vaccinations and adding registrants.
+
+Specific documentation (might be in Dutch):
+* [Project requirements](docs/REQUIREMENTS.md).
+* [Design Samenhang](docs/Design%20Samenhang.pdf) pdf
+* [Implementation](docs/Implementation.md) 
+* [Cryptography](docs/Crypto.md)
+* [Notifications](docs/Notifications.md)
 
 Based on Laravel 8 Jetstream Livewire
 
@@ -10,8 +19,6 @@ Based on Laravel 8 Jetstream Livewire
 * PHP GnuPG
 * Node.js >= 6
 * Yarn >= 1
-
-See also [project requirements](docs/REQUIREMENTS.md).
 
 ## Client requirements
 

@@ -50,7 +50,7 @@ class AuthTest extends TestCase
                 'password' => $password,
             ]);
         $response->assertStatus(302)
-            ->assertRedirect('/'.config('routes.vaccinations').'/create');
+            ->assertRedirect('/two-factor-challenge');
     }
 
     /**
@@ -66,7 +66,7 @@ class AuthTest extends TestCase
                 'password' => $password,
             ]);
         $response->assertStatus(302)
-            ->assertRedirect('/'.config('routes.users').'/create');
+            ->assertRedirect('/two-factor-challenge');
     }
 
     /**
