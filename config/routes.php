@@ -5,4 +5,5 @@ return [
     'logout' => 'doei',
     'vaccinations' => 'bananen',
     'users' => 'personeel',
+    'notifications' => 'oeps',
 ];

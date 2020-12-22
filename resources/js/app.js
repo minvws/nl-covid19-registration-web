@@ -47,6 +47,11 @@ const remember = [
     'location'
 ];
 
+// Fields that should be empty before showing notification
+const shouldBeEmptyForNotification = [
+    'bsn', 'serial', 'note'
+];
+
 /**
  * Validate the registration form, encrypt the values and submit it.
  **/
@@ -123,7 +128,7 @@ window.register = (async (event) => {
  */
 window.logoutCountdown = (() => {
     'use strict';
-    const timeout = document.getElementById('countdown').value;
+    const timeout = document.getElementById('logoutCountdown').value;
     let timeleft = timeout;
     document.getElementById('idleWarning').setAttribute('class', 'block');
     let downloadTimer = setInterval(() => {
@@ -137,32 +142,77 @@ window.logoutCountdown = (() => {
 });
 
 /**
- * Reset idle timer.
+ * Reset logout timer.
  */
-window.resetTimeout = (() => {
+window.resetLogoutTimeout = (() => {
     'use strict';
-    clearInterval(window.idleTimer);
-    window.initTimeout();
+    clearInterval(window.logoutTimer);
+    window.initLogoutTimeout();
     document.getElementById('idleWarning').setAttribute('class', 'hidden');
 });
 
 /**
- * Start idle timer
+ * Start idle timer for logout.
  */
-window.initTimeout = (() => {
+window.initLogoutTimeout = (() => {
     'use strict';
-    let timeout = document.getElementById('timeout').value;
-    window.idleTimer = setTimeout(() => {
+    let timeout = document.getElementById('logoutTimeout').value;
+    window.logoutTimer = setTimeout(() => {
         window.logoutCountdown();
     }, timeout * 1000);
 });
 
 /**
- * Start idle timer and if possible pre-fil fields at page load
+ * Reset polling timer.
+ */
+window.resetNotificationPolling = (() => {
+    'use strict';
+    clearInterval(window.idleTimer);
+    clearInterval(window.pollTimer);
+    window.initIdleTimer();
+});
+
+/**
+ * Poll for notifications.
+ */
+window.pollNotifications = (() => {
+    'use strict';
+    const timeout = document.getElementById('idlePolling').value;
+    window.pollTimer = setInterval(() => {
+        axios.get('/notifications')
+            .then(function (response) {
+                // Notifications API returns boolean
+                if (response.data) {
+                    for (const field of shouldBeEmptyForNotification) {
+                        // Reset polling when field not empty
+                        if (document.getElementById(field).value !== '') {
+                            return window.resetNotificationPolling();
+                        }
+                    }
+                    document.getElementById('notificationWarning').classList.remove('hidden');
+                }
+            });
+    }, timeout * 1000);
+});
+
+/**
+ * Start idle timer for polling notifications.
+ */
+window.initIdleTimer = (() => {
+    'use strict';
+    const timeout = document.getElementById('idleTimer').value;
+    window.idleTimer = setTimeout(() => {
+        window.pollNotifications();
+    }, timeout * 1000);
+});
+
+/**
+ * Start idle timer and if possible pre-fil fields at page load.
  */
 document.addEventListener('DOMContentLoaded', () => {
     'use strict';
-    window.initTimeout();
+    window.initLogoutTimeout();
+    window.initIdleTimer();
     // Iterate through fields
     for (const field of remember) {
         // Get data from localStorage

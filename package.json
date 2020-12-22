@@ -2,9 +2,7 @@
     "private": true,
     "scripts": {
         "dev": "npm run development",
-        "development": "cross-env NODE_ENV=development node_modules/webpack/bin/webpack.js --progress --config=node_modules/laravel-mix/setup/webpack.config.js && cp dist/mix-manifest.json public",
-        "watch": "npm run development -- --watch",
-        "watch-poll": "npm run watch -- --watch-poll",
+        "development": "cross-env NODE_ENV=development node_modules/webpack/bin/webpack.js --progress --config=node_modules/laravel-mix/setup/webpack.config.js",
         "hot": "cross-env NODE_ENV=development node_modules/webpack-dev-server/bin/webpack-dev-server.js --inline --hot --disable-host-check --config=node_modules/laravel-mix/setup/webpack.config.js && cp dist/mix-manifest.json public",
         "prod": "npm run production",
         "build": "npm run production",
@@ -13,11 +11,11 @@
         "validate": "npm ls"
     },
     "devDependencies": {
+        "@kingshott/iodine": "^3.1.0",
         "@tailwindcss/ui": "^0.6.0",
         "alpinejs": "^2.8.0",
         "axios": "^0.19",
         "cross-env": "^7.0",
-        "@kingshott/iodine": "^3.1.0",
         "jshint": "^2.12.0",
         "laravel-mix": "^5.0.1",
         "lodash": "^4.17.19",

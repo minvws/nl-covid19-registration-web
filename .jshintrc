@@ -9,6 +9,7 @@
     "esversion": 8,
     "browser": true,
     "globals"   : {
-        "Iodine": false
+        "Iodine": false,
+        "axios": false
     }
 }

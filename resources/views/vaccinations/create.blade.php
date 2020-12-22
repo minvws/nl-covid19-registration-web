@@ -30,7 +30,7 @@
                                             {{ __('BSN') }}
                                         </label>
 
-                                        <input class="form-input rounded-md shadow-sm mt-1 block w-full" id="bsn" name="bsn" type="number" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" autocomplete="off">
+                                        <input onchange="window.resetNotificationPolling()" class="form-input rounded-md shadow-sm mt-1 block w-full" id="bsn" name="bsn" type="number" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" autocomplete="off">
                                         @error('bsn') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
@@ -39,7 +39,7 @@
                                             {{  __('Serial') }}
                                         </label>
 
-                                        <input class="form-input rounded-md shadow-sm mt-1 block w-full" id="serial" name="serial" type="text" autocomplete="off">
+                                        <input onchange="window.resetNotificationPolling()" class="form-input rounded-md shadow-sm mt-1 block w-full" id="serial" name="serial" type="text" autocomplete="off">
                                         @error('serial') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
@@ -48,7 +48,7 @@
                                             {{  __('Location') }}
                                         </label>
 
-                                        <input class="form-input rounded-md shadow-sm mt-1 block w-full" id="location" name="location" type="text" autocomplete="off">
+                                        <input onchange="window.resetNotificationPolling()" class="form-input rounded-md shadow-sm mt-1 block w-full" id="location" name="location" type="text" autocomplete="off">
                                         @error('location') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
@@ -57,7 +57,7 @@
                                             {{ __('Note') }}
                                         </label>
 
-                                        <textarea class="form-input rounded-md shadow-sm mt-1 block w-full" id="note" name="note" autocomplete="off"></textarea>
+                                        <textarea onchange="window.resetNotificationPolling()" class="form-input rounded-md shadow-sm mt-1 block w-full" id="note" name="note" autocomplete="off"></textarea>
                                         @error('note') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>

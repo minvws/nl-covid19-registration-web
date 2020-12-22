@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AssetController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\RedirectController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -43,7 +44,6 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function() {
 
     Route::get('/js/app.js', [AssetController::class, 'js']);
 
-
     Route::middleware(['not.admin'])->group(function() {
         Route::resource(config('routes.vaccinations'), VaccinationController::class)->only([
             'create',
@@ -51,6 +51,14 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function() {
         ])->parameters([
             config('routes.vaccinations') => 'vaccination'
         ]);
+
+        Route::resource(config('routes.notifications'), NotificationController::class)->only([
+            'index',
+            'store',
+        ])->parameters([
+            config('routes.notifications') => 'notification'
+        ]);
+        Route::get('/notifications', [NotificationController::class, 'poll']);
     });
 
     Route::middleware(['admin'])->group(function() {

@@ -117,7 +117,7 @@ class User extends Authenticatable
 
     /**
      * Get the two factor authentication QR code URL.
-     * We don't use email but only the part before the @.
+     * We don't use full email but only the part before the @.
      *
      * @return string
      */
@@ -136,5 +136,16 @@ class User extends Authenticatable
     public function userNotifications(): HasMany
     {
         return $this->hasMany(UserNotification::class);
+    }
+
+    /**
+     * @return bool
+     */
+    public function hasUnreadNotifications(): bool
+    {
+        return $this
+            ->userNotifications()
+            ->whereNull('read_at')
+            ->exists();
     }
 }
