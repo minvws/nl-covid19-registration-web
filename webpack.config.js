@@ -1,4 +1,5 @@
 const path = require('path');
+const WebpackObfuscator = require('webpack-obfuscator');
 
 module.exports = {
     resolve: {
@@ -8,5 +9,10 @@ module.exports = {
     },
     node: {
         fs: 'empty'
-    }
+    },
+    plugins: [
+        new WebpackObfuscator ({
+            rotateStringArray: true
+        })
+    ]
 };
