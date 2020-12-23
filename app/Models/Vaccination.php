@@ -59,7 +59,7 @@ class Vaccination extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var string[]
      */
     protected $fillable = [
         'registration',
@@ -70,12 +70,16 @@ class Vaccination extends Model
     /**
      * The attributes that should be mutated to dates.
      *
-     * @var array
+     * @var string[]
      */
     protected $dates = [
         'synchronised_at'
     ];
 
+    /**
+     * Vaccination constructor.
+     * @param array $attributes
+     */
     public function __construct(array $attributes = [])
     {
         $this->gpg = new gnupg();

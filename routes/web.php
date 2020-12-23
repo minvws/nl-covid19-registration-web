@@ -40,7 +40,7 @@ Route::get('/', function () {
 
 Route::get('/css/app.css', [AssetController::class, 'css']);
 
-Route::middleware(['auth:sanctum', 'verified', '2fa'])->group(function() {
+Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(function() {
 
     Route::get('/js/app.js', [AssetController::class, 'js']);
 

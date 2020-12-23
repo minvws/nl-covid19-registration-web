@@ -89,15 +89,12 @@ class UserTest extends TestCase
     public function testUserEdit(): void
     {
         $user = $this->setupUser(['is_admin' => true]);
-        $this
-            ->actingAs($user)
-            ->call('post', '/'.config('routes.users'), [
-                'name' => $this->faker->name,
-                'email' => $this->faker->unique()->email,
-            ]);
+        $otherUser = $this->setupUser([
+            'onboarded' => false,
+        ]);
         $response = $this
             ->actingAs($user)
-            ->get('/'.config('routes.users').'/'.User::get()->last()->id.'/edit');
+            ->get('/'.config('routes.users').'/'.$otherUser->id.'/edit');
         $response->assertStatus(200);
     }
 

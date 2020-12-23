@@ -14,8 +14,7 @@ class Kernel extends HttpKernel
      * @var array
      */
     protected $middleware = [
-        // \App\Http\Middleware\TrustHosts::class,
-        \App\Http\Middleware\TrustProxies::class,
+        \App\Http\Middleware\TrustHosts::class,
         \Fruitcake\Cors\HandleCors::class,
         \App\Http\Middleware\PreventRequestsDuringMaintenance::class,
         \Illuminate\Foundation\Http\Middleware\ValidatePostSize::class,
@@ -65,5 +64,6 @@ class Kernel extends HttpKernel
         'admin' => \App\Http\Middleware\AdminsOnly::class,
         'not.admin' => \App\Http\Middleware\NoAdmins::class,
         '2fa' => \App\Http\Middleware\Requires2FA::class,
+        'onboarded' => \App\Http\Middleware\Onboarded::class,
     ];
 }

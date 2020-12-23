@@ -58,6 +58,14 @@ Pas daarna wordt ook javascript code aan de browser verstrekt.
 
 Zie: `routes/web.php` en `app/Http/Controllers/AssetController.php`.
 
+De routing middleware bevat naast de standaard `auth:sanctum` en `verified` ook twee eigen stukjes middleware, `2fa` en `onboarded`.
+
+`app/Http/Middleware/Requires2FA.php` zorgt er voor dat gebruikers zonder `two_factor_secret` geen toegang hebben.
+`app/Http/Middleware/Onboarded.php` zorgt er voor dat gebruikers zonder `onboarded` vinkje geen toegang hebben.
+
+Daarnaast zijn er nog twee stuks middleware voor de vaccinations route is dat `app/Http/Middleware/NoAdmins.php`, registranten hebben wel toegang, administranten niet.
+En omgekeerd voor het invoeren van registrant gebruikers is alleen toegang voor administranten beschikbaar via `app/Http/Middleware/AdminsOnly.php`.
+
 #### Formulier beveiliging middels X25519, XSalsa20-Poly1305
 
 Het registratie formulier `resources/views/vaccinations/create.blade.php` plaatst de in de environment doorgegeven public key in een (hidden) input veld.

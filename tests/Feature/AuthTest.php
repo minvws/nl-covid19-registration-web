@@ -3,10 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\User;
-use Illuminate\Auth\Notifications\ResetPassword;
+use App\Providers\Google2FA;
+use App\Providers\TwoFactorAuthenticationProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 /**
@@ -38,35 +38,49 @@ class AuthTest extends TestCase
     }
 
     /**
-     * Login, go to home.
+     * Login, two-factor, go to vaccination create page.
      */
     public function testLogin(): void
     {
-        $password = $this->faker->password;
-        $user = User::factory()->create(['password' => bcrypt($password)]);
+        $engine = new Google2FA;
+        $user = User::factory()->create();
         $response = $this
             ->post('/'.config('routes.login'), [
                 'email'    => $user->email,
-                'password' => $password,
+                'password' => 'password',
             ]);
         $response->assertStatus(302)
             ->assertRedirect('/two-factor-challenge');
+        $response = $this
+            ->post('/two-factor-challenge', [
+                'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/'.config('routes.vaccinations').'/create');
     }
 
     /**
-     * Login, go to home.
+     * Login, two-factor, go to registrant create page.
      */
     public function testLoginAdmin(): void
     {
-        $password = $this->faker->password;
-        $user = User::factory()->create(['password' => bcrypt($password), 'is_admin' => true]);
+        $engine = new Google2FA;
+        $user = User::factory()->create([
+            'is_admin' => true,
+        ]);
         $response = $this
             ->post('/'.config('routes.login'), [
                 'email'    => $user->email,
-                'password' => $password,
+                'password' => 'password',
             ]);
         $response->assertStatus(302)
             ->assertRedirect('/two-factor-challenge');
+        $response = $this
+            ->post('/two-factor-challenge', [
+                'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/'.config('routes.users').'/create');
     }
 
     /**
@@ -111,7 +125,7 @@ class AuthTest extends TestCase
     }
 
     /**
-     * An other basic test example.
+     * Application JS can be fetched as a logged-in user.
      *
      * @return void
      */
@@ -122,5 +136,21 @@ class AuthTest extends TestCase
             ->get('/js/app.js');
 
         $response->assertStatus(200);
+    }
+
+    /**
+     * Application JS can be fetched as a logged-in, onboarded user.
+     *
+     * @return void
+     */
+    public function testAuthNoOnboardedNoJs()
+    {
+        $user = $this->setupUser([
+            'onboarded' => false
+        ]);
+        $response = $this->actingAs($user)
+            ->get('/js/app.js');
+
+        $response->assertStatus(403);
     }
 }
