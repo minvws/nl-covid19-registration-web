@@ -10,7 +10,7 @@ use Illuminate\Contracts\Validation\Rule;
  * Validates the posted pubkey against the one used currently.
  *
  * @package App\Rules
- * @author brouwer@annejan.com
+ * @author annejan@noprotocol.nl
  */
 class Pubkey implements Rule
 {

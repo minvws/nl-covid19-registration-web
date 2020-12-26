@@ -18,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property int $user_id
  * @property string $message
  * @property Carbon $registered_at
- * @property Carbon|null $read_at
+ * @property Carbon|null $resolved_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read User $user
@@ -28,7 +28,7 @@ use Illuminate\Support\Carbon;
  * @method static Builder|UserNotification whereCreatedAt($value)
  * @method static Builder|UserNotification whereId($value)
  * @method static Builder|UserNotification whereMessage($value)
- * @method static Builder|UserNotification whereReadAt($value)
+ * @method static Builder|UserNotification whereResolvedAt($value)
  * @method static Builder|UserNotification whereRegisteredAt($value)
  * @method static Builder|UserNotification whereUpdatedAt($value)
  * @method static Builder|UserNotification whereUserId($value)
@@ -57,7 +57,7 @@ class UserNotification extends Model
      */
     protected $dates = [
         'registered_at',
-        'read_at',
+        'resolved_at',
     ];
 
     /**

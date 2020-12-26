@@ -38,13 +38,13 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/css/app.css', [AssetController::class, 'css']);
+Route::get('/css/{file}', [AssetController::class, 'css']);
 
 Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(function() {
 
-    Route::get('/js/app.js', [AssetController::class, 'js']);
+    Route::get('/js/{file}', [AssetController::class, 'js']);
 
-    Route::middleware(['not.admin'])->group(function() {
+    Route::middleware(['not.admin', 'password.chosen'])->group(function() {
         Route::resource(config('routes.vaccinations'), VaccinationController::class)->only([
             'create',
             'store'
@@ -61,7 +61,7 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(funct
         Route::get('/notifications', [NotificationController::class, 'poll']);
     });
 
-    Route::middleware(['admin'])->group(function() {
+    Route::middleware(['admin', 'password.chosen'])->group(function() {
         Route::resource(config('routes.users'), UserController::class)->only([
             'create',
             'store',

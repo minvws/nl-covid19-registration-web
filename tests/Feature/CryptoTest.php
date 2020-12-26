@@ -16,7 +16,7 @@ use Tests\TestCase;
 /**
  * Class CryptoTest.
  *
- * @author annejan@badge.team
+ * @author annejan@noprotocol.nl
  */
 class CryptoTest extends TestCase
 {

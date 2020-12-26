@@ -6,12 +6,13 @@ use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Class AdminsOnly
  *
  * @package App\Http\Middleware
- * @author brouwer@annejan.com
+ * @author annejan@noprotocol.nl
  */
 class AdminsOnly
 {
@@ -31,6 +32,11 @@ class AdminsOnly
                 return $next($request);
             }
         }
+        $user = Auth::user();
+        Log::alert('Non admin user visiting admin route', [
+            'user_id' => $user === null ? null : $user->id,
+            'ip_address' => request()->ip()
+        ]);
         abort(403, 'Access denied');
     }
 }

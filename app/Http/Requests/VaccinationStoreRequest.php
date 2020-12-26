@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 /**
  * Class VaccinationStoreRequest.
  *
- * @author annejan@badge.team
+ * @author annejan@noprotocol.nl
  */
 class VaccinationStoreRequest extends FormRequest
 {

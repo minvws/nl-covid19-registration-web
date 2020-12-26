@@ -10,6 +10,7 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                @if(Auth::user()->password_updated_at !== null)
                     @if(Auth::user()->is_admin)
                     <x-jet-nav-link href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
                         {{ __('Users') }}
@@ -19,6 +20,7 @@
                         {{ __('Vaccinations') }}
                     </x-jet-nav-link>
                     @endif
+                @endif
                 </div>
             </div>
 

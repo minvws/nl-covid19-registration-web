@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 /**
  * Class UserEditRequest.
  *
- * @author annejan@badge.team
+ * @author annejan@noprotocol.nl
  */
 class UserEditRequest extends FormRequest
 {

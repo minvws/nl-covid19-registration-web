@@ -23,6 +23,6 @@ class ValidateUserRead
      */
     public function validate(User $user, UserNotification $notification)
     {
-        Gate::forUser($user)->authorize('markRead', $notification);
+        Gate::forUser($user)->authorize('markResolved', $notification);
     }
 }

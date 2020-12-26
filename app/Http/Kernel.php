@@ -36,6 +36,7 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            'throttle:web',
         ],
 
         'api' => [
@@ -65,5 +66,6 @@ class Kernel extends HttpKernel
         'not.admin' => \App\Http\Middleware\NoAdmins::class,
         '2fa' => \App\Http\Middleware\Requires2FA::class,
         'onboarded' => \App\Http\Middleware\Onboarded::class,
+        'password.chosen' => \App\Http\Middleware\PasswordChosen::class,
     ];
 }

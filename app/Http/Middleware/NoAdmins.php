@@ -6,12 +6,13 @@ use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Class NoAdmins
  *
  * @package App\Http\Middleware
- * @author brouwer@annejan.com
+ * @author annejan@noprotocol.nl
  */
 class NoAdmins
 {
@@ -31,6 +32,11 @@ class NoAdmins
                 return $next($request);
             }
         }
+        $user = Auth::user();
+        Log::alert('Admin user visiting registrar route', [
+            'user_id' => $user === null ? null : $user->id,
+            'ip_address' => request()->ip()
+        ]);
         abort(403, 'Access denied');
     }
 }

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 /**
  * Class UserStoreRequest.
  *
- * @author annejan@badge.team
+ * @author annejan@noprotocol.nl
  */
 class UserStoreRequest extends FormRequest
 {

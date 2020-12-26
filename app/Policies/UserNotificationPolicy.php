@@ -10,7 +10,7 @@ use Illuminate\Auth\Access\HandlesAuthorization;
  * Class UserNotificationPolicy
  *
  * @package App\Policies
- * @author brouwer@annejan.com
+ * @author annejan@noprotocol.nl
  */
 class UserNotificationPolicy
 {
@@ -23,7 +23,7 @@ class UserNotificationPolicy
      * @param UserNotification $notification
      * @return bool
      */
-    public function markRead(User $user, UserNotification $notification): bool
+    public function markResolved(User $user, UserNotification $notification): bool
     {
         return $notification->user_id === $user->id;
     }

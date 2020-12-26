@@ -7,7 +7,7 @@ namespace App\Providers;
  * Uses local Google2FA provider to override settings.
  *
  * @package App\Providers
- * @author brouwer@annejan.com
+ * @author annejan@noprotocol.nl
  */
 class TwoFactorAuthenticationProvider extends \Laravel\Fortify\TwoFactorAuthenticationProvider
 {

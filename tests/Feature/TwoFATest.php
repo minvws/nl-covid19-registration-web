@@ -12,7 +12,7 @@ use Tests\TestCase;
  * Class TwoFATest.
  *
  * @package Tests\Feature
- * @author brouwer@annejan.com
+ * @author annejan@noprotocol.nl
  */
 class TwoFATest extends TestCase
 {
@@ -24,16 +24,17 @@ class TwoFATest extends TestCase
      */
     public function testUserUpdate2FaValidationFail(): void
     {
+        foreach(User::all() as $u) { $u->delete(); }
         $admin = $this->setupUser(['is_admin' => true]);
+        $email = $this->faker->unique()->safeEmail;
         $this
             ->actingAs($admin)
             ->call('post', '/'.config('routes.users'), [
                 'name' => $this->faker->name,
-                'email' => $this->faker->unique()->email,
+                'email' => $email,
             ]);
-
         /** @var User $user */
-        $user = User::get()->last();
+        $user = User::whereEmail($email)->get()->last();
         $this->assertFalse($user->onboarded);
         $response = $this
             ->actingAs($admin)
@@ -43,7 +44,7 @@ class TwoFATest extends TestCase
         $response->assertRedirect('')
             ->assertSessionHasErrors('code');
         /** @var User $user */
-        $user = User::get()->last();
+        $user = User::whereEmail($email)->get()->last();
         $this->assertFalse($user->onboarded);
     }
 

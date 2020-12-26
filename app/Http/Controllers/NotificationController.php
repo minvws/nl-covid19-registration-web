@@ -27,9 +27,9 @@ class NotificationController extends Controller
     {
         /** @var User $user */
         $user = Auth::user();
-        if ($user->hasUnreadNotifications()) {
+        if ($user->hasUnresolvedNotifications()) {
             return view('notifications.index', [
-                'notifications' => $user->userNotifications->whereNull('read_at'),
+                'notifications' => $user->userNotifications->whereNull('resolved_at'),
             ]);
         }
         return redirect()->route(config('routes.vaccinations').'.create');
@@ -42,6 +42,6 @@ class NotificationController extends Controller
     {
         /** @var User $user */
         $user = Auth::user();
-        return response()->json($user->hasUnreadNotifications());
+        return response()->json($user->hasUnresolvedNotifications());
     }
 }

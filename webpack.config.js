@@ -12,7 +12,13 @@ module.exports = {
     },
     plugins: [
         new WebpackObfuscator ({
-            rotateStringArray: true
-        })
+            rotateStringArray: true,
+            // selfDefending: true,
+            // shuffleStringArray: true,
+            // simplify: true,
+            // splitStrings: true,
+            // splitStringsChunkLength: 5,
+            // stringArray: true,
+        }),
     ]
 };

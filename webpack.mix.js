@@ -13,6 +13,7 @@ const mix = require('laravel-mix');
 
 mix.setPublicPath('dist/')
     .js('resources/js/app.js', 'js')
+    .extract(['sodium-plus', 'sodium-native', 'axios', 'alpinejs', 'safe-buffer', 'lodash'])
     .postCss('resources/css/app.css', 'css', [
         require('postcss-import'),
         require('tailwindcss'),

@@ -8,7 +8,7 @@ use Illuminate\Contracts\Validation\Rule;
  * Class Base64
  *
  * @package App\Rules
- * @author brouwer@annejan.com
+ * @author annejan@noprotocol.nl
  */
 class Base64 implements Rule
 {

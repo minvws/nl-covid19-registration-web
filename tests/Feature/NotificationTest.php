@@ -8,9 +8,9 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 /**
- * Class CryptoTest.
+ * Class NotificationTest.
  *
- * @author annejan@badge.team
+ * @author annejan@noprotocol.nl
  */
 class NotificationTest extends TestCase
 {
@@ -26,7 +26,36 @@ class NotificationTest extends TestCase
         $this->actingAs($user)
             ->get(config('routes.notifications'))
             ->assertRedirect(config('routes.vaccinations').'/create');
+    }
 
+    /**
+     * Notifications page exists.
+     */
+    public function testNotification()
+    {
+        $user = $this->setupUser();
+        UserNotification::factory()->create([
+            'user_id' => $user->id,
+        ]);
+        $this->actingAs($user)
+            ->get(config('routes.notifications'))
+            ->assertStatus(200)
+            ->assertViewHas('notifications');
+    }
+
+    /**
+     * No unhandled notifications is no need to be able to view this page.
+     */
+    public function testNoUnhandledNotificationRedirect()
+    {
+        $user = $this->setupUser();
+        UserNotification::factory()->create([
+            'user_id' => $user->id,
+            'resolved_at' => now(),
+        ]);
+        $this->actingAs($user)
+            ->get(config('routes.notifications'))
+            ->assertRedirect(config('routes.vaccinations').'/create');
     }
 
     /**
@@ -42,8 +71,8 @@ class NotificationTest extends TestCase
         ]);
         $this->actingAs($user)
             ->get(config('routes.notifications'))
-            ->assertSeeLivewire('notification-read-form');
+            ->assertSeeLivewire('notification-resolved-form');
     }
 
-
+    // TODO more tests on livewire stuff
 }

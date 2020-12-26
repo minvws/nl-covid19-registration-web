@@ -5,12 +5,13 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 /**
  * Class UserTest.
  *
- * @author annejan@badge.team
+ * @author annejan@noprotocol.nl
  */
 class UserTest extends TestCase
 {
@@ -33,6 +34,14 @@ class UserTest extends TestCase
     public function testUserCreateNotAdmin(): void
     {
         $user = $this->setupUser();
+        Log::shouldReceive('alert')
+            ->withArgs(function ($message, $args) use ($user) {
+                return $message === 'Non admin user visiting admin route' && array_diff(
+                        $args, [
+                        'user_id' => $user->id,
+                        'ip_address' => request()->ip()
+                    ]) === [];
+            });
         $response = $this
             ->actingAs($user)
             ->get('/'.config('routes.users').'/create');

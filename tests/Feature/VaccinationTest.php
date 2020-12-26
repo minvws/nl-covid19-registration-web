@@ -5,12 +5,13 @@ namespace Tests\Feature;
 use App\Models\Vaccination;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 /**
  * Class VaccinationTest.
  *
- * @author annejan@badge.team
+ * @author annejan@noprotocol.nl
  */
 class VaccinationTest extends TestCase
 {
@@ -34,6 +35,14 @@ class VaccinationTest extends TestCase
     public function testVaccinationCreateAdminUser(): void
     {
         $user = $this->setupUser(['is_admin' => true]);
+        Log::shouldReceive('alert')
+            ->withArgs(function ($message, $args) use ($user) {
+                return $message === 'Admin user visiting registrar route' && array_diff(
+                        $args, [
+                        'user_id' => $user->id,
+                        'ip_address' => request()->ip()
+                    ]) === [];
+            });
         $response = $this
             ->actingAs($user)
             ->get('/'.config('routes.vaccinations').'/create');

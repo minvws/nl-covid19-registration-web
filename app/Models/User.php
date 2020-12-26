@@ -14,10 +14,6 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Laravel\Fortify\TwoFactorAuthenticatable;
-use Laravel\Jetstream\HasProfilePhoto;
-use Laravel\Jetstream\HasTeams;
-use Laravel\Sanctum\HasApiTokens;
-use Laravel\Sanctum\PersonalAccessToken;
 
 /**
  * App\Models\User
@@ -26,41 +22,32 @@ use Laravel\Sanctum\PersonalAccessToken;
  * @property string $name
  * @property string $email
  * @property Carbon|null $email_verified_at
+ * @property string|null $password_updated_at
  * @property string $password
  * @property string|null $remember_token
- * @property int|null $current_team_id
  * @property bool $is_admin
  * @property bool $onboarded
- * @property string|null $profile_photo_path
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
  * @property-read Team|null $currentTeam
- * @property-read string $profile_photo_url
  * @property-read DatabaseNotificationCollection|DatabaseNotification[] $notifications
  * @property-read int|null $notifications_count
- * @property-read Collection|Team[] $ownedTeams
- * @property-read int|null $owned_teams_count
- * @property-read Collection|Team[] $teams
- * @property-read int|null $teams_count
- * @property-read Collection|PersonalAccessToken[] $tokens
- * @property-read int|null $tokens_count
  * @property-read Collection|UserNotification[] $userNotifications
  * @property-read int|null $user_notifications_count
  * @method static Builder|User newModelQuery()
  * @method static Builder|User newQuery()
  * @method static Builder|User query()
  * @method static Builder|User whereCreatedAt($value)
- * @method static Builder|User whereCurrentTeamId($value)
  * @method static Builder|User whereEmail($value)
  * @method static Builder|User whereEmailVerifiedAt($value)
+ * @method static Builder|User wherePasswordUpdatedAt($value)
  * @method static Builder|User whereId($value)
  * @method static Builder|User whereName($value)
  * @method static Builder|User wherePassword($value)
  * @method static Builder|User whereIsAdmin($value)
  * @method static Builder|User whereOnboarded($value)
- * @method static Builder|User whereProfilePhotoPath($value)
  * @method static Builder|User whereRememberToken($value)
  * @method static Builder|User whereTwoFactorRecoveryCodes($value)
  * @method static Builder|User whereTwoFactorSecret($value)
@@ -69,10 +56,7 @@ use Laravel\Sanctum\PersonalAccessToken;
  */
 class User extends Authenticatable
 {
-    use HasApiTokens;
     use HasFactory;
-    use HasProfilePhoto;
-    use HasTeams;
     use Notifiable;
     use TwoFactorAuthenticatable;
 
@@ -144,11 +128,11 @@ class User extends Authenticatable
     /**
      * @return bool
      */
-    public function hasUnreadNotifications(): bool
+    public function hasUnresolvedNotifications(): bool
     {
         return $this
             ->userNotifications()
-            ->whereNull('read_at')
+            ->whereNull('resolved_at')
             ->exists();
     }
 }

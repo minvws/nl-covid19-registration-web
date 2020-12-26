@@ -62,8 +62,8 @@ class VaccinationTest extends TestCase
             'registration' => 'DUMMY',
         ]);
         $gpg = new gnupg();
-        $gpg->import( env('PRIVKEY_TEST'));
-        $gpg->adddecryptkey('1EF869B12FB65DFCB4CBF631C61B69A5C08351F4', '');
+        $info = $gpg->import( env('PRIVKEY_TEST'));
+        $gpg->adddecryptkey($info['fingerprint'], '');
         $plain = $gpg->decrypt($vaccination->registration);
         $this->assertEquals('DUMMY', $plain);
     }

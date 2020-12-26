@@ -32,7 +32,7 @@
                             {{ $notification->message }}
                         </div>
                         <div class="flex items-center justify-end px-4 py-3 bg-gray-50 sm:px-6">
-                            @livewire('notification-read-form', ['notification' => $notification])
+                            @livewire('notification-resolved-form', ['notification' => $notification])
                         </div>
                     </div>
                 </div>

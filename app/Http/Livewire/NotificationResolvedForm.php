@@ -13,10 +13,10 @@ use Laravel\Jetstream\RedirectsActions;
 use Livewire\Component;
 
 /**
- * Class NotificationReadForm
+ * Class NotificationResolvedForm
  * @package App\Http\Livewire
  */
-class NotificationReadForm extends Component
+class NotificationResolvedForm extends Component
 {
     use RedirectsActions;
 
@@ -32,7 +32,7 @@ class NotificationReadForm extends Component
      *
      * @var bool
      */
-    public $confirmingMarkRead = false;
+    public $confirmingMarkResolved = false;
 
     /**
      * Mount the component.
@@ -58,7 +58,7 @@ class NotificationReadForm extends Component
         /** @var User $user */
         $user = Auth::user();
         $validator->validate($user, $this->notification);
-        $this->notification->read_at = now();
+        $this->notification->resolved_at = now();
         $this->notification->save();
         $this->redirectRoute(config('routes.notifications').'.index');
     }
@@ -70,8 +70,8 @@ class NotificationReadForm extends Component
     {
         /** @var User $user */
         $user = Auth::user();
-        return view('notifications.notification-read-form', [
-            'notifications' => $user->userNotifications->whereNull('read_at'),
+        return view('notifications.notification-resolved-form', [
+            'notifications' => $user->userNotifications->whereNull('resolved_at'),
         ]);
     }
 }

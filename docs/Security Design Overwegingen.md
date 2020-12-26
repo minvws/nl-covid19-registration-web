@@ -1,7 +1,7 @@
 #  braniebananie crypto / security informatie
-Datum: 23 december 2020
+Datum: 24 december 2020
 Auteur: Mendel Mobach
-Versie: 0.1
+Versie: 0.9
 Status: Request for Comment - Needs translation.
 
 Deze versie is niet de finale versie, er is expliciet de mogelijkheid tot commentaar en aanvullingen.
@@ -12,6 +12,7 @@ Deze versie is incompleet.
 | Versie | Datum | Auteur | Samenvatting | 
 |--|--|--|--|
 | 0.1 | 2020-12-23 | MM | |
+| 0.9 | 2020-12-24 | MM | |
 
 Met dank aan:
 - Brenno de Winter
@@ -81,12 +82,24 @@ Op de backend zal voor beheer het 4-eyes principe worden toegepast.
 
 ## Encryptie lagen
 ### Client side
+Op de client wordt de data voor verzending versleuteld met libsodium X25519 en XSalsa20-Poly1305
+Daarna wordt dit verzonden via een TLS1.3 (of 1.2 met goede ciphers) verbinding naar de webserver.
+
 ### Frontend side
+Op de frontend (de ontvangende webserver) worden de aangekomen berichten niet ontsleuteld, maar slecht voorzien van meer metadata zoals welke gebruiker dit heeft aangeleverd en daarna ingepakt in op basis van een RSA public key en opgeslagen voor verdere verwerking binnen de secure world.
+
 ### Database storage
+Data die wordt opgeslagen in de database wordt encrypted met XSalsa20 en Poly1305 MAC te authenticatie.
+
 ### Disk encryption
 
-## Keyrollover
+Disk encryptie zal plaatsvinden met een BIO conform proces en eisen.
 
+## Keyrollover
+Ten bate van keyrollover wordt er op de frontend gecontroleerd of de sleutel waartegen de opgestuurde data is versleuteld.
+Indien er een nieuwe sleutel is wordt het bericht afgekeurd en zal dit opnieuw verzonden moeten worden.
+Op de webserver van de frontend is het laden van een nieuwe RSA sleutel een technisch eenvoudig proces. (configuratie).
+Ten bate van identificatie wordt voor elk bericht en elk dataveld opgeslagen met welke sleutelID's deze zijn versleuteld.
 
 # Serverside
 De opslag op de server vind plaats in een SQL database en in een in-memory redis database.
@@ -105,7 +118,17 @@ De decryptiesleutel voor backups zal volgens een BIO conform proces gebruikt kun
 
 ## Eenrichtingsverkeer
 
+Er is slechts vanuit de secureworld de mogelijk tot het initieeren van communicatie, hiermee is het niet mogelijk om de achterliggende systemen
+te overladen met informatieverzoeken. Terugmeldingen worden ook vanuit de secureworld geinitieerd en daarmee is er slechts vanuit 1 richting
+verkeersinitiatie mogelijk. Het aanvalsvlak op de achterliggende systemen is hiermee enorm verkleind aangezien er geen actieve
+services worden aangeboden.
+
 ### Notificaties
+Indien er foutmeldingen over de inhoud van de data (data = incorrect) aan de gebruiker verstuurd dienen te worden
+wordt dit vanuit de secure world geinitieerd en aan de private beschermde API van de webserver in de insecure world aangebonden.
+
+De website (browser) van de gebruiker controleert regelmatig of er nieuwe berichten zijn, en indien deze er zijn
+en het niet storend is voor het invoerproces zal deze melding worden getoont.
 
 ## Certificaten
 Voor de backend zal gebruik moeten worden gemaakt van PKI-Overheid EV-certificaten^[^1]^ en de app zal controle van het certificaat doen op basis van de normale (Subject) controles, CA pinning, DNS CAA records en de DNS van de backend zal DNSsec gesigneerd dienen te zijn.

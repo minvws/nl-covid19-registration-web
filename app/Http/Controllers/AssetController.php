@@ -15,21 +15,45 @@ use Illuminate\Http\Response;
 class AssetController extends Controller
 {
     /**
+     * @var string[]
+     */
+    static $CSS = [
+        'app.css',
+    ];
+
+    /**
+     * @var string[]
+     */
+    static $JS = [
+        'manifest.js',
+        'vendor.js',
+        'app.js',
+    ];
+
+    /**
+     * @param string $file
      * @return Application|ResponseFactory|Response
      */
-    public function css()
+    public function css(string $file)
     {
-        return response((string)file_get_contents(base_path('dist/css/app.css')), 200, [
+        if (!in_array($file, self::$CSS)) {
+            abort(404);
+        }
+        return response((string)file_get_contents(base_path('dist/css/'.$file)), 200, [
             'Content-Type' => 'text/css',
         ]);
     }
 
     /**
+     * @param string $file
      * @return Application|ResponseFactory|Response
      */
-    public function js()
+    public function js(string $file)
     {
-        return response((string)file_get_contents(base_path('dist/js/app.js')), 200, [
+        if (!in_array($file, self::$JS)) {
+            abort(404);
+        }
+        return response((string)file_get_contents(base_path('dist/js/'.$file)), 200, [
             'Content-Type' => 'application/javascript',
         ]);
     }

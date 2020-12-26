@@ -19,10 +19,12 @@ class LoginResponse implements LoginResponseContract
     {
         /** @var User $user */
         $user = Auth::user();
+        if ($user->password_updated_at === null) {
+            return Redirect::route('profile.show');
+        }
         if ($user->is_admin) {
             return Redirect::route(config('routes.users').'.create');
         }
         return Redirect::route(config('routes.vaccinations').'.create');
     }
-
 }

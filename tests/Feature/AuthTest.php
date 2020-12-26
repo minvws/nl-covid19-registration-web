@@ -7,12 +7,13 @@ use App\Providers\Google2FA;
 use App\Providers\TwoFactorAuthenticationProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 /**
  * Class AuthTest.
  *
- * @author annejan@badge.team
+ * @author annejan@noprotocol.nl
  */
 class AuthTest extends TestCase
 {
@@ -94,6 +95,10 @@ class AuthTest extends TestCase
             ->post('/'.config('routes.logout'));
         $response->assertStatus(302)
             ->assertRedirect('');
+        $response->assertSessionHas('_token');
+        $response->assertSessionHas('_flash');
+        // Session store should *only* consist of '_token' and '_flash'
+        $this->assertCount(2, app('session.store')->all());
     }
 
     /**
@@ -148,9 +153,98 @@ class AuthTest extends TestCase
         $user = $this->setupUser([
             'onboarded' => false
         ]);
+        Log::shouldReceive('alert')
+            ->withArgs(function ($message, $args) use ($user) {
+                return $message === 'Non-onboarded user attempting usage' && array_diff(
+                        $args, [
+                        'user_id' => $user->id,
+                        'ip_address' => request()->ip()
+                    ]) === [];
+            });
         $response = $this->actingAs($user)
             ->get('/js/app.js');
 
         $response->assertStatus(403);
     }
+
+    /**
+     * @return void
+     */
+    public function testFailedLoginAttemptsAreLogged()
+    {
+        Log::shouldReceive('alert')
+            ->withArgs(function ($message, $args) {
+                return $message === 'Failed login attempt' && array_diff(
+                    $args,
+                    [
+                        'user_id' => null,
+                        'email' => 'annejan@noprotocol.nl',
+                        'ip_address' => request()->ip()
+                    ]) === [];
+            });
+        $this->post('/'.config('routes.login'), [
+            'email'    => 'annejan@noprotocol.nl',
+            'password' => 'badPass',
+        ]);
+    }
+
+    /**
+     * @return void
+     */
+    public function testFaileLoginAttemptsAreLoggedWithUser()
+    {
+        $user = $this->setupUser();
+        Log::shouldReceive('alert')
+            ->withArgs(function ($message, $args) use ($user) {
+                return $message === 'Failed login attempt' && array_diff(
+                        $args,
+                        [
+                            'user_id' => $user->id,
+                            'email' => 'annejan@noprotocol.nl',
+                            'ip_address' => request()->ip()
+                        ]) === [];
+            });
+        $this->actingAs($user)
+            ->post('/'.config('routes.login'), [
+            'email'    => 'annejan@noprotocol.nl',
+            'password' => 'badPass',
+        ]);
+    }
+
+    /**
+     * Login, two-factor, go to profile page.
+     */
+    public function testFirstLoginPasswordUpdate(): void
+    {
+        $engine = new Google2FA;
+        $user = User::factory()->create([
+            'password_updated_at' => null
+        ]);
+        $response = $this
+            ->post('/'.config('routes.login'), [
+                'email'    => $user->email,
+                'password' => 'password',
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/two-factor-challenge');
+        $response = $this
+            ->post('/two-factor-challenge', [
+                'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/user/profile');
+        Log::shouldReceive('alert')
+            ->withArgs(function ($message, $args) use ($user) {
+                return $message === 'User without self chosen password attempting usage' && array_diff(
+                        $args, [
+                        'user_id' => $user->id,
+                        'ip_address' => request()->ip()
+                    ]) === [];
+            });
+        $response = $this
+            ->actingAs($user)
+            ->get('/'.config('routes.vaccinations').'/create');
+        $response->assertStatus(403);
+    }
+
 }

@@ -13,10 +13,12 @@
         @livewireStyles
 
         <!-- Scripts -->
+        <script src="{{ url('js/manifest.js') }}" defer></script>
+        <script src="{{ url('js/vendor.js') }}" defer></script>
         <script src="{{ url('js/app.js') }}" defer></script>
     </head>
     <body class="font-sans antialiased">
-        <div id="notificationWarning" class="{{ Auth::user()->hasUnreadNotifications() ? '' : 'hidden ' }}absolute w-full mt-0 bg-orange-400 border-t-4 border-teal-500 rounded-b text-teal-900 px-4 py-3 shadow-md my-3">
+        <div id="notificationWarning" class="{{ Auth::user()->hasUnresolvedNotifications() ? '' : 'hidden ' }}absolute w-full mt-0 bg-orange-400 border-t-4 border-teal-500 rounded-b text-teal-900 px-4 py-3 shadow-md my-3">
             <div class="flex">
                 <div>
                     <p class="text-sm">

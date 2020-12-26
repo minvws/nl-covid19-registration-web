@@ -1,0 +1,251 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2576
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fswiss\fcharset0 Helvetica-Oblique;
+}
+{\colortbl;\red255\green255\blue255;\red255\green255\blue10;\red255\green255\blue10;}
+{\*\expandedcolortbl;;\cssrgb\c99942\c98555\c0;\cssrgb\c99942\c98555\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww13980\viewh15060\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 v25122020\
+\
+Vooraf over de toetsing / voorlopige conclusies\
+\
+Het BIT Toetskader is zelfs op hoofdlijnen een aardige tool om je project mee te checken en erover te communiceren. Resultaten: \
+\
+- Proof of concept ontwikkelen lukt volgens de internationale YOLO standaard volgens de GBV filosofie. \
+- Businesscase is superhelder, aanleiding en politieke context ook. Dat helpt. \
+- Willen we opschalen dan moet er een projectplan en een tijdlijn, al is het maar als communicatietool. \
+\
+Belangrijkste items voor de tijdlijn tot 8 januari\
+\
+= infrastructuur en software staat straks, schaalbaarheid en toepassing op de infra (uitrol, load balancing, hoe doen we een serieuze stress test?) \
+= gegevenskoppelingen met alle veiligheidsrandvoorwaarden ; wie moeten we hebben, wat willen ze? \
+= helpdesk is te regelen\
+= opleidingsprogramma voor de locatie verantwoordelijken bij de uitvoerende organisatie? wie gaat dat runnen? \
+= de user interface; wat wil het RIVM dat geregistreerd wordt?  \
+= tijdlijn; \
+	De proof of concept is rond de kerstdagen geschreven. \
+	28 december: besluit om op te schalen genomen (of niet)\
+	28 december - 4 januari doorontwikkeling user interface en interface backend i/o RIVM + uitvoerende organisaties\
+	4 januari: infrastructuur is in de lucht, software draait, userinterface is 90% klaar, helpdesk startklaar\
+	4 tot met 8 januari; testprogramma en training van de uitvoerende organisaties en de helpdesk\
+	8 januari; het vaccinatieprogramma gaat \'91live\'92\
+\
+\
+BIT Toetskader\
+\
+Het Bureau ICT Toetsing heeft haar toetskader beschikbaar gesteld om software projecten bij de overheid te helpen. Hierdoor is het mogelijk om zelf de belangrijkste vragen te beantwoorden. In dit document doet de projectorganisatie die BranieBananie realiseert een eerste aanzet. Het is een communicatietool die kan helpen om het project te beoordelen. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 De korte samenvatting: \
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f2\i \cf0 a. Streeft het project een helder doel na, c.q. lost het een probleem op? (businesscase)\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\i0 \cf0 \
+BranieBananie biedt een systeem voor de registratie van vaccins van vaccineerder tot en met het RIVM, met state-of-art security en privacy over de gehele keten en veilige opslag van de gegevens. Dat bestaat nog niet. Het project geldt officieel als \'91Plan B\'92 voor het geval dat de oplossing die initieel bedacht was (nog) niet aan de eisen op het gebied van veiligheid en privacy voldoet en wordt opgeleverd als Proof of Concept.\
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f2\i \cf0 b. Is het project zo ingericht dat er vertrouwen kan zijn dat dat doel ook gehaald wordt? (slaagkans)\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\i0 \cf0 \
+De projectorganisatie is eenvoudig en doelgericht. Ze heeft steun van de belangrijkste stakeholders en besluitvormers. \
+De software en infrastructuur maakt gebruik van state-of-art beveiliging en techniek: het wordt gemaakt met het idee dat ook de eigen persoonsgegevens van de programmeurs er veilig in zijn. Om dit te toetsen loopt een programma met pentests mee tijdens de ontwikkeling, om zo de fouten er meteen uit te halen en de kwaliteit van de software te garanderen. De infrastructuur wordt opgezet met het oog op grootschalig gebruik met gecertificeerde bewezen samenwerkingspartners, vergelijkbaar met de infrastructuur die voor de Coronamelder app en de GGD Contact app. Hierdoor is de schaalgrootte van de vaccinatiecampagne geen probleem. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 1. Businesscase & Financiering\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+BranieBananie biedt een systeem voor de registratie van vaccins van vaccineerder tot en met het RIVM, met state-of-art security en privacy over de gehele keten en veilige opslag van de gegevens. Hierdoor is het mogelijk op een veilige manier de vaccinaties te registreren. Het doel van het systeem is de COVID\'9219 vaccinatie, maar het is aanpasbaar en kan bestaande onveilige oplossingen vervangen. \
+\
+Met het systeem kan de vaccinatiecampagne zonder problemen met de IT systemen doorgang vinden. Dit heeft voordelen voor de samenleving als geheel, voor het succes van de doelstellingen rond de vaccinatiecampagne en voor de politieke context van de campagne.  \
+\
+De financiering van het systeem komt vanuit het Programma Realisatie Digitale Ondersteuning van het Ministerie van VWS, dat op basis van de ervaringen met het team besloten heeft om groen licht te geven voor de ontwikkeling van een Plan B naar aanleiding van de eerste audits van de oorspronkelijk geplande oplossing. \
+\
+Op dit moment is er budget om een Proof of Concept te maken, getest en gedocumenteerd. Het financieel risico is hierdoor beperkt en in elk geval kleiner dan het risico dat de vaccinatiecampagne vanwege IT problemen vertraging oploopt. \cb2 Op dit moment is er geen afgerond budget voor de opschaling van de software en infrastructuur. Hoe ver willen/moeten we gaan v\'f3\'f3r maandag? \
+\cb1 \
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 2. Opdrachtgever en projectorganisatie \
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+De opdrachtgever is het Programma Realisatie Digitale Ondersteuning van het Ministerie van VWS. Het systeem wordt net als de Coronamelder app en de GGD Contact app onder toezicht van de CIO vanuit VWS gerealiseerd: een effici\'ebnte en bewezen methode om snel in te spelen op de dynamiek die door de pandemie ontstaat. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f2\i \cf0 Ontwikkelfase Proof of Concept\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\i0 \cf0 \
+De projectorganisatie is typisch voor de projecten die rondom de pandemie door VWS zijn gerealiseerd: enkele programmeurs en ontwikkelaars, zware seniors met dekking vanaf directieniveau, een CTO met veel ervaring, kwaliteits- en veiligheidscontrole in de vorm van continue pentests op nieuwe software en iemand die documentatie schrijft. De mensen zijn geselecteerd op kennis en ervaring, op het vermogen samen te werken en elkaar scherp te houden. \
+\
+Projectmanager: Brenno de Winter \
+Programmeurs / ontwikkelaars zijn: Mendel Mobach, Anne Jan Brouwer, Danny XXX\
+CTO: Dirk-Willem van Gulik\
+Pentester: Sijmen Ruwhof\
+Documentatie: Niels Hatzmann\
+\
+Vertrouwen is goed, verificatie is beter dus de pentester voert voor elke interne ontwikkelslag meteen pentests uit en rapporteert terug. Hierdoor is het kritisch vermogen aanwezig. Feedback wordt gezocht bij de stakeholders en gebruikt om het project direct te verbeteren. \
+\
+Er is geen projectplan voor de Proof of Concept maar wel een heldere doelomschrijving, software en infrastructuurontwerp. De infrastructuur waar het de software voor geschreven wordt is een kopie van die voor de GGD Contact app gebruikt wordt, met kleine modificaties voor de software. \
+\
+De eerste deadline voor het project is zondag 27 december 2020. Op maandag 28 december 2020 wordt besloten over de toepassing van het project: of Plan B voor korte of langere tijd Plan A wordt en wordt eventueel opgeschaald. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f2\i \cf0 Opschaling naar grotere toepassing\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\i0 \cf0 \
+De opschaling van BranieBananie naar een bredere toepassing verandert de organisatie, zonder dat het heel ingewikkeld wordt. \
+\
+- VWS blijft de klant; uitvoerende samenwerkingspartner wordt RIVM, vanuit de RIVM worden de uitvoerende organisaties betrokken.\
+\
+- De infrastructuur blijft behoorlijk gecentraliseerd. \
+\
+- Trainingsprogramma opzetten, e-learning? Het gaat m/n omheen usermanagement dat bij de uitvoerende organisaties ligt wat we goed moeten regelen. \
+\
+- Helpdesk wordt ingehuurd\
+\
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+\cf0 \cb2 [ is het nodig naast de proof of concept alvast een projectplan voor de opschaling te maken zodat we meteen door kunnen? ] \cb1 \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 3. Projectafhankelijkheden en risico\'92s \
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+Het project kent afhankelijkheden op organisatorisch en inhoudelijk vlak. \cb2 Deze afhankelijkheden kunnen worden verkend zodra de beslissing over de Proof of Concept is genomen. \cb1 Voor zover partijen worden ingehuurd om diensten te verlenen worden ze niet als afhankelijkheid gezien \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f2\i \cf0 Organisatorisch: \
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\i0 \cf0 \
+- Het project maakt de communicatie tussen organisaties op landelijk niveau onderling, tussen landelijk, regionaal en lokaal niveau mogelijk. Hier zijn afhankelijkheden: iedereen moet willen meewerken, in staat zijn om mee te werken en gebruik kunnen maken. \
+\
+- De uitvoerende organisaties die de vaccinatiecampagne voor hun rekening nemen hebben de verantwoordelijkheid om de voor de toediening van het vaccin gekwalificeerde medewerkers toegang te geven tot het systeem en nemen een deel van het usermanagement voor hun rekening. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f2\i \cf0 Inhoudelijk: 
+\f0\i0 \
+\
+- Het systeem kan gebruik maken van andere gegevensbronnen voor de validatie van de data. De organisaties die verantwoordelijk zijn voor deze data moeten over deze informatie beschikken en willen delen. Het BPR is overzichtelijk, de informatie over de geleverde vaccins nog niet. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 4. Samenhang werkprocessen en automatisering\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+\cb3 De werkprocessen bij de COVID19 vaccinatiecampagne zijn nog niet gedefinieerd. \cb1 BranieBananie richt zich dan ook op het realiseren van een goede infrastructuur die in staat is om de communicatie veilig te doen en houdt de user interface zo flexibel mogelijk. Uit de keuze voor veilige infrastructuur volgt al een deel van het werkproces, dit is inherent. \
+\
+Zodra er duidelijkheid is over de stap van Plan B naar realisatie worden de werkprocessen in overleg met het RIVM uitgewerkt. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 5. Minimale omvang bij de start\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+[x]\
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 6. Beheersing van de omvang tijdens de looptijd. \
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+Dit gaat om feature creep. \
+De risico\'92s zijn met name afhankelijkheden met gegevenskoppelingen en bijzondere eisen aan de userinterface. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 7. Realisatie van de Baten\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+De baten van het project zijn met name het kunnen doen van de vaccinatie registratie. De realisatie hiervan is een gezamenlijke verantwoordelijkheid van ons allen, VWS in het bijzonder met RIVM en de uitvoerende organisaties in een uitvoerende rol. \
+\
+In het geval er getraineerd wordt escaleert het project direct. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 8. Architectuur, functionele haalbaarheid en technische maakbaarheid\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+De architectuur is in kleine kring neergezet. Het project bouwt een proof of concept die wordt opgeschaald. Hierdoor is de technische haalbaarheid duidelijk. In de opschaalfase komen de gegevenskoppelingen aan de orde. \
+\
+Hergebruik voor inkoop voor bouw wordt toegepast op het infrastructuurontwerp, dat aansluit op de GGD Contact app. Er wordt gewerkt met open source standaarden, analoog aan de Coronamelder app en de GGD Contact app. \
+\
+De koppelvlakken met externe gegevens zijn nog onbekend. Het BPR is niet complex maar het is nog niet bekend of de gegevens over de vaccins beschikbaar zijn. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 9. Belang van betrokken partijen\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+Stakeholders bij dit project zijn: \
+\
+Landelijk: VWS, RIVM, NCSC\
+Regionaal: GGD GHOR / Veiligheidsregio\'92s, RIVM Dienst Vaccinvoorziening en Preventieprogramma's (DVP)\
+Lokaal: uitvoerende organisaties\
+\
+Er is grote druk vanuit VWS / politiek om het vaccinatieprogramma te laten slagen. \
+Risico analyse per partij wordt gemaakt in het projectplan voor de opschaling. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 10. Bouw, fasering en opbrengst\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+De proof of concept is rond de kerstdagen geschreven. \
+28 december: besluit om op te schalen genomen (of niet)\
+4 januari: infrastructuur is in de lucht, software draait, userinterface is 90% klaar, helpdesk startklaar\
+4 tot met 8 januari; testprogramma en training van de uitvoerende organisaties en de helpdesk\
+8 januari; het vaccinatieprogramma gaat \'91live\'92\
+\
+De software en de infrastructuur moeten gedurende de vaccinatiecampagne functioneren, gemonitord worden etc. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 11. Aanbesteding\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+niet van toepassing. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 12. Implementatie en overdracht naar de lijn\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+Het is uitstekend mogelijk dat BrabieBananie uiteindelijk wordt opgenomen in het standaard pakket van het RIVM als onderdeel van het RVP. Dit zouden we zeer toejuichen. Tijdens de looptijd van het vaccinatieprogramma voor COVID19 wordt de overdracht naar de lijn verkend. \
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f1\b \cf0 13. Acceptatie en decharge\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b0 \cf0 \
+PM. \
+\
+}

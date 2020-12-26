@@ -14,7 +14,6 @@ parameters:
         - public/index.php
         - routes/console.php
     ignoreErrors:
-        - '#Parameter \#2 \$callback of function tap expects \(callable\(App\\Models\\User\): void\)\|null, Closure\(App\\Models\\User\): mixed given.#'
         - '#Parameter \#2 \$name of static method Laravel\\Jetstream\\Jetstream::role\(\) expects string, array\|string\|null given.#'
         - '#Parameter \#1 \$description of method Laravel\\Jetstream\\Role::description\(\) expects string, array\|string\|null given.#'
         - '#Cannot call method name\(\) on array\|Illuminate\\Routing\\Route#'
