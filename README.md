@@ -13,11 +13,15 @@ Based on Laravel 8 Jetstream Livewire
 
 ## Requirements
 
-* PHP >= 7.3 < 8
+* PHP >= 7.3 
+  * pgsql driver
+  * ext-fileinfo
+  * ext-mbstring
+  * ext-sodium
 * GnuPG >= 2
 * GpgME >= 1
 * PHP GnuPG
-* Node.js >= 6
+* Node.js >= 10
 * Yarn >= 1
 
 ## Client requirements
@@ -26,7 +30,6 @@ Based on Laravel 8 Jetstream Livewire
 * Edge >= 0.11
 * Firefox >= 21
 * Mobile Safari on iOS >= 8.0 (older versions produce incorrect encryption results)
-* NodeJS
 * Opera >= 15
 * Safari >= 6 (older versions produce incorrect encryption results)
 
@@ -54,6 +57,12 @@ Make `vaccinations` a write-only table.
 ```postgresql
 REVOKE ALL ON TABLE vaccinations FROM user_name;
 GRANT INSERT ON TABLE vaccinations TO user_name;
+```
+
+## Running
+
+```
+php artisan serve
 ```
 
 ## Testing

@@ -123,7 +123,7 @@ class VaccinationTest extends TestCase
     /**
      * Check the vaccination are stored double encrypted.
      */
-    public function testVaccinationStoreCheckForGnuPGArmor(): void
+    public function testVaccinationStoreCheckForSmimeEnvelope(): void
     {
         $user = $this->setupUser();
         $this->actingAs($user)
@@ -135,7 +135,10 @@ class VaccinationTest extends TestCase
                 'pubkey' => config('crypto.pubkey_client'),
             ]);
         $vaccination = Vaccination::firstOrFail();
-        $this->assertStringContainsString('-----BEGIN PGP MESSAGE-----', $vaccination->registration);
+        $this->assertStringContainsString(
+            'Content-Type: application/pkcs7-mime; smime-type=enveloped-data; name="smime.p7m"',
+            $vaccination->registration
+        );
     }
 
     /**

@@ -46,9 +46,12 @@ class CryptoTest extends TestCase
                 )
             )
         ), $vaccination->keyid_client);
-        $gpg = new gnupg();
-        $info = $gpg->import(config('crypto.pubkey_server'));
-        $this->assertEquals($info['fingerprint'], $vaccination->keyid_server);
+        $info = openssl_x509_parse(
+            file_get_contents(
+                config('crypto.certificate_recipient')
+            )
+        );
+        $this->assertEquals($info['serialNumberHex'], $vaccination->keyid_server);
     }
 
     /**
@@ -60,7 +63,7 @@ class CryptoTest extends TestCase
         $serial = base64_encode($this->faker->uuid);
         $location = base64_encode($this->faker->city);
         $note = base64_encode($this->faker->paragraph);
-        Config::set('crypto.pubkey_server', env('PUBKEY_TEST'));
+        Config::set('crypto.certificate_recipient', env('CERTIFICATE_TEST'));
         $user = $this->setupUser();
         $time = now();
         $this->actingAs($user)
@@ -72,10 +75,22 @@ class CryptoTest extends TestCase
                 'pubkey' => config('crypto.pubkey_client'),
             ]);
         $vaccination = Vaccination::firstOrFail();
-        $gpg = new gnupg();
-        $gpg->import( env('PRIVKEY_TEST'));
-        $gpg->adddecryptkey($vaccination->keyid_server, '');
-        $plain = $gpg->decrypt($vaccination->registration);
+        $descriptor_spec = [
+            ["pipe", "r"],
+            ["pipe", "w"],
+            ["pipe", "w"],
+        ];
+        $cmd = 'openssl cms -decrypt -inkey '.env('KEY_TEST').' '.env('CERTIFICATE_TEST');
+        $process = proc_open($cmd, $descriptor_spec, $pipes);
+        $this->assertTrue(is_resource($process));
+        fwrite($pipes[0], $vaccination->registration);
+        fclose($pipes[0]);
+        $plain = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        $error = stream_get_contents($pipes[2]);
+        fclose($pipes[2]);
+        $this->assertEmpty($error);
+        $this->assertEquals(0, proc_close($process));
         $this->assertJson($plain);
         $this->assertJsonStringEqualsJsonString(json_encode([
             "bsn" => $bsn,

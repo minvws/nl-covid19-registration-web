@@ -21,12 +21,12 @@ de voorkant van de applicatie niet bij de opgestuurde data kan.
 - Paar velden met data met controle van soort inhoud bijvoorbeeld datum, nummertje, serienummer en opmerkingen.
 - In de browser encrypten tegen de public key van de backend aan waarbij de private key niet bekend is op de frontend en niet in de webbrowser.
 Gebruik hiervoor bij voorkeur libsodium seal boxes.
-- Op de frontend nogmaals encrypten met GPG naar een public key van de backend. (private key van gpg niet te vinden op de frontend).
+- Op de frontend nogmaals encrypten met AES-256-CBC naar een public key van de backend. (private key niet te vinden op de frontend).
 - Opslaan in postgresQL. Metadata zoals welke userID dit deed en wanneer dit binnengekomen is encrypten en opslaan in de database met Xsalsa20, elk veld een unieke nonce/IV voor encryptie.
 Gebruik hiervoor bij voorkeur libsodium secretbox.
 - encryptie key komt uit memory en staat niet in een file binnen het product.
 Het bestand .env levert de gegevens
-- Data die niet op de frontend nodig is (timestamps aanmaken, ....) wordt in het GPG encrypted veld gestopt. (Kennis minimalisatie op de frontend)
+- Data die niet op de frontend nodig is (timestamps aanmaken, ....) wordt in het AES-256-CBC encrypted veld gestopt. (Kennis minimalisatie op de frontend)
 - Timestamps in data in ISO8601 formaat
 - Controle op het uiterlijk van encrypte data uit de browser (is het valide base64)
 

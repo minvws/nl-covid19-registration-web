@@ -43,7 +43,7 @@ class VaccinationTest extends TestCase
     {
         $this->expectException('ErrorException');
         $vaccination = Vaccination::create([
-            'data' => 'DUMMY',
+            'registration' => 'DUMMY',
         ]);
         $this->assertNull($vaccination);
     }
@@ -55,16 +55,28 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationEncryption()
     {
-        Config::set('crypto.pubkey_server', env('PUBKEY_TEST'));
+        Config::set('crypto.certificate_recipient', env('CERTIFICATE_TEST'));
         $user = User::factory()->create();
         $this->be($user);
         $vaccination = Vaccination::create([
             'registration' => 'DUMMY',
         ]);
-        $gpg = new gnupg();
-        $info = $gpg->import( env('PRIVKEY_TEST'));
-        $gpg->adddecryptkey($info['fingerprint'], '');
-        $plain = $gpg->decrypt($vaccination->registration);
+        $descriptor_spec = [
+            ["pipe", "r"],
+            ["pipe", "w"],
+            ["pipe", "w"],
+        ];
+        $cmd = 'openssl cms -decrypt -inkey '.env('KEY_TEST').' '.env('CERTIFICATE_TEST');
+        $process = proc_open($cmd, $descriptor_spec, $pipes);
+        $this->assertTrue(is_resource($process));
+        fwrite($pipes[0], $vaccination->registration);
+        fclose($pipes[0]);
+        $plain = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        $error = stream_get_contents($pipes[2]);
+        fclose($pipes[2]);
+        $this->assertEmpty($error);
+        $this->assertEquals(0, proc_close($process));
         $this->assertEquals('DUMMY', $plain);
     }
 }

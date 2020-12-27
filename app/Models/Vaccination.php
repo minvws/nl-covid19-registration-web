@@ -4,12 +4,13 @@ namespace App\Models;
 
 use Eloquent;
 use ErrorException;
+use Illuminate\Support\Facades\Log;
+use RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
-use gnupg;
 
 /**
  * App\Models\Vaccination
@@ -48,15 +49,6 @@ class Vaccination extends Model
     public $incrementing = false;
 
     /**
-     * @var gnupg
-     */
-    private $gpg;
-    /**
-     * @var array
-     */
-    private $info;
-
-    /**
      * The attributes that are mass assignable.
      *
      * @var string[]
@@ -77,17 +69,6 @@ class Vaccination extends Model
     ];
 
     /**
-     * Vaccination constructor.
-     * @param array $attributes
-     */
-    public function __construct(array $attributes = [])
-    {
-        $this->gpg = new gnupg();
-        $this->info = $this->gpg->import(config('crypto.pubkey_server'));
-        parent::__construct($attributes);
-    }
-
-    /**
      * Attach user and crypto info when created.
      */
     public static function boot(): void
@@ -106,9 +87,13 @@ class Vaccination extends Model
                         )
                     )
                 );
-                $gpg = new gnupg();
-                $info = $gpg->import(config('crypto.pubkey_server'));
-                $vaccination->keyid_server = $info['fingerprint'];
+                /** @var array $info */
+                $info = openssl_x509_parse(
+                    (string)file_get_contents(
+                        config('crypto.certificate_recipient')
+                    )
+                );
+                $vaccination->keyid_server = $info['serialNumberHex'];
             }
         );
     }
@@ -116,9 +101,32 @@ class Vaccination extends Model
     /**
      * @param string $value
      * @return void
+     * @throws RuntimeException
      */
     public function setRegistrationAttribute(string $value) {
-        $this->gpg->addencryptkey($this->info['fingerprint']);
-        $this->attributes['registration'] = $this->gpg->encrypt($value);
+        $descriptor_spec = [
+            ["pipe", "r"],
+            ["pipe", "w"],
+            ["pipe", "w"],
+        ];
+        $cmd = 'openssl cms -stream -encrypt -aes-256-cbc '.config('crypto.certificate_recipient');
+        $process = proc_open($cmd, $descriptor_spec, $pipes);
+        if (is_resource($process)) {
+            fwrite($pipes[0], $value);
+            fclose($pipes[0]);
+            $encryptedValue = stream_get_contents($pipes[1]);
+            fclose($pipes[1]);
+            $error = stream_get_contents($pipes[2]);
+            fclose($pipes[2]);
+            if (proc_close($process) !== 0) {
+                throw new RuntimeException((string)$error);
+            }
+            if (!empty($error)) {
+                Log::error($error);
+            }
+        } else {
+            throw new RuntimeException('Cryptographic Message Syntax Encryption error!');
+        }
+        $this->attributes['registration'] = $encryptedValue;
     }
 }

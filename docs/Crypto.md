@@ -55,7 +55,7 @@ https://libsodium.gitbook.io/doc/secret-key_cryptography/secretbox
 X25519 keypair XSalsa20 stream cipher Poly1305 MAC
 https://libsodium.gitbook.io/doc/public-key_cryptography/sealed_boxes
 
-#### RSA encryptie: Op dit moment GPG, moet worden S/MIME.
+#### RSA encryptie: Cryptographic Message Syntax AES-256-CBC S/MIME.
 met s/MIME: RSA 4096 bits keylength, AES256 
 
 #### TLS verbinding

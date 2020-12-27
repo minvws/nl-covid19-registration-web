@@ -6,16 +6,19 @@ Configuratie staat in `.env` bestand of wordt via Apache Environment Variables v
 
 Product eigen configuratie parameters:
 ```dotenv
-PUBKEY_SERVER=      # GPG public key
-PUBKEY_CLIENT=      # X25519 public key
 
-IDLE_TIMEOUT=7200   # Logout session after two hours
-IDLE_COUNTDOWN=30   # Notify about logging out for 30 seconds
-IDLE_TIMER=300      # Start checking for notification after 5 minutes idle
-IDLE_POLLING=30     # Poll for notifications every 30 seconds
+PUBKEY_CLIENT=          # X25519 public key (string)
+CERTIFICATE_RECIPIENT=  # X509 certificate recipient (full path to file)
 
-PUBKEY_TEST=        # GPG public key for unit/feature testing
-PRIVKEY_TEST=       # GPG private key for unit/feature testing
+# OPTIONAL CONFIGURATION PARAMETERS
+
+IDLE_TIMEOUT=7200       # Logout session after two hours
+IDLE_COUNTDOWN=30       # Notify about logging out for 30 seconds
+IDLE_TIMER=300          # Start checking for notification after 5 minutes idle
+IDLE_POLLING=30         # Poll for notifications every 30 seconds
+
+CERTIFICATE_TEST=       # X509 certificate unit testing (file)
+KEY_TEST=               # RSA private key (file)
 ```
 
 ## Gebruiker types
@@ -91,7 +94,7 @@ De formulier velden worden samen met de email van registrant en datum+tijd in ee
     "datetime": "ISO8601"
 }
 ```
-Deze data wordt vervolgens met GnuPG versleuteld met de in configuratie ingestelde publieke sleutel.
+Deze data wordt vervolgens met Cryptographic Message Syntax AES-256-CBC versleuteld aan de hand van het in configuratie ingestelde certificaat.
 
 De op bovenstaande manier gevulde `app/Models/Vaccination.php` wordt met fingerprints van de publieke sleutels "blind" opgeslagen in de PostgreSQL database. Dit doordat de applicatie slechts schrijfrechten op die tabel heeft.
 

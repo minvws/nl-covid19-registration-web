@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'pubkey_server' => env('PUBKEY_SERVER'),
+    'certificate_recipient' => env('CERTIFICATE_RECIPIENT'),
     'pubkey_client' => env('PUBKEY_CLIENT'),
 ];

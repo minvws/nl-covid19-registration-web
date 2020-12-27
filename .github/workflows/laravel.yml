@@ -14,7 +14,7 @@ jobs:
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: [ '7.3', '7.4' ]
+        php-versions: [ '7.3', '7.4', '8.0' ]
 
     services:
       postgres:
@@ -33,8 +33,7 @@ jobs:
       uses: shivammathur/setup-php@master
       with:
         php-version: ${{ matrix.php-versions }}
-        extensions: xdebug, gnupg
-        tools: pecl
+        extensions: xdebug
     - name: Copy .env
       run: php -r "file_exists('.env') || copy('.env.example', '.env');"
     - name: Install Dependencies
@@ -45,6 +44,8 @@ jobs:
       run: chmod -R 777 storage bootstrap/cache
     - name: Create dist folder and dummy files
       run: mkdir dist && mkdir dist/css && touch dist/css/app.css && mkdir dist/js && touch dist/js/app.js
+    - name: Generate x509 keypair
+      run: openssl req -new -x509 -subj /CN=Ontvanger -keyout ontvanger.key -out ontvanger.pem -nodes
     - name: Execute tests (Unit and Feature tests) via Pest
       env:
         DB_CONNECTION: pgsql
@@ -54,9 +55,9 @@ jobs:
         DB_USERNAME: postgres
         DB_PASSWORD: postgres
         PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
-        PUBKEY_SERVER: ${{ secrets.PUBKEY_SERVER }}
-        PUBKEY_TEST: ${{ secrets.PUBKEY_TEST }}
-        PRIVKEY_TEST: ${{ secrets.PRIVKEY_TEST }}
+        CERTIFICATE_RECIPIENT: ${{ github.workspace }}/ontvanger.pem
+        CERTIFICATE_TEST: ${{ github.workspace }}/ontvanger.pem
+        KEY_TEST: ${{ github.workspace }}/ontvanger.key
       run: vendor/bin/pest
     - name: Static analysis with PHPStan
       env:
