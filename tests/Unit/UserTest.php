@@ -6,6 +6,7 @@ use App\Models\UserNotification;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use SodiumException;
 use Tests\TestCase;
 
 /**
@@ -39,5 +40,24 @@ class UserTest extends TestCase
         /** @var User $user */
         $user = User::find($user->id);
         $this->assertCount(2, $user->userNotifications);
+    }
+
+    /**
+     * Assert the User name is not stored in plain text.
+     * @throws SodiumException
+     */
+    public function testUserNameEncrypted(): void
+    {
+        $user = User::factory()->create([
+            'name' => 'Anne Jan Brouwer'
+        ]);
+        /**
+         * Get fresh from database
+         * @var User $user
+         */
+        $user = User::find($user->id);
+        $this->assertEquals('Anne Jan Brouwer', $user->name);
+        $this->assertNotEquals('Anne Jan Brouwer', $user->getOriginal('name'));
+        $this->assertEquals('Anne Jan Brouwer', $this->decrypt($user->getOriginal('name')));
     }
 }

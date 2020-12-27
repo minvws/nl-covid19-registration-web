@@ -61,6 +61,8 @@ class UserNotification extends Model
     ];
 
     /**
+     * Attributes to be encrypted with sodium secretbox at rest.
+     *
      * @var string[]
      */
     protected $encrypted = [

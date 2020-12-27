@@ -11,7 +11,6 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
-use SodiumException;
 
 /**
  * Class UserController.
@@ -54,11 +53,11 @@ class UserController extends Controller
      *
      * @param UserStoreRequest $request
      * @return RedirectResponse
-     * @throws Exception|SodiumException
+     * @throws Exception
      */
     public function store(UserStoreRequest $request): RedirectResponse
     {
-        $password = $this->password();
+        $password = User::password();
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -108,23 +107,6 @@ class UserController extends Controller
         }
         return redirect()->back()
             ->withErrors(['code' => __('Code invalid')]);
-    }
-
-    /**
-     * Generates a password for newly created user.
-     * First 32 bytes of base64 encoded blake2 hash of 256 random bytes.
-     *
-     * @return string
-     * @throws SodiumException|Exception
-     */
-    private function password(): string
-    {
-        return substr(
-            base64_encode(
-                sodium_crypto_generichash(
-                    random_bytes(256)
-                )
-            ), 0, 32);
     }
 
     /**

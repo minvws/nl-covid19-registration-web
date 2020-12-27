@@ -58,6 +58,7 @@ jobs:
         CERTIFICATE_RECIPIENT: ${{ github.workspace }}/ontvanger.pem
         CERTIFICATE_TEST: ${{ github.workspace }}/ontvanger.pem
         KEY_TEST: ${{ github.workspace }}/ontvanger.key
+        LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
       run: vendor/bin/pest
     - name: Static analysis with PHPStan
       env:

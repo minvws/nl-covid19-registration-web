@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use App\Models\UserNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use SodiumException;
 use Tests\TestCase;
 
 /**
@@ -19,6 +21,7 @@ class NotificationTest extends TestCase
 
     /**
      * No notifications is no need to be able to view this page.
+     * @return void
      */
     public function testNoNotificationRedirect()
     {
@@ -30,6 +33,7 @@ class NotificationTest extends TestCase
 
     /**
      * Notifications page exists.
+     * @return void
      */
     public function testNotification()
     {
@@ -45,6 +49,7 @@ class NotificationTest extends TestCase
 
     /**
      * No unhandled notifications is no need to be able to view this page.
+     * @return void
      */
     public function testNoUnhandledNotificationRedirect()
     {
@@ -57,22 +62,4 @@ class NotificationTest extends TestCase
             ->get(config('routes.notifications'))
             ->assertRedirect(config('routes.vaccinations').'/create');
     }
-
-    /**
-     * See if we have livewire component.
-     *
-     * @return void
-     */
-    public function testNotificationLivewire()
-    {
-        $user = $this->setupUser();
-        UserNotification::factory()->create([
-            'user_id' => $user->id
-        ]);
-        $this->actingAs($user)
-            ->get(config('routes.notifications'))
-            ->assertSeeLivewire('notification-resolved-form');
-    }
-
-    // TODO more tests on livewire stuff
 }

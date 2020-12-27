@@ -9,7 +9,7 @@ Specific documentation (might be in Dutch):
 * [Cryptography](docs/Crypto.md)
 * [Notifications](docs/Notifications.md)
 
-Based on Laravel 8 Jetstream Livewire
+Based on Laravel 8
 
 ## Requirements
 
@@ -18,9 +18,6 @@ Based on Laravel 8 Jetstream Livewire
   * ext-fileinfo
   * ext-mbstring
   * ext-sodium
-* GnuPG >= 2
-* GpgME >= 1
-* PHP GnuPG
 * Node.js >= 10
 * Yarn >= 1
 
@@ -34,12 +31,6 @@ Based on Laravel 8 Jetstream Livewire
 * Safari >= 6 (older versions produce incorrect encryption results)
 
 ## Installation
-
-For `ext-gnupg`
-```bash
-sudo apt install libgpgme-dev
-sudo pecl install gnupg
-```
 
 ```bash
 composer install

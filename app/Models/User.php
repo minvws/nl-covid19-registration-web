@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Traits\Encrypted;
 use Eloquent;
+use Exception;
+use RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -59,6 +62,7 @@ class User extends Authenticatable
     use HasFactory;
     use Notifiable;
     use TwoFactorAuthenticatable;
+    use Encrypted;
 
     /**
      * The attributes that are mass assignable.
@@ -94,12 +98,12 @@ class User extends Authenticatable
     ];
 
     /**
-     * The accessors to append to the model's array form.
+     * Attributes to be encrypted with sodium secretbox at rest.
      *
      * @var string[]
      */
-    protected $appends = [
-        'profile_photo_url',
+    protected $encrypted = [
+        'name',
     ];
 
     /**
@@ -134,5 +138,34 @@ class User extends Authenticatable
             ->userNotifications()
             ->whereNull('resolved_at')
             ->exists();
+    }
+
+    /**
+     * Generate xkcd style password from resources/lang/{locale}/wordlist.txt
+     * http://xkcd.com/936/
+     *
+     * @return string
+     * @throws RuntimeException
+     * @throws Exception
+     */
+    public static function password(): string
+    {
+        $lines = file(resource_path('lang/'.config('app.locale').'/wordlist.txt'), FILE_IGNORE_NEW_LINES);
+        if ($lines === false) {
+            throw new RuntimeException('Wordlist not found!');
+        }
+        $length = count($lines);
+        $pw = '';
+        for ($i = 1; $i <= 4; $i++) {
+            $plain = FALSE;
+            while (!$plain) {
+                $key = random_int(0, $length);
+                if ((preg_match("/^[a-zA-Z0-9\-]+$/", $lines[$key]) == 1)) {
+                    $plain = TRUE;
+                    $pw = $pw . ucwords($lines[$key]);
+                }
+            }
+        }
+        return $pw;
     }
 }
