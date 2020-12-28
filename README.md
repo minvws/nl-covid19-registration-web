@@ -35,7 +35,7 @@ Based on Laravel 8
 ```bash
 composer install
 cp .env.example .env
-# change DB credentials etc
+# change DB credentials, add a LOCAL_KEY, etc
 php artisan key:generate
 php artisan migrate
 yarn
@@ -50,8 +50,19 @@ REVOKE ALL ON TABLE vaccinations FROM user_name;
 GRANT INSERT ON TABLE vaccinations TO user_name;
 ```
 
-## Running
+## Running locally
 
+Create a test user (set `is_admin` to taste):
+```
+php artisan tinker
+>>> $provider = new App\Providers\TwoFactorAuthenticationProvider(new App\Providers\Google2FA);
+>>> $user = User::create(["email" => "you@example.com", "name" => "Henk de Vries", "password" => bcrypt('Hunter2'), "is_admin" => true]);
+>>> $user->forceFill(['onboarded' => true, 'two_factor_secret' => encrypt($provider->generateSecretKey()), 'two_factor_recovery_codes' => null, 'password_updated_at' => now()]);
+>>> $user->save();
+>>> $user->twoFactorQrCodeUrl();
+```
+
+Run it:
 ```
 php artisan serve
 ```

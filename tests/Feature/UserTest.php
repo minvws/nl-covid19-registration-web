@@ -146,6 +146,6 @@ class UserTest extends TestCase
             ->call('put', '/'.config('routes.users').'/'.User::get()->last()->id, [
                 'code' => $this->faker->numerify('######')
             ]);
-        $response->assertRedirect('')->assertSessionHasErrors();
+        $response->assertRedirect(config('routes.users').'/create')->assertSessionHasErrors();
     }
 }

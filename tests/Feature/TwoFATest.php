@@ -41,7 +41,7 @@ class TwoFATest extends TestCase
             ->call('put', '/'.config('routes.users').'/'.User::get()->last()->id, [
                 'code' => $this->faker->numerify('######')
             ]);
-        $response->assertRedirect('')
+        $response->assertRedirect('/'.config('routes.users').'/create')
             ->assertSessionHasErrors('code');
         /** @var User $user */
         $user = User::whereEmail($email)->get()->last();

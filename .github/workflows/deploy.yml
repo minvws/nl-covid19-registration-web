@@ -56,6 +56,7 @@ jobs:
           port: ${{ secrets.PORT }}
           script: |
             cp dotenv build/.env
+            cp ontvanger42.pem build/
             cd build
             rm -fr .git
             composer install --no-dev

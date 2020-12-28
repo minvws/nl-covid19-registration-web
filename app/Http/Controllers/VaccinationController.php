@@ -55,7 +55,7 @@ class VaccinationController extends Controller
                     ]), JSON_THROW_ON_ERROR),
             ]);
         } catch (JsonException $e) {
-            return redirect()->back()
+            return redirect()->route(config('routes.vaccinations').'.create', )
                 ->withErrors(['bsn' => __('Invalid data received!')]);
         }
 

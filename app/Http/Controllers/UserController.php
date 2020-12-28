@@ -105,7 +105,7 @@ class UserController extends Controller
         if ($user->two_factor_secret === null) {
             $this->set2Fa($user);
         }
-        return redirect()->back()
+        return redirect()->route(config('routes.users').'.create')
             ->withErrors(['code' => __('Code invalid')]);
     }
 
