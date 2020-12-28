@@ -66,7 +66,7 @@ class VaccinationTest extends TestCase
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -decrypt -inkey '.env('KEY_TEST').' '.env('CERTIFICATE_TEST');
+        $cmd = 'openssl cms -decrypt -inform PEM -inkey '.env('KEY_TEST').' '.env('CERTIFICATE_TEST');
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         $this->assertTrue(is_resource($process));
         fwrite($pipes[0], $vaccination->registration);

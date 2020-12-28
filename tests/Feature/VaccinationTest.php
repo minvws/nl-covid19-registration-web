@@ -135,10 +135,8 @@ class VaccinationTest extends TestCase
                 'pubkey' => config('crypto.pubkey_client'),
             ]);
         $vaccination = Vaccination::firstOrFail();
-        $this->assertStringContainsString(
-            'Content-Type: application/pkcs7-mime; smime-type=enveloped-data; name="smime.p7m"',
-            $vaccination->registration
-        );
+        $this->assertStringContainsString('-----BEGIN CMS-----', $vaccination->registration);
+        $this->assertStringContainsString('-----END CMS-----', $vaccination->registration);
     }
 
     /**

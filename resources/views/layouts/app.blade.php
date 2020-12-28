@@ -13,8 +13,6 @@
         @livewireStyles
 
         <!-- Scripts -->
-        <script src="{{ url('js/manifest.js') }}" defer></script>
-        <script src="{{ url('js/vendor.js') }}" defer></script>
         <script src="{{ url('js/app.js') }}" defer></script>
     </head>
     <body class="font-sans antialiased">

@@ -109,7 +109,7 @@ class Vaccination extends Model
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -stream -encrypt -aes-256-cbc '.config('crypto.certificate_recipient');
+        $cmd = 'openssl cms -stream -encrypt -aes-256-cbc -outform PEM '.config('crypto.certificate_recipient');
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         if (is_resource($process)) {
             fwrite($pipes[0], $value);

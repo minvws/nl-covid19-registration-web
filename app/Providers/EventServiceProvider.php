@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Listeners\LogFailedLoginAttempt;
+use App\Listeners\SingleSession;
 use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -22,6 +24,9 @@ class EventServiceProvider extends ServiceProvider
         Failed::class => [
             LogFailedLoginAttempt::class,
         ],
+        Login::class => [
+            SingleSession::class,
+        ]
     ];
 
     /**

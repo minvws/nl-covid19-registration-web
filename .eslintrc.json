@@ -1,0 +1,27 @@
+{
+    "plugins": ["prettier"],
+    "extends": ["eslint:recommended", "plugin:prettier/recommended"],
+    "parser": "esprima",
+    "parserOptions": {
+        "ecmaVersion": 6,
+        "sourceType": "module"
+    },
+    "env": {
+        "browser": true,
+        "es6": true
+    },
+    "overrides": [
+        {
+            "files": "*.test.js",
+            "env": {
+                "jest": true
+            }
+        },
+        {
+            "files": ["*.config.js", "webpack.mix.js"],
+            "env": {
+                "node": true
+            }
+        }
+    ]
+}

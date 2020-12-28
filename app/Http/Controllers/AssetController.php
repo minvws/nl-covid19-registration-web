@@ -25,8 +25,6 @@ class AssetController extends Controller
      * @var string[]
      */
     static $JS = [
-        'manifest.js',
-        'vendor.js',
         'app.js',
     ];
 
