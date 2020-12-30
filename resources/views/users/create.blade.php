@@ -35,7 +35,7 @@
                                         @error('email')
                                             <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>
                                             @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->exists())
-                                            <a class="underline block mt-2" href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">{{__('Finish onboarding user') }}</a>.
+                                            <a class="underline block mt-2" href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">{{__('Finish onboarding user') }}</a>
                                             @endif
                                         @enderror
                                     </div>
@@ -48,6 +48,14 @@
                             </div>
                         </div>
                     </form>
+
+                    @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->exists())
+                    <form name="regen" id="regen" method="POST" action="{{ route(config('routes.users').'.regenerate', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">
+                        @csrf
+                        <a class="underline block mt-2" href="#" onclick="document.regen.submit();">{{__('Regenerate password') }}</a>
+                    </form>
+                    @endif
+
                 </div>
             </div>
         </div>

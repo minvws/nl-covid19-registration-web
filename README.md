@@ -5,7 +5,7 @@ Use: Registering vaccinations and adding registrants.
 Specific documentation (might be in Dutch):
 * [Project requirements](docs/REQUIREMENTS.md).
 * [Design Samenhang](docs/Design%20Samenhang.pdf) pdf
-* [Implementation](docs/Implementation.md) 
+* [Implementation](docs/Implementation.md)
 * [Cryptography](docs/Crypto.md)
 * [Notifications](docs/Notifications.md)
 
@@ -13,7 +13,7 @@ Based on Laravel 8
 
 ## Requirements
 
-* PHP >= 7.3 
+* PHP >= 7.3
   * pgsql driver
   * ext-fileinfo
   * ext-mbstring
@@ -23,12 +23,21 @@ Based on Laravel 8
 
 ## Client requirements
 
-* Chrome >= 16
-* Edge >= 0.11
-* Firefox >= 21
-* Mobile Safari on iOS >= 8.0 (older versions produce incorrect encryption results)
-* Opera >= 15
-* Safari >= 6 (older versions produce incorrect encryption results)
+Browser|oldest<br>maintained|WASM|es6 |target  |test on
+-------|:------------------:|:--:|:--:|:------:|:----:
+Edge   | 40                 | 16 | 15 | **16**<sup>[1](#footnote1)</sup> | **44**<sup>[2](#footnote2)</sup>
+Firefox| 78.7               | 52 | 54<sup>[3](#footnote3)</sup> | **52** <s>ESR</s><sup>[4](#footnote4)</sup> | 52
+Chrome | 87                 | 57 | 51 | **57** | 57
+Safari | 14.0.2             | 11 | 10 | **11** | ?
+Safari iOS | 14.0           | 11 | 10 | **11** | 11
+
+<details>
+<summary>Footnotes</summary>
+<a name="footnote1">1</a>: Edge 16 lacks `TextDecoder` support, but libsodium-wrapper uses a fallback if unavailable.<br>
+<a name="footnote2">2</a>: Older versions of Edge are not officially available to install.<br>
+<a name="footnote3">3</a>: Firefox 52 has partial support according to [caniuse](https://caniuse.com/es6).<br>
+<a name="footnote4">4</a>: Firefox 52 **ESR** does not have WASM enabled by default.<br>
+</details>
 
 ## Installation
 
@@ -52,18 +61,13 @@ GRANT INSERT ON TABLE vaccinations TO user_name;
 
 ## Running locally
 
-Create a test user (set `is_admin` to taste):
-```
-php artisan tinker
->>> $provider = new App\Providers\TwoFactorAuthenticationProvider(new App\Providers\Google2FA);
->>> $user = User::create(["email" => "you@example.com", "name" => "Henk de Vries", "password" => bcrypt('Hunter2'), "is_admin" => true]);
->>> $user->forceFill(['onboarded' => true, 'two_factor_secret' => encrypt($provider->generateSecretKey()), 'two_factor_recovery_codes' => null, 'password_updated_at' => now()]);
->>> $user->save();
->>> $user->twoFactorQrCodeUrl();
+Create a test user:
+```bash
+php artisan admin:create <email> <name> <password>
 ```
 
-Run it:
-```
+Run the project:
+```bash
 php artisan serve
 ```
 
@@ -73,17 +77,23 @@ php artisan serve
 
 Basic static analysis:
 
-`vendor/bin/phpstan anaylyse`
+```bash
+vendor/bin/phpstan anaylyse
+```
 
 Note this is also done as a pre-commit hook.
 
 More advanced analysis:
 
-`vendor/bin/psalm`
+```bash
+vendor/bin/psalm
+```
 
 Note: This needs the `_ide_helper.php` file.
 
-`php artisan ide-helper:generate`
+```bash
+php artisan ide-helper:generate
+```
 
 ### Unit testing
 

@@ -20,10 +20,19 @@ use JsonException;
 class VaccinationController extends Controller
 {
     const FIELDS = [
-        'bsn',
-        'serial',
-        'note',
-        'location',
+        "bsn",
+        "zorgnummer",
+        "year_of_birth",
+        "date_of_vaccination",
+        "serial",
+        "location",
+        "note",
+        "vaccine_name",
+        "vaccination_number",
+        "abg",
+        "applicator",
+        "applicator_function",
+        "selection_criterion",
     ];
 
     /**
@@ -44,6 +53,10 @@ class VaccinationController extends Controller
      */
     public function store(VaccinationStoreRequest $request): RedirectResponse
     {
+        if ($request->get('js_detected') !== "1") {
+            return redirect()->route(config('routes.vaccinations').'.create', )
+                ->withErrors(['bsn' => __('Javascript not detected')]);
+        }
         /** @var User $user */
         $user = Auth::user();
         try {

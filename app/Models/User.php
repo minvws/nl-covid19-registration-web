@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Models\Traits\Encrypted;
 use Eloquent;
 use Exception;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Auth;
 use RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -34,6 +36,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property Carbon|null $updated_at
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
+ * @property int|null $created_by
  * @property-read Team|null $currentTeam
  * @property-read DatabaseNotificationCollection|DatabaseNotification[] $notifications
  * @property-read int|null $notifications_count
@@ -74,6 +77,7 @@ class User extends Authenticatable
         'email',
         'password',
         'is_admin',
+        'created_by',
     ];
 
     /**
@@ -141,6 +145,14 @@ class User extends Authenticatable
     }
 
     /**
+     * @return BelongsTo
+     */
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /**
      * Generate xkcd style password from resources/lang/{locale}/wordlist.txt
      * http://xkcd.com/936/
      *
@@ -167,5 +179,25 @@ class User extends Authenticatable
             }
         }
         return $pw;
+    }
+
+    /**
+     * Attach created
+     */
+    public static function boot(): void
+    {
+        parent::boot();
+
+        static::creating(
+            function (User $user) {
+                $loggedInUser = Auth::user();
+                if (is_null($loggedInUser)) {
+                    // User is created by a non-logged in user
+                    return;
+                }
+
+                $user->created_by = $loggedInUser->id;
+            }
+        );
     }
 }

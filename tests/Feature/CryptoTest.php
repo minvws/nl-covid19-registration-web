@@ -4,10 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Models\Vaccination;
+use App\Rules\Base64;
 use gnupg;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Notification;
 use SodiumException;
@@ -30,14 +32,25 @@ class CryptoTest extends TestCase
     public function testVaccinationKeyIds(): void
     {
         $user = $this->setupUser();
-        $this->actingAs($user)
+        $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
                 'serial' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
+                'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
+                'year_of_birth' => base64_encode($this->faker->year),
+                'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+                'vaccine_name' => base64_encode($this->faker->name),
+                'vaccination_number' => base64_encode($this->faker->name),
+                'abg' => base64_encode($this->faker->bankAccountNumber),
+                'applicator' => base64_encode($this->faker->name),
+                'applicator_function' => base64_encode($this->faker->title),
+                'selection_criterion' => base64_encode($this->faker->name),
                 'pubkey' => config('crypto.pubkey_client'),
+                'js_detected' => "1",
             ]);
+        $response->assertSessionDoesntHaveErrors();
         $vaccination = Vaccination::firstOrFail();
         $this->assertEquals(sodium_bin2hex(
             sodium_crypto_generichash(
@@ -63,17 +76,40 @@ class CryptoTest extends TestCase
         $serial = base64_encode($this->faker->uuid);
         $location = base64_encode($this->faker->city);
         $note = base64_encode($this->faker->paragraph);
+        $zorgNummer = base64_encode($this->faker->bankAccountNumber);
+        $yearOfBirth = base64_encode($this->faker->year);
+        $date = base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s'));
+        $vaccineName = base64_encode($this->faker->name);
+        $vaccinationNumber = base64_encode($this->faker->name);
+        $abg = base64_encode($this->faker->bankAccountNumber);
+        $applicator = base64_encode($this->faker->name);
+        $function = base64_encode($this->faker->title);
+        $selectionCriterion = base64_encode($this->faker->name);
         Config::set('crypto.certificate_recipient', env('CERTIFICATE_TEST'));
         $user = $this->setupUser();
+
+        // Freeze time for testing
+        Carbon::setTestNow('2020-01-01 12:34:56');
         $time = now();
-        $this->actingAs($user)
+        $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => $bsn,
                 'serial' => $serial,
                 'location' => $location,
                 'note' => $note,
+                'zorgnummer' => $zorgNummer,
+                'year_of_birth' => $yearOfBirth,
+                'date_of_vaccination' => $date,
+                'vaccine_name' => $vaccineName,
+                'vaccination_number' => $vaccinationNumber,
+                'abg' => $abg,
+                'applicator' => $applicator,
+                'applicator_function' => $function,
+                'selection_criterion' => $selectionCriterion,
                 'pubkey' => config('crypto.pubkey_client'),
+                'js_detected' => "1",
             ]);
+        $response->assertSessionDoesntHaveErrors();
         $vaccination = Vaccination::firstOrFail();
         $descriptor_spec = [
             ["pipe", "r"],
@@ -94,9 +130,18 @@ class CryptoTest extends TestCase
         $this->assertJson($plain);
         $this->assertJsonStringEqualsJsonString(json_encode([
             "bsn" => $bsn,
+            "zorgnummer" => $zorgNummer,
+            "year_of_birth" => $yearOfBirth,
+            "date_of_vaccination" => $date,
             "serial" => $serial,
             "location" => $location,
             "note" => $note,
+            "vaccine_name" => $vaccineName,
+            "vaccination_number" => $vaccinationNumber,
+            "abg" => $abg,
+            "applicator" => $applicator,
+            "applicator_function" => $function,
+            "selection_criterion" => $selectionCriterion,
             "registrant" => $user->email,
             "datetime" => $time->toIso8601String(),
         ]), $plain);

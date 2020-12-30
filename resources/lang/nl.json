@@ -42,5 +42,20 @@
     "Mark notification as resolved": "Deze melding is afgehandeld",
     "Nevermind": "Annuleren",
     "Please enter your password to confirm you would like to logout of your other browser sessions across all of your devices.": "Voer uw wachtwoord in om te bevestigen dat u zich wilt afmelden bij uw andere browsersessies op al uw apparaten.",
-    "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.": "Weet u zeker dat u uw account wilt verwijderen? Zodra uw account is verwijderd, worden al zijn bronnen en gegevens permanent verwijderd. Voer uw wachtwoord in om te bevestigen dat u uw account permanent wilt verwijderen."
+    "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.": "Weet u zeker dat u uw account wilt verwijderen? Zodra uw account is verwijderd, worden al zijn bronnen en gegevens permanent verwijderd. Voer uw wachtwoord in om te bevestigen dat u uw account permanent wilt verwijderen.",
+    "Finish onboarding user": "Verder gaan met het onboarden van de gebruiker",
+    "Regenerate password": "Genereer nieuw wachtwoord",
+    "Password regenerated": "Nieuw wachtwoord is gegenereerd",
+    "Registration refuser": "Registratie weigeraar",
+    "Date of injection": "Datum toediening",
+    "Year of birth": "Geboortejaar",
+    "Vaccine name": "Vaccin naam",
+    "First": "Eerste",
+    "Second": "Tweede",
+    "Vaccination": "Vaccinatie",
+    "ABG": "AGB code verantwoordelijke praktijk",
+    "Applicator": "Toediener",
+    "Applicator function": "Functie toediener",
+    "Selection criterion": "Selectiecriterium",
+    "Javascript not detected": "Javascript is niet gedetecteerd"
 }

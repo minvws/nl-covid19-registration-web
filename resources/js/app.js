@@ -14,19 +14,50 @@ import { parsePubkey, encryptValue } from "./encryption";
 
 // Form validation rules
 const rules = {
-    bsn: ["required", "numeric", "bsn"],
+    bsn: ["required", "numeric", "bsn"], // TODO only required when type=bsn
+    // TODO add validators for zorgnummer / year_of_birth
+    // TODO add all other validators
     serial: ["required"], // TODO validation?!
     location: ["required", "string", "minimum:1", "maximum:128"],
 };
 
 // Form fields to be encrypted
-const encrypt = ["bsn", "serial", "location", "note"];
+const encrypt = [
+    "bsn",
+    "zorgnummer",
+    "year_of_birth",
+    "date_of_vaccination",
+    "serial",
+    "location",
+    "vaccine_name",
+    "vaccination_number",
+    "abg",
+    "applicator",
+    "applicator_function",
+    "selection_criterion",
+    "note",
+];
 
 // Fields to remember and pre-fill
-const remember = ["location"];
+const remember = [
+    "location",
+    "vaccine_name",
+    "vaccination_number",
+    "date_of_vaccination",
+    "abg",
+    "applicator",
+    "applicator_function",
+    "selection_criterion",
+];
 
 // Fields that should be empty before showing notification
-const shouldBeEmptyForNotification = ["bsn", "serial", "note"];
+const shouldBeEmptyForNotification = [
+    "bsn",
+    "zorgnummer",
+    "year_of_birth",
+    "serial",
+    "note",
+];
 
 let clearValidationTimeout, idleTimer, pollInterval, logoutTimer;
 let valid = false;
@@ -76,6 +107,7 @@ window.register = async (event) => {
         // Update local storage
         localStorage.setItem(field, input.value);
     }
+    let form = document.getElementById("banaan");
     // Get the pubkey from the form
     const pubkey = parsePubkey(document.getElementById("pubkey").value);
     // Iterate through the form fields to encrypt
@@ -85,10 +117,22 @@ window.register = async (event) => {
         // Hide the field
         input.setAttribute("type", "hidden");
         input.setAttribute("class", "hidden");
+        if (input.nodeName.toLowerCase() === "select") {
+            let value = input.value;
+            input.remove();
+            input = document.createElement("input");
+            input.name = field;
+            input.value = value;
+            form.appendChild(input);
+        }
         // Replace form field value with encrypt data
         input.value = await encryptValue(input.value, pubkey);
     }
-    let form = document.getElementById("banaan");
+
+    // Let backend know we have detected javascript
+    let input = document.getElementById("js_detected");
+    input.value = "1";
+
     form.setAttribute("class", "hidden");
     form.submit();
 };
@@ -187,3 +231,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 });
+
+/**
+ * Switch input type from BSN to Zorgnummer or Weigeraar (year of birth)
+ * @param registrationType
+ */
+window.switchRegistration = (registrationType) => {
+    [...document.querySelectorAll(".block_registration")].forEach(
+        (fieldBlock) => {
+            fieldBlock.classList.add("hidden");
+        }
+    );
+    document
+        .querySelector(".block_" + registrationType)
+        .classList.remove("hidden");
+};

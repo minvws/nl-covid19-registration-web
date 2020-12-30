@@ -86,6 +86,30 @@ class UserController extends Controller
     }
 
     /**
+     * Regenerate password for users that are not yet onboarded so the registration flow can continue.
+     *
+     * @param  User $user
+     * @return View|Factory|RedirectResponse
+     */
+    public function regenerate(User $user)
+    {
+        if ($user->onboarded) {
+            return redirect()->route(config('routes.users').'.create')
+                ->with('success', __('User already onboarded!'));
+        }
+
+        // Generate new password
+        $password = User::password();
+        $user->password = Hash::make($password);
+        $user->save();
+
+        return redirect()->route(config('routes.users').'.edit', $user)
+            ->with('password', $password)
+            ->with('success', __('Password regenerated'));
+    }
+
+
+    /**
      * Update the specified resource in storage.
      *
      * @param User $user

@@ -1,6 +1,10 @@
 {
     "plugins": ["prettier"],
-    "extends": ["eslint:recommended", "plugin:prettier/recommended"],
+    "extends": [
+        "eslint:recommended",
+        "plugin:prettier/recommended",
+        "plugin:compat/recommended"
+    ],
     "parser": "esprima",
     "parserOptions": {
         "ecmaVersion": 6,

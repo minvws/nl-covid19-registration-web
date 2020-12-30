@@ -74,7 +74,17 @@ class VaccinationTest extends TestCase
                 'serial' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
+                'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
+                'year_of_birth' => base64_encode($this->faker->year),
+                'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+                'vaccine_name' => base64_encode($this->faker->name),
+                'vaccination_number' => base64_encode($this->faker->name),
+                'abg' => base64_encode($this->faker->bankAccountNumber),
+                'applicator' => base64_encode($this->faker->name),
+                'applicator_function' => base64_encode($this->faker->title),
+                'selection_criterion' => base64_encode($this->faker->name),
                 'pubkey' => config('crypto.pubkey_client'),
+                'js_detected' => "1",
             ]);
         $response->assertRedirect('/'.config('routes.vaccinations').'/create')->assertSessionHasNoErrors();
         $this->assertCount(1, Vaccination::all());
@@ -99,6 +109,35 @@ class VaccinationTest extends TestCase
 
     /**
      * Check the vaccination field validations.
+     */
+    public function testJavascriptDetection(): void
+    {
+        $user = $this->setupUser();
+        $response = $this
+               ->actingAs($user)
+               ->call('post', '/'.config('routes.vaccinations'), [
+                   'bsn' => base64_encode($this->faker->bankAccountNumber),
+                   'serial' => base64_encode($this->faker->uuid),
+                   'location' => base64_encode($this->faker->city),
+                   'note' => base64_encode($this->faker->paragraph),
+                   'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
+                   'year_of_birth' => base64_encode($this->faker->year),
+                   'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+                   'vaccine_name' => base64_encode($this->faker->name),
+                   'vaccination_number' => base64_encode($this->faker->name),
+                   'abg' => base64_encode($this->faker->bankAccountNumber),
+                   'applicator' => base64_encode($this->faker->name),
+                   'applicator_function' => base64_encode($this->faker->title),
+                   'selection_criterion' => base64_encode($this->faker->name),
+                   'pubkey' => config('crypto.pubkey_client'),
+                   'js_detected' => "0",
+               ]);
+        $response->assertSessionHasErrors('bsn');
+        $this->assertEmpty(Vaccination::all());
+    }
+
+    /**
+     * Check the vaccination field validations.
      * This ensures nothing can be saved if front-end encryption is broken.
      */
     public function testVaccinationStoreBase64Validation(): void
@@ -107,10 +146,21 @@ class VaccinationTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
-                'bsn' => $this->faker->bankAccountNumber,
-                'serial' => $this->faker->uuid,
-                'location' => $this->faker->city,
+                'bsn' => ($this->faker->bankAccountNumber),
+                'serial' => ($this->faker->uuid),
+                'location' => ($this->faker->city),
+                'note' => ($this->faker->paragraph),
+                'zorgnummer' => ($this->faker->bankAccountNumber),
+                'year_of_birth' => ($this->faker->year),
+                'date_of_vaccination' => ($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+                'vaccine_name' => ($this->faker->name),
+                'vaccination_number' => ($this->faker->name),
+                'abg' => ($this->faker->bankAccountNumber),
+                'applicator' => ($this->faker->name),
+                'applicator_function' => ($this->faker->title),
+                'selection_criterion' => ($this->faker->name),
                 'pubkey' => config('crypto.pubkey_client'),
+                'js_detected' => 1,
             ]);
         $response->assertRedirect('')
             ->assertSessionHasErrors();
@@ -126,14 +176,25 @@ class VaccinationTest extends TestCase
     public function testVaccinationStoreCheckForSmimeEnvelope(): void
     {
         $user = $this->setupUser();
-        $this->actingAs($user)
+        $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
                 'serial' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
+                'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
+                'year_of_birth' => base64_encode($this->faker->year),
+                'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+                'vaccine_name' => base64_encode($this->faker->name),
+                'vaccination_number' => base64_encode($this->faker->name),
+                'abg' => base64_encode($this->faker->bankAccountNumber),
+                'applicator' => base64_encode($this->faker->name),
+                'applicator_function' => base64_encode($this->faker->title),
+                'selection_criterion' => base64_encode($this->faker->name),
                 'pubkey' => config('crypto.pubkey_client'),
+                'js_detected' => "1",
             ]);
+        $response->assertSessionDoesntHaveErrors();
         $vaccination = Vaccination::firstOrFail();
         $this->assertStringContainsString('-----BEGIN CMS-----', $vaccination->registration);
         $this->assertStringContainsString('-----END CMS-----', $vaccination->registration);
@@ -151,7 +212,17 @@ class VaccinationTest extends TestCase
                 'serial' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
+                'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
+                'year_of_birth' => base64_encode($this->faker->year),
+                'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+                'vaccine_name' => base64_encode($this->faker->name),
+                'vaccination_number' => base64_encode($this->faker->name),
+                'abg' => base64_encode($this->faker->bankAccountNumber),
+                'applicator' => base64_encode($this->faker->name),
+                'applicator_function' => base64_encode($this->faker->title),
+                'selection_criterion' => base64_encode($this->faker->name),
                 'pubkey' => config('crypto.pubkey_client'),
+                'js_detected' => "1",
             ]);
         $vaccination = Vaccination::firstOrFail();
         $this->assertNotEmpty($vaccination->keyid_server);
@@ -173,7 +244,17 @@ class VaccinationTest extends TestCase
                 'serial' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
+                'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
+                'year_of_birth' => base64_encode($this->faker->year),
+                'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+                'vaccine_name' => base64_encode($this->faker->name),
+                'vaccination_number' => base64_encode($this->faker->name),
+                'abg' => base64_encode($this->faker->bankAccountNumber),
+                'applicator' => base64_encode($this->faker->name),
+                'applicator_function' => base64_encode($this->faker->title),
+                'selection_criterion' => base64_encode($this->faker->name),
                 'pubkey' => $this->faker->sha256,
+                'js_detected' => "1",
             ]);
         $response->assertRedirect('')->assertSessionHasErrors('pubkey');
         $this->assertEmpty(Vaccination::all());

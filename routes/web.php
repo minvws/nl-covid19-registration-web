@@ -9,18 +9,9 @@ use Laravel\Fortify\Features;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 use Laravel\Fortify\Http\Controllers\ConfirmablePasswordController;
 use Laravel\Fortify\Http\Controllers\ConfirmedPasswordStatusController;
-use Laravel\Fortify\Http\Controllers\EmailVerificationNotificationController;
-use Laravel\Fortify\Http\Controllers\EmailVerificationPromptController;
-use Laravel\Fortify\Http\Controllers\NewPasswordController;
 use Laravel\Fortify\Http\Controllers\PasswordController;
-use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 use Laravel\Fortify\Http\Controllers\ProfileInformationController;
-use Laravel\Fortify\Http\Controllers\RecoveryCodeController;
-use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticatedSessionController;
-use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticationController;
-use Laravel\Fortify\Http\Controllers\TwoFactorQrCodeController;
-use Laravel\Fortify\Http\Controllers\VerifyEmailController;
 use App\Http\Controllers\VaccinationController;
 
 /*
@@ -62,11 +53,14 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(funct
     });
 
     Route::middleware(['admin', 'password.chosen'])->group(function() {
+        Route::post('/'.config('routes.users'). ".regenerate/{user}", [UserController::class, 'regenerate'])
+            ->name(config('routes.users'). ".regenerate")
+        ;
         Route::resource(config('routes.users'), UserController::class)->only([
             'create',
             'store',
             'edit',
-            'update'
+            'update',
         ])->parameters([
             config('routes.users') => 'user'
         ]);
