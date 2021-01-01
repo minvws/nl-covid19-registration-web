@@ -1,23 +1,16 @@
 import "alpinejs";
 import "@kingshott/iodine";
 
-/**
- * We'll load the axios HTTP library which allows us to easily issue requests
- * to our Laravel back-end. This library automatically handles sending the
- * CSRF token as a header based on the value of the "XSRF" token cookie.
- */
-import axios from "axios";
-axios.defaults.headers.common["X-Requested-With"] = "XMLHttpRequest";
-
-import { validate } from "./validation";
 import { parsePubkey, encryptValue } from "./encryption";
+import { fetchNotifications } from "./notifications";
+import { validate } from "./validation";
 
 // Form validation rules
 const rules = {
     bsn: ["required", "numeric", "bsn"], // TODO only required when type=bsn
     // TODO add validators for zorgnummer / year_of_birth
     // TODO add all other validators
-    serial: ["required"], // TODO validation?!
+    lot_number: ["required"], // TODO validation?!
     location: ["required", "string", "minimum:1", "maximum:128"],
 };
 
@@ -27,11 +20,11 @@ const encrypt = [
     "zorgnummer",
     "year_of_birth",
     "date_of_vaccination",
-    "serial",
+    "lot_number",
     "location",
     "vaccine_name",
     "vaccination_number",
-    "abg",
+    "abg_code",
     "applicator",
     "applicator_function",
     "selection_criterion",
@@ -44,7 +37,7 @@ const remember = [
     "vaccine_name",
     "vaccination_number",
     "date_of_vaccination",
-    "abg",
+    "abg_code",
     "applicator",
     "applicator_function",
     "selection_criterion",
@@ -55,7 +48,7 @@ const shouldBeEmptyForNotification = [
     "bsn",
     "zorgnummer",
     "year_of_birth",
-    "serial",
+    "lot_number",
     "note",
 ];
 
@@ -185,10 +178,11 @@ function initLogoutTimeout() {
  */
 function pollNotifications() {
     const timeout = document.getElementById("idlePolling").value;
-    pollInterval = setInterval(() => {
-        axios.get("/notifications").then(function (response) {
+    pollInterval = setInterval(async () => {
+        try {
             // Notifications API returns boolean
-            if (response.data) {
+            const hasNotifications = await fetchNotifications();
+            if (hasNotifications === true) {
                 for (const field of shouldBeEmptyForNotification) {
                     // Reset polling when field not empty
                     if (document.getElementById(field).value !== "") {
@@ -199,7 +193,10 @@ function pollNotifications() {
                     .getElementById("notificationWarning")
                     .classList.remove("hidden");
             }
-        });
+        } catch (error) {
+            console.error("Failed to fetch notifications:", error);
+            window.resetNotificationPolling();
+        }
     }, timeout * 1000);
 }
 

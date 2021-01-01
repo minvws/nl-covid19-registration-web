@@ -12,7 +12,7 @@
     "Register vaccination": "Registreer vaccinatie",
     "Vaccination details": "Vaccinatie details",
     "This is where vaccination information is registered": "Dit is waar de vaccinatie geregistreerd wordt",
-    "Serial": "Batchnummer",
+    "Lot_number": "Batchnummer",
     "BSN": "Burger Service Nummer",
     "Location": "Locatie",
     "Note": "Notitie (optioneel)",

@@ -1,13 +1,20 @@
 import commonjs from "@rollup/plugin-commonjs";
 import dotenv from "rollup-plugin-dotenv";
 import json from "@rollup/plugin-json";
-import polyfills from "rollup-plugin-node-polyfills";
+import alias from "@rollup/plugin-alias";
 import resolve from "@rollup/plugin-node-resolve";
 import { minify } from "terser";
 import { obfuscate, getOptionsByPreset } from "javascript-obfuscator";
 import analyze from "rollup-plugin-analyzer";
 
 const production = process.env.NODE_ENV !== "development";
+const obfuscationEnabled = process.env.OBFUSCATE === "true";
+
+const polyfills = {
+    path: "path-browserify",
+    // NB: this is a *partial* polyfill, tailor-made to libsodium-wrappers.
+    crypto: require.resolve("./resources/js/crypto-polyfill.js"),
+};
 
 export default {
     input: ["resources/js/app.js"],
@@ -21,26 +28,28 @@ export default {
         commonjs(),
         dotenv(),
         json(),
-        polyfills(),
+        alias({ entries: polyfills }),
         resolve({ preferBuiltins: true, browser: true }),
         analyze({ summaryOnly: true }),
-        production && obfuscator(),
+        production && optimize(),
     ],
 };
 
-function obfuscator(config) {
-    config = Object.assign(
-        {},
-        getOptionsByPreset("default"),
-        { selfDefending: true },
-        config
-    );
+function optimize() {
     return {
         name: "obfuscator",
         async renderChunk(code) {
             code = (await minify(code)).code;
-            code = obfuscate(code, config).getObfuscatedCode();
+            if (obfuscationEnabled) {
+                code = obfuscate(code, obfuscatorConfig()).getObfuscatedCode();
+            }
             return { code };
         },
     };
+}
+
+function obfuscatorConfig() {
+    return Object.assign({}, getOptionsByPreset("default"), {
+        selfDefending: true,
+    });
 }

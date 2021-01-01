@@ -80,7 +80,7 @@
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
                                     <div class="col-span-6 sm:col-span-4">
-                                        <label class="block font-medium text-sm text-gray-700" for="serial">
+                                        <label class="block font-medium text-sm text-gray-700" for="lot_number">
                                             {{  __('Vaccine name') }}
                                         </label>
 
@@ -89,12 +89,12 @@
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
                                     <div class="col-span-6 sm:col-span-4">
-                                        <label class="block font-medium text-sm text-gray-700" for="serial">
-                                            {{  __('Serial') }}
+                                        <label class="block font-medium text-sm text-gray-700" for="lot_number">
+                                            {{  __('Lot_number') }}
                                         </label>
 
-                                        <input onchange="window.resetNotificationPolling()" class="form-input rounded-md shadow-sm mt-1 block w-full" id="serial" name="serial" type="text">
-                                        @error('serial') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                                        <input onchange="window.resetNotificationPolling()" class="form-input rounded-md shadow-sm mt-1 block w-full" id="lot_number" name="lot_number" type="text">
+                                        @error('lot_number') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
                                     <div class="col-span-6 sm:col-span-4">
@@ -119,12 +119,12 @@
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
                                     <div class="col-span-6 sm:col-span-4">
-                                        <label class="block font-medium text-sm text-gray-700" for="serial">
+                                        <label class="block font-medium text-sm text-gray-700" for="abg_code">
                                             {{  __('ABG') }}
                                         </label>
 
-                                        <input onchange="window.resetNotificationPolling()" class="form-input rounded-md shadow-sm mt-1 block w-full" id="abg" name="abg" type="text" autocomplete="off">
-                                        @error('abg') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                                        <input onchange="window.resetNotificationPolling()" class="form-input rounded-md shadow-sm mt-1 block w-full" id="abg_code" name="abg_code" type="text" autocomplete="off">
+                                        @error('abg_code') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
                                     <div class="col-span-6 sm:col-span-4">
@@ -146,7 +146,7 @@
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
                                     <div class="col-span-6 sm:col-span-4">
-                                        <label class="block font-medium text-sm text-gray-700" for="serial">
+                                        <label class="block font-medium text-sm text-gray-700" for="lot_number">
                                             {{  __('Selection criterion') }}
                                         </label>
 

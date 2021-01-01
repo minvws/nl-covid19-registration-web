@@ -35,7 +35,7 @@ class CryptoTest extends TestCase
         $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
-                'serial' => base64_encode($this->faker->uuid),
+                'lot_number' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
                 'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
@@ -43,7 +43,7 @@ class CryptoTest extends TestCase
                 'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                 'vaccine_name' => base64_encode($this->faker->name),
                 'vaccination_number' => base64_encode($this->faker->name),
-                'abg' => base64_encode($this->faker->bankAccountNumber),
+                'abg_code' => base64_encode($this->faker->bankAccountNumber),
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
@@ -73,7 +73,7 @@ class CryptoTest extends TestCase
     public function testVaccinationEncryptedJsonArray(): void
     {
         $bsn = base64_encode($this->faker->bankAccountNumber);
-        $serial = base64_encode($this->faker->uuid);
+        $lotNumber = base64_encode($this->faker->uuid);
         $location = base64_encode($this->faker->city);
         $note = base64_encode($this->faker->paragraph);
         $zorgNummer = base64_encode($this->faker->bankAccountNumber);
@@ -81,7 +81,7 @@ class CryptoTest extends TestCase
         $date = base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s'));
         $vaccineName = base64_encode($this->faker->name);
         $vaccinationNumber = base64_encode($this->faker->name);
-        $abg = base64_encode($this->faker->bankAccountNumber);
+        $abgCode = base64_encode($this->faker->bankAccountNumber);
         $applicator = base64_encode($this->faker->name);
         $function = base64_encode($this->faker->title);
         $selectionCriterion = base64_encode($this->faker->name);
@@ -94,7 +94,7 @@ class CryptoTest extends TestCase
         $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => $bsn,
-                'serial' => $serial,
+                'lot_number' => $lotNumber,
                 'location' => $location,
                 'note' => $note,
                 'zorgnummer' => $zorgNummer,
@@ -102,7 +102,7 @@ class CryptoTest extends TestCase
                 'date_of_vaccination' => $date,
                 'vaccine_name' => $vaccineName,
                 'vaccination_number' => $vaccinationNumber,
-                'abg' => $abg,
+                'abg_code' => $abgCode,
                 'applicator' => $applicator,
                 'applicator_function' => $function,
                 'selection_criterion' => $selectionCriterion,
@@ -133,12 +133,12 @@ class CryptoTest extends TestCase
             "zorgnummer" => $zorgNummer,
             "year_of_birth" => $yearOfBirth,
             "date_of_vaccination" => $date,
-            "serial" => $serial,
+            "lot_number" => $lotNumber,
             "location" => $location,
             "note" => $note,
             "vaccine_name" => $vaccineName,
             "vaccination_number" => $vaccinationNumber,
-            "abg" => $abg,
+            "abg_code" => $abgCode,
             "applicator" => $applicator,
             "applicator_function" => $function,
             "selection_criterion" => $selectionCriterion,

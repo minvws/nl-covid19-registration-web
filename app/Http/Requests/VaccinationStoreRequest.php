@@ -33,7 +33,7 @@ class VaccinationStoreRequest extends FormRequest
     {
         return [
             'bsn' => ['required', new Base64],
-            'serial' => ['required', new Base64],
+            'lot_number' => ['required', new Base64],
             'location' => ['required', new Base64],
             'zorgnummer' => ['required', new Base64],
             'year_of_birth' => ['required', new Base64],
@@ -41,7 +41,7 @@ class VaccinationStoreRequest extends FormRequest
             'note' => ['required', new Base64],
             'vaccine_name' => ['required', new Base64],
             'vaccination_number' => ['required', new Base64],
-            'abg' => ['required', new Base64],
+            'abg_code' => ['required', new Base64],
             'applicator' => ['required', new Base64],
             'applicator_function' => ['required', new Base64],
             'selection_criterion' => ['required', new Base64],

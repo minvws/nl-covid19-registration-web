@@ -136,3 +136,31 @@ Note: It's always smart to clear caches before testing
 ```bash
 php artisan route:clear && php artisan config:clear
 ```
+
+# TLS connectivity between harrie-3 and postgres
+    
+Add the following to your .env:
+
+    DB_SSLMODE=verify-full
+    DB_SSLROOTCERT=/var/www/html/postgres_ca.crt
+    DB_SSLCERT=/var/www/html/postgres-harrie3.crt
+    DB_SSLKEY=/var/www/html/postgres-harrie3.key
+
+postgres_ca.crt is the CA certificate from the postgres server.
+postgres-harrie3.* are the key and certificate that is created by the ca certificate.
+
+When using harrie0 for local development, you can copy these files from the /ssl directory from that repository.
+Note that the key file permissions must be 0600 and readable for www-data (33).
+
+To do this, try the following:
+
+    sudo chmod 600 postgres-harrie3.key
+    sudo chown 33 postgres-harrie3.key
+
+## JavaScript build options
+
+Use the `OBFUSCATE` env var to enable JS [obfuscation](https://github.com/javascript-obfuscator/javascript-obfuscator). E.g.:
+
+```
+OBFUSCATE=true yarn build
+```

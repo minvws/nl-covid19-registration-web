@@ -71,7 +71,7 @@ class VaccinationTest extends TestCase
             ->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
-                'serial' => base64_encode($this->faker->uuid),
+                'lot_number' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
                 'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
@@ -79,7 +79,7 @@ class VaccinationTest extends TestCase
                 'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                 'vaccine_name' => base64_encode($this->faker->name),
                 'vaccination_number' => base64_encode($this->faker->name),
-                'abg' => base64_encode($this->faker->bankAccountNumber),
+                'abg_code' => base64_encode($this->faker->bankAccountNumber),
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
@@ -101,7 +101,7 @@ class VaccinationTest extends TestCase
             ->call('post', '/' . config('routes.vaccinations'));
         $response->assertRedirect('')
             ->assertSessionHasErrors('bsn')
-            ->assertSessionHasErrors('serial')
+            ->assertSessionHasErrors('lot_number')
             ->assertSessionHasErrors('location')
             ->assertSessionHasErrors('pubkey');
         $this->assertEmpty(Vaccination::all());
@@ -117,7 +117,7 @@ class VaccinationTest extends TestCase
                ->actingAs($user)
                ->call('post', '/'.config('routes.vaccinations'), [
                    'bsn' => base64_encode($this->faker->bankAccountNumber),
-                   'serial' => base64_encode($this->faker->uuid),
+                   'lot_number' => base64_encode($this->faker->uuid),
                    'location' => base64_encode($this->faker->city),
                    'note' => base64_encode($this->faker->paragraph),
                    'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
@@ -125,7 +125,7 @@ class VaccinationTest extends TestCase
                    'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                    'vaccine_name' => base64_encode($this->faker->name),
                    'vaccination_number' => base64_encode($this->faker->name),
-                   'abg' => base64_encode($this->faker->bankAccountNumber),
+                   'abg_code' => base64_encode($this->faker->bankAccountNumber),
                    'applicator' => base64_encode($this->faker->name),
                    'applicator_function' => base64_encode($this->faker->title),
                    'selection_criterion' => base64_encode($this->faker->name),
@@ -147,7 +147,7 @@ class VaccinationTest extends TestCase
             ->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => ($this->faker->bankAccountNumber),
-                'serial' => ($this->faker->uuid),
+                'lot_number' => ($this->faker->uuid),
                 'location' => ($this->faker->city),
                 'note' => ($this->faker->paragraph),
                 'zorgnummer' => ($this->faker->bankAccountNumber),
@@ -155,7 +155,7 @@ class VaccinationTest extends TestCase
                 'date_of_vaccination' => ($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                 'vaccine_name' => ($this->faker->name),
                 'vaccination_number' => ($this->faker->name),
-                'abg' => ($this->faker->bankAccountNumber),
+                'abg_code' => ($this->faker->bankAccountNumber),
                 'applicator' => ($this->faker->name),
                 'applicator_function' => ($this->faker->title),
                 'selection_criterion' => ($this->faker->name),
@@ -165,7 +165,7 @@ class VaccinationTest extends TestCase
         $response->assertRedirect('')
             ->assertSessionHasErrors();
 //            ->assertSessionHasErrors('bsn')     // might give false positives
-//            ->assertSessionHasErrors('serial')
+//            ->assertSessionHasErrors('lot_number')
 //            ->assertSessionHasErrors('location');
         $this->assertEmpty(Vaccination::all());
     }
@@ -179,7 +179,7 @@ class VaccinationTest extends TestCase
         $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
-                'serial' => base64_encode($this->faker->uuid),
+                'lot_number' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
                 'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
@@ -187,7 +187,7 @@ class VaccinationTest extends TestCase
                 'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                 'vaccine_name' => base64_encode($this->faker->name),
                 'vaccination_number' => base64_encode($this->faker->name),
-                'abg' => base64_encode($this->faker->bankAccountNumber),
+                'abg_code' => base64_encode($this->faker->bankAccountNumber),
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
@@ -209,7 +209,7 @@ class VaccinationTest extends TestCase
         $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
-                'serial' => base64_encode($this->faker->uuid),
+                'lot_number' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
                 'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
@@ -217,7 +217,7 @@ class VaccinationTest extends TestCase
                 'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                 'vaccine_name' => base64_encode($this->faker->name),
                 'vaccination_number' => base64_encode($this->faker->name),
-                'abg' => base64_encode($this->faker->bankAccountNumber),
+                'abg_code' => base64_encode($this->faker->bankAccountNumber),
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
@@ -241,7 +241,7 @@ class VaccinationTest extends TestCase
             ->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
-                'serial' => base64_encode($this->faker->uuid),
+                'lot_number' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
                 'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
@@ -249,7 +249,7 @@ class VaccinationTest extends TestCase
                 'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                 'vaccine_name' => base64_encode($this->faker->name),
                 'vaccination_number' => base64_encode($this->faker->name),
-                'abg' => base64_encode($this->faker->bankAccountNumber),
+                'abg_code' => base64_encode($this->faker->bankAccountNumber),
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),

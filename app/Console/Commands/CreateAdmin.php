@@ -43,7 +43,7 @@ class CreateAdmin extends Command
     {
         $passwd = $this->argument('password');
         if (!is_string($passwd)) {
-            print "Incorrect password";
+            $this->error("Incorrect password");
             return 1;
         }
 
@@ -58,7 +58,7 @@ class CreateAdmin extends Command
         $user->forceFill(['onboarded' => true, 'two_factor_secret' => encrypt($provider->generateSecretKey()), 'two_factor_recovery_codes' => null, 'password_updated_at' => now()]);
         $user->save();
 
-        print $user->twoFactorQrCodeUrl();
+        $this->info($user->twoFactorQrCodeUrl());
 
         return 0;
     }

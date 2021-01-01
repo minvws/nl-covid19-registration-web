@@ -76,6 +76,9 @@ return [
             'prefix_indexes' => true,
             'schema' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            'sslrootcert' => env('DB_SSLROOTCERT', null),
+            'sslcert' => env('DB_SSLCERT', null),
+            'sslkey' => env('DB_SSLKEY', null)
         ],
 
         'sqlsrv' => [

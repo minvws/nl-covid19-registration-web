@@ -40,9 +40,9 @@ class Vaccination extends Model
      */
     public $timestamps = false;
     /**
-     * @var integer
+     * @var string
      */
-    protected $primaryKey = null;
+    protected $primaryKey = "id";
     /**
      * @var bool
      */
