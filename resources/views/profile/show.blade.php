@@ -21,9 +21,7 @@
                 <x-jet-section-border />
             @endif
 
-            <div class="mt-10 sm:mt-0">
-                @livewire('profile.logout-other-browser-sessions-form')
-            </div>
+            TODO: Button to @if($this->user->is_admin) user @lse @endif registration
 
             <x-jet-section-border />
 

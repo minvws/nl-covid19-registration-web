@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Eloquent;
 use ErrorException;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
@@ -77,7 +78,7 @@ class Vaccination extends Model
 
         static::creating(
             function (Vaccination $vaccination) {
-                if (!Auth::check()) {
+                if (!Auth::check() && !App::environment('local')) {
                     throw new ErrorException('Only Authenticated Users can register a Vaccination');
                 }
                 $vaccination->keyid_client = sodium_bin2hex(

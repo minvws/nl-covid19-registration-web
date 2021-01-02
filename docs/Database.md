@@ -5,12 +5,18 @@
 ## Users
 
 ### Branie (Harrie-3)
+```postgresql
+GRANT select, insert, update, delete on sessions to branie;
+GRANT select, insert, update, delete on users to branie;
+GRANT select, update on user_notifications to branie;
+GRANT insert on vaccinations to branie;
+```
 
-* sesions: SELECT, INSERT, UPDATE, DELETE
-* users: SELECT, INSERT, UPDATE, DELETE
-* user_notifications: SELECT, UPDATE
-* vaccinations: INSERT
 
 ### Bananie (Harrie-4)
-
-SELECT, INSERT, UPDATE, DELETE on all four tables.
+```postgresql
+GRANT select, insert, update, delete on sessions to branie;
+GRANT select, insert, update, delete on users to branie;
+GRANT select, insert, update, delete on user_notifications to branie;
+GRANT select, update, delete on vaccinations to branie;
+```
