@@ -86,12 +86,14 @@ class LoadTestApplication extends Command
         $timeStart = microtime(true);
 
         for($i = 0; $i < $registrators; $i++) {
+            /** @var User $admin */
+            $admin = User::whereIsAdmin(true)->inRandomOrder()->first();
             $user = User::create([
                 "email" => $faker->email,
                 "name" => $faker->name,
                 "password" => Hash::make($faker->password),
                 "is_admin" => false,
-                "created_by" => User::whereIsAdmin(true)->inRandomOrder()->first()->id,
+                "created_by" => $admin->id,
             ]);
             $user->onboarded = true;
             $user->save();
@@ -103,6 +105,8 @@ class LoadTestApplication extends Command
         $timeStart = microtime(true);
 
         for($i = 0; $i < $vaccinations; $i++) {
+            /** @var User $registrator */
+            $registrator = User::whereIsAdmin(false)->inRandomOrder()->first();
             Vaccination::create([
                 'registration' => json_encode([
                         "bsn" => $faker->sha256,
@@ -118,7 +122,7 @@ class LoadTestApplication extends Command
                         "applicator" => $faker->sha256,
                         "applicator_function" => $faker->sha256,
                         "selection_criterion" => $faker->sha256,
-                        'registrant' => User::whereIsAdmin(false)->inRandomOrder()->first()->email,
+                        'registrant' => $registrator->email,
                         'datetime' => now()->toIso8601String(),
                     ], JSON_THROW_ON_ERROR)
             ]);
