@@ -38,6 +38,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string|null $two_factor_recovery_codes
  * @property int|null $created_by
  * @property-read Team|null $currentTeam
+ * @property-read User|null $createdBy
  * @property-read DatabaseNotificationCollection|DatabaseNotification[] $notifications
  * @property-read int|null $notifications_count
  * @property-read Collection|UserNotification[] $userNotifications
@@ -49,6 +50,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @method static Builder|User whereEmail($value)
  * @method static Builder|User whereEmailVerifiedAt($value)
  * @method static Builder|User wherePasswordUpdatedAt($value)
+ * @method static Builder|User whereCreatedBy($value)
  * @method static Builder|User whereId($value)
  * @method static Builder|User whereName($value)
  * @method static Builder|User wherePassword($value)

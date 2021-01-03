@@ -71,7 +71,7 @@ class LoadTestApplication extends Command
 
         for($i = 0; $i < $administrators; $i++) {
             $user = User::create([
-                "email" => $faker->email,
+                "email" => $faker->unique()->email,
                 "name" => $faker->name,
                 "password" => Hash::make($faker->password),
                 "is_admin" => true
@@ -89,7 +89,7 @@ class LoadTestApplication extends Command
             /** @var User $admin */
             $admin = User::whereIsAdmin(true)->inRandomOrder()->first();
             $user = User::create([
-                "email" => $faker->email,
+                "email" => $faker->unique()->email,
                 "name" => $faker->name,
                 "password" => Hash::make($faker->password),
                 "is_admin" => false,

@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Auth;
  * @property string $registration
  * @property string $keyid_server
  * @property string $keyid_client
+ * @property bool $synchronised
  * @property Carbon|null $synchronised_at
  * @method static Builder|Vaccination newModelQuery()
  * @method static Builder|Vaccination newQuery()
@@ -30,6 +31,7 @@ use Illuminate\Support\Facades\Auth;
  * @method static Builder|Vaccination whereKeyidClient($value)
  * @method static Builder|Vaccination whereKeyidServer($value)
  * @method static Builder|Vaccination whereSynchronisedAt($value)
+ * @method static Builder|Vaccination whereSynchronised($value)
  * @mixin Eloquent
  */
 class Vaccination extends Model
