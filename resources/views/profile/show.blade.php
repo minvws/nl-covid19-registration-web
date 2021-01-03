@@ -21,7 +21,7 @@
                 <x-jet-section-border />
             @endif
 
-            TODO: Button to @if($this->user->is_admin) user @lse @endif registration
+            {{-- TODO: Button to @if($this->user->is_admin) user @lse @endif registration --}}
 
             <x-jet-section-border />
 
