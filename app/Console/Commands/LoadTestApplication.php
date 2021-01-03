@@ -118,7 +118,7 @@ class LoadTestApplication extends Command
                         "note" => $faker->sha256,
                         "vaccine_name" => $faker->sha256,
                         "vaccination_number" => $faker->sha256,
-                        "abg_code" => $faker->sha256,
+                        "agb_code" => $faker->sha256,
                         "applicator" => $faker->sha256,
                         "applicator_function" => $faker->sha256,
                         "selection_criterion" => $faker->sha256,

@@ -17,30 +17,9 @@ class AssetController extends Controller
     /**
      * @var string[]
      */
-    static $CSS = [
-        'app.css',
-    ];
-
-    /**
-     * @var string[]
-     */
     static $JS = [
         'app.js',
     ];
-
-    /**
-     * @param string $file
-     * @return Application|ResponseFactory|Response
-     */
-    public function css(string $file)
-    {
-        if (!in_array($file, self::$CSS)) {
-            abort(404);
-        }
-        return response((string)file_get_contents(base_path('dist/css/'.$file)), 200, [
-            'Content-Type' => 'text/css',
-        ]);
-    }
 
     /**
      * @param string $file

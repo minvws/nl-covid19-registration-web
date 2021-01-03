@@ -29,7 +29,7 @@ class VaccinationController extends Controller
         "note",
         "vaccine_name",
         "vaccination_number",
-        "abg_code",
+        "agb_code",
         "applicator",
         "applicator_function",
         "selection_criterion",

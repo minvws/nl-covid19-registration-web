@@ -51,6 +51,11 @@ yarn
 yarn build
 ```
 
+To generate a LOCAL_KEY:
+```bash
+php -r 'echo base64_encode(random_bytes(32));'
+```
+
 ### PostgreSQL hardening
 
 Make `vaccinations` a write-only table.
@@ -61,12 +66,42 @@ GRANT INSERT ON TABLE vaccinations TO user_name;
 
 ## Running locally
 
+Generate the required keys:
+```bash
+mkdir -p env
+openssl req -new -x509 -subj /CN=Ontvanger -keyout env/ontvanger.key -out env/ontvanger.pem -nodes
+php -r '$keypair = sodium_crypto_box_keypair(); file_put_contents("env/ec.pub", base64_encode(sodium_crypto_box_publickey($keypair))); file_put_contents("env/ec.priv", base64_encode(sodium_crypto_box_secretkey($keypair))); '
+```
+
+Generate a random 32-byte base64 string:
+```bash
+openssl rand -base64 32
+```
+
+Edit your `.env`:
+```
+PUBKEY_CLIENT="{{contents of env/ec.pub}}"
+LOCAL_KEY="{{the random 32-byte you generated earlier}}"
+CERTIFICATE_RECIPIENT="{{/absolute/path/to/harrie-3}}/env/ontvanger.pem"
+```
+
 Create a test user:
 ```bash
 php artisan admin:create <email> <name> <password>
 ```
 
-Run the project:
+This prints an `otpauth://` URL. Either use a QR-code generator to create an
+image you can scan using Google Authenticator:
+
+```bash
+pip install qrcode
+qr "otpauth://<url>"
+```
+
+...or, if your 2FA app of choice supports it (e.g. Authy), copy the `secret` from
+the URL and use it to manually add the account.
+
+And finally... run the project!
 ```bash
 php artisan serve
 ```

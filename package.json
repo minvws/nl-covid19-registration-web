@@ -13,7 +13,7 @@
         "build": "yarn production",
         "production": "cross-env NODE_ENV=production npm-run-all -p build:js build:css",
         "build:js": "rollup -c",
-        "build:css": "postcss resources/css/app.css -o dist/css/app.css",
+        "build:css": "postcss resources/css/app.css -o public/css/app.css",
         "lint": "eslint .",
         "validate": "npm ls",
         "test": "jest",

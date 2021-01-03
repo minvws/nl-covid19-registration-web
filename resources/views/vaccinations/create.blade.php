@@ -119,12 +119,12 @@
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
                                     <div class="col-span-6 sm:col-span-4">
-                                        <label class="block font-medium text-sm text-gray-700" for="abg_code">
-                                            {{  __('ABG') }}
+                                        <label class="block font-medium text-sm text-gray-700" for="agb_code">
+                                            {{  __('AGB') }}
                                         </label>
 
-                                        <input onchange="window.resetNotificationPolling()" class="form-input rounded-md shadow-sm mt-1 block w-full" id="abg_code" name="abg_code" type="text" autocomplete="off">
-                                        @error('abg_code') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                                        <input onchange="window.resetNotificationPolling()" class="form-input rounded-md shadow-sm mt-1 block w-full" id="agb_code" name="agb_code" type="text" autocomplete="off">
+                                        @error('agb_code') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                                         <span class="text-red-500 block mt-2 inline hidden"></span>
                                     </div>
                                     <div class="col-span-6 sm:col-span-4">
