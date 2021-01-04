@@ -29,8 +29,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/css/{file}', [AssetController::class, 'css']);
-
 Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(function() {
 
     Route::get('/js/{file}', [AssetController::class, 'js']);
