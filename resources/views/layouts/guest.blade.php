@@ -4,12 +4,19 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'BRBA') }}</title>
+        <link rel="preload" media="screen and (max-width: 767px)" href="/img/ro-logo-mobile.svg" as="image">
+        <link rel="preload" media="screen and (min-width: 768px)" href="/img/ro-logo.svg" as="image">
+        <link rel="preload" href="/fonts/RO-SansWebText-Regular.woff2" as="font">
+        <link rel="preload" href="/fonts/RO-SansWebText-Bold.woff2" as="font">
         <link rel="stylesheet" href="{{ url('css/app.css') }}">
     </head>
-    <body>
-        <div class="font-sans text-gray-900 antialiased">
+    <body class="bg-wit text-zwart font-sans antialiased min-h-screen flex flex-col">
+        <x-header />
+        <x-skip-to-content />
+        <main id="main" class="flex-grow flex flex-col">
             {{ $slot }}
-        </div>
+        </main>
+        <x-footer />
     </body>
 </html>

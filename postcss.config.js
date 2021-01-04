@@ -1,8 +1,9 @@
 module.exports = {
-    plugins: {
-        "postcss-import": {},
-        tailwindcss: {},
-        autoprefixer: {},
-        cssnano: {},
-    },
+    plugins: [
+        require("postcss-import"),
+        require("tailwindcss"),
+        require("postcss-nesting"),
+        require("autoprefixer"),
+        require("cssnano"),
+    ],
 };

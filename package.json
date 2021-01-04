@@ -6,9 +6,6 @@
     "scripts": {
         "dev": "yarn development",
         "development": "cross-env NODE_ENV=development npm-run-all -p build:js build:css",
-        "watch": "npm-run-all -p watch:js watch:css",
-        "watch:js": "cross-env NODE_ENV=development yarn build:js -w",
-        "watch:css": "cross-env NODE_ENV=development yarn build:css -w",
         "prod": "yarn production",
         "build": "yarn production",
         "production": "cross-env NODE_ENV=production npm-run-all -p build:js build:css",
@@ -49,6 +46,7 @@
         "postcss": "^8.2.1",
         "postcss-cli": "^8.3.1",
         "postcss-import": "^12.0.1",
+        "postcss-nesting": "^7.0.1",
         "prettier": "^2.2.1",
         "rollup": "^2.35.1",
         "rollup-plugin-analyzer": "^4.0.0",

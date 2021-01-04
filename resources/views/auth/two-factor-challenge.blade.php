@@ -1,30 +1,32 @@
 <x-guest-layout>
-    <x-jet-authentication-card>
-        <x-slot name="logo">
-            <x-jet-authentication-card-logo />
-        </x-slot>
+    <div class="flex-grow flex flex-col items-center justify-center px-4 pb-3 sm:pb-6">
+        <div class="w-full sm:max-w-xl">
+            <h1 class="mb-4">
+                {{ __('Login to BRBA') }}
+            </h1>
 
-        <div>
-            <div class="mb-4 text-sm text-gray-600">
+            <p class="mb-4">
                 {{ __('Please confirm access to your account by entering the authentication code provided by your authenticator application.') }}
+            </p>
+
+            <x-validation-errors class="mb-4" />
+
+            <div class="ro-content-panel">
+                <form method="POST" action="/two-factor-challenge"  autocomplete="off">
+                    @csrf
+
+                    <div class="ro-form-field mt-4">
+                            <label for="code" class="ro-label">{{ __('Code') }}</label>
+                            <input id="code" name="code" class="ro-input" type="text" inputmode="numeric" pattern="[0-9]*" required autofocus autocomplete="off" x-ref="code" />
+                    </div>
+
+                    <div class="flex items-center justify-end mt-4">
+                        <x-button class="ml-4">
+                            {{ __('Login') }}
+                        </x-button>
+                    </div>
+                </form>
             </div>
-
-            <x-jet-validation-errors class="mb-4" />
-
-            <form method="POST" action="/two-factor-challenge"  autocomplete="off">
-                @csrf
-
-                <div class="mt-4">
-                    <x-jet-label for="code" value="{{ __('Code') }}" />
-                    <x-jet-input id="code" class="block mt-1 w-full" type="text" inputmode="numeric" pattern="[0-9]*" name="code" autofocus x-ref="code" autocomplete="off" />
-                </div>
-
-                <div class="flex items-center justify-end mt-4">
-                    <x-jet-button class="ml-4">
-                        {{ __('Login') }}
-                    </x-jet-button>
-                </div>
-            </form>
         </div>
-    </x-jet-authentication-card>
+    </div>
 </x-guest-layout>

@@ -1,33 +1,15 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
-
-    <div>
-        <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
-            @if (Laravel\Fortify\Features::canUpdateProfileInformation())
-                @livewire('profile.update-profile-information-form')
-
-                <x-jet-section-border />
-            @endif
+    <div class="flex-grow flex flex-col items-center px-4 pb-4 sm:pb-8">
+        <div class="w-full sm:max-w-2xl">
+            <h1 class="mb-4">
+                {{ __('Profile') }}
+            </h1>
 
             @if (Laravel\Fortify\Features::enabled(Laravel\Fortify\Features::updatePasswords()))
-                <div class="mt-10 sm:mt-0">
-                    @livewire('profile.update-password-form')
-                </div>
-
-                <x-jet-section-border />
+                @livewire('profile.update-password-form')
             @endif
 
-            {{-- TODO: Button to @if($this->user->is_admin) user @lse @endif registration --}}
-
-            <x-jet-section-border />
-
-            <div class="mt-10 sm:mt-0">
-                @livewire('profile.delete-user-form')
-            </div>
+            {{-- TODO Button to @if($this->user->is_admin) user @lse @endif registration --}}
         </div>
     </div>
 </x-app-layout>

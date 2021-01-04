@@ -1,42 +1,29 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Notifications') }}
-        </h2>
-    </x-slot>
-    <div>
+    <div class="flex-grow flex flex-col items-center px-4 pb-4 sm:pb-8">
+        <div class="w-full sm:max-w-2xl">
+            <h1>
+                {{ __('Notifications') }}
+            </h1>
+            <p class="mt-4">
+                {{ __('Notifications mean that data you have entered could not be validated in one way or another. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.') }}
+            </p>
+            <p class="mt-4 mb-4 font-bold">
+                {{ __('If you do not know how to resolve an issue, please contact a supervisor.') }}
+            </p>
+
         @php
             $first = true;
             /** @var \App\Models\UserNotification $notification */
         @endphp
         @foreach($notifications as $notification)
-        <div class="pb-0 max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
-            <div  class="md:grid md:grid-cols-3 md:gap-6">
-                <div class="md:col-span-1">
-                    @if($first)
-                    <div class="px-4 sm:px-0">
-                        <h3 class="text-lg font-medium text-gray-900">{{ __('Notifications') }}</h3>
-
-                        <p class="mt-1 text-sm text-gray-600">
-                            {{ __('Notification mean that data you have entered has failed to validate in one way or another.') }}
-                        </p>
-                    </div>
-                    @endif
-                </div>
-                <div class="mt-5 md:mt-0 md:col-span-2">
-                    <div class="shadow overflow-hidden sm:rounded-md">
-                        <div class="px-4 py-5 bg-white sm:p-6">
-                            {{ $notification->registered_at }}
-                        </div>
-                        <div class="px-4 py-5 bg-white sm:p-6">
-                            {{ $notification->message }}
-                        </div>
-                        <div class="flex items-center justify-end px-4 py-3 bg-gray-50 sm:px-6">
-                            @livewire('notification-resolved-form', ['notification' => $notification])
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="ro-content-panel mt-4">
+            <p class="font-bold">
+                {{ $notification->registered_at }}
+            </p>
+            <p class="mt-4">
+                {{ $notification->message }}
+            </p>
+            @livewire('notification-resolved-form', ['notification' => $notification])
         </div>
         @php $first = false; @endphp
         @endforeach

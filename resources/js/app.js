@@ -52,8 +52,12 @@ const shouldBeEmptyForNotification = [
     "note",
 ];
 
-let clearValidationTimeout, idleTimer, pollInterval, logoutTimer;
-let valid = false;
+let clearValidationTimeout,
+    idleTimer,
+    pollInterval,
+    logoutTimer,
+    countdownTimer,
+    valid = false;
 
 /**
  * Validate the registration form, encrypt the values and submit it.
@@ -109,7 +113,7 @@ window.register = async (event) => {
         let input = document.getElementById(field);
         // Hide the field
         input.setAttribute("type", "hidden");
-        input.setAttribute("class", "hidden");
+        input.classList.add("hidden");
         if (input.nodeName.toLowerCase() === "select") {
             let value = input.value;
             input.remove();
@@ -126,7 +130,7 @@ window.register = async (event) => {
     let input = document.getElementById("js_detected");
     input.value = "1";
 
-    form.setAttribute("class", "hidden");
+    form.classList.add("hidden");
     form.submit();
 };
 
@@ -143,9 +147,14 @@ window.resetNotificationPolling = () => {
  * Reset logout timer.
  */
 window.resetLogoutTimeout = () => {
-    clearInterval(logoutTimer);
+    clearTimeout(logoutTimer);
+    clearInterval(countdownTimer);
     initLogoutTimeout();
-    document.getElementById("idleWarning").setAttribute("class", "hidden");
+    document.getElementById("idleWarning").classList.add("hidden");
+};
+
+window.logout = () => {
+    document.getElementById("logoutForm").submit();
 };
 
 /**
@@ -154,11 +163,11 @@ window.resetLogoutTimeout = () => {
 function logoutCountdown() {
     const timeout = document.getElementById("logoutCountdown").value;
     let timeleft = timeout;
-    document.getElementById("idleWarning").setAttribute("class", "block");
-    const countdownTimer = setInterval(() => {
+    document.getElementById("idleWarning").classList.remove("hidden");
+    countdownTimer = setInterval(() => {
         if (timeleft <= 0) {
             clearInterval(countdownTimer);
-            document.getElementById("logoutForm").submit();
+            window.logout();
         }
         document.getElementById("progressBar").value = timeout - timeleft;
         timeleft -= 1;
