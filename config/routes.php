@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'login' => 'dingen',
-    'logout' => 'doei',
+    'login' => 'login',
+    'logout' => 'logout',
     'vaccinations' => 'bananen',
     'users' => 'personeel',
     'notifications' => 'oeps',

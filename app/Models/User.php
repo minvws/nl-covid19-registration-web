@@ -171,11 +171,11 @@ class User extends Authenticatable
         $length = count($lines);
         $pw = '';
         for ($i = 1; $i <= 4; $i++) {
-            $plain = FALSE;
+            $plain = false;
             while (!$plain) {
-                $key = random_int(0, $length);
+                $key = random_int(0, $length - 1);
                 if ((preg_match("/^[a-zA-Z0-9\-]+$/", $lines[$key]) == 1)) {
-                    $plain = TRUE;
+                    $plain = true;
                     $pw = $pw . ucwords($lines[$key]);
                 }
             }

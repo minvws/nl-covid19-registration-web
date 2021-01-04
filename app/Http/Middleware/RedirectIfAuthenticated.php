@@ -29,7 +29,12 @@ class RedirectIfAuthenticated
                 if ($user->is_admin) {
                     return Redirect::route(config('routes.users').'.create');
                 }
-                return Redirect::route(config('routes.vaccinations').'.create');
+
+                if ($user->password_updated_at != null) {
+                    return Redirect::route(config('routes.vaccinations').'.create');
+                } else {
+                    return Redirect::route('profile.show');
+                }
             }
         }
 
