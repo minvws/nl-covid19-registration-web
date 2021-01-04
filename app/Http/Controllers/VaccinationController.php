@@ -20,9 +20,11 @@ use JsonException;
 class VaccinationController extends Controller
 {
     const FIELDS = [
+        "type",
         "bsn",
         "zorgnummer",
-        "year_of_birth",
+        "surname",
+        "date_of_birth",
         "date_of_vaccination",
         "lot_number",
         "location",

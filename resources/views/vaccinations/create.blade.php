@@ -26,8 +26,8 @@
                                 <label for="type-zorgnummer" class="pl-2">{{ __('Zorgnummer') }}</label>
                             </li>
                             <li>
-                                <input type="radio" name="type" id="type-refusal" value="refusal" class="ro-radio" onchange="window.switchRegistration('refusal')">
-                                <label for="type-refusal" class="pl-2">{{ __('Registration refuser') }}</label>
+                                <input type="radio" name="type" id="type-opt-out" value="opt-out" class="ro-radio" onchange="window.switchRegistration('opt-out')">
+                                <label for="type-opt-out" class="pl-2">{{ __('No registration') }}</label>
                             </li>
                         </ul>
                     </fieldset>
@@ -55,15 +55,25 @@
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>
 
-                    <div class="ro-form-field mt-4 hidden block_registration block_refusal">
-                        <x-label for="year_of_birth">
-                            {{ __('Year of birth') }}
+                    <div class="ro-form-field mt-4">
+                        <x-label for="date_of_birth">
+                            {{ __('Date of birth') }}
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
-                            id="year_of_birth" name="year_of_birth"
-                            type="text" inputmode="numeric" pattern="(19|20)[0-9]{2}"
-                            minlength="4" maxlength="4" autocomplete="off"/>
-                        @error('year_of_birth') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                            id="date_of_birth" name="date_of_birth"
+                            type="date" autocomplete="off"/>
+                        @error('date_of_birth') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                    </div>
+
+                    <div class="ro-form-field mt-4">
+                        <x-label for="surname">
+                            {{ __('Surname') }}
+                        </x-label>
+                        <x-input onchange="window.resetNotificationPolling()"
+                            id="surname" name="surname"
+                            type="text" autocomplete="off"/>
+                        @error('surname') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>
 

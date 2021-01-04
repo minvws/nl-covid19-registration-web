@@ -8,7 +8,7 @@ import { validate } from "./validation";
 // Form validation rules
 const rules = {
     bsn: ["required", "numeric", "bsn"], // TODO only required when type=bsn
-    // TODO add validators for zorgnummer / year_of_birth
+    // TODO add validators for zorgnummer / date_of_birth
     // TODO add all other validators
     lot_number: ["required"], // TODO validation?!
     location: ["required", "string", "minimum:1", "maximum:128"],
@@ -18,7 +18,8 @@ const rules = {
 const encrypt = [
     "bsn",
     "zorgnummer",
-    "year_of_birth",
+    "surname",
+    "date_of_birth",
     "date_of_vaccination",
     "lot_number",
     "location",
@@ -47,7 +48,7 @@ const remember = [
 const shouldBeEmptyForNotification = [
     "bsn",
     "zorgnummer",
-    "year_of_birth",
+    "date_of_birth",
     "lot_number",
     "note",
 ];
@@ -239,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
- * Switch input type from BSN to Zorgnummer or Weigeraar (year of birth)
+ * Switch input type (BSN to Zorgnummer, or Opt-out)
  * @param registrationType
  */
 window.switchRegistration = (registrationType) => {

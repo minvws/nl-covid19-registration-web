@@ -47,9 +47,9 @@
     "Finish onboarding user": "Verder gaan met het onboarden van de gebruiker",
     "Regenerate password": "Genereer nieuw wachtwoord",
     "Password regenerated": "Nieuw wachtwoord is gegenereerd",
-    "Registration refuser": "Registratie weigeraar",
+    "No registration": "Geen registratie op verzoek gevaccineerde",
     "Date of injection": "Datum toediening",
-    "Year of birth": "Geboortejaar",
+    "Date of birth": "Geboortedatum",
     "Vaccine name": "Vaccin-naam",
     "First": "Eerste",
     "Second": "Tweede",
@@ -70,5 +70,6 @@
     "Activate": "Activeren",
     "Please have the user scan this QR code using their 2FA application and have them read the resulting code to you.": "Laat de gebruiker a.u.b. deze QR-code scannen met hun 2FA-applicatie en de resulterende code voorlezen.",
     "You will be logged out automatically in :seconds seconds.": "U wordt over :seconds seconden automatisch uitgelogd.",
-    "Cancel logout": "Uitloggen annuleren"
+    "Cancel logout": "Uitloggen annuleren",
+    "Surname": "Achternaam / Meisjesnaam"
 }

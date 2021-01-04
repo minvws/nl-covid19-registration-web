@@ -111,7 +111,8 @@ class LoadTestApplication extends Command
                 'registration' => json_encode([
                         "bsn" => $faker->sha256,
                         "zorgnummer" => $faker->sha256,
-                        "year_of_birth" => $faker->sha256,
+                        "surname" => $faker->sha256,
+                        "date_of_birth" => $faker->sha256,
                         "date_of_vaccination" => $faker->sha256,
                         "lot_number" => $faker->sha256,
                         "location" => $faker->sha256,

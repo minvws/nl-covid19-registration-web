@@ -32,11 +32,13 @@ class VaccinationStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'type' => ['required', new Base64],
             'bsn' => ['required', new Base64],
             'lot_number' => ['required', new Base64],
             'location' => ['required', new Base64],
             'zorgnummer' => ['required', new Base64],
-            'year_of_birth' => ['required', new Base64],
+            'surname' => ['required', new Base64],
+            'date_of_birth' => ['required', new Base64],
             'date_of_vaccination' => ['required', new Base64],
             'note' => ['required', new Base64],
             'vaccine_name' => ['required', new Base64],

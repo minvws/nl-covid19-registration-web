@@ -26,8 +26,12 @@ use App\Http\Controllers\VaccinationController;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/'.config('routes.login'));
 });
+
+Route::get('/privacyverklaring', function () {
+    return view('privacy');
+})->name('privacy');
 
 Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(function() {
 

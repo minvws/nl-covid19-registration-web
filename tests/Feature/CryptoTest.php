@@ -34,12 +34,14 @@ class CryptoTest extends TestCase
         $user = $this->setupUser();
         $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
+                'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
                 'lot_number' => base64_encode($this->faker->uuid),
                 'location' => base64_encode($this->faker->city),
                 'note' => base64_encode($this->faker->paragraph),
                 'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
-                'year_of_birth' => base64_encode($this->faker->year),
+                'surname' => base64_encode($this->faker->lastName),
+                'date_of_birth' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                 'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                 'vaccine_name' => base64_encode($this->faker->name),
                 'vaccination_number' => base64_encode($this->faker->name),
@@ -72,12 +74,14 @@ class CryptoTest extends TestCase
      */
     public function testVaccinationEncryptedJsonArray(): void
     {
+        $type = base64_encode($this->faker->randomElement(['bsn', 'zorgnummer']));
         $bsn = base64_encode($this->faker->bankAccountNumber);
         $lotNumber = base64_encode($this->faker->uuid);
         $location = base64_encode($this->faker->city);
         $note = base64_encode($this->faker->paragraph);
         $zorgNummer = base64_encode($this->faker->bankAccountNumber);
-        $yearOfBirth = base64_encode($this->faker->year);
+        $surname = base64_encode($this->faker->lastName);
+        $dateOfBirth = base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s'));
         $date = base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s'));
         $vaccineName = base64_encode($this->faker->name);
         $vaccinationNumber = base64_encode($this->faker->name);
@@ -93,12 +97,14 @@ class CryptoTest extends TestCase
         $time = now();
         $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
+                'type' => $type,
                 'bsn' => $bsn,
                 'lot_number' => $lotNumber,
                 'location' => $location,
                 'note' => $note,
                 'zorgnummer' => $zorgNummer,
-                'year_of_birth' => $yearOfBirth,
+                'surname' => $surname,
+                'date_of_birth' => $dateOfBirth,
                 'date_of_vaccination' => $date,
                 'vaccine_name' => $vaccineName,
                 'vaccination_number' => $vaccinationNumber,
@@ -129,9 +135,11 @@ class CryptoTest extends TestCase
         $this->assertEquals(0, proc_close($process));
         $this->assertJson($plain);
         $this->assertJsonStringEqualsJsonString(json_encode([
+            "type" => $type,
             "bsn" => $bsn,
             "zorgnummer" => $zorgNummer,
-            "year_of_birth" => $yearOfBirth,
+            "surname" => $surname,
+            "date_of_birth" => $dateOfBirth,
             "date_of_vaccination" => $date,
             "lot_number" => $lotNumber,
             "location" => $location,
