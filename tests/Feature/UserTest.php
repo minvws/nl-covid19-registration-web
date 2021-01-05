@@ -72,7 +72,8 @@ class UserTest extends TestCase
                 'name' => $this->faker->name,
                 'email' => $this->faker->unique()->email,
             ]);
-        $response->assertRedirect('/'.config('routes.users').'/'.User::get()->last()->id.'/edit/')
+        // User::get()->last()->id may not respond with the newly inserted user id
+        $response->assertRedirect('/'.config('routes.users').'/'.($user->id + 1).'/edit/')
             ->assertSessionHas('password'); // for printing
         $this->assertCount(2, User::all());
     }

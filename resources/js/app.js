@@ -11,7 +11,6 @@ const baseRules = {
     location: ["required", "string", "minimum:1", "maximum:128"],
     surname: ["required", "string", "minimum:1"],
     vaccination_number: ["in:1,2"],
-    selection_criterion: ["in:1,2,3"],
     date_of_birth: ["required", "year_of_birth"], // yes, date of birth is a year
 };
 
@@ -81,7 +80,7 @@ let clearValidationTimeout,
 /**
  * Validate the registration form, encrypt the values and submit it.
  **/
-window.register = (event) => {
+window.submitRegisterVaccination = (event) => {
     // Prevent the standard submission of the form
     event.preventDefault();
 
@@ -134,6 +133,20 @@ window.register = (event) => {
             console.error(error);
             // TODO show user form-level warning
         });
+};
+
+/**
+ * Enable/disable the "mark as resolved" button as the confirmation checkbox is
+ * checked/unchecked.
+ */
+window.toggleNotificationReadConfirmed = (event) => {
+    const form = event.currentTarget.closest("form");
+    const button = form.querySelector("button");
+    if (event.currentTarget.checked) {
+        button.removeAttribute("disabled");
+    } else {
+        button.setAttribute("disabled", "");
+    }
 };
 
 /**
@@ -223,7 +236,9 @@ function pollNotifications() {
     pollInterval = setInterval(async () => {
         try {
             // Notifications API returns boolean
-            const hasNotifications = await fetchNotifications();
+            const hasNotifications = await fetchNotifications(
+                document.getElementById("notificationsRoute").value
+            );
             if (hasNotifications === true) {
                 for (const field of shouldBeEmptyForNotification) {
                     // Reset polling when field not empty

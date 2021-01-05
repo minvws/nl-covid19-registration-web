@@ -92,19 +92,19 @@
     }
     .ro-select {
         @apply relative flex-grow bg-wit;
-
-        & > select {
-            @apply w-full appearance-none box-border px-3 border border-ro-grijs-7 bg-transparent;
-            height: 44px;
-            padding-right: 44px;
-        }
-
-        &::after {
-            @apply absolute top-0 right-0 flex justify-center items-center text-ro-grijs-7 font-icon;
-            content: "";
-            width: 44px;
-            height: 44px;
-        }
+    }
+    .ro-select::after {
+        @apply absolute top-0 right-0 flex justify-center items-center text-ro-grijs-7 font-icon;
+        content: "";
+        width: 44px;
+        height: 44px;
+        pointer-events: none;
+    }
+    .ro-select > select {
+        @apply w-full appearance-none px-3 border border-ro-grijs-7 bg-transparent;
+        height: 44px;
+        margin-right: 44px;
+        z-index: 2;
     }
     .ro-content-panel {
         @apply bg-ro-grijs-1 px-4 pt-4;
@@ -145,7 +145,7 @@
         margin-bottom: 7px;
 
         &:hover {
-            @apply underline
+            @apply underline;
         }
     }
 }

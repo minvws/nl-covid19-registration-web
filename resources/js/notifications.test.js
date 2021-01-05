@@ -15,13 +15,13 @@ beforeEach(() => {
 });
 
 describe("fetchNotifications", () => {
-    it("should fetch /notifications", async () => {
+    it("should fetch the given route", async () => {
         fetch.mockResponseOnce("false");
 
-        await fetchNotifications();
+        await fetchNotifications("/some-notifications-route");
 
         expect(fetch).toHaveBeenCalledTimes(1);
-        expect(fetch).toHaveBeenCalledWith("/notifications", {
+        expect(fetch).toHaveBeenCalledWith("/some-notifications-route", {
             credentials: "same-origin",
             headers: { "X-Requested-With": "XMLHttpRequest" },
         });
@@ -31,10 +31,10 @@ describe("fetchNotifications", () => {
         fetch.mockResponseOnce("false");
         getXSRFToken.mockReturnValue("b21ub21ub20=");
 
-        await fetchNotifications();
+        await fetchNotifications("/notifications/poll");
 
         expect(fetch).toHaveBeenCalledTimes(1);
-        expect(fetch).toHaveBeenCalledWith("/notifications", {
+        expect(fetch).toHaveBeenCalledWith("/notifications/poll", {
             credentials: "same-origin",
             headers: {
                 "X-Requested-With": "XMLHttpRequest",
@@ -45,13 +45,19 @@ describe("fetchNotifications", () => {
 
     it("should resolve with reponse body", async () => {
         fetch.mockResponseOnce("false");
-        await expect(fetchNotifications()).resolves.toBe(false);
+        await expect(fetchNotifications("/notifications/poll")).resolves.toBe(
+            false
+        );
 
         fetch.mockResponseOnce("true");
-        await expect(fetchNotifications()).resolves.toBe(true);
+        await expect(fetchNotifications("/notifications/poll")).resolves.toBe(
+            true
+        );
 
         fetch.mockResponseOnce('{"some":"other json response"}');
-        await expect(fetchNotifications()).resolves.toEqual({
+        await expect(
+            fetchNotifications("/notifications/poll")
+        ).resolves.toEqual({
             some: "other json response",
         });
     });
@@ -60,7 +66,7 @@ describe("fetchNotifications", () => {
         fetch.mockResponseOnce("Sorry, server temporarily unavailable", {
             status: 503,
         });
-        await expect(fetchNotifications()).rejects.toThrow(
+        await expect(fetchNotifications("/notifications/poll")).rejects.toThrow(
             "503 Service Unavailable"
         );
     });

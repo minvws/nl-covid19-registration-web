@@ -62,4 +62,47 @@ class NotificationTest extends TestCase
             ->get(config('routes.notifications'))
             ->assertRedirect(config('routes.vaccinations').'/create');
     }
+
+    /**
+     * Assert that the user can only mark their own notifications as read
+     */
+    public function testUserCanOnlyResolveOwnNotifications(): void
+    {
+        $user1 = $this->setupUser();
+        $user2 = User::factory()->create();
+
+        $notification1 = UserNotification::factory()->create([
+            'user_id' => $user1->id,
+            'message' => 'footest',
+        ]);
+        $notification2 = UserNotification::factory()->create([
+            'user_id' => $user2->id,
+            'message' => 'bartest',
+        ]);
+
+        // User 1 cannot mark user2 notification
+        $this->actingAs($user1)
+            ->post(config('routes.notifications').'/'.$notification2->id.'/markRead')
+            ->assertStatus(403);
+
+        // User 2 cannot mark user1 notification
+        $this->actingAs($user2)
+            ->post(config('routes.notifications').'/'.$notification1->id.'/markRead')
+            ->assertStatus(403);
+
+        // Users can mark their own notifications
+        $this->actingAs($user1)
+            ->post(config('routes.notifications').'/'.$notification1->id.'/markRead')
+            ->assertRedirect(config('routes.notifications'))
+        ;
+        $this->actingAs($user2)
+            ->get(config('routes.notifications'))
+            ->assertStatus(200)
+            ->assertDontSeeText('footest');
+
+        $this->actingAs($user2)
+            ->get(config('routes.notifications'))
+            ->assertStatus(200)
+            ->assertSeeText('bartest');
+    }
 }

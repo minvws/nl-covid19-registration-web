@@ -32,11 +32,11 @@
         <input id="logoutCountdown" type="hidden" value="{{ config('frontend.idle_countdown') }}">
         <input id="idleTimer" type="hidden" value="{{ config('frontend.idle_timer') }}">
         <input id="idlePolling" type="hidden" value="{{ config('frontend.idle_polling') }}">
+        <input id="notificationsRoute" type="hidden" value="{{ route('notifications.poll') }}">
         <form class="hidden" method="POST" action="{{ route('logout') }}" id="logoutForm">
             @csrf
         </form>
 
-        @stack('modals')
         @livewireScripts
     </body>
 </html>

@@ -3,6 +3,7 @@
 namespace App\Actions\Fortify;
 
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\UpdatesUserPasswords;
 
@@ -32,5 +33,8 @@ class UpdateUserPassword implements UpdatesUserPasswords
             'password' => Hash::make($input['password']),
             'password_updated_at' => now(),
         ])->save();
+
+        // Probably not the best place for it, but we redirect back to the main page after a successful password change
+        Response::redirectTo("/");
     }
 }

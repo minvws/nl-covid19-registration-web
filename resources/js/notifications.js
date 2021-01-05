@@ -1,8 +1,8 @@
 import { getXSRFToken } from "./util";
 
-export const fetchNotifications = async () => {
+export const fetchNotifications = async (route) => {
     const options = getRequestOptions(getXSRFToken());
-    const response = await fetch("/notifications", options);
+    const response = await fetch(route, options);
     if (response.ok) {
         return response.json();
     }

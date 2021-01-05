@@ -45,13 +45,22 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(funct
             config('routes.vaccinations') => 'vaccination'
         ]);
 
+        // Hardcoded route, as we are using this inside our JS code
+        Route::get('/notifications/poll', [NotificationController::class, 'poll']);
+
+        Route::post('/'.config('routes.notifications').'/{notification}/markRead', [
+            NotificationController::class,
+            'markRead'
+        ])->name(config('routes.notifications').".markRead");
+
         Route::resource(config('routes.notifications'), NotificationController::class)->only([
             'index',
             'store',
         ])->parameters([
             config('routes.notifications') => 'notification'
         ]);
-        Route::get('/notifications', [NotificationController::class, 'poll']);
+        Route::get('/'.config('routes.notifications').'/poll', [NotificationController::class, 'poll'])
+            ->name('notifications.poll');
     });
 
     Route::middleware(['admin', 'password.chosen'])->group(function() {

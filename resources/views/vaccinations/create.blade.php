@@ -6,7 +6,7 @@
             </h1>
 
             <form id="register-vaccination" method="POST" action="{{ route(config('routes.vaccinations').'.store') }}"
-                onsubmit="register(event)" autocomplete="off">
+                onsubmit="submitRegisterVaccination(event)" autocomplete="off">
                 @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
@@ -95,9 +95,16 @@
                         <x-label for="lot_number">
                             {{  __('Vaccine name') }}
                         </x-label>
-                        <x-input onchange="window.resetNotificationPolling()"
-                            id="vaccine_name" name="vaccine_name"
-                            type="text" autocomplete="off"/>
+                        <div class="ro-select">
+                            <select onchange="window.resetNotificationPolling()"
+                                id="vaccine_name" name="vaccine_name" autocomplete="off">
+                                <option value=""></option>
+                                @foreach (config('vaccins') as $vaccin)
+                                    <option value="{{ $vaccin }}">{{ $vaccin }}</option>
+                                    {{ $vaccin }}
+                                @endforeach
+                            </select>
+                        </div>
                         @error('vaccine_name') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>

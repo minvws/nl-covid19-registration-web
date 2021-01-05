@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Gate;
 class ValidateUserRead
 {
     /**
-     * Validate that the market can be deleted by the given user.
+     * Validate that the user is allowed to mark the notification as read.
      *
      * @param User $user
      * @param UserNotification $notification
