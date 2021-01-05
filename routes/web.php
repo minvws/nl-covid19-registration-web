@@ -29,13 +29,13 @@ Route::get('/', function () {
     return redirect('/'.config('routes.login'));
 });
 
-Route::get('/privacyverklaring', function () {
-    return view('privacy');
-})->name('privacy');
-
 Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(function() {
 
     Route::get('/js/{file}', [AssetController::class, 'js']);
+
+    Route::get('/privacyverklaring', function () {
+        return view('privacy');
+    })->name('privacy');
 
     Route::middleware(['not.admin', 'password.chosen'])->group(function() {
         Route::resource(config('routes.vaccinations'), VaccinationController::class)->only([

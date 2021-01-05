@@ -229,8 +229,7 @@
 <p style="margin-bottom: 0in; line-height: 100%">U hebt altijd het
     recht een klacht over de verwerking van uw persoonsgegevens in te
     dienen bij de <font color="#0563c1"><u><a href="https://autoriteitpersoonsgegevens.nl/nl/contact-met-de-autoriteit-persoonsgegevens/informatie-en-meldpunt-privacy" target="_top">Autoriteit
-                Persoonsgegevens</a></u></font> of bij de rechter. Meer informatie
-    daarover vindt u hier.</p>
+                Persoonsgegevens</a></u></font> of bij de rechter.</p>
 <p style="margin-bottom: 0in; line-height: 100%"><br/>
 
 </p>
