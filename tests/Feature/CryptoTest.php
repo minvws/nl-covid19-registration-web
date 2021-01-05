@@ -34,6 +34,7 @@ class CryptoTest extends TestCase
         $user = $this->setupUser();
         $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
+                'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
                 'lot_number' => base64_encode($this->faker->uuid),
@@ -74,6 +75,7 @@ class CryptoTest extends TestCase
      */
     public function testVaccinationEncryptedJsonArray(): void
     {
+        $source = base64_encode($this->faker->randomElement(['web', 'csv']));
         $type = base64_encode($this->faker->randomElement(['bsn', 'zorgnummer']));
         $bsn = base64_encode($this->faker->bankAccountNumber);
         $lotNumber = base64_encode($this->faker->uuid);
@@ -97,6 +99,7 @@ class CryptoTest extends TestCase
         $time = now();
         $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
+                'source' => $source,
                 'type' => $type,
                 'bsn' => $bsn,
                 'lot_number' => $lotNumber,
@@ -135,6 +138,7 @@ class CryptoTest extends TestCase
         $this->assertEquals(0, proc_close($process));
         $this->assertJson($plain);
         $this->assertJsonStringEqualsJsonString(json_encode([
+            "source" => $source,
             "type" => $type,
             "bsn" => $bsn,
             "zorgnummer" => $zorgNummer,

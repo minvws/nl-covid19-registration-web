@@ -26,18 +26,19 @@ Based on Laravel 8
 
 Browser|oldest<br>maintained|WASM|es6 |target  |test on
 -------|:------------------:|:--:|:--:|:------:|:----:
-Edge   | 40                 | 16 | 15 | **16**<sup>[1](#footnote1)</sup> | **44**<sup>[2](#footnote2)</sup>
-Firefox| 78.7               | 52 | 54<sup>[3](#footnote3)</sup> | **52** <s>ESR</s><sup>[4](#footnote4)</sup> | 52
+Edge   | 40                 | 16 | 15 | **18**<sup>[1](#footnote1)</sup><sup>[2](#footnote2)</sup> | **44**<sup>[3](#footnote3)</sup>
+Firefox| 78.7               | 52 | 54<sup>[4](#footnote4)</sup> | **52** <s>ESR</s><sup>[5](#footnote5)</sup> | 52
 Chrome | 87                 | 57 | 51 | **57** | 57
 Safari | 14.0.2             | 11 | 10 | **11** | ?
 Safari iOS | 14.0           | 11 | 10 | **11** | 11
 
 <details>
 <summary>Footnotes</summary>
-<a name="footnote1">1</a>: Edge 16 lacks `TextDecoder` support, but libsodium-wrapper uses a fallback if unavailable.<br>
-<a name="footnote2">2</a>: Older versions of Edge are not officially available to install.<br>
-<a name="footnote3">3</a>: Firefox 52 has partial support according to [caniuse](https://caniuse.com/es6).<br>
-<a name="footnote4">4</a>: Firefox 52 **ESR** does not have WASM enabled by default.<br>
+<a name="footnote1">1</a>: Edge 18 lacks `TextDecoder` support, but libsodium-wrapper uses a fallback if unavailable.<br>
+<a name="footnote2">2</a>: Edge 16 lacks `FormData.entries` support.<br>
+<a name="footnote3">3</a>: Older versions of Edge are not officially available to install.<br>
+<a name="footnote4">4</a>: Firefox 52 has partial support according to [caniuse](https://caniuse.com/es6).<br>
+<a name="footnote5">5</a>: Firefox 52 **ESR** does not have WASM enabled by default.<br>
 </details>
 
 ## Installation

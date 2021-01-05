@@ -31,7 +31,7 @@ class RateLimitTest extends TestCase
         for ($x = 59; $x >= 0; $x--) {
             $response = $this->get('/');
             $response
-                ->assertStatus(200)
+                ->assertStatus(302)
                 ->assertHeader('X-RateLimit-Remaining', $x);
         }
         $response = $this->get('/');

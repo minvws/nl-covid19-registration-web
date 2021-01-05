@@ -91,7 +91,7 @@
         }
     }
     .ro-select {
-        @apply appearance-none relative flex-grow bg-wit;
+        @apply relative flex-grow bg-wit;
 
         & > select {
             @apply w-full appearance-none box-border px-3 border border-ro-grijs-7 bg-transparent;

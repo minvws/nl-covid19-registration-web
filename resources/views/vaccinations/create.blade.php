@@ -5,10 +5,12 @@
                 {{ __('Register vaccination') }}
             </h1>
 
-            <form id="banaan" method="POST" action="{{ route(config('routes.vaccinations').'.store') }}" autocomplete="off">
+            <form id="register-vaccination" method="POST" action="{{ route(config('routes.vaccinations').'.store') }}"
+                onsubmit="register(event)" autocomplete="off">
                 @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
+                <input type="hidden" name="source" id="source" value="web">
                 @error('pubkey') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
 
                 <div class="ro-content-panel">
@@ -26,8 +28,8 @@
                                 <label for="type-zorgnummer" class="pl-2">{{ __('Zorgnummer') }}</label>
                             </li>
                             <li>
-                                <input type="radio" name="type" id="type-opt-out" value="opt-out" class="ro-radio" onchange="window.switchRegistration('opt-out')">
-                                <label for="type-opt-out" class="pl-2">{{ __('No registration') }}</label>
+                                <input type="radio" name="type" id="type-no-opt-in" value="no-opt-in" class="ro-radio" onchange="window.switchRegistration('no-opt-in')">
+                                <label for="type-no-opt-in" class="pl-2">{{ __('No opt-in') }}</label>
                             </li>
                         </ul>
                     </fieldset>
@@ -57,11 +59,12 @@
 
                     <div class="ro-form-field mt-4">
                         <x-label for="date_of_birth">
-                            {{ __('Date of birth') }}
+                            {{ __('Year of birth') }}
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="date_of_birth" name="date_of_birth"
-                            type="date" autocomplete="off"/>
+                            type="text" inputmode="numeric" pattern="(19|20)[0-9]{2}"
+                            minlength="4" maxlength="4" autocomplete="off"/>
                         @error('date_of_birth') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>
@@ -201,7 +204,7 @@
                     </div>
 
                     <div class="flex items-center justify-end mt-4">
-                        <x-button onclick="register(event)">
+                        <x-button>
                             {{ __('Register') }}
                         </x-button>
                     </div>

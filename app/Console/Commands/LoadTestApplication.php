@@ -109,6 +109,8 @@ class LoadTestApplication extends Command
             $registrator = User::whereIsAdmin(false)->inRandomOrder()->first();
             Vaccination::create([
                 'registration' => json_encode([
+                        "source" => "web",
+                        "type" => "bsn",
                         "bsn" => $faker->sha256,
                         "zorgnummer" => $faker->sha256,
                         "surname" => $faker->sha256,

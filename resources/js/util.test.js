@@ -1,4 +1,4 @@
-import { getXSRFToken } from "./util";
+import { getXSRFToken, getFormData } from "./util";
 
 let mockCookie = jest.fn();
 Object.defineProperty(document, "cookie", { get: mockCookie });
@@ -20,5 +20,42 @@ describe("getXSRFToken", () => {
     it.each(cases)("%s", (input, expectedOutput) => {
         mockCookie.mockReturnValue(input);
         expect(getXSRFToken()).toBe(expectedOutput);
+    });
+});
+
+describe("getFormData", () => {
+    it("should get input values by name", () => {
+        const form = document.createElement("form");
+        form.innerHTML = `
+            <input name="one" value="value one">
+            <input id="one" name="two" value="value two">`;
+
+        expect(getFormData(form)).toEqual({
+            one: "value one",
+            two: "value two",
+        });
+    });
+
+    it("should get value from select", () => {
+        const form = document.createElement("form");
+        form.innerHTML = `
+            <select name="this choice">
+                <option value="is">Cheese</option>
+                <option value="hard" selected>Cookies</option>
+            </select>`;
+        expect(getFormData(form)).toEqual({
+            "this choice": "hard",
+        });
+    });
+
+    it("should get value from radio group", () => {
+        const form = document.createElement("form");
+        form.innerHTML = `
+            <input name="same" type="radio" value="not" checked id="same-1"> <label for="same-1">Not</label>
+            <input name="same" type="radio" value="the same" id="same-2"> <label for="same-2">The same</label>`;
+
+        expect(getFormData(form)).toEqual({
+            same: "not",
+        });
     });
 });

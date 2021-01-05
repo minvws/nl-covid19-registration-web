@@ -70,6 +70,7 @@ class VaccinationTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
+                'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
                 'lot_number' => base64_encode($this->faker->uuid),
@@ -118,6 +119,7 @@ class VaccinationTest extends TestCase
         $response = $this
                ->actingAs($user)
                ->call('post', '/'.config('routes.vaccinations'), [
+                   'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                    'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                    'bsn' => base64_encode($this->faker->bankAccountNumber),
                    'lot_number' => base64_encode($this->faker->uuid),
@@ -150,6 +152,7 @@ class VaccinationTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
+                'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => ($this->faker->bankAccountNumber),
                 'lot_number' => ($this->faker->uuid),
@@ -184,6 +187,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
+                'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
                 'lot_number' => base64_encode($this->faker->uuid),
@@ -216,6 +220,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $this->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
+                'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
                 'lot_number' => base64_encode($this->faker->uuid),
@@ -250,6 +255,7 @@ class VaccinationTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations'), [
+                'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
                 'lot_number' => base64_encode($this->faker->uuid),

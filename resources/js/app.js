@@ -1,21 +1,40 @@
 import "alpinejs";
-import "@kingshott/iodine";
 
 import { parsePubkey, encryptValue } from "./encryption";
 import { fetchNotifications } from "./notifications";
-import { validate } from "./validation";
+import { validateForm } from "./validation";
+import { getFormData } from "./util";
 
 // Form validation rules
-const rules = {
-    bsn: ["required", "numeric", "bsn"], // TODO only required when type=bsn
-    // TODO add validators for zorgnummer / date_of_birth
-    // TODO add all other validators
-    lot_number: ["required"], // TODO validation?!
+const baseRules = {
+    lot_number: ["required"],
     location: ["required", "string", "minimum:1", "maximum:128"],
+    surname: ["required", "string", "minimum:1"],
+    vaccination_number: ["in:1,2"],
+    selection_criterion: ["in:1,2,3"],
+    date_of_birth: ["required", "year_of_birth"], // yes, date of birth is a year
+};
+
+// Apply specific rules depending on the selected registration `type`
+const rulesByType = {
+    bsn: Object.assign({}, baseRules, {
+        bsn: ["required", "numeric", "bsn"],
+    }),
+    zorgnummer: Object.assign({}, baseRules, {
+        zorgnummer: ["required"],
+    }),
+};
+
+// Form fields to be emptied before encryption depending on the selected registration `type`
+const sanitizeByType = {
+    bsn: ["zorgnummer"],
+    zorgnummer: ["bsn"],
 };
 
 // Form fields to be encrypted
 const encrypt = [
+    // "type", // TODO figure out why this prevents successful registration
+    "source",
     "bsn",
     "zorgnummer",
     "surname",
@@ -57,82 +76,64 @@ let clearValidationTimeout,
     idleTimer,
     pollInterval,
     logoutTimer,
-    countdownTimer,
-    valid = false;
+    countdownTimer;
 
 /**
  * Validate the registration form, encrypt the values and submit it.
  **/
-window.register = async (event) => {
+window.register = (event) => {
     // Prevent the standard submission of the form
     event.preventDefault();
-    // Reset the flag
-    valid = true;
+
     // Stop auto-disappearing messages
     clearTimeout(clearValidationTimeout);
-    // Iterate through the form fields to validate
-    for (const field in rules) {
-        // Locate the field's input and validation span
-        let input = document.getElementById(field);
-        let message = input.nextElementSibling;
-        // Hide all existing messages
-        message.classList.add("hidden");
-        // Validate the field's value
-        let result = validate(input.value, rules[field]);
-        // Handle any failed validation
-        if (result !== true) {
-            // Toggle the flag
-            valid = false;
-            // Update the form
-            message.classList.remove("hidden");
-            message.innerHTML = result;
-        }
-    }
-    // Check whether or not to submit the form
-    if (!valid) {
-        // Automatically hide warnings after 3 seconds
-        clearValidationTimeout = setTimeout(() => {
-            for (const field in rules) {
-                let message = document.getElementById(field).nextElementSibling;
-                message.classList.add("hidden");
-            }
-        }, 3000);
+
+    // Get the form
+    const form = document.getElementById("register-vaccination");
+
+    // Clear current validation messages
+    clearFormValidation(form);
+
+    // Get the form's data and validate them
+    const formData = getFormData(form);
+    const type = formData.type;
+    const rules = rulesByType[type] || baseRules;
+    const errors = validateForm(formData, rules);
+
+    if (errors) {
+        errors.forEach(({ key, error }) => {
+            setValidationMessage(key, error);
+        });
         return;
     }
+
     // Iterate through fields to remember
     for (const field of remember) {
         let input = document.getElementById(field);
         // Update local storage
         localStorage.setItem(field, input.value);
     }
-    let form = document.getElementById("banaan");
-    // Get the pubkey from the form
-    const pubkey = parsePubkey(document.getElementById("pubkey").value);
-    // Iterate through the form fields to encrypt
-    for (const field of encrypt) {
-        // Locate the field's input
-        let input = document.getElementById(field);
-        // Hide the field
-        input.setAttribute("type", "hidden");
-        input.classList.add("hidden");
-        if (input.nodeName.toLowerCase() === "select") {
-            let value = input.value;
-            input.remove();
-            input = document.createElement("input");
-            input.name = field;
-            input.value = value;
-            form.appendChild(input);
-        }
-        // Replace form field value with encrypt data
-        input.value = await encryptValue(input.value, pubkey);
+
+    // Sanitize and Encrypt the form data
+    if (sanitizeByType[formData.type]) {
+        sanitizeByType[formData.type].forEach((key) => {
+            formData[key] = "";
+        });
     }
+    const pubkey = parsePubkey(formData.pubkey);
+    const promises = encrypt.map(async (field) => {
+        formData[field] = await encryptValue(formData[field], pubkey);
+    });
 
-    // Let backend know we have detected javascript
-    let input = document.getElementById("js_detected");
-    input.value = "1";
-
-    form.classList.add("hidden");
-    form.submit();
+    Promise.all(promises)
+        .then(() => {
+            formData["js_detected"] = "1";
+            submitFormData(form, formData);
+        })
+        .catch((error) => {
+            console.error(error);
+            // TODO show user form-level warning
+        });
 };
 
 /**
@@ -157,6 +158,37 @@ window.resetLogoutTimeout = () => {
 window.logout = () => {
     document.getElementById("logoutForm").submit();
 };
+
+function clearFormValidation(form) {
+    form.querySelectorAll(".ro-form-field > span").forEach((span) => {
+        span.classList.add("hidden");
+    });
+}
+
+function setValidationMessage(field, message) {
+    const span = document.getElementById(field).nextElementSibling;
+    if (span) {
+        span.classList.remove("hidden");
+        span.innerHTML = message;
+    }
+}
+
+function submitFormData(originalForm, formData) {
+    const form = document.createElement("form");
+    form.method = originalForm.method;
+    form.action = originalForm.action;
+    form.className = "hidden";
+    document.body.appendChild(form);
+
+    Object.keys(formData).forEach((key) => {
+        const field = document.createElement("input");
+        field.name = key;
+        field.value = formData[key];
+        form.appendChild(field);
+    });
+
+    form.submit();
+}
 
 /**
  * Show logout warning dialog.
@@ -240,16 +272,18 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
- * Switch input type (BSN to Zorgnummer, or Opt-out)
+ * Switch input type (bsn/zorgnummer/no-opt-in)
  * @param registrationType
  */
 window.switchRegistration = (registrationType) => {
+    const switchTo = "block_" + registrationType;
     [...document.querySelectorAll(".block_registration")].forEach(
         (fieldBlock) => {
-            fieldBlock.classList.add("hidden");
+            if (fieldBlock.classList.contains(switchTo)) {
+                fieldBlock.classList.remove("hidden");
+            } else {
+                fieldBlock.classList.add("hidden");
+            }
         }
     );
-    document
-        .querySelector(".block_" + registrationType)
-        .classList.remove("hidden");
 };

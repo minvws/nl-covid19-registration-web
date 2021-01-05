@@ -15,15 +15,36 @@ Iodine.addRule("bsn", (value) => {
     return sum % 11 === 0 && char_count === 9;
 });
 
+const yobPattern = /^(19|20)[0-9]{2}$/;
+Iodine.addRule(
+    "year_of_birth",
+    (value) =>
+        yobPattern.test(value) &&
+        parseInt(value, 10) <= new Date().getFullYear()
+);
+
 Iodine.setErrorMessages({
-    bsn: "Geen valide BSN",
-    required: "Verplicht veld",
-    numeric: "Niet-numerische waarde ingevoerd",
-    minimum: `Minimaal [PARAM] tekens verwacht`,
-    maximum: `Maximaal [PARAM] tekens verwacht`,
+    bsn: "Voer een geldig BSN in",
+    required: "Dit is een verplicht veld",
+    numeric: "Voer een numerische waarde in",
+    minimum: "Voer minimaal [PARAM] tekens in",
+    maximum: "Voer maximaal [PARAM] tekens in",
+    in: "Kies één van de voorgeschreven waarden",
+    year_of_birth: "Voer een geldig geboortejaar in",
 });
 
-export const validate = (value, rules) => {
+export const validateField = (value, rules) => {
     const result = Iodine.is(value, rules);
-    return result === true ? true : Iodine.getErrorMessage(result);
+    return result === true ? false : Iodine.getErrorMessage(result);
+};
+
+export const validateForm = (values, rules) => {
+    const errors = [];
+    for (const [key, value] of Object.entries(values)) {
+        const error = validateField(value, rules[key]);
+        if (error) {
+            errors.push({ key, error });
+        }
+    }
+    return errors.length ? errors : false;
 };
