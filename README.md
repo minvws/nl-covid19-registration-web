@@ -18,6 +18,7 @@ Based on Laravel 8
   * ext-fileinfo
   * ext-mbstring
   * ext-sodium
+  * ext-xml
 * Node.js >= 10
 * Yarn >= 1
 
