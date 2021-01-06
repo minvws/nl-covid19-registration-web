@@ -28,7 +28,7 @@ Route::get('/', function () {
     return redirect('/'.config('routes.login'));
 });
 
-Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(function() {
+Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function() {
 
     Route::get('/js/{file}', [AssetController::class, 'js']);
 
@@ -44,9 +44,14 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(funct
             config('routes.vaccinations') => 'vaccination'
         ]);
 
-        Route::post('/'.config('routes.vaccinations'). "/import", [VaccinationController::class, 'import'])
-            ->name("vaccinations.import")
-        ;
+        Route::get('/'.config('routes.vaccinations')."/import", function () {
+            return view('vaccinations/import');
+        })->name('vaccinations.import');
+
+        Route::post('/'.config('routes.vaccinations'). "/import", [
+            VaccinationController::class,
+            'import'
+        ])->name("vaccinations.import");
 
         Route::post('/'.config('routes.notifications').'/{notification}/markRead', [
             NotificationController::class,
@@ -64,6 +69,16 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'onboarded'])->group(funct
     });
 
     Route::middleware(['admin', 'password.chosen'])->group(function() {
+        Route::post('/'.config('routes.users'). ".toggle-active/{user}", [UserController::class, 'toggleActive'])
+            ->name(config('routes.users'). ".toggle-active")
+        ;
+        Route::post('/'.config('routes.users'). ".reset-pass/{user}", [UserController::class, 'index'])
+            ->name(config('routes.users'). ".reset-pass")
+        ;
+        Route::post('/'.config('routes.users'). ".reset-2fa/{user}", [UserController::class, 'index'])
+            ->name(config('routes.users'). ".reset-2fa")
+        ;
+
         Route::post('/'.config('routes.users'). ".regenerate/{user}", [UserController::class, 'regenerate'])
             ->name(config('routes.users'). ".regenerate")
         ;

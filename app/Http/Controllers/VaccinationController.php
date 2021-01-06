@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\VaccinationImportRequest;
 use App\Http\Requests\VaccinationStoreRequest;
 use App\Models\User;
 use App\Models\Vaccination;
+use App\Rules\VaccinationImportRules;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -41,6 +41,8 @@ class VaccinationController extends Controller
         "applicator",
         "applicator_function",
         "selection_criterion",
+        "row_number",
+        "filename",
     ];
 
     /**
@@ -98,11 +100,11 @@ class VaccinationController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        // We don't use the import request directly, but validate manually. We only need the rules of the class
-        $importRequestValidator = new VaccinationImportRequest();
-        $validator = Validator::make($request->all(), $importRequestValidator->rules());
+        // Manually validate the data, so we don't get redirected on failures
+        $rules = new VaccinationImportRules();
+        $validator = Validator::make($request->all(), $rules->getRules());
         if ($validator->fails()) {
-            return response()->json(['errors'=>$validator->errors()]);
+            return new JsonResponse(['errors' => $validator->errors()], Response::HTTP_BAD_REQUEST);
         }
 
         $errors = [];
@@ -133,6 +135,7 @@ class VaccinationController extends Controller
             }
         }
 
-        return new JsonResponse(['errors' => $errors]);
+        $status = count($errors) ? Response::HTTP_BAD_REQUEST : Response::HTTP_OK;
+        return new JsonResponse(['errors' => $errors], $status);
     }
 }

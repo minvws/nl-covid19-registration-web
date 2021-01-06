@@ -144,30 +144,6 @@ class AuthTest extends TestCase
     }
 
     /**
-     * Application JS can be fetched as a logged-in, onboarded user.
-     *
-     * @return void
-     */
-    public function testAuthNoOnboardedNoJs()
-    {
-        $user = $this->setupUser([
-            'onboarded' => false
-        ]);
-        Log::shouldReceive('alert')
-            ->withArgs(function ($message, $args) use ($user) {
-                return $message === 'Non-onboarded user attempting usage' && array_diff(
-                        $args, [
-                        'user_id' => $user->id,
-                        'ip_address' => request()->ip()
-                    ]) === [];
-            });
-        $response = $this->actingAs($user)
-            ->get('/js/app.js');
-
-        $response->assertStatus(403);
-    }
-
-    /**
      * @return void
      */
     public function testFailedLoginAttemptsAreLogged()
@@ -247,4 +223,27 @@ class AuthTest extends TestCase
         $response->assertStatus(403);
     }
 
+    /**
+     * Login, two-factor, go to vaccination create page.
+     */
+    public function testLoginCaseInsensitive(): void
+    {
+        $engine = new Google2FA;
+        $user = User::factory()->create([
+            'email' => 'HeNkDeVrIeS@annejan.com'
+        ]);
+        $response = $this
+            ->post('/'.config('routes.login'), [
+                'email'    => 'hEnKdEvRiEs@annejan.com',
+                'password' => 'password',
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/two-factor-challenge');
+        $response = $this
+            ->post('/two-factor-challenge', [
+                'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/'.config('routes.vaccinations').'/create');
+    }
 }

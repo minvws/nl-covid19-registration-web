@@ -60,4 +60,14 @@ class UserTest extends TestCase
         $this->assertNotEquals('Anne Jan Brouwer', $user->getOriginal('name'));
         $this->assertEquals('Anne Jan Brouwer', $this->decrypt($user->getOriginal('name')));
     }
+
+    /**
+     * Make sure email is always lowercase
+     */
+    public function testEmailAlwaysLowercase():void
+    {
+        /** @var User $user */
+        $user = User::factory()->create(['email' => 'Brouwer@AnneJan.com']);
+        $this->assertEquals('brouwer@annejan.com', $user->email);
+    }
 }

@@ -1,52 +1,62 @@
 <x-app-layout>
     <div class="flex-grow flex flex-col items-center px-4 pb-4 sm:pb-8">
         <div class="w-full sm:max-w-2xl">
-            <h1 class="mb-4">
-                {{ __('Register vaccination') }}
-            </h1>
+            <div class="flex mb-4 justify-end">
+                <h1 class="flex-auto">
+                    {{ __('Register vaccination') }}
+                </h1>
+                <a href="{{ route(config('routes.vaccinations').'.import') }}" class="flex-none ro-tekst-button">
+                    {{ __('Import CSV') }}
+                </a>
+            </div>
 
-            <form id="register-vaccination" method="POST" action="{{ route(config('routes.vaccinations').'.store') }}"
-                onsubmit="submitRegisterVaccination(event)" autocomplete="off">
+            <form onsubmit="submitRegisterVaccination(event)"
+                method="POST" action="{{ route(config('routes.vaccinations').'.store') }}"
+                id="register-vaccination" autocomplete="off"
+                x-data="{ type: 'bsn' }"
+            >
                 @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
                 <input type="hidden" name="source" id="source" value="web">
+                <input type="hidden" name="row_number" id="row_number" value="">
+                <input type="hidden" name="filename" id="filename" value="">
                 @error('pubkey') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
 
-                <div class="ro-content-panel">
+                <div class="ro-content-panel mb-4">
                     <fieldset class="ro-form-field" aria-labelledby="registration-legend">
                         <span class="ro-label" id="registration-legend">
                             {{ __('Registration') }}
                         </span>
-                        <ul class="block">
+                        <ul>
                             <li>
-                                <input type="radio" name="type" checked id="type-bsn" value="bsn" class="ro-radio" onchange="window.switchRegistration('bsn')">
+                                <input type="radio" name="type" checked id="type-bsn" value="bsn" class="ro-radio" x-model="type">
                                 <label for="type-bsn" class="pl-2"> {{ __('BSN') }}</label>
                             </li>
                             <li>
-                                <input type="radio" name="type" id="type-zorgnummer" value="zorgnummer" class="ro-radio" onchange="window.switchRegistration('zorgnummer')">
+                                <input type="radio" name="type" id="type-zorgnummer" value="zorgnummer" class="ro-radio" x-model="type">
                                 <label for="type-zorgnummer" class="pl-2">{{ __('Zorgnummer') }}</label>
                             </li>
                             <li>
-                                <input type="radio" name="type" id="type-no-opt-in" value="no-opt-in" class="ro-radio" onchange="window.switchRegistration('no-opt-in')">
+                                <input type="radio" name="type" id="type-no-opt-in" value="no-opt-in" class="ro-radio" x-model="type">
                                 <label for="type-no-opt-in" class="pl-2">{{ __('No opt-in') }}</label>
                             </li>
                         </ul>
                     </fieldset>
 
-                    <div class="ro-form-field mt-4 block_registration block_bsn">
+                    <div class="ro-form-field mt-4" x-show="type === 'bsn'">
                         <x-label for="bsn">
                             {{ __('BSN') }}
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
-                            id="bsn" name="bsn"
-                            type="text" pattern="[0-9]*" inputtype="numeric"
+                            id="bsn" name="bsn" type="text" inputmode="numeric"
+                            minlength="9" maxlength="9"
                             autofocus autocomplete="off"/>
                         @error('bsn') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>
 
-                    <div class="ro-form-field mt-4 hidden block_registration block_zorgnummer">
+                    <div class="ro-form-field mt-4" x-show="type === 'zorgnummer'">
                         <x-label for="zorgnummer">
                             {{ __('Zorgnummer') }}
                         </x-label>
@@ -58,18 +68,20 @@
                     </div>
 
                     <div class="ro-form-field mt-4">
-                        <x-label for="date_of_birth">
+                        <x-label for="date_of_birth" x-show="type === 'no-opt-in'">
                             {{ __('Year of birth') }}
                         </x-label>
+                        <x-label for="date_of_birth" x-show="type !== 'no-opt-in'">
+                            {{ __('Date of birth') }}
+                        </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
-                            id="date_of_birth" name="date_of_birth"
-                            type="text" inputmode="numeric" pattern="(19|20)[0-9]{2}"
-                            minlength="4" maxlength="4" autocomplete="off"/>
+                            id="date_of_birth" name="date_of_birth" autocomplete="off"
+                            x-bind:pattern="type === 'no-opt-in' ? '^(19|20)[0-9]{2}$' : '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'" />
                         @error('date_of_birth') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>
 
-                    <div class="ro-form-field mt-4">
+                    <div class="ro-form-field mt-4" x-show="type !== 'no-opt-in'">
                         <x-label for="surname">
                             {{ __('Surname') }}
                         </x-label>
@@ -92,13 +104,12 @@
                     </div>
 
                     <div class="ro-form-field mt-4">
-                        <x-label for="lot_number">
+                        <x-label for="vaccine_name">
                             {{  __('Vaccine name') }}
                         </x-label>
                         <div class="ro-select">
                             <select onchange="window.resetNotificationPolling()"
                                 id="vaccine_name" name="vaccine_name" autocomplete="off">
-                                <option value=""></option>
                                 @foreach (config('vaccins') as $vaccin)
                                     <option value="{{ $vaccin }}">{{ $vaccin }}</option>
                                     {{ $vaccin }}
@@ -111,7 +122,7 @@
 
                     <div class="ro-form-field mt-4">
                         <x-label for="lot_number">
-                            {{  __('Lot_number') }}
+                            {{  __('Lot number') }}
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="lot_number" name="lot_number"

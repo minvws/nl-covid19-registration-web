@@ -1,34 +1,13 @@
 import "alpinejs";
 
+import Papa from "papaparse/papaparse.min";
+
 import { parsePubkey, encryptValue } from "./encryption";
 import { fetchNotifications } from "./notifications";
-import { validateForm } from "./validation";
-import { getFormData } from "./util";
-
-// Form validation rules
-const baseRules = {
-    lot_number: ["required"],
-    location: ["required", "string", "minimum:1", "maximum:128"],
-    surname: ["required", "string", "minimum:1"],
-    vaccination_number: ["in:1,2"],
-    date_of_birth: ["required", "year_of_birth"], // yes, date of birth is a year
-};
-
-// Apply specific rules depending on the selected registration `type`
-const rulesByType = {
-    bsn: Object.assign({}, baseRules, {
-        bsn: ["required", "numeric", "bsn"],
-    }),
-    zorgnummer: Object.assign({}, baseRules, {
-        zorgnummer: ["required"],
-    }),
-};
-
-// Form fields to be emptied before encryption depending on the selected registration `type`
-const sanitizeByType = {
-    bsn: ["zorgnummer"],
-    zorgnummer: ["bsn"],
-};
+import { normalizeRecord } from "./normalize";
+import { validateRecord } from "./validate";
+import { sanitizeRecord } from "./sanitize";
+import { getFormData, getXSRFToken } from "./util";
 
 // Form fields to be encrypted
 const encrypt = [
@@ -48,6 +27,8 @@ const encrypt = [
     "applicator_function",
     "selection_criterion",
     "note",
+    "filename",
+    "row_number",
 ];
 
 // Fields to remember and pre-fill
@@ -93,11 +74,9 @@ window.submitRegisterVaccination = (event) => {
     // Clear current validation messages
     clearFormValidation(form);
 
-    // Get the form's data and validate them
-    const formData = getFormData(form);
-    const type = formData.type;
-    const rules = rulesByType[type] || baseRules;
-    const errors = validateForm(formData, rules);
+    // Get the form's data and normalize and validate them
+    let formData = normalizeRecord(getFormData(form));
+    const errors = validateRecord(formData);
 
     if (errors) {
         errors.forEach(({ key, error }) => {
@@ -114,11 +93,7 @@ window.submitRegisterVaccination = (event) => {
     }
 
     // Sanitize and Encrypt the form data
-    if (sanitizeByType[formData.type]) {
-        sanitizeByType[formData.type].forEach((key) => {
-            formData[key] = "";
-        });
-    }
+    formData = sanitizeRecord(formData);
     const pubkey = parsePubkey(formData.pubkey);
     const promises = encrypt.map(async (field) => {
         formData[field] = await encryptValue(formData[field], pubkey);
@@ -136,6 +111,115 @@ window.submitRegisterVaccination = (event) => {
 };
 
 /**
+ * Parses vaccination registrations form a CSV file and calls back with a state
+ * object for the import form's alpine logic.
+ */
+window.parseCsv = (form, cb) => {
+    // Get the form, its pubkey, and the uploaded file
+    const pubkey = form.elements.pubkey.value;
+    const file = form.elements.csvfile.files[0];
+    let filename = form.elements.csvfile.value;
+    if (filename) {
+        // Remove the [/full/path/to/]filename
+        filename = filename.split(/\/|\\/).slice(-1)[0];
+    }
+
+    Papa.parse(file, {
+        header: true,
+        error: (error) => {
+            cb({ status: "parse_error", error });
+        },
+        complete: (results) => {
+            const { rows, errors } = processCsvData(
+                results.data,
+                pubkey,
+                filename
+            );
+
+            if (errors.length) {
+                cb({ status: "validation_errors", errors });
+            } else {
+                cb({ status: "ready", rows });
+            }
+        },
+    });
+};
+
+/**
+ * Normalize, validate and sanitize the CSV rows.
+ */
+function processCsvData(data, pubkey, filename) {
+    const errors = [];
+    const rows = data.map((row, i) => {
+        // Normalize the input data
+        row = normalizeRecord(row);
+
+        // Validate the input and collect any validation errors
+        const rowErrors = validateRecord(row);
+        if (rowErrors) {
+            rowErrors.forEach((error) => {
+                errors.push({
+                    // Row is offset by 2: one because 0-indexed array and one because csv header
+                    row: i + 2,
+                    key: error.key,
+                    error: error.error,
+                });
+            });
+        }
+
+        // Remove data that should not be sent to harrie-4
+        row = sanitizeRecord(row);
+
+        // Add meta-data
+        row.source = "csv";
+        row.pubkey = pubkey;
+        row.row_number = String(i + 2);
+        row.filename = filename || "";
+
+        return row;
+    });
+
+    return { errors, rows };
+}
+
+window.importCsv = (form, rows, cb) => {
+    if (!rows || !rows.length) {
+        cb({ status: "failed", error: "An unexpected error occurred" });
+        return;
+    }
+
+    const parsedPubkey = parsePubkey(form.pubkey.value);
+    const route = form.action;
+
+    Promise.all(
+        rows.map((row) => {
+            // Encrypt each row's data
+            return Promise.all(
+                encrypt.map(async (field) => {
+                    row[field] = await encryptValue(row[field], parsedPubkey);
+                })
+            ).then(() => row);
+        })
+    )
+        .then(async (vaccinations) => {
+            const response = await fetch(
+                route,
+                getRequestOptions(getXSRFToken(), { vaccinations })
+            );
+
+            if (response.ok) {
+                cb({ status: "done" });
+            } else {
+                cb({ status: "failed", error: response.statusText });
+            }
+        })
+        .catch((error) => {
+            console.error(error);
+            cb({ status: "failed", error: error && error.message });
+        });
+};
+
+/**
  * Enable/disable the "mark as resolved" button as the confirmation checkbox is
  * checked/unchecked.
  */
@@ -148,6 +232,22 @@ window.toggleNotificationReadConfirmed = (event) => {
         button.setAttribute("disabled", "");
     }
 };
+
+const getRequestOptions = (XSRFToken, data) => ({
+    credentials: "same-origin",
+    headers: XSRFToken
+        ? {
+              "Content-Type": "application/json",
+              "X-Requested-With": "XMLHttpRequest",
+              "X-XSRF-TOKEN": XSRFToken,
+          }
+        : {
+              "Content-Type": "application/json",
+              "X-Requested-With": "XMLHttpRequest",
+          },
+    method: "POST",
+    body: JSON.stringify(data),
+});
 
 /**
  * Reset polling timer.
@@ -285,20 +385,3 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 });
-
-/**
- * Switch input type (bsn/zorgnummer/no-opt-in)
- * @param registrationType
- */
-window.switchRegistration = (registrationType) => {
-    const switchTo = "block_" + registrationType;
-    [...document.querySelectorAll(".block_registration")].forEach(
-        (fieldBlock) => {
-            if (fieldBlock.classList.contains(switchTo)) {
-                fieldBlock.classList.remove("hidden");
-            } else {
-                fieldBlock.classList.add("hidden");
-            }
-        }
-    );
-};

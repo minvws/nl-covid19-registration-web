@@ -10,3 +10,14 @@ export const getFormData = (formElement) => {
     }
     return data;
 };
+
+export const chunkArray = (array, chunkSize) => {
+    if (array.length <= chunkSize) {
+        return [array];
+    }
+
+    return [
+        array.slice(0, chunkSize),
+        ...chunkArray(array.slice(chunkSize), chunkSize),
+    ];
+};

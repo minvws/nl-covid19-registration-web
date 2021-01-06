@@ -66,6 +66,27 @@ class Kernel extends HttpKernel
         'not.admin' => \App\Http\Middleware\NoAdmins::class,
         '2fa' => \App\Http\Middleware\Requires2FA::class,
         'onboarded' => \App\Http\Middleware\Onboarded::class,
+        'active' => \App\Http\Middleware\Active::class,
         'password.chosen' => \App\Http\Middleware\PasswordChosen::class,
     ];
+
+    /**
+     * @return String URL
+     */
+    static function applicationVersion(): string
+    {
+        try {
+            $versionJson = file_get_contents(public_path("/version.json"));
+            if (!$versionJson) {
+                return 'Undefined';
+            }
+            $versionData = json_decode($versionJson, true);
+            if (array_key_exists('version', $versionData)) {
+                return $versionData['version'];
+            }
+            return 'Unknown';
+        } catch (\Exception $e) {
+            return "No version ".$e->getMessage();
+        }
+    }
 }

@@ -86,6 +86,8 @@ class VaccinationTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
+                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
             ]);
@@ -135,6 +137,8 @@ class VaccinationTest extends TestCase
                    'applicator' => base64_encode($this->faker->name),
                    'applicator_function' => base64_encode($this->faker->title),
                    'selection_criterion' => base64_encode($this->faker->name),
+                   'row_number' => base64_encode($this->faker->randomNumber(3)),
+                   'filename' => base64_encode('foo.csv'),
                    'pubkey' => config('crypto.pubkey_client'),
                    'js_detected' => "0",
                ]);
@@ -168,6 +172,8 @@ class VaccinationTest extends TestCase
                 'applicator' => ($this->faker->name),
                 'applicator_function' => ($this->faker->title),
                 'selection_criterion' => ($this->faker->name),
+                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => 1,
             ]);
@@ -203,6 +209,8 @@ class VaccinationTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
+                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
             ]);
@@ -236,6 +244,8 @@ class VaccinationTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
+                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
             ]);
@@ -271,6 +281,8 @@ class VaccinationTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
+                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'filename' => base64_encode('foo.csv'),
                 'pubkey' => $this->faker->sha256,
                 'js_detected' => "1",
             ]);
@@ -286,28 +298,49 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
 
         $vaccinations = [];
-        for ($i=0; $i!=20; $i++) {
+        for ($i = 0; $i != 20; $i++) {
             $vaccinations[] = $this->generateFakeVaccination();
         }
 
         $response = $this
             ->actingAs($user)
-            ->call('post', '/'.config('routes.vaccinations')."/import", [
-                'vaccinations' => $vaccinations,
-            ]);
+            ->call(
+                'post',
+                '/'.config('routes.vaccinations')."/import",
+                [
+                    'vaccinations' => $vaccinations,
+                ]
+            );
         $response->assertStatus(200);
         $response->assertJson(['errors' => []]);
+    }
 
-        // Redirect back to the same page when there is a validation error
+    /**
+     * Test failures in import
+     */
+    public function testVaccinationImportFailures(): void
+    {
+        $user = $this->setupUser();
+
+        $vaccinations = [];
+        for ($i = 0; $i != 20; $i++) {
+            $vaccinations[] = $this->generateFakeVaccination();
+        }
+
+        // Unset some vars to check if the vailidation will fail
         unset($vaccinations[12]['bsn']);
+        unset($vaccinations[3]['row_number']);
 
         $response = $this
             ->actingAs($user)
             ->call('post', '/'.config('routes.vaccinations')."/import", [
                 'vaccinations' => $vaccinations,
             ]);
-        $response->assertStatus(200);
+        $response->assertStatus(400);
         $response->assertJson(['errors' => [
+            'vaccinations.3.row_number' => [
+               'Vaccinations.3.row_number is verplicht.',
+            ],
             'vaccinations.12.bsn' =>[
                 'Vaccinations.12.bsn is verplicht.',
             ]
@@ -337,6 +370,8 @@ class VaccinationTest extends TestCase
             'applicator_function' => base64_encode($this->faker->title),
             'selection_criterion' => base64_encode($this->faker->name),
             'pubkey' => config('crypto.pubkey_client'),
+            'row_number' => base64_encode($this->faker->randomNumber(3)),
+            'filename' => base64_encode('foo.csv'),
         ];
     }
 }

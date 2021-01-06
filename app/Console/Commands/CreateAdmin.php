@@ -55,7 +55,7 @@ class CreateAdmin extends Command
         ]);
 
         $provider = new TwoFactorAuthenticationProvider(new Google2FA);
-        $user->forceFill(['onboarded' => true, 'two_factor_secret' => encrypt($provider->generateSecretKey()), 'two_factor_recovery_codes' => null, 'password_updated_at' => now()]);
+        $user->forceFill(['onboarded' => true, 'active' => true, 'two_factor_secret' => encrypt($provider->generateSecretKey()), 'two_factor_recovery_codes' => null, 'password_updated_at' => now()]);
         $user->save();
 
         $this->info($user->twoFactorQrCodeUrl());

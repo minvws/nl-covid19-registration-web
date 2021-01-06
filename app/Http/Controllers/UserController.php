@@ -9,6 +9,7 @@ use Exception;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 
@@ -45,7 +46,10 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('users.create');
+        /** @var User $user */
+        $user = Auth::User();
+        return view('users.create')
+            ->with('users', $user->createdUsers()->orderBy('email')->get());
     }
 
     /**
@@ -57,16 +61,44 @@ class UserController extends Controller
      */
     public function store(UserStoreRequest $request): RedirectResponse
     {
-        $password = User::password();
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($password),
-        ]);
-        $this->set2Fa($user);
-        return redirect()->route(config('routes.users').'.edit', $user)
-            ->with('password', $password)
-            ->with('success', __('User registered.'));
+        try {
+            $password = User::password();
+            $user = User::create([
+                'name' => $request->name,
+                'email' => strtolower($request->email),
+                'password' => Hash::make($password),
+            ]);
+            $this->set2Fa($user);
+            return redirect()->route(config('routes.users') . '.edit', $user)
+                ->with('password', $password)
+                ->with('success', __('User registered.'));
+        } catch (Exception $e) {
+            return redirect()->route(config('routes.users').'.create')
+                ->with('success', __('You have found an impossible error, please contact helpdesk! Status code 31137'));
+        }
+    }
+
+    /**
+     * Toggle user active/inactive. Only allowed for users that are created by the logged in admins
+     *
+     * @param User $user
+     * @return RedirectResponse
+     */
+    public function toggleActive(User $user): RedirectResponse {
+        /** @var User $loggedInUser */
+        $loggedInUser = Auth::User();
+
+        // Only allow to toggle when the user is created by the logged in user
+        if ($user->createdBy == null || $user->createdBy->id !== $loggedInUser->id) {
+            return redirect()->route(config('routes.users').'.create');
+        }
+
+        $user->active = !$user->active;
+        $user->save();
+
+        $msg = $user->active ? 'User set to active' : 'User set to inactive';
+        return redirect()->route(config('routes.users').'.create')
+            ->with('success', __($msg));
     }
 
     /**

@@ -3,7 +3,7 @@
 return [
     'login' => 'login',
     'logout' => 'logout',
-    'vaccinations' => 'bananen',
-    'users' => 'personeel',
-    'notifications' => 'oeps',
+    'vaccinations' => 'vaccinations',
+    'users' => 'users',
+    'notifications' => 'notifications',
 ];

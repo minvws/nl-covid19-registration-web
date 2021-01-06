@@ -77,6 +77,7 @@ class LoadTestApplication extends Command
                 "is_admin" => true
             ]);
             $user->onboarded = true;
+            $user->active = true;
             $user->save();
         }
 
@@ -96,6 +97,7 @@ class LoadTestApplication extends Command
                 "created_by" => $admin->id,
             ]);
             $user->onboarded = true;
+            $user->active = true;
             $user->save();
         }
 

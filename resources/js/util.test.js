@@ -1,4 +1,4 @@
-import { getXSRFToken, getFormData } from "./util";
+import { getXSRFToken, getFormData, chunkArray } from "./util";
 
 let mockCookie = jest.fn();
 Object.defineProperty(document, "cookie", { get: mockCookie });
@@ -57,5 +57,18 @@ describe("getFormData", () => {
         expect(getFormData(form)).toEqual({
             same: "not",
         });
+    });
+});
+
+describe("chunkArray", () => {
+    const cases = [
+        [[1, 2, 3], 10, [[1, 2, 3]]],
+        [[1, 2, 3], 10, [[1, 2, 3]]],
+        [[1, 2, 3], 2, [[1, 2], [3]]],
+        [[1, 2, 3], 2, [[1, 2], [3]]],
+    ];
+
+    test.each(cases)("chunkArray(%j, %n) => %j", (arr, size, expected) => {
+        expect(chunkArray(arr, size)).toEqual(expected);
     });
 });

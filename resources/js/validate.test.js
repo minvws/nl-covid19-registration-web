@@ -1,0 +1,206 @@
+import { validateOne, validateMulti, validateRecord } from "./validate";
+
+describe("validateOne", () => {
+    const cases = [
+        ["111222333", ["bsn"], false],
+        ["123456782", ["bsn"], false],
+        ["123456789", ["bsn"], "Voer een geldig BSN in"],
+        ["anything", ["required"], false],
+        ["", ["required"], "Dit is een verplicht veld"],
+        ["1234", ["numeric"], false],
+        ["kaas", ["numeric"], "Voer een numerische waarde in"],
+        ["a", ["minimum:1"], false],
+        ["a", ["minimum:2"], "Voer minimaal 2 tekens in"],
+        ["kaas", ["maximum:4"], false],
+        ["kaaskoekjes", ["maximum:4"], "Voer maximaal 4 tekens in"],
+        ["ja", ["maximum:1"], "Voer maximaal 1 tekens in"], // meh
+        ["kaas", ["in:kaas,koekjes"], false],
+        ["4", ["in:1,2,3"], "Kies één van de voorgeschreven waarden"],
+        // graceful support for other delimiters and missing 0-pad on MM or DD are covered via ./normalize.js
+        ["1970-01-01", ["date_string"], false],
+        [
+            "01-01-1970",
+            ["date_string"],
+            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+        ],
+        [
+            "70-01-01",
+            ["date_string"],
+            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+        ],
+        [
+            "1970-1-1",
+            ["date_string"],
+            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+        ],
+        [
+            "1970-13-01",
+            ["date_string"],
+            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+        ],
+        [
+            "1970-02-31",
+            ["date_string"],
+            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+        ],
+        [
+            "1970-1-1",
+            ["date_string"],
+            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+        ],
+        [
+            "1970-01",
+            ["date_string"],
+            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+        ],
+        ["1900", ["year_of_birth"], false],
+        ["2021", ["year_of_birth"], false],
+        [
+            "1899",
+            ["year_of_birth"],
+            "Voer een geldig geboortejaar in, in de vorm YYYY",
+        ],
+        [
+            "2022",
+            ["year_of_birth"],
+            "Voer een geldig geboortejaar in, in de vorm YYYY",
+        ],
+        ["1900-01-01", ["date_of_birth"], false],
+        ["2021-01-01", ["date_of_birth"], false],
+        ["1900", ["date_of_birth"], false],
+        ["2021", ["date_of_birth"], false],
+        [
+            "1899-01-01",
+            ["date_of_birth"],
+            "Voer een geldige geboortedatum of geboortejaar in",
+        ],
+        [
+            "2022-01-01",
+            ["date_of_birth"],
+            "Voer een geldige geboortedatum of geboortejaar in",
+        ],
+        [
+            "1899",
+            ["date_of_birth"],
+            "Voer een geldige geboortedatum of geboortejaar in",
+        ],
+        [
+            "2022",
+            ["date_of_birth"],
+            "Voer een geldige geboortedatum of geboortejaar in",
+        ],
+    ];
+
+    test.each(cases)('validateOne("%s", %j)', (value, rules, expected) => {
+        expect(validateOne(value, rules)).toBe(expected);
+    });
+});
+
+describe("validateMulti", () => {
+    it("returns false if no errors", () => {
+        const values = {
+            bsn: "111222333",
+            more: "cookies",
+        };
+        const rules = {
+            bsn: ["required", "numeric", "bsn"],
+            more: ["required", "minimum:4"],
+        };
+
+        expect(validateMulti(values, rules)).toBe(false);
+    });
+
+    it("returns error if field is missing", () => {
+        const values = {
+            bsn: "111222333",
+            // no cookies :(
+        };
+        const rules = {
+            bsn: ["required", "numeric", "bsn"],
+            more: ["required", "minimum:4"],
+        };
+
+        expect(validateMulti(values, rules)).toEqual([
+            { key: "more", error: "Dit is een verplicht veld" },
+        ]);
+    });
+
+    it("returns array of errors", () => {
+        const values = {
+            bsn: "42",
+            tooMany: "cookies",
+            not: "important",
+        };
+        const rules = {
+            bsn: ["required", "numeric", "bsn"],
+            tooMany: ["required", "maximum:4"],
+        };
+
+        expect(validateMulti(values, rules)).toEqual([
+            { key: "bsn", error: "Voer een geldig BSN in" },
+            { key: "tooMany", error: "Voer maximaal 4 tekens in" },
+        ]);
+    });
+});
+
+describe("validateRecord", () => {
+    test('type: "bsn"', () => {
+        const record = { type: "bsn" };
+        const errors = validateRecord(record);
+        expect(errors).toEqual([
+            { key: "lot_number", error: "Dit is een verplicht veld" },
+            { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            { key: "bsn", error: "Dit is een verplicht veld" },
+            { key: "surname", error: "Dit is een verplicht veld" },
+            { key: "date_of_birth", error: "Dit is een verplicht veld" },
+        ]);
+    });
+
+    test('type: "zorgnummer"', () => {
+        const record = { type: "zorgnummer" };
+        const errors = validateRecord(record);
+        expect(errors).toEqual([
+            { key: "lot_number", error: "Dit is een verplicht veld" },
+            { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            { key: "zorgnummer", error: "Dit is een verplicht veld" },
+            { key: "surname", error: "Dit is een verplicht veld" },
+            { key: "date_of_birth", error: "Dit is een verplicht veld" },
+        ]);
+    });
+
+    test('type: "no-opt-in"', () => {
+        const record = { type: "no-opt-in" };
+        const errors = validateRecord(record);
+        expect(errors).toEqual([
+            { key: "lot_number", error: "Dit is een verplicht veld" },
+            { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+        ]);
+    });
+
+    test("no type", () => {
+        const errors = validateRecord({});
+        expect(errors).toEqual([
+            { key: "type", error: "Dit is een verplicht veld" },
+            { key: "lot_number", error: "Dit is een verplicht veld" },
+            { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+        ]);
+    });
+
+    test("invalid selection_criterion", () => {
+        const record = { type: "no-opt-in", selection_criterion: "bingo" };
+        const errors = validateRecord(record);
+        expect(errors).toEqual([
+            { key: "lot_number", error: "Dit is een verplicht veld" },
+            { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            {
+                key: "selection_criterion",
+                error: "Kies één van de voorgeschreven waarden",
+            },
+        ]);
+    });
+});

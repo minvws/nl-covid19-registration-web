@@ -1,0 +1,60 @@
+import { normalizeField, normalizeRecord } from "./normalize";
+
+describe("normalizeField", () => {
+    const cases = [
+        ["type", "bsn", "bsn"],
+        ["type", "BSN", "bsn"],
+        ["type", " BSN ", "bsn"],
+        ["type", "zorgnummer", "zorgnummer"],
+        ["type", "  Zorgnummer  ", "zorgnummer"],
+        ["type", "ZNR", "zorgnummer"],
+        ["type", "no-opt-in", "no-opt-in"],
+        ["type", " No-Optin ", "no-opt-in"],
+        ["type", "no opt-in", "no-opt-in"],
+        ["type", "OPTOUT", "no-opt-in"],
+        ["type", "Opt-Out", "no-opt-in"],
+        ["type", "opt out", "no-opt-in"],
+        ["type", "  UNKNOWN  ", "unknown"],
+        ["bsn", " 111222333 ", "111222333"],
+        ["bsn", "111 222 333", "111222333"],
+        ["surname", "   Jansen  ", "Jansen"],
+        ["date_of_birth", "1970", "1970"],
+        ["date_of_birth", " 1970-01-01 ", "1970-01-01"],
+        ["date_of_birth", "1970/01/01 ", "1970-01-01"],
+        ["date_of_vaccination", "1970-01-01", "1970-01-01"],
+        ["date_of_vaccination", "1970/01/01", "1970-01-01"],
+        ["date_of_vaccination", "1970-1-1 ", "1970-01-01"],
+        ["note", "  preserve\n  whitespace", "  preserve\n  whitespace"],
+        ["lot_number", " 12345 ", "12345"],
+        ["vaccination_number", " 12345 ", "12345"],
+        ["applicator", " Henk ", "Henk"],
+        ["applicator_function", " apply(trollface) ", "apply(trollface)"],
+        ["selection_criterion", "1", "1"],
+        ["selection_criterion", " 2 ", "2"],
+        ["selection_criterion", "medisch", "1"],
+        ["selection_criterion", "Beroeps", "2"],
+        ["selection_criterion", "  beroep ", "2"],
+        ["selection_criterion", "Leeftijd", "3"],
+        ["selection_criterion", "LEEG", ""],
+    ];
+
+    test.each(cases)(
+        'normalizeField("%s", "%s") => "%s"',
+        (field, input, expected) => {
+            expect(normalizeField(field, input)).toBe(expected);
+        }
+    );
+});
+
+test("normalizeRecord", () => {
+    const normalized = normalizeRecord({
+        type: "ZNR",
+        selection_criterion: "Beroep",
+        date_of_vaccination: "2020/1/8",
+    });
+    expect(normalized).toEqual({
+        type: "zorgnummer",
+        selection_criterion: "2",
+        date_of_vaccination: "2020-01-08",
+    });
+});

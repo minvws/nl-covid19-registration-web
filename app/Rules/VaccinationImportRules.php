@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Rules;
 
 use App\Rules\Base64;
 use App\Rules\Pubkey;
@@ -8,26 +8,14 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Class VaccinationImportRequest.
+ * Class VaccinationImportRules.
  */
-class VaccinationImportRequest extends FormRequest
+class VaccinationImportRules
 {
     /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
-    public function authorize(): bool
-    {
-        return Auth::guard()->check();
-    }
-
-    /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array<string, array|string>
      */
-    public function rules(): array
+    public function getRules(): array
     {
         return [
             'vaccinations.*.type' => ['required', new Base64],
@@ -46,6 +34,8 @@ class VaccinationImportRequest extends FormRequest
             'vaccinations.*.applicator_function' => ['required', new Base64],
             'vaccinations.*.selection_criterion' => ['required', new Base64],
             'vaccinations.*.pubkey' => ['required', new Pubkey],
+            'vaccinations.*.row_number' => ['required', new Base64],
+            'vaccinations.*.filename' => ['required', new Base64],
         ];
     }
 }

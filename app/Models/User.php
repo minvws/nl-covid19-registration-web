@@ -31,6 +31,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string $password
  * @property string|null $remember_token
  * @property bool $is_admin
+ * @property bool $active
  * @property bool $onboarded
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -155,6 +156,14 @@ class User extends Authenticatable
     }
 
     /**
+     * @return HasMany
+     */
+    public function createdUsers(): HasMany
+    {
+        return $this->hasMany(User::class, 'created_by');
+    }
+
+    /**
      * Generate xkcd style password from resources/lang/{locale}/wordlist.txt
      * http://xkcd.com/936/
      *
@@ -201,5 +210,23 @@ class User extends Authenticatable
                 $user->created_by = $loggedInUser->id;
             }
         );
+    }
+
+    /**
+     * @param string $value
+     * @return void
+     */
+    public function setEmailAttribute(string $value)
+    {
+        $this->attributes['email'] = strtolower($value);
+    }
+
+    /**
+     * @param string $value
+     * @return string
+     */
+    public function getEmailAttribute(string $value): string
+    {
+        return strtolower($value);
     }
 }

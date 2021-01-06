@@ -50,6 +50,8 @@ class CryptoTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
+                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
             ]);
@@ -91,6 +93,8 @@ class CryptoTest extends TestCase
         $applicator = base64_encode($this->faker->name);
         $function = base64_encode($this->faker->title);
         $selectionCriterion = base64_encode($this->faker->name);
+        $row_number = base64_encode($this->faker->randomNumber(3));
+        $filename = base64_encode('foo.csv');
         Config::set('crypto.certificate_recipient', env('CERTIFICATE_TEST'));
         $user = $this->setupUser();
 
@@ -115,6 +119,8 @@ class CryptoTest extends TestCase
                 'applicator' => $applicator,
                 'applicator_function' => $function,
                 'selection_criterion' => $selectionCriterion,
+                'row_number' => $row_number,
+                'filename' => $filename,
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
             ]);
@@ -156,6 +162,8 @@ class CryptoTest extends TestCase
             "selection_criterion" => $selectionCriterion,
             "registrant" => $user->email,
             "datetime" => $time->toIso8601String(),
+            "row_number" => $row_number,
+            "filename" => $filename,
         ]), $plain);
     }
 }

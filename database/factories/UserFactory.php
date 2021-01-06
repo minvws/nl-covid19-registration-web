@@ -34,6 +34,7 @@ class UserFactory extends Factory
             'remember_token' => Str::random(10),
             'two_factor_secret' => encrypt($provider->generateSecretKey()),
             'onboarded' => true,
+            'active' => true,
             'password_updated_at' => now(),
         ];
     }

@@ -49,6 +49,8 @@ class VaccinationStoreRequest extends FormRequest
             'applicator_function' => ['required', new Base64],
             'selection_criterion' => ['required', new Base64],
             'pubkey' => ['required', new Pubkey],
+            'row_number' => ['required', new Base64],
+            'filename' => ['required', new Base64],
         ];
     }
 }
