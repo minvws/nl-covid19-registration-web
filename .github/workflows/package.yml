@@ -1,9 +1,7 @@
 name: Create release package
 
 on:
-  push:
-    branches:
-      - "!*"
+  create:
     tags:
       - v*
 
