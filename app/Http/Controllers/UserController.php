@@ -118,18 +118,21 @@ class UserController extends Controller
      */
     public function update(User $user, UserEditRequest $request): RedirectResponse
     {
-        if ($user->two_factor_secret !== null && $this->provider->verify(
-                decrypt($user->two_factor_secret), $request->code
-            )) {
+        if ($user->two_factor_secret === null) {
+            $this->set2Fa($user);
+            return redirect()->route(config('routes.users').'.create');
+        }
+
+        if ($this->provider->verify(decrypt($user->two_factor_secret), $request->code)) {
             $user->onboarded = true;
             $user->save();
+
             return redirect()->route(config('routes.users').'.create')
                 ->with('success', __('User onboarded.'));
         }
-        if ($user->two_factor_secret === null) {
-            $this->set2Fa($user);
-        }
-        return redirect()->route(config('routes.users').'.create')
+
+        // given 2fa code is invalid
+        return redirect()->route(config('routes.users').'.edit', $user)
             ->withErrors(['code' => __('Code invalid')]);
     }
 

@@ -277,4 +277,66 @@ class VaccinationTest extends TestCase
         $response->assertRedirect('')->assertSessionHasErrors('pubkey');
         $this->assertEmpty(Vaccination::all());
     }
+
+    /**
+     * Check the vaccination import
+     */
+    public function testVaccinationImport(): void
+    {
+        $user = $this->setupUser();
+
+        $vaccinations = [];
+        for ($i=0; $i!=20; $i++) {
+            $vaccinations[] = $this->generateFakeVaccination();
+        }
+
+        $response = $this
+            ->actingAs($user)
+            ->call('post', '/'.config('routes.vaccinations')."/import", [
+                'vaccinations' => $vaccinations,
+            ]);
+        $response->assertStatus(200);
+        $response->assertJson(['errors' => []]);
+
+        // Redirect back to the same page when there is a validation error
+        unset($vaccinations[12]['bsn']);
+
+        $response = $this
+            ->actingAs($user)
+            ->call('post', '/'.config('routes.vaccinations')."/import", [
+                'vaccinations' => $vaccinations,
+            ]);
+        $response->assertStatus(200);
+        $response->assertJson(['errors' => [
+            'vaccinations.12.bsn' =>[
+                'Vaccinations.12.bsn is verplicht.',
+            ]
+        ]]);
+    }
+
+    /**
+     * Generate a fake vaccination
+     *
+     * @return array
+     */
+    protected function generateFakeVaccination() {
+        return [
+            'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
+            'bsn' => base64_encode($this->faker->bankAccountNumber),
+            'lot_number' => base64_encode($this->faker->uuid),
+            'location' => base64_encode($this->faker->city),
+            'note' => base64_encode($this->faker->paragraph),
+            'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
+            'surname' => base64_encode($this->faker->lastName),
+            'date_of_birth' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+            'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+            'vaccine_name' => base64_encode($this->faker->name),
+            'vaccination_number' => base64_encode($this->faker->name),
+            'agb_code' => base64_encode($this->faker->bankAccountNumber),
+            'applicator' => base64_encode($this->faker->name),
+            'applicator_function' => base64_encode($this->faker->title),
+            'selection_criterion' => base64_encode($this->faker->name),
+            'pubkey' => config('crypto.pubkey_client'),
+        ];
+    }
 }

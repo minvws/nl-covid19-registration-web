@@ -34,6 +34,8 @@ jobs:
         run: php artisan config:clear
       - name: Clear route cache
         run: php artisan route:clear
+      - run: 'echo "{ \"version\": \"${{ env.RELEASE_VERSION }}\", \"git_ref\": \"$GITHUB_SHA\"}" > public/version.json'
+        shell: bash
       - name: Create tar
         run: tar -czf harrie3_${{ env.RELEASE_VERSION }}.tar.gz ./app ./bootstrap ./config ./database ./dist ./public ./resources ./routes ./storage ./vendor ./server.php ./composer.json
       - name: Upload release tar

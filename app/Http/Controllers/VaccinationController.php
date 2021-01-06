@@ -2,14 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\VaccinationImportRequest;
 use App\Http\Requests\VaccinationStoreRequest;
 use App\Models\User;
 use App\Models\Vaccination;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use JsonException;
+use Symfony\Component\HttpFoundation\Response;
+use Validator;
 
 /**
  * Class VaccinationController.
@@ -77,5 +82,57 @@ class VaccinationController extends Controller
 
         return redirect()->route(config('routes.vaccinations').'.create', )
             ->with('success', __('Vaccination registered.'));
+    }
+
+    /**
+     * Imports a batch of vaccinations
+     *
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function import(Request $request): JsonResponse {
+        if (! Auth::check()) {
+            return response()->json([], Response::HTTP_FORBIDDEN);
+        }
+
+        /** @var User $user */
+        $user = Auth::user();
+
+        // We don't use the import request directly, but validate manually. We only need the rules of the class
+        $importRequestValidator = new VaccinationImportRequest();
+        $validator = Validator::make($request->all(), $importRequestValidator->rules());
+        if ($validator->fails()) {
+            return response()->json(['errors'=>$validator->errors()]);
+        }
+
+        $errors = [];
+        foreach ($request->input('vaccinations') as $idx => $data) {
+            try {
+
+                // Filter only allowed fields
+                $allowed = self::FIELDS;
+                $data = array_filter($data,function ($key) use ($allowed) {
+                    return in_array($key, $allowed);
+                }, ARRAY_FILTER_USE_KEY);
+
+                if (is_null($data)) {
+                    // No data found
+                    continue;
+                }
+
+                Vaccination::create([
+                    'registration' => json_encode(array_merge(
+                        $data, [
+                            'registrant' => $user->email,
+                            'datetime' => now()->toIso8601String(),
+                        ]), JSON_THROW_ON_ERROR),
+                ]);
+
+            } catch (JsonException $e) {
+                $errors[$idx] = "Entry was not correctly imported";
+            }
+        }
+
+        return new JsonResponse(['errors' => $errors]);
     }
 }

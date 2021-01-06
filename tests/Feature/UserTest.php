@@ -142,11 +142,12 @@ class UserTest extends TestCase
                 'name' => $this->faker->name,
                 'email' => $this->faker->unique()->email,
             ]);
+        $userId = User::get()->last()->id;
         $response = $this
             ->actingAs($user)
-            ->call('put', '/'.config('routes.users').'/'.User::get()->last()->id, [
+            ->call('put', '/'.config('routes.users').'/'.$userId, [
                 'code' => $this->faker->numerify('######')
             ]);
-        $response->assertRedirect(config('routes.users').'/create')->assertSessionHasErrors();
+        $response->assertRedirect(config('routes.users').'/'.$userId.'/edit')->assertSessionHasErrors();
     }
 }

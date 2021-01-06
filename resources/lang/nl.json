@@ -72,5 +72,6 @@
     "Please have the user scan this QR code using their 2FA application and have them read the resulting code to you.": "Laat de gebruiker a.u.b. deze QR-code scannen met hun 2FA-applicatie en de resulterende code voorlezen.",
     "You will be logged out automatically in :seconds seconds.": "U wordt over :seconds seconden automatisch uitgelogd.",
     "Cancel logout": "Uitloggen annuleren",
-    "Surname": "Achternaam / Meisjesnaam"
+    "Surname": "Achternaam / Meisjesnaam",
+    "Code invalid": "2FA code is ongeldig"
 }
