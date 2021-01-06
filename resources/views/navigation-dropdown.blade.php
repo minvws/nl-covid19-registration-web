@@ -4,13 +4,12 @@
             <!-- The always-visible part of the nav -->
             <div class="flex-grow flex flex-wrap w-full sm:w-auto">
                 @if(Auth::user()->password_updated_at !== null)
+                    <x-nav-link href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'.*')" class="mr-4">
+                        {{ __('Vaccinations') }}
+                    </x-nav-link>
                     @if(Auth::user()->is_admin)
                     <x-nav-link href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
                         {{ __('Users') }}
-                    </x-nav-link>
-                    @else
-                    <x-nav-link href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'.*')">
-                        {{ __('Vaccinations') }}
                     </x-nav-link>
                     @endif
                 @endif

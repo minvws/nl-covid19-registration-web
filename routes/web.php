@@ -36,7 +36,7 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         return view('privacy');
     })->name('privacy');
 
-    Route::middleware(['not.admin', 'password.chosen'])->group(function() {
+    Route::middleware(['password.chosen'])->group(function() {
         Route::resource(config('routes.vaccinations'), VaccinationController::class)->only([
             'create',
             'store'

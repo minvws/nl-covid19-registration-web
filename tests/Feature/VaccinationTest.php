@@ -46,7 +46,7 @@ class VaccinationTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->get('/'.config('routes.vaccinations').'/create');
-        $response->assertStatus(403);
+        $response->assertStatus(200);
     }
 
     /**
