@@ -1,0 +1,4 @@
+type,bsn,zorgnummer,surname,date_of_birth,date_of_vaccination,lot_number,location,vaccine_name,vaccination_number,agb_code,applicator,applicator_function,selection_criterion,note
+bsn,111222333,,Jansen,1980,2021-01-04,12345,Amsterdam,"COVID-19 VACCIN PFIZER INJVLST 0,3ML",1,987654321,Jan Jansen,Applicateur,2,
+zorgnummer,,12345zorg,Vries,1970,2021-01-04,67890,Leeuwarden,"COVID-19 VACCIN PFIZER INJVLST 0,3ML",2,12345678,Janine Jansen,Applicatesse,3,
+no-opt-in,,,,1970,2021-01-04,67890,Leeuwarden,"COVID-19 VACCIN PFIZER INJVLST 0,3ML",2,,,,3,

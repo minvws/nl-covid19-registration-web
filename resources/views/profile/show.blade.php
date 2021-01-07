@@ -5,11 +5,36 @@
                 {{ __('Profile') }}
             </h1>
 
-            @if (Laravel\Fortify\Features::enabled(Laravel\Fortify\Features::updatePasswords()))
-                @livewire('profile.update-password-form')
-            @endif
+            <h2>{{ __('Wachtwoord aanpassen') }}</h2>
 
-            {{-- TODO Button to @if($this->user->is_admin) user @lse @endif registration --}}
+            <form method="post" action="{{ route(config('routes.users').'.change-password') }}">
+                @csrf
+                <div class="ro-content-panel">
+                    <div class="ro-form-field">
+                        <label class="ro-label" for="current_password">{{ __('Current Password') }}</label>
+                        <input class="ro-input" id="current_password" type="password" name="current_password" autocomplete="current_password">
+                        @error('current_password')<span class="text-red-500">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div class="ro-form-field mt-4">
+                        <label class="ro-label" for="password">{{ __('New Password') }}</label>
+                        <input class="ro-input" id="password" type="password" name="password" autocomplete="password">
+                        @error('password')<span class="text-red-500">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div class="ro-form-field mt-4">
+                         <label class="ro-label" for="password_confirmation">{{ __('Confirm Password') }}</label>
+                         <input class="ro-input" id="password_confirmation" type="password" name="password_confirmation" autocomplete="password_confirmation">
+                        @error('password_confirmation')<span class="text-red-500">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div class="flex items-center justify-end mt-4">
+                        <button class="ro-button ml-4">
+                            <span>{{ __('Save') }}</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 </x-app-layout>

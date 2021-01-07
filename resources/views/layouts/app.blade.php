@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
@@ -11,13 +10,12 @@
         <link rel="preload" href="/fonts/RO-SansWebText-Bold.woff2" as="font">
         <link rel="preload" href="/fonts/ro-icons-2.1.woff2" as="font">
         <link rel="stylesheet" href="{{ url('css/app.css') }}">
-         @livewireStyles
         <script src="{{ url('js/app.js') }}" defer></script>
     </head>
     <body class="bg-wit text-zwart font-sans antialiased min-h-screen flex flex-col">
         <x-header />
         <x-skip-to-content />
-        @livewire('navigation-dropdown')
+        <x-navigation />
         <x-notification-warning />
         <x-success-notification />
         <x-idle-warning />
@@ -36,7 +34,5 @@
         <form class="hidden" method="POST" action="{{ route('logout') }}" id="logoutForm">
             @csrf
         </form>
-
-        @livewireScripts
     </body>
 </html>

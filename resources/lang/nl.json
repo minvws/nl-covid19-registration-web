@@ -82,10 +82,11 @@
     "You will not be able to use your own email address again here.": "U kunt hier uw eigen emailadres niet nogmaals gebruiken.",
     "If you want to read the instruction manual first, please click here": "Wilt u eerst de handleiding lezen, kijk dan op ",
     "Import vaccinations": "Importeer vaccinaties",
+    "The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.": "Het gekozen bestand kon niet geparsed worden. Controleer a.u.b. of het een geldig CSV-bestand is met exact de juiste kolomtitels.",
     "The selected file contains one of more invalid values:": "Het gekozen bestand bevat een of meer ongeldige waarden:",
     "Row": "Rij",
-    "Import successful": "Import succesvol",
-    "Import CSV": "Import CSV",
+    "Import successful": "Importeren succesvol",
+    "Import CSV": "Importeer CSV",
     "Import": "Importeer",
     "Use this tool to register many vaccinations at a time using a CSV file. After you've selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.": "Gebruik deze tool om grote aantallen vaccinaties tegelijk in te voeren via een CSV-bestand. Nadat u een bestand heeft geselecteerd worden opmaak en inhoud gevalideerd. Zijn er bij de validatie problemen dan krijgt u een notificatie met regelnummer en veldnaam.",
     "For the CSV file specification and examples, consult the manual:": "Raadpleeg voor de specificatie van het CSV bestand en voorbeelden de handleiding:",
@@ -97,5 +98,8 @@
     "Reset password": "Reset wachtwoord",
     "Reset 2FA": "Reset 2FA",
     "Activate": "Activeer",
-    "Deactivate": "Deactiveer"
+    "Deactivate": "Deactiveer",
+    "User registered.": "Gebruiker geregistreerd.",
+    "Printing failed?": "Printen is niet gelukt?",
+    "Show temporary password": "Toon tijdelijk wachtwoord"
 }

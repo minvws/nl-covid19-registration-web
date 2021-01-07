@@ -89,6 +89,11 @@ describe("validateOne", () => {
             ["date_of_birth"],
             "Voer een geldige geboortedatum of geboortejaar in",
         ],
+        [
+            "pfizer",
+            ["vaccine_name"],
+            "Voer een geldige G-Standaard vaccin-naam in",
+        ],
     ];
 
     test.each(cases)('validateOne("%s", %j)', (value, rules, expected) => {
@@ -148,8 +153,10 @@ describe("validateRecord", () => {
         const record = { type: "bsn" };
         const errors = validateRecord(record);
         expect(errors).toEqual([
+            { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccine_name", error: "Dit is een verplicht veld" },
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
             { key: "bsn", error: "Dit is een verplicht veld" },
             { key: "surname", error: "Dit is een verplicht veld" },
@@ -161,8 +168,10 @@ describe("validateRecord", () => {
         const record = { type: "zorgnummer" };
         const errors = validateRecord(record);
         expect(errors).toEqual([
+            { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccine_name", error: "Dit is een verplicht veld" },
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
             { key: "zorgnummer", error: "Dit is een verplicht veld" },
             { key: "surname", error: "Dit is een verplicht veld" },
@@ -174,8 +183,10 @@ describe("validateRecord", () => {
         const record = { type: "no-opt-in" };
         const errors = validateRecord(record);
         expect(errors).toEqual([
+            { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccine_name", error: "Dit is een verplicht veld" },
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
         ]);
     });
@@ -184,8 +195,25 @@ describe("validateRecord", () => {
         const errors = validateRecord({});
         expect(errors).toEqual([
             { key: "type", error: "Dit is een verplicht veld" },
+            { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccine_name", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+        ]);
+    });
+
+    test("invalid date_of_vaccination", () => {
+        const record = { type: "no-opt-in", date_of_vaccination: "04/01/2021" };
+        const errors = validateRecord(record);
+        expect(errors).toEqual([
+            {
+                key: "date_of_vaccination",
+                error: "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+            },
+            { key: "lot_number", error: "Dit is een verplicht veld" },
+            { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccine_name", error: "Dit is een verplicht veld" },
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
         ]);
     });
@@ -194,8 +222,10 @@ describe("validateRecord", () => {
         const record = { type: "no-opt-in", selection_criterion: "bingo" };
         const errors = validateRecord(record);
         expect(errors).toEqual([
+            { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccine_name", error: "Dit is een verplicht veld" },
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
             {
                 key: "selection_criterion",

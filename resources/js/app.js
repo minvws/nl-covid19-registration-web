@@ -1,17 +1,16 @@
 import "alpinejs";
 
-import Papa from "papaparse/papaparse.min";
-
 import { parsePubkey, encryptValue } from "./encryption";
 import { fetchNotifications } from "./notifications";
 import { normalizeRecord } from "./normalize";
 import { validateRecord } from "./validate";
 import { sanitizeRecord } from "./sanitize";
+import { parseCsvFile } from "./csv";
 import { getFormData, getXSRFToken } from "./util";
 
 // Form fields to be encrypted
 const encrypt = [
-    // "type", // TODO figure out why this prevents successful registration
+    "type",
     "source",
     "bsn",
     "zorgnummer",
@@ -36,6 +35,7 @@ const remember = [
     "location",
     "vaccine_name",
     "vaccination_number",
+    "lot_number",
     "date_of_vaccination",
     "agb_code",
     "applicator",
@@ -47,8 +47,8 @@ const remember = [
 const shouldBeEmptyForNotification = [
     "bsn",
     "zorgnummer",
+    "surname",
     "date_of_birth",
-    "lot_number",
     "note",
 ];
 
@@ -115,72 +115,22 @@ window.submitRegisterVaccination = (event) => {
  * object for the import form's alpine logic.
  */
 window.parseCsv = (form, cb) => {
-    // Get the form, its pubkey, and the uploaded file
-    const pubkey = form.elements.pubkey.value;
+    // Get the uploaded file from the form
     const file = form.elements.csvfile.files[0];
-    let filename = form.elements.csvfile.value;
-    if (filename) {
-        // Remove the [/full/path/to/]filename
-        filename = filename.split(/\/|\\/).slice(-1)[0];
-    }
 
-    Papa.parse(file, {
-        header: true,
-        error: (error) => {
-            cb({ status: "parse_error", error });
+    parseCsvFile(file).then(
+        (rows) => {
+            cb({ status: "ready", rows });
         },
-        complete: (results) => {
-            const { rows, errors } = processCsvData(
-                results.data,
-                pubkey,
-                filename
-            );
-
-            if (errors.length) {
-                cb({ status: "validation_errors", errors });
+        (error) => {
+            if (error.name === "ValidationError") {
+                cb({ status: "validation_errors", errors: error.errors });
             } else {
-                cb({ status: "ready", rows });
+                cb({ status: "parse_error" });
             }
-        },
-    });
-};
-
-/**
- * Normalize, validate and sanitize the CSV rows.
- */
-function processCsvData(data, pubkey, filename) {
-    const errors = [];
-    const rows = data.map((row, i) => {
-        // Normalize the input data
-        row = normalizeRecord(row);
-
-        // Validate the input and collect any validation errors
-        const rowErrors = validateRecord(row);
-        if (rowErrors) {
-            rowErrors.forEach((error) => {
-                errors.push({
-                    // Row is offset by 2: one because 0-indexed array and one because csv header
-                    row: i + 2,
-                    key: error.key,
-                    error: error.error,
-                });
-            });
         }
-
-        // Remove data that should not be sent to harrie-4
-        row = sanitizeRecord(row);
-
-        // Add meta-data
-        row.source = "csv";
-        row.pubkey = pubkey;
-        row.row_number = String(i + 2);
-        row.filename = filename || "";
-
-        return row;
-    });
-
-    return { errors, rows };
-}
+    );
+};
 
 window.importCsv = (form, rows, cb) => {
     if (!rows || !rows.length) {
@@ -188,11 +138,15 @@ window.importCsv = (form, rows, cb) => {
         return;
     }
 
-    const parsedPubkey = parsePubkey(form.pubkey.value);
+    const pubkey = form.pubkey.value;
+    const parsedPubkey = parsePubkey(pubkey);
     const route = form.action;
 
     Promise.all(
         rows.map((row) => {
+            // Add base64 pubkey to each row
+            row.pubkey = pubkey;
+
             // Encrypt each row's data
             return Promise.all(
                 encrypt.map(async (field) => {
@@ -270,6 +224,11 @@ window.resetLogoutTimeout = () => {
 
 window.logout = () => {
     document.getElementById("logoutForm").submit();
+};
+
+window.showTemporaryPassword = () => {
+    let passwordField = document.getElementById("temp_pwd");
+    passwordField.classList.remove("hidden");
 };
 
 function clearFormValidation(form) {

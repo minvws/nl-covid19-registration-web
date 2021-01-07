@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Fortify\PasswordValidationRules;
 use App\Http\Requests\UserEditRequest;
 use App\Http\Requests\UserStoreRequest;
 use App\Models\User;
@@ -10,9 +11,13 @@ use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 
 /**
@@ -23,6 +28,8 @@ use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
  */
 class UserController extends Controller
 {
+    use PasswordValidationRules;
+
     /**
      * The two factor authentication provider.
      *
@@ -150,6 +157,33 @@ class UserController extends Controller
             ->with('success', __('Password regenerated'));
     }
 
+    /**
+     * @param Request $request
+     * @return RedirectResponse|Redirector
+     * @throws ValidationException
+     */
+    public function changePassword(Request $request): RedirectResponse {
+        $user = Auth::User();
+        if (is_null($user)) {
+            return redirect("/");
+        }
+
+        $input = $request->all();
+        Validator::make($input, [
+            'current_password' => ['required', 'string'],
+            'password' => $this->passwordRules(),
+        ])->after(function ($validator) use ($user, $input) {
+            if (! Hash::check($input['current_password'], $user->password)) {
+                $validator->errors()->add('current_password', __('The provided password does not match your current password.'));
+            }
+        })->validate();
+
+        $user->forceFill([
+            'password' => Hash::make($input['password']),
+        ])->save();
+
+        return redirect("/");
+    }
 
     /**
      * Update the specified resource in storage.
@@ -168,7 +202,6 @@ class UserController extends Controller
         if ($this->provider->verify(decrypt($user->two_factor_secret), $request->code)) {
             $user->onboarded = true;
             $user->save();
-
             return redirect()->route(config('routes.users').'.create')
                 ->with('success', __('User onboarded.'));
         }
@@ -205,6 +238,7 @@ class UserController extends Controller
     {
         $password = $user->password();
         $user->password = Hash::make($password);
+        $user->onboarded = false;
         $user->save();
         Session::put('password', $password);
         return view('users.edit')

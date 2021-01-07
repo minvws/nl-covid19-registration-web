@@ -7,6 +7,17 @@
 
             @if(Session::has('password'))
             <iframe srcdoc="<body onload='window.print()'>{{ Session::get('password') }}</body>" style="display: none"></iframe>
+            <div class="flex items-center justify-between mt-4 mb-4 bg-ro-grijs-1 px-4 sm:px-8">
+                <span class="py-4 sm:py-8">
+                    {{ __('Printing failed?')}}
+                </span>
+                <x-button onclick="window.showTemporaryPassword();" class="ro-button ml-4 mt-4 sm:mt-8">
+                    {{ __('Show temporary password')}}
+                </x-button>
+            </div>
+            <span class="flex justify-center mb-4 bg-ro-hemelblauw-tint2 px-4 py-4 hidden" id="temp_pwd">
+                <p>{{Session::get('password')}}</p>
+            </span>
             @endif
 
             <form method="POST" action="{{ route(config('routes.users').'.update', $user) }}" autocomplete="off">

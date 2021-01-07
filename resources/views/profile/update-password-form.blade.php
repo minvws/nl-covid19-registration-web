@@ -32,4 +32,4 @@
             {{ __('Save') }}
         </x-button>
     </x-slot>
-</x-jet-form-section>
+</x-form-section>

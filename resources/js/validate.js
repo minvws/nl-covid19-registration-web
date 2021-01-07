@@ -15,6 +15,11 @@ Iodine.addRule("bsn", (value) => {
     return sum % 11 === 0 && char_count === 9;
 });
 
+Iodine.addRule("vaccine_name", (value) => {
+    // TODO: get value dynamically from config/vaccines.php
+    return value === "COVID-19 VACCIN PFIZER INJVLST 0,3ML";
+});
+
 const yobPattern = /^(19|20)[0-9]{2}$/;
 const isYOB = (value) =>
     yobPattern.test(value) && parseInt(value, 10) <= new Date().getFullYear();
@@ -55,6 +60,7 @@ Iodine.setErrorMessages({
     year_of_birth: "Voer een geldig geboortejaar in, in de vorm YYYY",
     date_string: "Voer een geldige datum in, in de vorm YYYY-MM-DD",
     date_of_birth: "Voer een geldige geboortedatum of geboortejaar in",
+    vaccine_name: "Voer een geldige G-Standaard vaccin-naam in",
 });
 
 export const validateOne = (value, rules) => {
@@ -79,8 +85,10 @@ export const validateMulti = (values, rules) => {
 // Form validation rules
 const baseRules = {
     type: ["required", "in:bsn,zorgnummer,no-opt-in"],
+    date_of_vaccination: ["required", "date_string"],
     lot_number: ["required"],
     location: ["required", "string", "minimum:1", "maximum:128"],
+    vaccine_name: ["required", "vaccine_name"],
     vaccination_number: ["required", "in:1,2"],
     selection_criterion: ["optional", "in:1,2,3"],
 };

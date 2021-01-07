@@ -26,12 +26,18 @@
                     })
                 }"
                 x-on:submit.prevent="window.importCsv($refs.form, state.rows, (newState) => {
-                    state = newState
+                    state = newState;
+                    if (state.status === 'done') $refs.fileinput.value = '';
                 })"
             >
                 @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
 
+                <template x-if="state.status === 'parse_error'">
+                    <div class="ro-content-panel bg-ro-rood-tint2 pb-4 sm:pb-8">
+                        <strong>{{ __('The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.') }}</strong>
+                    </div>
+                </template>
                 <template x-if="state.status === 'validation_errors'">
                     <div class="ro-content-panel bg-ro-rood-tint2 pb-4 sm:pb-8">
                         <strong>{{ __('The selected file contains one of more invalid values:') }}</strong>

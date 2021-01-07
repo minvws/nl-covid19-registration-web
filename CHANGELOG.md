@@ -1,0 +1,542 @@
+# Change Log
+
+## [Unreleased](https://github.com/91divoc-ln/harrie-3/tree/HEAD)
+
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.1.2...HEAD)
+
+**Closed issues:**
+
+- Aparte rol voor uploaden CSV's [\#219](https://github.com/91divoc-ln/harrie-3/issues/219)
+
+## [v2.1.2](https://github.com/91divoc-ln/harrie-3/tree/v2.1.2) (2021-01-07)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.1.1...v2.1.2)
+
+**Implemented enhancements:**
+
+- Uitbreiden administrator interface  [\#220](https://github.com/91divoc-ln/harrie-3/issues/220)
+
+## [v2.1.1](https://github.com/91divoc-ln/harrie-3/tree/v2.1.1) (2021-01-07)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.1.0...v2.1.1)
+
+**Merged pull requests:**
+
+- fix: user list ui sauce [\#237](https://github.com/91divoc-ln/harrie-3/pull/237) ([ppvg](https://github.com/ppvg))
+- fix: birth year [\#236](https://github.com/91divoc-ln/harrie-3/pull/236) ([ppvg](https://github.com/ppvg))
+
+## [v2.1.0](https://github.com/91divoc-ln/harrie-3/tree/v2.1.0) (2021-01-06)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.0.2...v2.1.0)
+
+## [v2.0.2](https://github.com/91divoc-ln/harrie-3/tree/v2.0.2) (2021-01-06)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.0.1...v2.0.2)
+
+**Fixed bugs:**
+
+- 500 error wanneer email reeds bestaat is niet gebruiksvriendelijk [\#211](https://github.com/91divoc-ln/harrie-3/issues/211)
+
+**Closed issues:**
+
+- Gecombineerde administrant + registrant rol [\#227](https://github.com/91divoc-ln/harrie-3/issues/227)
+- Lowercase emails @login [\#214](https://github.com/91divoc-ln/harrie-3/issues/214)
+
+**Merged pull requests:**
+
+- feat: dual role admins [\#235](https://github.com/91divoc-ln/harrie-3/pull/235) ([ppvg](https://github.com/ppvg))
+
+## [v2.0.1](https://github.com/91divoc-ln/harrie-3/tree/v2.0.1) (2021-01-06)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.0.0...v2.0.1)
+
+**Closed issues:**
+
+- CSV importer [\#174](https://github.com/91divoc-ln/harrie-3/issues/174)
+
+## [v2.0.0](https://github.com/91divoc-ln/harrie-3/tree/v2.0.0) (2021-01-06)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.2.1...v2.0.0)
+
+**Implemented enhancements:**
+
+- overzicht aangemaakte registratoren per beheerder [\#223](https://github.com/91divoc-ln/harrie-3/issues/223)
+- Tussenscherm na inloggen \(admin\) [\#210](https://github.com/91divoc-ln/harrie-3/issues/210)
+- Admin moet registranten kunnen deactiveren [\#127](https://github.com/91divoc-ln/harrie-3/issues/127)
+
+**Closed issues:**
+
+- Willen we 403 houden bij niet onboarded? [\#225](https://github.com/91divoc-ln/harrie-3/issues/225)
+- Versie tonen in UI [\#222](https://github.com/91divoc-ln/harrie-3/issues/222)
+- Text toevoegen registrant toevoeg scherm administrator [\#213](https://github.com/91divoc-ln/harrie-3/issues/213)
+- Validate dates [\#196](https://github.com/91divoc-ln/harrie-3/issues/196)
+- Fix select style [\#156](https://github.com/91divoc-ln/harrie-3/issues/156)
+- beheerder account voor de helpdesk [\#151](https://github.com/91divoc-ln/harrie-3/issues/151)
+- naamgeving users aangepast [\#149](https://github.com/91divoc-ln/harrie-3/issues/149)
+- meerdere administrator accounts voor een instelling als optie  [\#134](https://github.com/91divoc-ln/harrie-3/issues/134)
+- Wat als er geen BSN is? [\#133](https://github.com/91divoc-ln/harrie-3/issues/133)
+- helpdesk@brba.nl \(en telefoonnummer\) duidelijk maken binnen de app [\#126](https://github.com/91divoc-ln/harrie-3/issues/126)
+- Dropdown vaccin namen [\#123](https://github.com/91divoc-ln/harrie-3/issues/123)
+
+**Merged pull requests:**
+
+- Don't get impossible error [\#234](https://github.com/91divoc-ln/harrie-3/pull/234) ([annejan](https://github.com/annejan))
+- fix: disabled button styles [\#233](https://github.com/91divoc-ln/harrie-3/pull/233) ([ppvg](https://github.com/ppvg))
+- Added version to footer [\#231](https://github.com/91divoc-ln/harrie-3/pull/231) ([skos001](https://github.com/skos001))
+- Non-onboarded usage now allowed [\#228](https://github.com/91divoc-ln/harrie-3/pull/228) ([annejan](https://github.com/annejan))
+- Added explanatory text [\#226](https://github.com/91divoc-ln/harrie-3/pull/226) ([skos001](https://github.com/skos001))
+- wip: Brba 220: admin list and management functionality [\#224](https://github.com/91divoc-ln/harrie-3/pull/224) ([jaytaph](https://github.com/jaytaph))
+- fix: routes [\#221](https://github.com/91divoc-ln/harrie-3/pull/221) ([ppvg](https://github.com/ppvg))
+- feat: add input normalization and update validation and sanitation [\#217](https://github.com/91divoc-ln/harrie-3/pull/217) ([ppvg](https://github.com/ppvg))
+- WIP: lowercase email [\#215](https://github.com/91divoc-ln/harrie-3/pull/215) ([annejan](https://github.com/annejan))
+- Added required fields for imported vaccination registrations [\#209](https://github.com/91divoc-ln/harrie-3/pull/209) ([skos001](https://github.com/skos001))
+- feat: csv import frontend [\#208](https://github.com/91divoc-ln/harrie-3/pull/208) ([skos001](https://github.com/skos001))
+- feat: make homepage slightly less bananary [\#150](https://github.com/91divoc-ln/harrie-3/pull/150) ([ppvg](https://github.com/ppvg))
+
+## [v1.2.1](https://github.com/91divoc-ln/harrie-3/tree/v1.2.1) (2021-01-06)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.2.0...v1.2.1)
+
+**Implemented enhancements:**
+
+- registratoren  informatie [\#121](https://github.com/91divoc-ln/harrie-3/issues/121)
+
+**Fixed bugs:**
+
+- 2FA-code foutafhandeling tijdens onboarding [\#132](https://github.com/91divoc-ln/harrie-3/issues/132)
+
+**Closed issues:**
+
+- Wordt created\_by wel opgeslagen? [\#216](https://github.com/91divoc-ln/harrie-3/issues/216)
+- Versienummer in deploy [\#205](https://github.com/91divoc-ln/harrie-3/issues/205)
+- register doet niks [\#189](https://github.com/91divoc-ln/harrie-3/issues/189)
+- pulldown menuutje met G-standaard compliant naam vaccin [\#186](https://github.com/91divoc-ln/harrie-3/issues/186)
+- Add favicon and app icons [\#159](https://github.com/91divoc-ln/harrie-3/issues/159)
+- User profile fixen [\#117](https://github.com/91divoc-ln/harrie-3/issues/117)
+
+**Merged pull requests:**
+
+- show error when the 2fa code is invalid [\#207](https://github.com/91divoc-ln/harrie-3/pull/207) ([jaytaph](https://github.com/jaytaph))
+- wip: CSV import endpoint [\#180](https://github.com/91divoc-ln/harrie-3/pull/180) ([jaytaph](https://github.com/jaytaph))
+
+## [v1.2.0](https://github.com/91divoc-ln/harrie-3/tree/v1.2.0) (2021-01-05)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.1.0...v1.2.0)
+
+**Closed issues:**
+
+- user redirect na password change naar goede pagina voor invoeren [\#188](https://github.com/91divoc-ln/harrie-3/issues/188)
+- admins redirect na change password [\#187](https://github.com/91divoc-ln/harrie-3/issues/187)
+- Fix notification confirmation dialog [\#155](https://github.com/91divoc-ln/harrie-3/issues/155)
+
+**Merged pull requests:**
+
+- feat: vaccin name dropdown [\#204](https://github.com/91divoc-ln/harrie-3/pull/204) ([ppvg](https://github.com/ppvg))
+- fix: notifications.poll named route [\#200](https://github.com/91divoc-ln/harrie-3/pull/200) ([ppvg](https://github.com/ppvg))
+- feat: mark notification read [\#192](https://github.com/91divoc-ln/harrie-3/pull/192) ([ppvg](https://github.com/ppvg))
+
+## [v1.1.0](https://github.com/91divoc-ln/harrie-3/tree/v1.1.0) (2021-01-05)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/show...v1.1.0)
+
+## [show](https://github.com/91divoc-ln/harrie-3/tree/show) (2021-01-05)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.0.4...show)
+
+**Closed issues:**
+
+- Geboortedatum toevoegen [\#140](https://github.com/91divoc-ln/harrie-3/issues/140)
+- Achternaam toevoegen [\#118](https://github.com/91divoc-ln/harrie-3/issues/118)
+- Make interdependent validation possible [\#99](https://github.com/91divoc-ln/harrie-3/issues/99)
+
+**Merged pull requests:**
+
+- chore: fix build errors [\#191](https://github.com/91divoc-ln/harrie-3/pull/191) ([ppvg](https://github.com/ppvg))
+- feat: validate surname, date\_of\_birth, vaccination\_number, selection\_criterion [\#190](https://github.com/91divoc-ln/harrie-3/pull/190) ([ppvg](https://github.com/ppvg))
+- feat: interdependent form validation [\#185](https://github.com/91divoc-ln/harrie-3/pull/185) ([ppvg](https://github.com/ppvg))
+- fix: rename \(again\) [\#183](https://github.com/91divoc-ln/harrie-3/pull/183) ([ppvg](https://github.com/ppvg))
+- added source field [\#175](https://github.com/91divoc-ln/harrie-3/pull/175) ([jaytaph](https://github.com/jaytaph))
+
+## [v1.0.4](https://github.com/91divoc-ln/harrie-3/tree/v1.0.4) (2021-01-05)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.0.0...v1.0.4)
+
+## [v1.0.0](https://github.com/91divoc-ln/harrie-3/tree/v1.0.0) (2021-01-05)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.11.0...v1.0.0)
+
+**Closed issues:**
+
+- Huisstijl [\#176](https://github.com/91divoc-ln/harrie-3/issues/176)
+- Privacy statement site [\#172](https://github.com/91divoc-ln/harrie-3/issues/172)
+- voorpagina BRBA - hoe stealth moet deze zijn? [\#169](https://github.com/91divoc-ln/harrie-3/issues/169)
+
+## [v0.11.0](https://github.com/91divoc-ln/harrie-3/tree/v0.11.0) (2021-01-04)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.10.0...v0.11.0)
+
+**Closed issues:**
+
+- Geboortedatum verplicht [\#166](https://github.com/91divoc-ln/harrie-3/issues/166)
+- "Weigeraar" hernoemen naar "Geen opt-in" [\#136](https://github.com/91divoc-ln/harrie-3/issues/136)
+- Rijkshuisstijl \(visueel\) [\#112](https://github.com/91divoc-ln/harrie-3/issues/112)
+
+**Merged pull requests:**
+
+- added surname [\#171](https://github.com/91divoc-ln/harrie-3/pull/171) ([jaytaph](https://github.com/jaytaph))
+- Renamed no registration field + text [\#170](https://github.com/91divoc-ln/harrie-3/pull/170) ([skos001](https://github.com/skos001))
+- always display dob [\#168](https://github.com/91divoc-ln/harrie-3/pull/168) ([jaytaph](https://github.com/jaytaph))
+- Added type to required list [\#167](https://github.com/91divoc-ln/harrie-3/pull/167) ([jaytaph](https://github.com/jaytaph))
+
+## [v0.10.0](https://github.com/91divoc-ln/harrie-3/tree/v0.10.0) (2021-01-04)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.9.1...v0.10.0)
+
+**Merged pull requests:**
+
+- feat: rijkshuisstijl [\#139](https://github.com/91divoc-ln/harrie-3/pull/139) ([ppvg](https://github.com/ppvg))
+
+## [v0.9.1](https://github.com/91divoc-ln/harrie-3/tree/v0.9.1) (2021-01-04)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.9.0...v0.9.1)
+
+**Merged pull requests:**
+
+- Default title to brba [\#154](https://github.com/91divoc-ln/harrie-3/pull/154) ([jaytaph](https://github.com/jaytaph))
+
+## [v0.9.0](https://github.com/91divoc-ln/harrie-3/tree/v0.9.0) (2021-01-04)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.8.0...v0.9.0)
+
+**Closed issues:**
+
+- Nieuwe gebruikers correct redirecten [\#142](https://github.com/91divoc-ln/harrie-3/issues/142)
+- Korte woorden lijst voor paswoord generatie  [\#122](https://github.com/91divoc-ln/harrie-3/issues/122)
+- Naamgeving en voorkantstyling professionaliseren [\#64](https://github.com/91divoc-ln/harrie-3/issues/64)
+
+**Merged pull requests:**
+
+- Added redirect when password has not changed yet [\#152](https://github.com/91divoc-ln/harrie-3/pull/152) ([jaytaph](https://github.com/jaytaph))
+- Add security.txt [\#148](https://github.com/91divoc-ln/harrie-3/pull/148) ([annejan](https://github.com/annejan))
+
+## [v0.8.0](https://github.com/91divoc-ln/harrie-3/tree/v0.8.0) (2021-01-03)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.7.3...v0.8.0)
+
+**Fixed bugs:**
+
+- Login -\> css [\#146](https://github.com/91divoc-ln/harrie-3/issues/146)
+
+**Merged pull requests:**
+
+- CSS via apache, not php  [\#147](https://github.com/91divoc-ln/harrie-3/pull/147) ([annejan](https://github.com/annejan))
+- fix: rename abg\_code to agb\_code [\#145](https://github.com/91divoc-ln/harrie-3/pull/145) ([ppvg](https://github.com/ppvg))
+- chore: better document local dev setup [\#144](https://github.com/91divoc-ln/harrie-3/pull/144) ([ppvg](https://github.com/ppvg))
+- chore: add artisan command "notification:send" [\#143](https://github.com/91divoc-ln/harrie-3/pull/143) ([ppvg](https://github.com/ppvg))
+
+## [v0.7.3](https://github.com/91divoc-ln/harrie-3/tree/v0.7.3) (2021-01-03)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.7.2...v0.7.3)
+
+**Merged pull requests:**
+
+- fix: comment TODO to fix exception on /user/profile [\#141](https://github.com/91divoc-ln/harrie-3/pull/141) ([ppvg](https://github.com/ppvg))
+
+## [v0.7.2](https://github.com/91divoc-ln/harrie-3/tree/v0.7.2) (2021-01-03)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.7.1...v0.7.2)
+
+**Implemented enhancements:**
+
+- Gebruiker deactiveren [\#128](https://github.com/91divoc-ln/harrie-3/issues/128)
+
+**Closed issues:**
+
+- Dubbele value in Strict-Transport-Security [\#138](https://github.com/91divoc-ln/harrie-3/issues/138)
+- testaccount aanmaken voor pp [\#135](https://github.com/91divoc-ln/harrie-3/issues/135)
+- Dropdown vaccin namen [\#124](https://github.com/91divoc-ln/harrie-3/issues/124)
+- PostgreSQL TLS 1.2 en ca-pinning [\#116](https://github.com/91divoc-ln/harrie-3/issues/116)
+- Misschien wil je naast zorgnummer ook het V-nummer toestaan  [\#102](https://github.com/91divoc-ln/harrie-3/issues/102)
+- Refactor to inertia.js [\#100](https://github.com/91divoc-ln/harrie-3/issues/100)
+
+## [v0.7.1](https://github.com/91divoc-ln/harrie-3/tree/v0.7.1) (2021-01-02)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.7.0...v0.7.1)
+
+## [v0.7.0](https://github.com/91divoc-ln/harrie-3/tree/v0.7.0) (2021-01-02)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.6.2...v0.7.0)
+
+## [v0.6.2](https://github.com/91divoc-ln/harrie-3/tree/v0.6.2) (2021-01-02)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.6.1...v0.6.2)
+
+**Closed issues:**
+
+- administrator account: moet gebruikers kunnen opzoeken en weghalen [\#119](https://github.com/91divoc-ln/harrie-3/issues/119)
+- Willen we nog meer loggen [\#88](https://github.com/91divoc-ln/harrie-3/issues/88)
+- Native UUID \(psql\) [\#85](https://github.com/91divoc-ln/harrie-3/issues/85)
+
+## [v0.6.1](https://github.com/91divoc-ln/harrie-3/tree/v0.6.1) (2021-01-01)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.6.0...v0.6.1)
+
+**Closed issues:**
+
+- Rename abg to abg\_code [\#109](https://github.com/91divoc-ln/harrie-3/issues/109)
+- Rename serial to lot\_number [\#108](https://github.com/91divoc-ln/harrie-3/issues/108)
+- Replace axios with fetch \(if possible\) [\#101](https://github.com/91divoc-ln/harrie-3/issues/101)
+- Datatype INET in sessions \(psql\) [\#87](https://github.com/91divoc-ln/harrie-3/issues/87)
+- Optionele relatie leggen sessions -\> users \(psql\) [\#86](https://github.com/91divoc-ln/harrie-3/issues/86)
+- Datatype bigserial postgresql mogelijk beter voor id's \(psql\) [\#84](https://github.com/91divoc-ln/harrie-3/issues/84)
+- Certificate pinning op database \(mysql/pgsql\) [\#83](https://github.com/91divoc-ln/harrie-3/issues/83)
+- Cache headers enzo is echt wel een dingetje [\#65](https://github.com/91divoc-ln/harrie-3/issues/65)
+- Toevoegen aan registratie \(vaccination\) [\#50](https://github.com/91divoc-ln/harrie-3/issues/50)
+
+**Merged pull requests:**
+
+- Fixed to ubuntu-18.04 [\#114](https://github.com/91divoc-ln/harrie-3/pull/114) ([jaytaph](https://github.com/jaytaph))
+- UUID [\#111](https://github.com/91divoc-ln/harrie-3/pull/111) ([jaytaph](https://github.com/jaytaph))
+- Field renaming: abg and serial [\#110](https://github.com/91divoc-ln/harrie-3/pull/110) ([jaytaph](https://github.com/jaytaph))
+- refactor: simplify JS polyfills [\#107](https://github.com/91divoc-ln/harrie-3/pull/107) ([ppvg](https://github.com/ppvg))
+- refactor: replace axios with fetch [\#106](https://github.com/91divoc-ln/harrie-3/pull/106) ([ppvg](https://github.com/ppvg))
+- chore: disable JS obfuscation by default [\#105](https://github.com/91divoc-ln/harrie-3/pull/105) ([ppvg](https://github.com/ppvg))
+- Ssl pinning [\#104](https://github.com/91divoc-ln/harrie-3/pull/104) ([jaytaph](https://github.com/jaytaph))
+
+## [v0.6.0](https://github.com/91divoc-ln/harrie-3/tree/v0.6.0) (2020-12-30)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.5...v0.6.0)
+
+**Closed issues:**
+
+- Useragent uit sessie [\#97](https://github.com/91divoc-ln/harrie-3/issues/97)
+- Nutteloze tabellen weghalen [\#96](https://github.com/91divoc-ln/harrie-3/issues/96)
+- Tests\Feature\CryptoTest \> vaccination encrypted json array gives false negatives [\#92](https://github.com/91divoc-ln/harrie-3/issues/92)
+- PostgreSQL connection tweaking [\#69](https://github.com/91divoc-ln/harrie-3/issues/69)
+- Extra hidden field \(gevuld door javascript\) [\#61](https://github.com/91divoc-ln/harrie-3/issues/61)
+- Gebruikersbeheer \(admins\) verder uitwerken [\#59](https://github.com/91divoc-ln/harrie-3/issues/59)
+- Mogelijk toevoegen aan registrant \(user\) en meeverpakken in data [\#49](https://github.com/91divoc-ln/harrie-3/issues/49)
+
+**Merged pull requests:**
+
+- created custom database session provider without user agent [\#98](https://github.com/91divoc-ln/harrie-3/pull/98) ([jaytaph](https://github.com/jaytaph))
+- Freezing test time for testing [\#93](https://github.com/91divoc-ln/harrie-3/pull/93) ([jaytaph](https://github.com/jaytaph))
+- Added extra validation for javascript [\#91](https://github.com/91divoc-ln/harrie-3/pull/91) ([jaytaph](https://github.com/jaytaph))
+- chore: add browser compat check [\#90](https://github.com/91divoc-ln/harrie-3/pull/90) ([ppvg](https://github.com/ppvg))
+- Added a relevant fields to vaccination registration [\#89](https://github.com/91divoc-ln/harrie-3/pull/89) ([annejan](https://github.com/annejan))
+- Onboarding hardening [\#82](https://github.com/91divoc-ln/harrie-3/pull/82) ([jaytaph](https://github.com/jaytaph))
+- Added admin:create command [\#81](https://github.com/91divoc-ln/harrie-3/pull/81) ([jaytaph](https://github.com/jaytaph))
+- chore: switch to rollup [\#80](https://github.com/91divoc-ln/harrie-3/pull/80) ([ppvg](https://github.com/ppvg))
+- Added SSL mode to postgres connection [\#79](https://github.com/91divoc-ln/harrie-3/pull/79) ([jaytaph](https://github.com/jaytaph))
+
+## [v0.5.5](https://github.com/91divoc-ln/harrie-3/tree/v0.5.5) (2020-12-28)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.4...v0.5.5)
+
+**Closed issues:**
+
+- Session hijacking is nog mogelijk [\#62](https://github.com/91divoc-ln/harrie-3/issues/62)
+- TOTP recycling onmogelijk maken [\#58](https://github.com/91divoc-ln/harrie-3/issues/58)
+
+**Merged pull requests:**
+
+- Log out other sessions when logged in \(single session only\) [\#78](https://github.com/91divoc-ln/harrie-3/pull/78) ([jaytaph](https://github.com/jaytaph))
+- Refactor to ES6, add tests, reduce bundle size [\#76](https://github.com/91divoc-ln/harrie-3/pull/76) ([ppvg](https://github.com/ppvg))
+
+## [v0.5.4](https://github.com/91divoc-ln/harrie-3/tree/v0.5.4) (2020-12-28)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.3...v0.5.4)
+
+**Closed issues:**
+
+- Nergens redirect\(\)-\>back\(\) [\#60](https://github.com/91divoc-ln/harrie-3/issues/60)
+
+**Merged pull requests:**
+
+- Removed redirect-\>back\(\) [\#77](https://github.com/91divoc-ln/harrie-3/pull/77) ([jaytaph](https://github.com/jaytaph))
+- Fixed language translation [\#75](https://github.com/91divoc-ln/harrie-3/pull/75) ([jaytaph](https://github.com/jaytaph))
+- Improve run instructions [\#74](https://github.com/91divoc-ln/harrie-3/pull/74) ([ppvg](https://github.com/ppvg))
+
+## [v0.5.3](https://github.com/91divoc-ln/harrie-3/tree/v0.5.3) (2020-12-27)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.1...v0.5.3)
+
+## [v0.5.1](https://github.com/91divoc-ln/harrie-3/tree/v0.5.1) (2020-12-27)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.2...v0.5.1)
+
+## [v0.5.2](https://github.com/91divoc-ln/harrie-3/tree/v0.5.2) (2020-12-27)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.0...v0.5.2)
+
+**Closed issues:**
+
+- Crypter omzetten naar libsodium [\#71](https://github.com/91divoc-ln/harrie-3/issues/71)
+
+**Merged pull requests:**
+
+- Use libsodium secretbox for at-rest encryption of names and messages [\#72](https://github.com/91divoc-ln/harrie-3/pull/72) ([annejan](https://github.com/annejan))
+
+## [v0.5.0](https://github.com/91divoc-ln/harrie-3/tree/v0.5.0) (2020-12-27)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.4.2...v0.5.0)
+
+**Closed issues:**
+
+- gpg vervangen door python compatible RSA. [\#66](https://github.com/91divoc-ln/harrie-3/issues/66)
+
+**Merged pull requests:**
+
+- Improve dependency docs [\#70](https://github.com/91divoc-ln/harrie-3/pull/70) ([ppvg](https://github.com/ppvg))
+- Use Cryptographic Message Syntax instead of GnuPG [\#68](https://github.com/91divoc-ln/harrie-3/pull/68) ([annejan](https://github.com/annejan))
+
+## [v0.4.2](https://github.com/91divoc-ln/harrie-3/tree/v0.4.2) (2020-12-26)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.4.1...v0.4.2)
+
+## [v0.4.1](https://github.com/91divoc-ln/harrie-3/tree/v0.4.1) (2020-12-26)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.4.0...v0.4.1)
+
+**Closed issues:**
+
+- Verplichte wachtwoordaanpassing eerste login [\#63](https://github.com/91divoc-ln/harrie-3/issues/63)
+- Package versies \(composer / yarn\) op stable zetten [\#57](https://github.com/91divoc-ln/harrie-3/issues/57)
+- Papieren template [\#56](https://github.com/91divoc-ln/harrie-3/issues/56)
+- Add created\_by on users [\#55](https://github.com/91divoc-ln/harrie-3/issues/55)
+- Ratelimiting [\#54](https://github.com/91divoc-ln/harrie-3/issues/54)
+- Wachtwoord wijzigen toestaan [\#53](https://github.com/91divoc-ln/harrie-3/issues/53)
+- Mogelijkheid tot raden van resources \(brute-force-aanval\)	 [\#51](https://github.com/91divoc-ln/harrie-3/issues/51)
+- Failed logins loggen [\#47](https://github.com/91divoc-ln/harrie-3/issues/47)
+- read\_at should be resolved\_at [\#42](https://github.com/91divoc-ln/harrie-3/issues/42)
+- Swift mailer etc er helemaal uit halen [\#41](https://github.com/91divoc-ln/harrie-3/issues/41)
+- Security headers [\#36](https://github.com/91divoc-ln/harrie-3/issues/36)
+- Wat als iemand vergeet te printen \(op cancel drukt\) [\#35](https://github.com/91divoc-ln/harrie-3/issues/35)
+- Extra velden [\#33](https://github.com/91divoc-ln/harrie-3/issues/33)
+
+**Merged pull requests:**
+
+- Update Security Design Overwegingen.md [\#52](https://github.com/91divoc-ln/harrie-3/pull/52) ([meneerhenk](https://github.com/meneerhenk))
+
+## [v0.4.0](https://github.com/91divoc-ln/harrie-3/tree/v0.4.0) (2020-12-23)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.8...v0.4.0)
+
+**Closed issues:**
+
+- JS obfusceren en  minimaliseren [\#48](https://github.com/91divoc-ln/harrie-3/issues/48)
+- Security headers [\#39](https://github.com/91divoc-ln/harrie-3/issues/39)
+- Cookie vlaggen https etc  [\#37](https://github.com/91divoc-ln/harrie-3/issues/37)
+
+## [v0.3.8](https://github.com/91divoc-ln/harrie-3/tree/v0.3.8) (2020-12-23)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.7...v0.3.8)
+
+**Closed issues:**
+
+- CSRF, 404 token \(etc\) pages bevatten remote content [\#40](https://github.com/91divoc-ln/harrie-3/issues/40)
+- Asset link op css etc  [\#38](https://github.com/91divoc-ln/harrie-3/issues/38)
+- UserNotification data encryptie \(at rest\) [\#34](https://github.com/91divoc-ln/harrie-3/issues/34)
+- Login zonder 2FA onmogelijk maken [\#32](https://github.com/91divoc-ln/harrie-3/issues/32)
+
+**Merged pull requests:**
+
+- Create php.ini [\#46](https://github.com/91divoc-ln/harrie-3/pull/46) ([meneerhenk](https://github.com/meneerhenk))
+- Update apache-config.conf [\#45](https://github.com/91divoc-ln/harrie-3/pull/45) ([meneerhenk](https://github.com/meneerhenk))
+- Create Security Design Overwegingen.md [\#44](https://github.com/91divoc-ln/harrie-3/pull/44) ([meneerhenk](https://github.com/meneerhenk))
+- Create apache-config.conf [\#43](https://github.com/91divoc-ln/harrie-3/pull/43) ([meneerhenk](https://github.com/meneerhenk))
+
+## [v0.3.7](https://github.com/91divoc-ln/harrie-3/tree/v0.3.7) (2020-12-22)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.6...v0.3.7)
+
+**Closed issues:**
+
+- Notificaties kunnen ontvangen nav validatie bij synchronisatie [\#29](https://github.com/91divoc-ln/harrie-3/issues/29)
+
+**Merged pull requests:**
+
+- Design Samenhang [\#31](https://github.com/91divoc-ln/harrie-3/pull/31) ([meneerhenk](https://github.com/meneerhenk))
+- Feature/notification handling [\#30](https://github.com/91divoc-ln/harrie-3/pull/30) ([annejan](https://github.com/annejan))
+
+## [v0.3.6](https://github.com/91divoc-ln/harrie-3/tree/v0.3.6) (2020-12-22)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.5...v0.3.6)
+
+## [v0.3.5](https://github.com/91divoc-ln/harrie-3/tree/v0.3.5) (2020-12-21)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.4...v0.3.5)
+
+**Merged pull requests:**
+
+- Minor fixes [\#28](https://github.com/91divoc-ln/harrie-3/pull/28) ([annejan](https://github.com/annejan))
+
+## [v0.3.4](https://github.com/91divoc-ln/harrie-3/tree/v0.3.4) (2020-12-20)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.3...v0.3.4)
+
+## [v0.3.3](https://github.com/91divoc-ln/harrie-3/tree/v0.3.3) (2020-12-20)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.2...v0.3.3)
+
+**Closed issues:**
+
+- Create needs SELECT rights \(probably for getting ID after insertion\) [\#26](https://github.com/91divoc-ln/harrie-3/issues/26)
+- Testen + documenteren write-only vaccinaties [\#24](https://github.com/91divoc-ln/harrie-3/issues/24)
+- App js serveren via auth middleware [\#12](https://github.com/91divoc-ln/harrie-3/issues/12)
+- Client version check [\#7](https://github.com/91divoc-ln/harrie-3/issues/7)
+
+**Merged pull requests:**
+
+- Authenticated serving of JavaScript [\#27](https://github.com/91divoc-ln/harrie-3/pull/27) ([annejan](https://github.com/annejan))
+
+## [v0.3.2](https://github.com/91divoc-ln/harrie-3/tree/v0.3.2) (2020-12-20)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.1...v0.3.2)
+
+**Merged pull requests:**
+
+- Updates on doucmentation [\#25](https://github.com/91divoc-ln/harrie-3/pull/25) ([meneerhenk](https://github.com/meneerhenk))
+
+## [v0.3.1](https://github.com/91divoc-ln/harrie-3/tree/v0.3.1) (2020-12-20)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.0...v0.3.1)
+
+**Closed issues:**
+
+- Verwijderen created\_at [\#23](https://github.com/91divoc-ln/harrie-3/issues/23)
+- Validatie op pubkey bij posten data [\#22](https://github.com/91divoc-ln/harrie-3/issues/22)
+- 2FA op iets beters dan SHA1 zetten [\#15](https://github.com/91divoc-ln/harrie-3/issues/15)
+
+## [v0.3.0](https://github.com/91divoc-ln/harrie-3/tree/v0.3.0) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.2.1...v0.3.0)
+
+**Merged pull requests:**
+
+- 2FA sha256 [\#21](https://github.com/91divoc-ln/harrie-3/pull/21) ([annejan](https://github.com/annejan))
+
+## [v0.2.1](https://github.com/91divoc-ln/harrie-3/tree/v0.2.1) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.2.0...v0.2.1)
+
+**Closed issues:**
+
+- Hide frontend validation messages \(too\) [\#20](https://github.com/91divoc-ln/harrie-3/issues/20)
+
+## [v0.2.0](https://github.com/91divoc-ln/harrie-3/tree/v0.2.0) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.6...v0.2.0)
+
+**Closed issues:**
+
+- Frontend remember location [\#9](https://github.com/91divoc-ln/harrie-3/issues/9)
+- Encryption of created\_at and updated\_at [\#8](https://github.com/91divoc-ln/harrie-3/issues/8)
+
+**Merged pull requests:**
+
+- Encrypt vaccination dates at rest  [\#19](https://github.com/91divoc-ln/harrie-3/pull/19) ([annejan](https://github.com/annejan))
+
+## [v0.1.6](https://github.com/91divoc-ln/harrie-3/tree/v0.1.6) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.5...v0.1.6)
+
+## [v0.1.5](https://github.com/91divoc-ln/harrie-3/tree/v0.1.5) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.4...v0.1.5)
+
+## [v0.1.4](https://github.com/91divoc-ln/harrie-3/tree/v0.1.4) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.3...v0.1.4)
+
+## [v0.1.3](https://github.com/91divoc-ln/harrie-3/tree/v0.1.3) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.2...v0.1.3)
+
+## [v0.1.2](https://github.com/91divoc-ln/harrie-3/tree/v0.1.2) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.1...v0.1.2)
+
+**Closed issues:**
+
+- Wanneer admin email reeds geregistreerd maar nog niet geonboard [\#18](https://github.com/91divoc-ln/harrie-3/issues/18)
+- Admin mag niet vaccineren [\#17](https://github.com/91divoc-ln/harrie-3/issues/17)
+- Autofill uitschakelen voor velden [\#13](https://github.com/91divoc-ln/harrie-3/issues/13)
+- robots.txt no index [\#10](https://github.com/91divoc-ln/harrie-3/issues/10)
+- Timeout client  [\#6](https://github.com/91divoc-ln/harrie-3/issues/6)
+
+## [v0.1.1](https://github.com/91divoc-ln/harrie-3/tree/v0.1.1) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.0...v0.1.1)
+
+## [v0.1.0](https://github.com/91divoc-ln/harrie-3/tree/v0.1.0) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.0.1...v0.1.0)
+
+## [v0.0.1](https://github.com/91divoc-ln/harrie-3/tree/v0.0.1) (2020-12-19)
+**Closed issues:**
+
+- Disable disabling of 2FA [\#11](https://github.com/91divoc-ln/harrie-3/issues/11)
+- Red herrings toevoegen [\#5](https://github.com/91divoc-ln/harrie-3/issues/5)
+- Vaccinatie velden [\#4](https://github.com/91divoc-ln/harrie-3/issues/4)
+- Registratie [\#3](https://github.com/91divoc-ln/harrie-3/issues/3)
+
+**Merged pull requests:**
+
+- Deployment action [\#16](https://github.com/91divoc-ln/harrie-3/pull/16) ([annejan](https://github.com/annejan))
+- Feature user registration [\#14](https://github.com/91divoc-ln/harrie-3/pull/14) ([annejan](https://github.com/annejan))
+- Feature/change auth routes [\#2](https://github.com/91divoc-ln/harrie-3/pull/2) ([annejan](https://github.com/annejan))
+- Feature/adding vaccinations [\#1](https://github.com/91divoc-ln/harrie-3/pull/1) ([annejan](https://github.com/annejan))
+
+
+
+\* *This Change Log was automatically generated by [github_changelog_generator](https://github.com/skywinder/Github-Changelog-Generator)*

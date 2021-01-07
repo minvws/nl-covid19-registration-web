@@ -129,6 +129,10 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
             ->name('user-password.update');
     }
 
+    Route::post('/'.config('routes.users'). ".change-password", [UserController::class, 'changePassword'])
+        ->name(config('routes.users'). ".change-password")
+    ;
+
     // Password Confirmation...
     if ($enableViews) {
         Route::get('/user/confirm-password', [ConfirmablePasswordController::class, 'show'])
