@@ -89,7 +89,7 @@
                             <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
                                 @csrf
                                 <x-button class="ml-4">
-                                    {{ __('Activate') }}
+                                    {{ __('Deactivate') }}
                                 </x-button>
                             </form>
                             <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
@@ -123,7 +123,7 @@
                             <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
                                 @csrf
                                 <x-button class="ml-4">
-                                    {{ __('Deactivate') }}
+                                    {{ __('Activate') }}
                                 </x-button>
                             </form>
                             <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
