@@ -72,10 +72,10 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         Route::post('/'.config('routes.users'). ".toggle-active/{user}", [UserController::class, 'toggleActive'])
             ->name(config('routes.users'). ".toggle-active")
         ;
-        Route::post('/'.config('routes.users'). ".reset-pass/{user}", [UserController::class, 'index'])
+        Route::post('/'.config('routes.users'). ".reset-pass/{user}", [UserController::class, 'resetPassword'])
             ->name(config('routes.users'). ".reset-pass")
         ;
-        Route::post('/'.config('routes.users'). ".reset-2fa/{user}", [UserController::class, 'index'])
+        Route::post('/'.config('routes.users'). ".reset-2fa/{user}", [UserController::class, 'reset2FA'])
             ->name(config('routes.users'). ".reset-2fa")
         ;
 

@@ -6,11 +6,13 @@ use App\Http\Requests\UserEditRequest;
 use App\Http\Requests\UserStoreRequest;
 use App\Models\User;
 use Exception;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 
 /**
@@ -49,7 +51,14 @@ class UserController extends Controller
         /** @var User $user */
         $user = Auth::User();
         return view('users.create')
-            ->with('users', $user->createdUsers()->orderBy('email')->get());
+            ->with(
+                'activeUsers',
+                $user->createdUsers()->whereActive(true)->orderBy('email')->get()
+            )
+            ->with(
+                'inactiveUsers',
+                $user->createdUsers()->whereActive(false)->orderBy('email')->get()
+            );
     }
 
     /**
@@ -120,8 +129,9 @@ class UserController extends Controller
     /**
      * Regenerate password for users that are not yet onboarded so the registration flow can continue.
      *
-     * @param  User $user
+     * @param User $user
      * @return View|Factory|RedirectResponse
+     * @throws Exception
      */
     public function regenerate(User $user)
     {
@@ -166,6 +176,39 @@ class UserController extends Controller
         // given 2fa code is invalid
         return redirect()->route(config('routes.users').'.edit', $user)
             ->withErrors(['code' => __('Code invalid')]);
+    }
+
+    /**
+     * @param User $user
+     * @return Application|Factory|View
+     */
+    public function reset2FA(User $user)
+    {
+        $user->forceFill([
+            'onboarded' => true,
+            'active' => true,
+            'two_factor_secret' => encrypt($this->provider->generateSecretKey()),
+            'two_factor_recovery_codes' => null,
+            'password_updated_at' => now(),
+        ]);
+        $user->save();
+        return view('users.edit')
+            ->with('user', $user);
+    }
+
+    /**
+     * @param User $user
+     * @return Application|Factory|View
+     * @throws Exception
+     */
+    public function resetPassword(User $user)
+    {
+        $password = $user->password();
+        $user->password = Hash::make($password);
+        $user->save();
+        Session::put('password', $password);
+        return view('users.edit')
+            ->with('user', $user);
     }
 
     /**

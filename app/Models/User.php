@@ -44,6 +44,8 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property-read int|null $notifications_count
  * @property-read Collection|UserNotification[] $userNotifications
  * @property-read int|null $user_notifications_count
+ * @property-read Collection|User[] $createdUsers
+ * @property-read int|null $created_users_count
  * @method static Builder|User newModelQuery()
  * @method static Builder|User newQuery()
  * @method static Builder|User query()
@@ -61,6 +63,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @method static Builder|User whereTwoFactorRecoveryCodes($value)
  * @method static Builder|User whereTwoFactorSecret($value)
  * @method static Builder|User whereUpdatedAt($value)
+ * @method static Builder|User whereActive($value)
  * @mixin Eloquent
  */
 class User extends Authenticatable

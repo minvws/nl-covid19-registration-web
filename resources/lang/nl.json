@@ -91,5 +91,11 @@
     "For the CSV file specification and examples, consult the manual:": "Raadpleeg voor de specificatie van het CSV bestand en voorbeelden de handleiding:",
     "If you need help, please contact": "Heeft u hulp nodig, neem dan contact op met",
     "Never send CSV files with special personal details via e-mail.": "Verstuur CSV-bestanden met bijzondere persoonsgegevens nooit via e-mail.",
-    "This leads to data leaks which need to be reported to the Data Protection Authority.": "Dit leidt tot datalekken die gemeld moeten worden bij de Autoriteit Persoonsgegevens."
+    "This leads to data leaks which need to be reported to the Data Protection Authority.": "Dit leidt tot datalekken die gemeld moeten worden bij de Autoriteit Persoonsgegevens.",
+    "Active users": "Actieve gebruikers",
+    "Inactive users": "Inactieve gebruikers",
+    "Reset password": "Reset wachtwoord",
+    "Reset 2FA": "Reset 2FA",
+    "Activate": "Activeer",
+    "Deactivate": "Deactiveer"
 }

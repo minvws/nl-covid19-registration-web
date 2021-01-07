@@ -68,15 +68,12 @@
                     </div>
 
                     <div class="ro-form-field mt-4">
-                        <x-label for="date_of_birth" x-show="type === 'no-opt-in'">
+                        <x-label for="date_of_birth">
                             {{ __('Year of birth') }}
-                        </x-label>
-                        <x-label for="date_of_birth" x-show="type !== 'no-opt-in'">
-                            {{ __('Date of birth') }}
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="date_of_birth" name="date_of_birth" autocomplete="off"
-                            x-bind:pattern="type === 'no-opt-in' ? '^(19|20)[0-9]{2}$' : '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'" />
+                            pattern="^(19|20)[0-9]{2}$" />
                         @error('date_of_birth') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>
