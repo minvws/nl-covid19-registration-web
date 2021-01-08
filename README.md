@@ -3,11 +3,12 @@
 Use: Registering vaccinations and adding registrants.
 
 Specific documentation (might be in Dutch):
-* [Project requirements](docs/REQUIREMENTS.md).
+* [Project requirements](docs/REQUIREMENTS.md)
 * [Design Samenhang](docs/Design%20Samenhang.pdf) pdf
 * [Implementation](docs/Implementation.md)
 * [Cryptography](docs/Crypto.md)
 * [Notifications](docs/Notifications.md)
+* [Input validation](docs/Input%20validation.md)
 
 Based on Laravel 8
 

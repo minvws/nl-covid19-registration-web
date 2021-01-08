@@ -180,6 +180,7 @@ class UserController extends Controller
 
         $user->forceFill([
             'password' => Hash::make($input['password']),
+            'password_updated_at' => now(),
         ])->save();
 
         return redirect("/");

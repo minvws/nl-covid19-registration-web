@@ -101,5 +101,11 @@
     "Deactivate": "Deactiveer",
     "User registered.": "Gebruiker geregistreerd.",
     "Printing failed?": "Printen is niet gelukt?",
-    "Show temporary password": "Toon tijdelijk wachtwoord"
+    "Show temporary password": "Toon tijdelijk wachtwoord",
+    "Vaccination registered": "Vaccinatie geregistreerd",
+    "Manage existing user": "Beheer bestaande gebruiker",
+    "User onboarded": "Gebruiker is toegevoegd en geactiveerd",
+    "Saved": "Opgeslagen",
+    "The provided password does not match your current password.": "Het gegeven wachtwoord komt niet overeen met huidige wachtwoord."
 }
+
