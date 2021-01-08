@@ -223,7 +223,10 @@ window.resetLogoutTimeout = () => {
 };
 
 window.logout = () => {
-    document.getElementById("logoutForm").submit();
+    const form = document.getElementById("logoutForm");
+    // update the form's token, in case we invalidated it via a fetch request
+    form._token.value = getXSRFToken();
+    form.submit();
 };
 
 window.showTemporaryPassword = () => {

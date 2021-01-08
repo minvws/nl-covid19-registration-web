@@ -9,7 +9,7 @@
                 {{ __('Use this tool to register many vaccinations at a time using a CSV file. After you\'ve selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.') }}
             </p>
             <p class="mb-4">
-                {{ __('For the CSV file specification and examples, consult the manual:') }} <a href="https://docs.brba.eu/handleidingen">https://docs.brba.eu/handleidingen</a>.
+                {{ __('For the CSV file specification and examples, consult the manual:') }} <a href="https://docs.brba.eu/handleidingen" target="_blank" rel="noreferrer">https://docs.brba.eu/handleidingen</a>.
             </p>
             <p class="mb-4">
                 {{ __('If you need help, please contact') }} <a href="mailto:helpdesk@brba.nl">helpdesk@brba.nl</a>.
@@ -20,11 +20,6 @@
 
             <form x-ref="form" method="POST" action="{{ route('vaccinations.import') }}"
                 x-data="{ state: { status: 'pending' } }"
-                x-init="() => {
-                    window.parseCsv($refs.form, (newState) => {
-                        state = newState
-                    })
-                }"
                 x-on:submit.prevent="window.importCsv($refs.form, state.rows, (newState) => {
                     state = newState;
                     if (state.status === 'done') $refs.fileinput.value = '';

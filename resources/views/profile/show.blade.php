@@ -1,11 +1,19 @@
 <x-app-layout>
     <div class="flex-grow flex flex-col items-center px-4 pb-4 sm:pb-8">
         <div class="w-full sm:max-w-2xl">
+            @if(Auth::user()->password_updated_at !== null)
             <h1 class="mb-4">
                 {{ __('Profile') }}
             </h1>
 
-            <h2>{{ __('Wachtwoord aanpassen') }}</h2>
+            <h2>{{ __('Update Password') }}</h2>
+            @else
+            <h1 class="mb-4">
+                {{ __('Activate account') }}
+            </h1>
+            <p class="mb-4">{{ __('Choose a new strong password to activate you account.') }}</p>
+            <p class="mb-4 text-sm">{{ __('Tip: a good password is long, easy to remember & type, but hard to guess. For example: unless someone who knows you well could guess it, "quantum danger banana bread puppy" is a good password.') }}</p>
+            @endif
 
             <form method="post" action="{{ route(config('routes.users').'.change-password') }}">
                 @csrf

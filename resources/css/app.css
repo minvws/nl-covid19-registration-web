@@ -31,9 +31,12 @@
         @apply outline-dotted;
     }
     a {
-        @apply underline;
+        @apply underline text-ro-donkerblauw;
         &:hover {
             @apply no-underline;
+        }
+        &:visited {
+            @apply text-ro-paars;
         }
     }
 }
@@ -139,13 +142,16 @@
         }
     }
     .ro-nav-link {
-        @apply text-2xl p-2 -ml-2 no-underline;
+        @apply text-zwart text-2xl p-2 -ml-2 no-underline;
         /* bring total nav height to 70px */
         margin-top: 7px;
         margin-bottom: 7px;
 
         &:hover {
             @apply underline;
+        }
+        &:visited {
+            @apply text-zwart;
         }
     }
 }
@@ -154,6 +160,7 @@
     font-family: "RO Sans";
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
     src: url("/fonts/RO-SansWebText-Regular.woff2") format("woff2"),
         url("/fonts/RO-SansWebText-Regular.woff") format("woff");
 }
@@ -162,6 +169,7 @@
     font-family: "RO Sans";
     font-weight: normal;
     font-style: italic;
+    font-display: swap;
     src: url("/fonts/RO-SansWebText-Italic.woff2") format("woff2"),
         url("/fonts/RO-SansWebText-Italic.woff") format("woff");
 }
@@ -170,6 +178,7 @@
     font-family: "RO Sans";
     font-weight: bold;
     font-style: normal;
+    font-display: swap;
     src: url("/fonts/RO-SansWebText-Bold.woff2") format("woff2"),
         url("/fonts/RO-SansWebText-Bold.woff") format("woff");
 }
@@ -178,6 +187,7 @@
     font-family: "RO Serif";
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
     src: url("/fonts/RO-SerifWeb-Regular.woff2") format("woff2"),
         url("/fonts/RO-SerifWeb-Regular.woff") format("woff");
 }
@@ -186,6 +196,7 @@
     font-family: "RO Serif";
     font-weight: normal;
     font-style: italic;
+    font-display: swap;
     src: url("/fonts/RO-SerifWeb-Italic.woff2") format("woff2"),
         url("/fonts/RO-SerifWeb-Italic.woff") format("woff");
 }
@@ -194,6 +205,7 @@
     font-family: "RO Serif";
     font-weight: bold;
     font-style: normal;
+    font-display: swap;
     src: url("/fonts/RO-SerifWeb-Bold.woff2") format("woff2"),
         url("/fonts/RO-SerifWeb-Bold.woff") format("woff");
 }

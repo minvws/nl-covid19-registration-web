@@ -27,9 +27,11 @@
 
         <!-- The part of the nav that's in the hamburger menu on mobile -->
         <div :class="{'flex flex-col': open, 'hidden sm:flex sm:flex-row': !open}" class="border-t sm:border-t-0 border-ro-grijs-7">
+            @if(Auth::user()->password_updated_at !== null)
             <x-nav-link href="{{ route('profile.show') }}" :active="request()->routeIs('profile.*')" class="mr-4">
                 {{ __('Profile') }}
             </x-nav-link>
+            @endif
 
             <x-nav-link href="#" :active="false"
                 onclick="event.preventDefault(); window.logout();">

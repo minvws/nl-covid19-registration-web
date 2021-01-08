@@ -62,7 +62,6 @@ aangetast
 aangetoond
 aangetroffen
 aangetrokken
-aangevallen
 aangeven
 aangever
 aangevoeld
@@ -136,7 +135,6 @@ aantrekkelijk
 aantrok
 aanvaard
 aanvaarde
-aanval
 aanvallen
 aanvallers
 aanvang
@@ -163,7 +161,6 @@ aanzienlijk
 aanzienlijke
 aanziet
 aard
-aardbeving
 aarde
 aardedonker
 aardenburg
@@ -171,7 +168,6 @@ aardig
 aardige
 aardse
 aars
-aarzelen
 abc
 abcoude
 abonnee
@@ -195,9 +191,7 @@ accorderen
 accreditatie
 accumulatie
 ach
-acht
 achtendertig
-achter
 achteraan
 achteraf
 achterban
@@ -307,8 +301,6 @@ afgehaakt
 afgehandeld
 afgekapt
 afgekeken
-afgekeurd
-afgekeurde
 afgekloven
 afgekomen
 afgekort
@@ -359,8 +351,6 @@ afrit
 afscheid
 afschrijving
 afschrikken
-afschuwelijk
-afslachten
 afsluiter
 afsluiting
 afsnijden
@@ -407,17 +397,13 @@ agenten
 agrarisch
 agrarische
 agressie
-agressief
-agressieve
 ah
 air
-akelig
 akelige
 akkers
 akkoord
 al
 alarm
-alarmerend
 alchimie
 alchimisten
 alcohol
@@ -434,7 +420,6 @@ allang
 alle
 allebei
 alledaags
-alleen
 alleenstaande
 allemaal
 alleman
@@ -473,20 +458,10 @@ ambitieus
 ambivalent
 ambt
 ambtelijke
-ambulance
-ambulances
 amechtig
-amerika
-amerikaans
-amerikaanse
-amerikanen
 amersfoort
 amorfe
 amstel
-amsterdam
-amsterdammer
-amsterdams
-amsterdamse
 amusement
 amuseren
 analogie
@@ -510,8 +485,6 @@ andersoortige
 anderszins
 anderzijds
 angel
-angst
-angstig
 anna
 anno
 anomalie
@@ -556,7 +529,6 @@ are
 area
 arena
 argumenten
-argwaan
 arm
 armada
 armband
@@ -571,7 +543,6 @@ arrestatie
 arrestaties
 arriveerde
 arriveert
-arrogant
 arsenaal
 art
 artefacten
@@ -669,7 +640,6 @@ banale
 band
 banden
 banen
-bang
 bange
 bank
 banken
@@ -720,12 +690,6 @@ bedoelt
 bedrag
 bedrage
 bedragen
-bedreigd
-bedreigde
-bedreigden
-bedreiging
-bedreigingen
-bedreigt
 bedreven
 bedrijf
 bedrijfjes
@@ -733,16 +697,13 @@ bedrijfsleven
 bedrijven
 bedrijvende
 bedrijvigheid
-bedroefd
 bedroeg
-bedrog
 beduidend
 beeld
 beelden
 beeldig
 beemster
 been
-beest
 beestachtiger
 beesten
 beestje
@@ -770,7 +731,6 @@ begraaf
 begreep
 begrensdheid
 begrenzing
-begrepen
 begrijp
 begrijpen
 begrijpt
@@ -782,7 +742,6 @@ begroting
 begrotingen
 behalen
 behalve
-behandeld
 behandelde
 behandelen
 behandeling
@@ -841,7 +800,6 @@ belangrijke
 belangrijker
 belangrijkere
 belangrijkste
-belast
 belasting
 belastingen
 belastinggeld
@@ -850,7 +808,6 @@ beleefd
 beleeft
 belegd
 beleggingen
-beleid
 beleidslijn
 beleidslijnen
 beleidsmatig
@@ -896,7 +853,6 @@ benadrukt
 benadrukte
 benadrukten
 benaming
-bende
 benden
 beneden
 benen
@@ -927,11 +883,8 @@ bepalend
 bepalende
 bepaling
 bepalingen
-beperken
 beperking
 beperkingen
-beperkt
-beperkte
 beperkter
 beperktheid
 bepleit
@@ -968,8 +921,6 @@ beroemdheid
 beroemdste
 beroep
 beroepen
-beroerd
-beroofd
 berooid
 berucht
 beruchte
@@ -1161,7 +1112,6 @@ bewijs
 bewijsbaar
 bewijst
 bewindslieden
-bewogen
 bewonderd
 bewoners
 bewoning
@@ -1195,8 +1145,6 @@ bezoekuren
 bezondigen
 bezorgdheid
 bezorgt
-bezwaar
-bezwaren
 bibliotheek
 bibliotheken
 bidden
@@ -1267,7 +1215,6 @@ bioloog
 bioscoop
 bioscopen
 bit
-bitter
 bitterzoet
 bizarre
 blaadje
@@ -1390,7 +1337,6 @@ boom
 boontje
 boord
 boordevol
-boos
 boosheid
 boot
 bootje
@@ -1405,7 +1351,6 @@ borst
 bos
 bot
 boterham
-botsing
 botten
 bou
 boudoir
@@ -1703,7 +1648,6 @@ condities
 conferencier
 conferenties
 configuratie
-conflict
 conflicten
 conform
 conformeren
@@ -1751,7 +1695,6 @@ correspondent
 corridor
 corridors
 corrigerende
-corruptie
 coup
 courant
 courseware
@@ -1863,7 +1806,6 @@ date
 datgene
 datum
 datzelfde
-de
 debacle
 debat
 debatten
@@ -1939,8 +1881,6 @@ denkfout
 denkt
 departement
 departementen
-depressief
-deprimerend
 der
 derde
 derden
@@ -2072,7 +2012,6 @@ doelpunt
 doelpunten
 doelstelling
 doelwit
-doem
 doen
 doesburg
 doet
@@ -2080,7 +2019,6 @@ dogma
 dogmatici
 dogmatische
 doken
-dol
 dollar
 dolven
 dom
@@ -2092,16 +2030,9 @@ dominicaanse
 domme
 don
 donderdag
-donker
 donkerder
 donkere
 donzen
-dood
-doodgezwegen
-doodmoe
-doodsoorzaak
-doodstil
-doodzonde
 dooft
 dook
 door
@@ -2120,7 +2051,6 @@ doorgeven
 doorloop
 doorlopen
 doorlopende
-doorrookte
 doorsnee
 doorstaan
 doorstroming
@@ -2159,7 +2089,6 @@ dragen
 drager
 dragers
 dralen
-drama
 dramatisch
 dramaturgen
 dramaturgie
@@ -2207,7 +2136,6 @@ drop
 drugs
 druipt
 druist
-druk
 drukken
 drukkerijen
 drukte
@@ -2269,10 +2197,7 @@ duurzame
 duw
 duwde
 duwen
-dwarsbomen
-dwingen
 dwingende
-dwong
 dwongen
 dynamiek
 dynamiet
@@ -2306,7 +2231,6 @@ eenvoud
 eenvoudig
 eenvoudige
 eenvoudigweg
-eenzaam
 eenzaamheid
 eenzelfde
 eenzijdige
@@ -2327,7 +2251,6 @@ eeuws
 effect
 effecten
 effectenbeurs
-effectief
 effectieve
 effectiever
 effectiviteit
@@ -2396,7 +2319,6 @@ elkaar
 elkaars
 elke
 ellen
-ellende
 els
 email
 emancipatie
@@ -2432,8 +2354,6 @@ enkelvoudige
 enkhuizen
 enorm
 enorme
-enquête
-enquêtes
 enscenering
 ensemble
 entameren
@@ -2446,7 +2366,6 @@ envelopje
 enveloppen
 enzovoort
 enzovoorts
-er
 era
 eraan
 erachter
@@ -2461,12 +2380,9 @@ eren
 erfenis
 erfgename
 erfgoed
-erg
 erge
 ergens
-erger
 ergere
-ergeren
 ergernis
 ergernissen
 ergst
@@ -2546,8 +2462,6 @@ exemplaar
 exemplaren
 exodus
 expediteur
-experiment
-experimenten
 expert
 expertise
 expliciet
@@ -2667,7 +2581,6 @@ finse
 fiscale
 flagrante
 flater
-flauw
 flauwe
 flauwgevallen
 fles
@@ -2712,7 +2625,6 @@ forum
 foto
 fotografeert
 fotografie
-fout
 fouten
 fraai
 fractie
@@ -2825,9 +2737,7 @@ gebouwd
 gebouwde
 gebouwen
 gebracht
-gebrek
 gebreken
-gebrekkige
 gebroken
 gebruik
 gebruikelijk
@@ -2869,7 +2779,6 @@ geding
 gedoe
 gedoemd
 gedoken
-gedomineerd
 gedomineerde
 gedood
 gedoodverfde
@@ -2888,7 +2797,6 @@ gedrukte
 geduld
 geduldig
 gedurende
-gedwongen
 geef
 geeft
 geel
@@ -2913,7 +2821,6 @@ gegarandeerd
 gegeten
 gegeven
 gegevens
-gegijzeld
 gegooid
 gegrepen
 gegrift
@@ -2941,7 +2848,6 @@ gehele
 geheugen
 geheugensteun
 gehijg
-gehinderd
 geholpen
 gehoopt
 gehoord
@@ -2949,14 +2855,9 @@ gehouden
 gehulden
 gehuurd
 gehuwde
-geil
-gek
 gekaapt
-gekanker
 gekeken
 gekenmerkt
-geketend
-gekke
 geklaagd
 geklede
 gekleed
@@ -2974,7 +2875,6 @@ gekozen
 gekraakt
 gekraakte
 gekregen
-gekrenkt
 gekropen
 gekruisigd
 gekscherend
@@ -2987,7 +2887,6 @@ gelach
 gelachen
 gelanceerd
 gelang
-gelaten
 geld
 gelden
 geldende
@@ -3047,8 +2946,6 @@ gemakkelijke
 gemakkelijker
 gemalen
 gemarkeerd
-gemeden
-gemeen
 gemeengoed
 gemeenschap
 gemeente
@@ -3201,7 +3098,6 @@ geschreeuwd
 geschreven
 geschriften
 geschrobde
-geschrokken
 geselecteerd
 geselecteerde
 geserveerd
@@ -3212,7 +3108,6 @@ geslaagd
 geslaagde
 geslacht
 geslachten
-geslagen
 geslapen
 gesleept
 gesleten
@@ -3225,7 +3120,6 @@ gesneden
 gesnurk
 gesommeerd
 gespaard
-gespannen
 gespat
 gespeeld
 gespeld
@@ -3249,15 +3143,12 @@ gesticht
 gestimuleerd
 gestoeld
 gestoken
-gestoorde
 gestopt
 gestort
-gestorven
 gestreden
 gestreefd
 gestroomd
 gestuit
-gestuurd
 gesubsidieerd
 gesuggereerd
 gesust
@@ -3289,18 +3180,8 @@ getypt
 getypte
 geuit
 geur
-gevaar
-gevaarlijk
-gevaarlijke
 geval
 gevallen
-gevangen
-gevangene
-gevangenen
-gevangenis
-gevangenissen
-gevangenkamp
-gevangenschap
 gevecht
 geven
 geverfde
@@ -3330,12 +3211,10 @@ gevormd
 gevoteerd
 gevraagd
 gevraagde
-gevreesd
 gevrijd
 gevuld
 gevulde
 gewaarborgd
-gewaardeerd
 gewaardeerde
 gewaarschuwd
 gewacht
@@ -3362,9 +3241,6 @@ gewikkeld
 gewild
 gewoed
 gewogen
-gewond
-gewonde
-gewonden
 gewone
 gewonnen
 gewoon
@@ -3396,7 +3272,6 @@ gezogen
 gezonder
 gezongen
 gezwegen
-gezwellen
 gezwollen
 gha
 giechelen
@@ -3442,8 +3317,6 @@ go
 god
 goddank
 goddelijke
-godsnaam
-godverdomme
 goed
 goede
 goedemiddag
@@ -3460,9 +3333,6 @@ goedkope
 goedkoper
 goeds
 goeie
-gokje
-gokken
-goklust
 golf
 gooide
 gooiden
@@ -3483,7 +3353,6 @@ graan
 gracht
 gradaties
 graden
-graf
 grafisch
 grafische
 gram
@@ -3516,7 +3385,6 @@ grijs
 grijze
 grillig
 grilligheden
-grimmig
 grissen
 groei
 groeide
@@ -3556,8 +3424,6 @@ grotendeels
 groter
 grotere
 gruwel
-gruweldaad
-gruwelijk
 gruwelijke
 gruwelijker
 gruwen
@@ -3570,7 +3436,6 @@ gunnen
 gunste
 gunstige
 gymnasium
-gênant
 ha
 haak
 haal
@@ -3586,7 +3451,6 @@ haarzelf
 haarzone
 haasje
 haast
-haat
 habijt
 hacker
 hackers
@@ -3615,8 +3479,6 @@ handelsblad
 handelwijze
 handen
 handgebaar
-handhaven
-handhaving
 handig
 handleiding
 handvat
@@ -3665,7 +3527,6 @@ heb
 hebbeding
 hebben
 hebt
-hebzucht
 hecht
 hechten
 hechtere
@@ -3705,7 +3566,6 @@ heimelijk
 hein
 hekel
 heksenkring
-hel
 helaas
 helden
 helder
@@ -3719,7 +3579,6 @@ helmen
 help
 helpen
 helpt
-helse
 hem
 hemd
 hemel
@@ -3858,7 +3717,6 @@ hollands
 hollandse
 holle
 holletje
-holocaust
 home
 homepage
 homepages
@@ -3910,7 +3768,6 @@ hoorden
 hoorn
 hoort
 hopelijk
-hopeloos
 hopen
 hordeloper
 horen
@@ -3932,7 +3789,6 @@ huid
 huidige
 huilde
 huilebalk
-huilen
 huis
 huishouden
 huishoudens
@@ -3964,8 +3820,6 @@ hybride
 hype
 hypocriete
 hypotheken
-hysterie
-hé
 iconen
 ideaal
 ideale
@@ -3997,7 +3851,6 @@ ijsselstein
 ijzer
 ijzeren
 ijzersterk
-ik
 ikzelf
 illegale
 illusie
@@ -4021,14 +3874,12 @@ improvisatie
 improvisaties
 impuls
 impulsen
-in
 inactief
 inbegrepen
 inbreker
 inbreng
 inbrengen
 incentive
-incest
 incident
 incidenteel
 incidenten
@@ -4225,7 +4076,6 @@ interviews
 intiem
 intikken
 intimidaties
-intimideren
 intimiteit
 intimiteiten
 intrede
@@ -4282,10 +4132,7 @@ jaarlijkse
 jaartal
 jaarverslag
 jacht
-jagen
-jaloers
 jam
-jammer
 jan
 janken
 januari
@@ -4380,7 +4227,6 @@ kamp
 kampen
 kan
 kanalen
-kanker
 kanon
 kans
 kansen
@@ -4400,7 +4246,6 @@ kapitaal
 kapitalisme
 kapitalist
 kapitein
-kapot
 kapotte
 kapseist
 kapsel
@@ -4494,7 +4339,6 @@ kilometer
 kilowatt
 kin
 kind
-kinderachtig
 kinderen
 kinderkamer
 kinderlijk
@@ -4512,7 +4356,6 @@ klaar
 klaargelegd
 klacht
 klachten
-klagen
 klagerige
 klakkeloos
 klampen
@@ -4544,7 +4387,6 @@ kleintje
 kleintjes
 klem
 klemtoon
-klerelijer
 kleren
 klerenkast
 kletteren
@@ -4562,7 +4404,6 @@ klinkers
 klinkt
 klonk
 klonken
-klootzak
 kloppen
 klopt
 klucht
@@ -4626,13 +4467,7 @@ kon
 konden
 kondigde
 kondigen
-koning
-koningin
 koninginnedag
-koninklijk
-koninklijke
-koninkrijk
-kont
 koopkrachtige
 koopt
 koor
@@ -4676,7 +4511,6 @@ kraakbeweging
 kraakpand
 kraakte
 kracht
-krachteloos
 krachten
 krachtens
 krachtig
@@ -4700,7 +4534,6 @@ krijgen
 krijgt
 krimp
 kringen
-kritiek
 kritieken
 kritiekpunten
 kritisch
@@ -4735,11 +4568,9 @@ kurkdroge
 kurken
 kus
 kussens
-kut
 kutje
 kuub
 kuur
-kwaad
 kwade
 kwalificatie
 kwalijk
@@ -4761,7 +4592,6 @@ kwestie
 kwesties
 kwetsbaarheid
 kwijlen
-kwijt
 kwijtgeraakt
 kwik
 kwispelen
@@ -4770,7 +4600,6 @@ laag
 laagje
 laagjes
 laaien
-laaiend
 laat
 laatst
 laatste
@@ -4787,7 +4616,6 @@ lachten
 ladder
 lading
 lady
-laf
 lag
 lage
 lagen
@@ -4820,9 +4648,7 @@ lans
 lantaarnpaal
 las
 laser
-last
 lasten
-lastig
 lastpost
 lat
 laten
@@ -4848,7 +4674,6 @@ leeftijd
 leeftijden
 leeftijds
 leeftijdspiek
-leeg
 leeggehaald
 leeggelopen
 leegloop
@@ -4918,8 +4743,6 @@ letterlijk
 letterlijke
 letters
 lettertype
-leugen
-leugens
 leuk
 leuke
 leuker
@@ -4976,7 +4799,6 @@ liefhebber
 liefhebbers
 liefst
 liefste
-liegen
 liep
 liepen
 lier
@@ -4991,8 +4813,6 @@ liggen
 liggend
 liggende
 ligt
-lijden
-lijdend
 lijdende
 lijdt
 lijf
@@ -5079,7 +4899,6 @@ lucifers
 lucratief
 lucratieve
 luguber
-lui
 luid
 luidde
 luide
@@ -5093,8 +4912,6 @@ luitenant
 lukken
 lukt
 lukte
-lul
-lullen
 lunch
 lunchtheater
 lunchtijd
@@ -5213,12 +5030,6 @@ marktvolume
 marktwaarde
 marmer
 mars
-martelaren
-martelden
-martelende
-marteling
-martelingen
-marxistische
 masculiniteit
 maskers
 massa
@@ -5242,7 +5053,6 @@ matige
 matigen
 maximaal
 maximum
-me
 mecanicien
 mechanisering
 mechanismen
@@ -5262,16 +5072,12 @@ medestudenten
 medewerkers
 medewerking
 media
-medicijnen
 medio
-medisch
-medische
 mee
 meebrengen
 meebrengt
 meedelen
 meedoen
-meedogenloos
 meegaat
 meegebrachte
 meegedeeld
@@ -5354,7 +5160,6 @@ merkte
 merkwaardig
 mes
 mest
-met
 metaal
 metafoor
 meteen
@@ -5411,7 +5216,6 @@ mild
 milde
 milieu
 milieubeheer
-milieubeleid
 milieus
 militaire
 miljard
@@ -5426,7 +5230,6 @@ minder
 mindere
 minderheden
 minderheid
-minderwaardig
 minimaal
 minimale
 minimum
@@ -5443,19 +5246,8 @@ minuten
 minuut
 minzaam
 mis
-misbaksel
-misbruik
-misbruikt
-misdrijf
-miskleun
-mislukken
-mislukking
-mislukte
-misprijzen
 misschien
-misselijk
 missen
-misser
 missie
 mist
 miste
@@ -5479,7 +5271,6 @@ moderner
 modernere
 modernisering
 modernste
-moe
 moed
 moeder
 moederhart
@@ -5488,7 +5279,6 @@ moederlijk
 moeders
 moedertjelief
 moedigen
-moeilijk
 moeilijke
 moeilijker
 moeilijkheden
@@ -5532,9 +5322,6 @@ mooie
 mooier
 mooiere
 mooiste
-moord
-moorden
-moordenaars
 mop
 moraal
 more
@@ -5544,7 +5331,6 @@ morfologie
 morgen
 morgens
 mormel
-mortuarium
 most
 mosterd
 mot
@@ -5595,7 +5381,6 @@ naamval
 naamvallen
 naamwoord
 naamwoorden
-naar
 naarden
 naarmate
 naartoe
@@ -5668,7 +5453,6 @@ nee
 neef
 neem
 neemt
-neer
 neerdrukte
 neergelegd
 neergezet
@@ -5696,7 +5480,6 @@ netto
 nettoprijs
 netwerk
 netwerken
-neuken
 neus
 neutrale
 neuzen
@@ -5705,7 +5488,6 @@ newton
 niche
 nicotine
 niemand
-niet
 nietje
 niets
 nietszeggend
@@ -5805,7 +5587,6 @@ oeroude
 oeuvre
 oever
 of
-off
 offensief
 offensieve
 offer
@@ -5840,7 +5621,6 @@ omarmd
 omarmden
 omarmen
 ombouwde
-ombudsman
 omdat
 omdoen
 omdraaide
@@ -5897,14 +5677,10 @@ on
 onaangepaste
 onaangetast
 onaanzienlijk
-onaardig
 onafhankelijk
-onbeduidend
 onbegonnen
-onbegrepen
 onbekend
 onbekende
-onbelangrijk
 onbepaaldheid
 onbepaalds
 onbeschoft
@@ -5915,7 +5691,6 @@ onbezet
 onbruikbaar
 onbuigzame
 ondanks
-onder
 onderaan
 onderbelicht
 onderbouwd
@@ -5925,11 +5700,9 @@ onderbreking
 onderdeel
 onderdelen
 onderdompelen
-onderdrukken
 onderdrukker
 onderdrukkers
 onderdrukking
-onderdrukt
 onderdrukten
 ondergaan
 ondergaat
@@ -5962,8 +5735,6 @@ ondernemers
 onderneming
 ondernemingen
 ondernomen
-onderschat
-onderschatten
 onderscheid
 onderscheiden
 onderscheidt
@@ -5997,18 +5768,14 @@ onderzoekt
 onduidelijk
 oneerbiedig
 ongebreidelde
-ongeduldig
 ongedwongen
 ongekend
 ongekende
-ongelijk
-ongelijke
 ongelijkheid
 ongelogen
 ongelooflijk
 ongelooflijke
 ongelovig
-ongeluk
 ongelukje
 ongenoegen
 ongetwijfeld
@@ -6017,7 +5784,6 @@ ongevoelig
 ongewild
 ongezien
 ongrijpbaar
-onhandig
 onherleidbaar
 oninteressant
 onjuist
@@ -6033,7 +5799,6 @@ onnatuurlijk
 onontkoombaar
 onopgelost
 onrechte
-onredelijk
 onroerend
 onrust
 onrustbarend
@@ -6044,17 +5809,11 @@ onschuldig
 onsmakelijke
 ontbijten
 ontbrak
-ontbreekt
-ontbreken
-ontbrekende
-ontdaan
 ontdekken
 ontdekking
 ontdekt
 ontdoen
 ontduiken
-onterecht
-ontevreden
 ontgelden
 ontgoocheling
 onthaal
@@ -6129,14 +5888,12 @@ onverwacht
 onverwachte
 onvoldoende
 onvolgroeide
-onvolledig
 onvrije
 onwaar
 onweer
 onwerkbare
 onwillekeurig
 onze
-onzeker
 onzekerheden
 onzer
 onzichtbare
@@ -6166,7 +5923,6 @@ oost
 oostburg
 oosterhout
 ootmarsum
-op
 opa
 opbouw
 opbouwen
@@ -6176,7 +5932,6 @@ opbreken
 opbrengst
 opdat
 opdeling
-opdissen
 opdoemen
 opdoen
 opdraaien
@@ -6317,17 +6072,14 @@ oprichters
 oprichting
 opriep
 oprollen
-opruiende
 opruimen
 oprukkende
 opschroeven
 opschudding
-opsluiten
 opsluiting
 opsommingen
 opsplitsing
 opsporen
-opstand
 opstanden
 opstarten
 opstellen
@@ -6376,7 +6128,6 @@ opzienbarende
 opzij
 or
 oranje
-oranjes
 orde
 ordenen
 ordening
@@ -6451,7 +6202,6 @@ overhandigd
 overhandigen
 overhebt
 overheden
-overheerst
 overheid
 overheidswege
 overige
@@ -6545,7 +6295,6 @@ palm
 palmen
 pamfletten
 pan
-paniek
 pannen
 pannenkoek
 pantser
@@ -6569,9 +6318,6 @@ parels
 park
 parken
 parket
-parlement
-parlementaire
-parlementslid
 parool
 participatie
 participeren
@@ -6610,7 +6356,6 @@ pellen
 pen
 penalty
 penetratie
-penis
 penny
 per
 percentage
@@ -6639,7 +6384,6 @@ persoonlijke
 persoonsnamen
 perspectief
 perspectieven
-pessimistisch
 pest
 pet
 peter
@@ -6738,14 +6482,6 @@ polder
 polders
 polen
 politici
-politie
-politieagent
-politieauto
-politiek
-politieke
-politiemacht
-politieman
-politiewagen
 polymorfe
 poncho
 pond
@@ -6847,7 +6583,6 @@ prisma
 privaat
 privacy
 private
-privé
 pro
 probeer
 probeerde
@@ -6973,7 +6708,6 @@ raakten
 raam
 raamkozijn
 raamwerk
-raar
 racistisch
 rade
 raden
@@ -7003,7 +6737,6 @@ rapportage
 rapportages
 rapporten
 rapporteren
-rare
 ratio
 rationaliteit
 rationeel
@@ -7015,7 +6748,6 @@ ravage
 ravenstein
 ravijn
 ravijnen
-razend
 razendsnel
 re
 reactie
@@ -7151,7 +6883,6 @@ rekenkamer
 rekenschap
 rekent
 rekken
-rel
 relatie
 relatief
 relaties
@@ -7165,8 +6896,6 @@ religie
 religies
 religieus
 religieuze
-rellen
-relletje
 rem
 remmingen
 rendabel
@@ -7313,8 +7042,6 @@ roos
 rop
 rot
 rotte
-rotterdam
-rotterdamse
 rotzooi
 roulette
 route
@@ -7403,7 +7130,6 @@ scepsis
 schaal
 schaalniveau
 schaalniveaus
-schaam
 schaamden
 schaap
 schaapjes
@@ -7416,9 +7142,7 @@ schakel
 schakelen
 schakels
 schalken
-schamen
 schanddaden
-schande
 schandpaal
 schapekop
 schapen
@@ -7535,10 +7259,8 @@ schrijnend
 schrijven
 schrijver
 schrijvers
-schrik
 schrikbeeld
 schrikbeelden
-schrikken
 schrok
 schrokken
 schromen
@@ -7550,10 +7272,6 @@ schuilt
 schuim
 schuin
 schuiven
-schuld
-schuldig
-schuldigen
-schuldvraag
 schutte
 schuur
 schuurtje
@@ -7583,8 +7301,6 @@ seizoen
 seks
 sekse
 seksen
-seksisme
-seksistisch
 seksualiteit
 seksueel
 seksuele
@@ -7609,7 +7325,6 @@ service
 set
 setting
 sew
-sex
 sfeer
 sfeertje
 sfeervol
@@ -7649,24 +7364,16 @@ sjablonen
 slaag
 slaagde
 slaagden
-slaan
 slaap
 slaapkamer
 slaapt
 slaat
-slachting
-slachtoffer
-slachtoffers
-slachtpartij
 slag
 slagen
 slager
-slagveld
-slap
 slapen
 slaperige
 slapstick
-slecht
 slechte
 slechten
 slechter
@@ -7685,7 +7392,6 @@ slim
 slingeren
 slo
 slobberige
-sloeg
 sloegen
 slogan
 slogans
@@ -7721,12 +7427,8 @@ smallere
 smart
 smeden
 smekende
-smerig
-smeris
-smerissen
 smid
 smiezen
-smijten
 smit
 smits
 smokkel
@@ -7837,7 +7539,6 @@ spiegelde
 spielerei
 spieren
 spijkerbroek
-spijt
 spikkelden
 spikkels
 spikkeltjes
@@ -7859,7 +7560,6 @@ spoorlijn
 spoorlijnen
 sporen
 sport
-spot
 spoten
 sprak
 sprake
@@ -7891,7 +7591,6 @@ staarden
 staart
 staarten
 staartje
-staat
 staatsgreep
 stabiel
 stabiliteit
@@ -7963,11 +7662,9 @@ stel
 stelde
 stelden
 stelen
-stellen
 stellig
 stelling
 stellingen
-stelt
 stem
 stemmen
 stemmetje
@@ -7986,7 +7683,6 @@ stern
 sterren
 sterrendom
 sterrenkijker
-sterven
 steun
 steunpunten
 steunt
@@ -8035,7 +7731,6 @@ stokken
 stokpaardjes
 stokslagen
 stokt
-stomme
 stomverbaasd
 stond
 stonden
@@ -8059,7 +7754,6 @@ straaltje
 straat
 straatbeeld
 straattheater
-straffen
 straight
 strak
 strakheid
@@ -8071,7 +7765,6 @@ strategische
 straten
 streef
 streeft
-streek
 streekeigen
 streekplan
 streelde
@@ -8084,7 +7777,6 @@ strengheid
 strepen
 streven
 striemen
-strijd
 strijdend
 strijdende
 strijdig
@@ -8217,8 +7909,6 @@ target
 tarieven
 tart
 taxi
-tbr
-te
 team
 techneuten
 techniek
@@ -8227,7 +7917,6 @@ technische
 technologie
 tegelijk
 tegemoet
-tegen
 tegenaan
 tegenaanval
 tegendeel
@@ -8271,7 +7960,6 @@ teleleren
 telematica
 telematisch
 teler
-teleurgesteld
 televisie
 telkens
 tellen
@@ -8312,7 +8000,6 @@ terroriseren
 terroristen
 terschelling
 tertiaire
-terug
 terugblik
 terugblikken
 terugbrengen
@@ -8321,7 +8008,6 @@ teruggelopen
 teruggespeeld
 teruggestuurd
 teruggeven
-terughoudend
 terugkeer
 terugkwam
 terugvallen
@@ -8334,7 +8020,6 @@ teveel
 tevens
 tevoorschijn
 tevoren
-tevreden
 tevredenheid
 tezamen
 thans
@@ -8542,7 +8227,6 @@ trap
 trappelen
 trappen
 trapte
-trauma
 treden
 treedt
 treffen
@@ -8553,7 +8237,6 @@ trefzekerheid
 trein
 treinen
 trek
-trekken
 trekt
 trekvaarten
 trema
@@ -8563,7 +8246,6 @@ trendy
 tri
 tribunaal
 tribune
-triest
 trillen
 trillende
 triomf
@@ -8626,7 +8308,6 @@ tweeledig
 tweemaal
 tweetal
 tweetalig
-twijfel
 twijfelde
 twijfelen
 twintig
@@ -8708,7 +8389,6 @@ uitgereikt
 uitgerekend
 uitgeroepen
 uitgeruste
-uitgesloten
 uitgespeeld
 uitgesplitst
 uitgesponnen
@@ -8844,7 +8524,6 @@ vacht
 vader
 vaderland
 vaderlandse
-vadermoord
 vaders
 vage
 vak
@@ -8864,12 +8543,10 @@ valkenburg
 valkuil
 vallen
 vallend
-vals
 valse
 valstrik
 valt
 vamps
-van
 vanaf
 vanavond
 vandaag
@@ -8908,7 +8585,6 @@ vechten
 vechtend
 vechtersbazen
 vector
-veearts
 veel
 veelal
 veelbelovende
@@ -8929,13 +8605,11 @@ velden
 vele
 velen
 velerlei
-venijn
 venlo
 vennootschap
 venster
 ventje
 ver
-verachten
 veranderd
 veranderde
 veranderen
@@ -8946,7 +8620,6 @@ veranderingen
 verandert
 verankerde
 verankering
-verantwoord
 verantwoorde
 verantwoorden
 verarming
@@ -8988,8 +8661,6 @@ verbreding
 verbreed
 verbreide
 verbroken
-verdacht
-verdachten
 verdampt
 verdedigd
 verdedigden
@@ -9023,7 +8694,6 @@ verdraaiingen
 verdrag
 verdragen
 verdreven
-verdriet
 verdrijven
 verdringing
 verdronk
@@ -9061,7 +8731,6 @@ vergelijken
 vergelijking
 vergelijkt
 vergen
-vergeten
 vergewissen
 vergissing
 vergist
@@ -9104,8 +8773,6 @@ verhuur
 verjaardag
 verjagen
 verkeer
-verkeerd
-verkeerde
 verkeert
 verkend
 verkennen
@@ -9139,13 +8806,10 @@ verkrijgbaar
 verkrijgen
 verkrijging
 verlaagde
-verlaat
 verlagen
-verlamd
 verlangd
 verlangen
 verlangens
-verlaten
 verleden
 verleend
 verlegging
@@ -9159,21 +8823,17 @@ verlengde
 verlichten
 verliefd
 verliefdheid
-verlies
 verliest
 verliet
 verlieten
-verliezen
 verliezers
 verloofde
 verloop
 verloopt
-verloren
 verlost
 vermaakt
 vermakelijk
 vermaken
-vermeden
 vermeende
 vermeerderen
 vermeld
@@ -9182,19 +8842,13 @@ vermelde
 vermelding
 vermeldt
 vermengde
-vermijd
-vermijden
 vermindert
 vermoed
 vermoedelijk
 vermoeden
 vermoeide
-vermoeiend
 vermoeienis
 vermogen
-vermoord
-vermoorde
-vermoorden
 vernietigd
 vernietigen
 vernietigend
@@ -9206,7 +8860,6 @@ vernieuwing
 vernieuwingen
 verondersteld
 veronderstelt
-veroordeeld
 veroorzaakt
 veroorzaakte
 veroorzaakten
@@ -9218,7 +8871,6 @@ verovert
 verplichte
 verplichten
 verplichting
-verraden
 verrassend
 verrassende
 verrassing
@@ -9227,8 +8879,6 @@ verre
 verregaand
 verreweg
 verricht
-verrot
-verrotte
 verrotting
 verruilen
 verruimd
@@ -9287,13 +8937,10 @@ versterkt
 versterkte
 verstevigen
 verstijfde
-verstikken
 verstikte
 verstomd
-verstoord
 verstoorder
 verstopt
-verstoren
 verstrekken
 verstrekt
 verstrijken
@@ -9334,20 +8981,15 @@ vertrok
 vertrokken
 vertrouwde
 vertrouwelijk
-vertrouwen
 vertrouwende
 vervaardigd
 vervaardigen
 verval
-vervallen
 vervangen
 vervanger
 vervanging
 verve
-verveeld
 verveelde
-vervelend
-vervelende
 verving
 vervlakking
 vervoegd
@@ -9357,10 +8999,7 @@ vervoerd
 vervoeren
 vervolg
 vervolgblad
-vervolgen
 vervolgens
-vervolging
-vervreemd
 vervreemdende
 vervuild
 vervulbaar
@@ -9379,7 +9018,6 @@ verwerft
 verwerk
 verwerken
 verwerkt
-verwerpen
 verwerven
 verweven
 verwevenheid
@@ -9393,7 +9031,6 @@ verwijzen
 verwijzing
 verwijzingen
 verwoede
-verwoesten
 verwonderd
 verwonderden
 verwondering
@@ -9403,7 +9040,6 @@ verwoord
 verwoordde
 verwoorde
 verworden
-verworpen
 verzameld
 verzamelde
 verzamelden
@@ -9414,8 +9050,6 @@ verzegelde
 verzekeraars
 verzekerd
 verzekert
-verzet
-verzetten
 verzilting
 verzinnen
 verzocht
@@ -9450,10 +9084,8 @@ vierentwintig
 vierkant
 vierkante
 viert
-vies
 vieze
 vigerende
-vijand
 vijanden
 vijf
 vijfde
@@ -9765,8 +9397,6 @@ vreemde
 vreemdeling
 vrees
 vreest
-vreselijk
-vreselijke
 vreugde
 vriend
 vriendelijk
@@ -9810,7 +9440,6 @@ vrucht
 vruchtbaarder
 vruchtbare
 vuig
-vuil
 vuilnis
 vuilniszak
 vuilniszakken
@@ -9823,7 +9452,6 @@ vuurpijl
 vuurrode
 vuurvlieg
 vuurwapens
-vvd
 waagde
 waagden
 waait
@@ -9842,7 +9470,6 @@ waarborgen
 waarborgt
 waard
 waarde
-waardeloze
 waarden
 waarderen
 waardering
@@ -9890,15 +9517,11 @@ wanden
 wanen
 wang
 wangen
-wanhoop
-wanhopig
 wanneer
 want
-wantrouwen
 wapenstok
 wapenstokken
 wappert
-war
 ware
 waren
 warm
@@ -9958,7 +9581,6 @@ weerstand
 weerstanden
 wees
 weet
-weg
 wegblijven
 wegdragen
 wegen
@@ -10158,8 +9780,6 @@ wit
 witte
 woedde
 woede
-woedend
-woelig
 woensdag
 woensdagavond
 woerden
@@ -10213,10 +9833,7 @@ wou
 wouden
 woudrichem
 would
-wraak
-wraakgierig
 wreder
-wreed
 wreef
 wrijven
 wurm
@@ -10280,7 +9897,6 @@ zekerheid
 zelden
 zeldzaamheid
 zeldzame
-zelf
 zelfanalyse
 zelfde
 zelfkant
@@ -10296,7 +9912,6 @@ zen
 zenden
 zender
 zenders
-zenuwachtig
 zere
 zes
 zesduizend
@@ -10313,21 +9928,12 @@ zeventien
 zeventiende
 zeventig
 zeventigste
-zich
 zicht
 zichtbaar
 zichtbare
 zichzelf
 zie
 ziedaar
-ziek
-zieke
-ziekelijke
-zieken
-ziekenauto
-ziekenhuis
-ziekenhuizen
-ziekte
 ziel
 zien
 zienswijze
@@ -10380,7 +9986,6 @@ zomeren
 zondag
 zondagavond
 zondebok
-zonder
 zones
 zong
 zongen
@@ -10423,15 +10028,11 @@ zulke
 zullen
 zult
 zus
-zusters
 zusterschap
 zutphen
 zwaaide
-zwaar
 zwaarder
-zwaargewonden
 zwaartepunt
-zwak
 zwakke
 zwakste
 zwakte

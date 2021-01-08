@@ -23,22 +23,24 @@
                 <input type="hidden" name="filename" id="filename" value="">
                 @error('pubkey') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
 
+                <p class="text-right text-sm text-ro-grijs-7" aria-hidden>* {{ __('required fields') }}</p>
                 <div class="ro-content-panel mb-4">
                     <fieldset class="ro-form-field" aria-labelledby="registration-legend">
                         <span class="ro-label" id="registration-legend">
                             {{ __('Registration') }}
+                            <x-required />
                         </span>
                         <ul>
                             <li>
-                                <input type="radio" name="type" checked id="type-bsn" value="bsn" class="ro-radio" x-model="type">
+                                <input x-model="type" type="radio" name="type" checked id="type-bsn" value="bsn" class="ro-radio">
                                 <label for="type-bsn" class="pl-2"> {{ __('BSN') }}</label>
                             </li>
                             <li>
-                                <input type="radio" name="type" id="type-zorgnummer" value="zorgnummer" class="ro-radio" x-model="type">
+                                <input x-model="type" type="radio" name="type" id="type-zorgnummer" value="zorgnummer" class="ro-radio">
                                 <label for="type-zorgnummer" class="pl-2">{{ __('Zorgnummer') }}</label>
                             </li>
                             <li>
-                                <input type="radio" name="type" id="type-no-opt-in" value="no-opt-in" class="ro-radio" x-model="type">
+                                <input x-model="type" type="radio" name="type" id="type-no-opt-in" value="no-opt-in" class="ro-radio">
                                 <label for="type-no-opt-in" class="pl-2">{{ __('No opt-in') }}</label>
                             </li>
                         </ul>
@@ -47,6 +49,7 @@
                     <div class="ro-form-field mt-4" x-show="type === 'bsn'">
                         <x-label for="bsn">
                             {{ __('BSN') }}
+                            <x-required />
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="bsn" name="bsn" type="text" inputmode="numeric"
@@ -59,6 +62,7 @@
                     <div class="ro-form-field mt-4" x-show="type === 'zorgnummer'">
                         <x-label for="zorgnummer">
                             {{ __('Zorgnummer') }}
+                            <x-required />
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="zorgnummer" name="zorgnummer"
@@ -70,6 +74,7 @@
                     <div class="ro-form-field mt-4">
                         <x-label for="date_of_birth">
                             {{ __('Year of birth') }}
+                            <x-required x-show="type !== 'no-opt-in'" />
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="date_of_birth" name="date_of_birth" autocomplete="off"
@@ -81,6 +86,7 @@
                     <div class="ro-form-field mt-4" x-show="type !== 'no-opt-in'">
                         <x-label for="surname">
                             {{ __('Surname') }}
+                            <x-required x-show="type !== 'no-opt-in'" />
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="surname" name="surname"
@@ -92,6 +98,7 @@
                     <div class="ro-form-field mt-4">
                         <x-label for="date_of_vaccination" >
                             {{ __('Date of injection') }}
+                            <x-required />
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="date_of_vaccination" name="date_of_vaccination"
@@ -103,6 +110,7 @@
                     <div class="ro-form-field mt-4">
                         <x-label for="vaccine_name">
                             {{  __('Vaccine name') }}
+                            <x-required />
                         </x-label>
                         <div class="ro-select">
                             <select onchange="window.resetNotificationPolling()"
@@ -120,6 +128,7 @@
                     <div class="ro-form-field mt-4">
                         <x-label for="lot_number">
                             {{  __('Lot number') }}
+                            <x-required />
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="lot_number" name="lot_number"
@@ -131,6 +140,7 @@
                     <div class="ro-form-field mt-4">
                         <x-label for="vaccination_number">
                             {{ __('Vaccination') }}
+                            <x-required />
                         </x-label>
                         <div class="ro-select">
                             <select onchange="window.resetNotificationPolling()"
@@ -146,6 +156,7 @@
                     <div class="ro-form-field mt-4">
                         <x-label for="location">
                             {{  __('Location') }}
+                            <x-required />
                         </x-label>
 
                         <x-input onchange="window.resetNotificationPolling()"

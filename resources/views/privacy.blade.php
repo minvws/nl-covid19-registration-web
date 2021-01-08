@@ -1,8 +1,7 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!DOCTYPE html>
 <html lang="nl">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
     <meta name="robots" content="noindex, nofollow" />
     <title>Privacyverklaring BRBA</title>
     <style type="text/css">
@@ -11,7 +10,7 @@
         a:link { color: #000080; text-decoration: underline }
     </style>
 </head>
-<body lang="nl-NL" link="#000080" vlink="#800000" dir="ltr"><p style="margin-bottom: 0in; line-height: 100%; page-break-before: always">
+<body link="#000080" vlink="#800000" dir="ltr"><p style="margin-bottom: 0in; line-height: 100%; page-break-before: always">
     Privacyverklaring BRBA</p>
 <p style="margin-bottom: 0in; line-height: 100%"><br/>
 
@@ -228,7 +227,7 @@
 </p>
 <p style="margin-bottom: 0in; line-height: 100%">U hebt altijd het
     recht een klacht over de verwerking van uw persoonsgegevens in te
-    dienen bij de <font color="#0563c1"><u><a href="https://autoriteitpersoonsgegevens.nl/nl/contact-met-de-autoriteit-persoonsgegevens/informatie-en-meldpunt-privacy" target="_top">Autoriteit
+    dienen bij de <font color="#0563c1"><u><a href="https://autoriteitpersoonsgegevens.nl/nl/contact-met-de-autoriteit-persoonsgegevens/informatie-en-meldpunt-privacy" target="_top" rel="noreferrer">Autoriteit
                 Persoonsgegevens</a></u></font> of bij de rechter.</p>
 <p style="margin-bottom: 0in; line-height: 100%"><br/>
 
