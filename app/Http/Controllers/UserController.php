@@ -176,6 +176,12 @@ class UserController extends Controller
             if (! Hash::check($input['current_password'], $user->password)) {
                 $validator->errors()->add('current_password', __('The provided password does not match your current password.'));
             }
+            else if ($input['current_password'] === $input['password']) {
+                $validator->errors()->add('password', __('The chosen password is identical to the current password.'));
+            }
+            else if ($input['password_confirmation'] !== $input['password']) {
+                $validator->errors()->add('password_confirmation', __('The password confirmation does not match the password.'));
+            }
         })->validate();
 
         $user->forceFill([

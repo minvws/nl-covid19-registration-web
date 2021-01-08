@@ -71,7 +71,6 @@
     "Choose a new strong password to activate you account.": "Kies een nieuw sterk wachtwoord om uw account te activeren.",
     "Tip: a good password is long, easy to remember & type, but hard to guess. For example: unless someone who knows you well could guess it, \"quantum danger banana bread puppy\" is a good password.": "Tip: een goed wachtwoord is lang, makkelijk te onhouden & intypen, maar moeilijk om te raden. Bijvoorbeeld: tenzij iemand die u goed kent het zou kunnen raden is \"quantum gevaar bananenbrood puppy\" een prima wachtwoord.",
     "Save": "Opslaan",
-    "Activate account": "Activeer account",
     "Activate": "Activeren",
     "Please have the user scan this QR code using their 2FA application and have them read the resulting code to you.": "Laat de gebruiker a.u.b. deze QR-code scannen met hun 2FA-applicatie en de resulterende code voorlezen.",
     "You will be logged out automatically in :seconds seconds.": "U wordt over :seconds seconden automatisch uitgelogd.",
@@ -100,7 +99,6 @@
     "Inactive users": "Inactieve gebruikers",
     "Reset password": "Reset wachtwoord",
     "Reset 2FA": "Reset 2FA",
-    "Activate": "Activeer",
     "Deactivate": "Deactiveer",
     "User registered.": "Gebruiker geregistreerd.",
     "Printing failed?": "Printen is niet gelukt?",
@@ -109,6 +107,7 @@
     "Manage existing user": "Beheer bestaande gebruiker",
     "User onboarded": "Gebruiker is toegevoegd en geactiveerd",
     "Saved": "Opgeslagen",
-    "The provided password does not match your current password.": "Het gegeven wachtwoord komt niet overeen met huidige wachtwoord."
+    "The provided password does not match your current password.": "Het gegeven wachtwoord komt niet overeen met huidige wachtwoord.",
+    "The chosen password is identical to the current password.": "Het gekozen wachtwoord is identiek aan het huidige wachtwoord."
 }
 

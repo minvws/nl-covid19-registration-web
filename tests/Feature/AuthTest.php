@@ -8,6 +8,7 @@ use App\Providers\TwoFactorAuthenticationProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 /**
@@ -190,7 +191,7 @@ class AuthTest extends TestCase
     /**
      * Login, two-factor, go to profile page.
      */
-    public function testFirstLoginPasswordUpdate(): void
+    public function testFirstLoginRedirect(): void
     {
         $engine = new Google2FA;
         $user = User::factory()->create([
@@ -222,6 +223,89 @@ class AuthTest extends TestCase
             ->get('/'.config('routes.vaccinations').'/create');
         $response->assertStatus(403);
     }
+
+    /**
+     * Login, two-factor, update password
+     */
+    public function testFirstLoginPasswordUpdate(): void
+    {
+        $engine = new Google2FA;
+        $user = User::factory()->create([
+            'password_updated_at' => null
+        ]);
+        $response = $this
+            ->post('/'.config('routes.login'), [
+                'email'    => $user->email,
+                'password' => 'password',
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/two-factor-challenge');
+        $response = $this
+            ->post('/two-factor-challenge', [
+                'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/user/profile');
+        $response = $this
+            ->post('/'.config('routes.users').'.change-password', [
+                'current_password' => 'password',
+                'password' => 'newpassword',
+                'password_confirmation' => 'newpassword',
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/');
+        $updatedUser = User::where('id', $user->id)->first();
+        $this->assertNotNull($updatedUser->password_updated_at);
+    }
+
+    /**
+     * Change password validation errors
+     */
+    public function testChangePasswordValidationErrors(): void
+    {
+        $engine = new Google2FA;
+        $user = User::factory()->create();
+        $response = $this
+            ->post('/'.config('routes.login'), [
+                'email'    => $user->email,
+                'password' => 'password',
+            ]);
+        $response->assertStatus(302)
+            ->assertRedirect('/two-factor-challenge');
+        $this
+            ->post('/two-factor-challenge', [
+                'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
+            ]);
+        $response = $this
+            ->post('/'.config('routes.users').'.change-password', [
+                'current_password' => 'INCORRECT',
+                'password' => 'newpassword',
+                'password_confirmation' => 'newpassword',
+            ]);
+        $response->assertSessionHasErrors([
+            'current_password' => __('The provided password does not match your current password.')
+        ]);
+        $response = $this
+            ->post('/'.config('routes.users').'.change-password', [
+                'current_password' => 'password',
+                'password' => 'password',
+                'password_confirmation' => 'password',
+            ]);
+        $response->assertSessionHasErrors([
+            'password' => __('The chosen password is identical to the current password.')
+        ]);
+        $response = $this
+            ->post('/'.config('routes.users').'.change-password', [
+                'current_password' => 'password',
+                'password' => 'newpassword',
+                'password_confirmation' => 'nwepasswrod',
+            ]);
+        $response->assertSessionHasErrors([
+            'password_confirmation' => __('The password confirmation does not match the password.')
+        ]);
+    }
+
+    // TODO: test password update failure 302 reponse with validation errors
 
     /**
      * Login, two-factor, go to vaccination create page.
