@@ -222,11 +222,19 @@ window.resetLogoutTimeout = () => {
     document.getElementById("idleWarning").classList.add("hidden");
 };
 
-window.logout = () => {
-    const form = document.getElementById("logoutForm");
-    // update the form's token, in case we invalidated it via a fetch request
-    form._token.value = getXSRFToken();
-    form.submit();
+window.logout = async () => {
+    const logoutRoute = document.getElementById("logoutRoute").value;
+    const response = await fetch(logoutRoute, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+            "X-XSRF-TOKEN": getXSRFToken(),
+        },
+        redirect: "follow",
+    });
+    if (response.ok) {
+        window.location = "/";
+    }
 };
 
 window.showTemporaryPassword = () => {

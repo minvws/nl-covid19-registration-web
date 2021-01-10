@@ -46,7 +46,7 @@ jobs:
       run: mkdir dist && mkdir dist/css && touch dist/css/app.css && mkdir dist/js && touch dist/js/app.js
     - name: Generate x509 keypair
       run: openssl req -new -x509 -subj /CN=Ontvanger -keyout ontvanger.key -out ontvanger.pem -nodes
-    - name: Execute tests (Unit and Feature tests) via Pest
+    - name: Execute tests (Unit and Feature)
       env:
         DB_CONNECTION: pgsql
         DB_HOST: 127.0.0.1
@@ -60,7 +60,7 @@ jobs:
         CERTIFICATE_TEST: ${{ github.workspace }}/ontvanger.pem
         KEY_TEST: ${{ github.workspace }}/ontvanger.key
         LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
-      run: vendor/bin/pest
+      run: vendor/bin/phpunit --coverage-text
     - name: Static analysis with PHPStan
       env:
         DB_CONNECTION: pgsql

@@ -1,0 +1,7 @@
+type,bsn,zorgnummer,surname,date_of_birth,date_of_vaccination,lot_number,location,vaccine_name,vaccination_number,agb_code,applicator,applicator_function,selection_criterion,note
+bsn,999910589,,Baatenburg,1954,2021-01-10,12345,Amsterdam,"COVID-19 VACCIN PFIZER INJVLST 0,3ML",1,987654321,Jan Jansen,Applicateur,2,
+bsn,999910681,,Hout,1954,2021-01-10,12345,Amsterdam,"COVID-19 VACCIN PFIZER INJVLST 0,3ML",1,987654321,Jan Jansen,Applicateur,2,
+bsn,999910735,,Velthuizen,1954,2021-01-10,12345,Amsterdam,"COVID-19 VACCIN PFIZER INJVLST 0,3ML",1,987654321,Jan Jansen,Applicateur,2,
+bsn,999910759,,Bobbe,1954,2021-01-10,12345,Amsterdam,"COVID-19 VACCIN PFIZER INJVLST 0,3ML",1,987654321,Jan Jansen,Applicateur,2,
+bsn,999910772,,Klapper,1954,2021-01-10,12345,Amsterdam,"COVID-19 VACCIN PFIZER INJVLST 0,3ML",1,987654321,Jan Jansen,Applicateur,2,
+bsn,999910784,,Schulte,1954,2021-01-10,12345,Amsterdam,"COVID-19 VACCIN PFIZER INJVLST 0,3ML",1,987654321,Jan Jansen,Applicateur,2,

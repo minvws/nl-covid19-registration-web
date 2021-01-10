@@ -32,8 +32,6 @@
         <input id="idleTimer" type="hidden" value="{{ config('frontend.idle_timer') }}">
         <input id="idlePolling" type="hidden" value="{{ config('frontend.idle_polling') }}">
         <input id="notificationsRoute" type="hidden" value="{{ route('notifications.poll') }}">
-        <form class="hidden" method="POST" action="{{ route('logout') }}" id="logoutForm">
-            @csrf
-        </form>
+        <input id="logoutRoute" type="hidden" value="{{ route('logout') }}">
     </body>
 </html>
