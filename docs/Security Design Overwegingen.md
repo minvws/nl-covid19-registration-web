@@ -1,9 +1,10 @@
 #  braniebananie crypto / security informatie
-Datum: 24 december 2020
+```
+Datum: 9 januari 2021
 Auteur: Mendel Mobach
-Versie: 0.9
+Versie: 0.10
 Status: Request for Comment - Needs translation.
-
+```
 Deze versie is niet de finale versie, er is expliciet de mogelijkheid tot commentaar en aanvullingen.
 
 Deze versie is incompleet.
@@ -13,11 +14,12 @@ Deze versie is incompleet.
 |--|--|--|--|
 | 0.1 | 2020-12-23 | MM | |
 | 0.9 | 2020-12-24 | MM | |
+| 0.10 | 2021-01-09 | AJ | VPN voor Keiko |
 
 Met dank aan:
 - Brenno de Winter
 - Dirk-Willem van Gulik
-- Anne-Jan Brouwer
+- Anne Jan Brouwer
 et. al.
 
 ## Definities
@@ -79,6 +81,9 @@ Het datatransport dient versleuteld zijn met HTTPS TLS 1.3 en TLS 1.2 met de jui
 Uit privacy- en security-overwegingen volstaat het niet data slechts op transport-niveau te versleutelen. Op de de endpoint van de bovengenoemde TLS verbinding mag de data niet leesbaar aanwezig zijn. Dit zorgt ervoor at er een gesplitste backend is en daardoor er defense-in-depth ontstaat.
 
 Op de backend zal voor beheer het 4-eyes principe worden toegepast.
+
+### Inzage en beheer systeem
+Dit betreft het systeem genaamd Keiko, hier voor gelden alle bovenstaande regels, daarnaast is voor toegang tot de web interface een VPN (TODO: omschrijving VPN implementatie details) verbinding vereist.  
 
 ## Encryptie lagen
 ### Client side

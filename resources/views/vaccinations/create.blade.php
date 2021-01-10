@@ -54,6 +54,7 @@
                         <x-input onchange="window.resetNotificationPolling()"
                             id="bsn" name="bsn" type="text" inputmode="numeric"
                             minlength="9" maxlength="9"
+                            pattern="[0-9]{9}" title="{{ __('Numeric BSN 9 digits, no spaces or dots.') }}"
                             autofocus autocomplete="off"/>
                         @error('bsn') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
@@ -78,7 +79,7 @@
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="date_of_birth" name="date_of_birth" autocomplete="off"
-                            pattern="^(19|20)[0-9]{2}$" />
+                            pattern="^(19|20)[0-9]{2}$" title="{{ __('Year of Birth, between 1900 and current year. YYYY format.') }}" />
                         @error('date_of_birth') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>
@@ -102,7 +103,8 @@
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="date_of_vaccination" name="date_of_vaccination"
-                            type="date" autocomplete="off"/>
+                            type="date" autocomplete="off"
+                            pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$" title="{{ __('Date in YYYY-MM-DD format.') }}" />
                         @error('date_of_vaccination') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>
@@ -203,7 +205,7 @@
                     </div>
 
                     <div class="ro-form-field mt-4">
-                        <x-label for="lot_number">
+                        <x-label for="selection_criterion">
                             {{ __('Selection criterion') }}
                         </x-label>
                         <div class="ro-select">

@@ -2,11 +2,76 @@
 
 ## [Unreleased](https://github.com/91divoc-ln/harrie-3/tree/HEAD)
 
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.1.2...HEAD)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.2.2...HEAD)
 
 **Closed issues:**
 
+- Wanneer wachtwoord voor de eerste keer gewijzigd wordt, wordt ook het oorspronkelijke wachtwoord geaccepteerd als nieuw wachtwoord. [\#230](https://github.com/91divoc-ln/harrie-3/issues/230)
+
+**Merged pull requests:**
+
+- fix: changePassword validation rules [\#265](https://github.com/91divoc-ln/harrie-3/pull/265) ([ppvg](https://github.com/ppvg))
+
+## [v2.2.2](https://github.com/91divoc-ln/harrie-3/tree/v2.2.2) (2021-01-08)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.2.1...v2.2.2)
+
+**Fixed bugs:**
+
+- 'geen zin vandaag' - parse error voor bestand is geselecteerd [\#261](https://github.com/91divoc-ln/harrie-3/issues/261)
+- nu 2x melding dat mensen niet kunnen uitloggen  [\#246](https://github.com/91divoc-ln/harrie-3/issues/246)
+
+**Closed issues:**
+
+- metadata in PDF met password voor nieuwe gebruiker [\#263](https://github.com/91divoc-ln/harrie-3/issues/263)
+- Wachtwoorden woorden lijst opschonen [\#259](https://github.com/91divoc-ln/harrie-3/issues/259)
+- Mark required fields with \* [\#157](https://github.com/91divoc-ln/harrie-3/issues/157)
+
+**Merged pull requests:**
+
+- fix: logout after fetch [\#267](https://github.com/91divoc-ln/harrie-3/pull/267) ([ppvg](https://github.com/ppvg))
+- fix: instructions after first login [\#266](https://github.com/91divoc-ln/harrie-3/pull/266) ([ppvg](https://github.com/ppvg))
+- fix: csv import initial pageload error [\#264](https://github.com/91divoc-ln/harrie-3/pull/264) ([ppvg](https://github.com/ppvg))
+- fix: Kortere lijst. Nog maar 53.18 bits met 4 woorden. [\#262](https://github.com/91divoc-ln/harrie-3/pull/262) ([meneerhenk](https://github.com/meneerhenk))
+- fix: mark required fields [\#257](https://github.com/91divoc-ln/harrie-3/pull/257) ([ppvg](https://github.com/ppvg))
+- fix: various issues [\#256](https://github.com/91divoc-ln/harrie-3/pull/256) ([ppvg](https://github.com/ppvg))
+
+## [v2.2.1](https://github.com/91divoc-ln/harrie-3/tree/v2.2.1) (2021-01-08)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.2.0...v2.2.1)
+
+**Closed issues:**
+
+- Wanneer printen niet gelukt is [\#229](https://github.com/91divoc-ln/harrie-3/issues/229)
+- Add missing translations [\#162](https://github.com/91divoc-ln/harrie-3/issues/162)
+- Admin moet registranten kunnen her-onboarden [\#125](https://github.com/91divoc-ln/harrie-3/issues/125)
+- Alle evals er uit werken [\#67](https://github.com/91divoc-ln/harrie-3/issues/67)
+
+**Merged pull requests:**
+
+- Hotfix password change [\#258](https://github.com/91divoc-ln/harrie-3/pull/258) ([annejan](https://github.com/annejan))
+- chore: document validation rules for humans [\#255](https://github.com/91divoc-ln/harrie-3/pull/255) ([ppvg](https://github.com/ppvg))
+- Added missing translations [\#254](https://github.com/91divoc-ln/harrie-3/pull/254) ([skos001](https://github.com/skos001))
+
+## [v2.2.0](https://github.com/91divoc-ln/harrie-3/tree/v2.2.0) (2021-01-07)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.1.2...v2.2.0)
+
+**Implemented enhancements:**
+
+- mag batchnummer 'blijven staan' bij de registratie van vaccinaties?  [\#239](https://github.com/91divoc-ln/harrie-3/issues/239)
+
+**Closed issues:**
+
+- issue met reset password [\#250](https://github.com/91divoc-ln/harrie-3/issues/250)
+- Validatie vaccinnaam en vaccinatie-datum in CSV import [\#238](https://github.com/91divoc-ln/harrie-3/issues/238)
 - Aparte rol voor uploaden CSV's [\#219](https://github.com/91divoc-ln/harrie-3/issues/219)
+- Add `type` to encrypted values [\#163](https://github.com/91divoc-ln/harrie-3/issues/163)
+- 2FA hergebruik redux [\#94](https://github.com/91divoc-ln/harrie-3/issues/94)
+
+**Merged pull requests:**
+
+- Onboarded false after resetPassword [\#251](https://github.com/91divoc-ln/harrie-3/pull/251) ([annejan](https://github.com/annejan))
+- Added button to show temporary password in case printing failed [\#248](https://github.com/91divoc-ln/harrie-3/pull/248) ([skos001](https://github.com/skos001))
+- removed livewire from password-update [\#247](https://github.com/91divoc-ln/harrie-3/pull/247) ([jaytaph](https://github.com/jaytaph))
+- fix: remember lot number [\#241](https://github.com/91divoc-ln/harrie-3/pull/241) ([ppvg](https://github.com/ppvg))
 
 ## [v2.1.2](https://github.com/91divoc-ln/harrie-3/tree/v2.1.2) (2021-01-07)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.1.1...v2.1.2)
@@ -16,18 +81,18 @@
 - Uitbreiden administrator interface  [\#220](https://github.com/91divoc-ln/harrie-3/issues/220)
 
 ## [v2.1.1](https://github.com/91divoc-ln/harrie-3/tree/v2.1.1) (2021-01-07)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.1.0...v2.1.1)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.0.2...v2.1.1)
 
 **Merged pull requests:**
 
 - fix: user list ui sauce [\#237](https://github.com/91divoc-ln/harrie-3/pull/237) ([ppvg](https://github.com/ppvg))
 - fix: birth year [\#236](https://github.com/91divoc-ln/harrie-3/pull/236) ([ppvg](https://github.com/ppvg))
 
-## [v2.1.0](https://github.com/91divoc-ln/harrie-3/tree/v2.1.0) (2021-01-06)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.0.2...v2.1.0)
-
 ## [v2.0.2](https://github.com/91divoc-ln/harrie-3/tree/v2.0.2) (2021-01-06)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.0.1...v2.0.2)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.1.0...v2.0.2)
+
+## [v2.1.0](https://github.com/91divoc-ln/harrie-3/tree/v2.1.0) (2021-01-06)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.0.1...v2.1.0)
 
 **Fixed bugs:**
 
@@ -74,6 +139,7 @@
 
 **Merged pull requests:**
 
+- fix: CSV validation [\#249](https://github.com/91divoc-ln/harrie-3/pull/249) ([ppvg](https://github.com/ppvg))
 - Don't get impossible error [\#234](https://github.com/91divoc-ln/harrie-3/pull/234) ([annejan](https://github.com/annejan))
 - fix: disabled button styles [\#233](https://github.com/91divoc-ln/harrie-3/pull/233) ([ppvg](https://github.com/ppvg))
 - Added version to footer [\#231](https://github.com/91divoc-ln/harrie-3/pull/231) ([skos001](https://github.com/skos001))
@@ -83,9 +149,7 @@
 - fix: routes [\#221](https://github.com/91divoc-ln/harrie-3/pull/221) ([ppvg](https://github.com/ppvg))
 - feat: add input normalization and update validation and sanitation [\#217](https://github.com/91divoc-ln/harrie-3/pull/217) ([ppvg](https://github.com/ppvg))
 - WIP: lowercase email [\#215](https://github.com/91divoc-ln/harrie-3/pull/215) ([annejan](https://github.com/annejan))
-- Added required fields for imported vaccination registrations [\#209](https://github.com/91divoc-ln/harrie-3/pull/209) ([skos001](https://github.com/skos001))
 - feat: csv import frontend [\#208](https://github.com/91divoc-ln/harrie-3/pull/208) ([skos001](https://github.com/skos001))
-- feat: make homepage slightly less bananary [\#150](https://github.com/91divoc-ln/harrie-3/pull/150) ([ppvg](https://github.com/ppvg))
 
 ## [v1.2.1](https://github.com/91divoc-ln/harrie-3/tree/v1.2.1) (2021-01-06)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.2.0...v1.2.1)
@@ -111,6 +175,7 @@
 
 - show error when the 2fa code is invalid [\#207](https://github.com/91divoc-ln/harrie-3/pull/207) ([jaytaph](https://github.com/jaytaph))
 - wip: CSV import endpoint [\#180](https://github.com/91divoc-ln/harrie-3/pull/180) ([jaytaph](https://github.com/jaytaph))
+- Added redirect when password has not changed yet [\#152](https://github.com/91divoc-ln/harrie-3/pull/152) ([jaytaph](https://github.com/jaytaph))
 
 ## [v1.2.0](https://github.com/91divoc-ln/harrie-3/tree/v1.2.0) (2021-01-05)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.1.0...v1.2.0)
@@ -170,6 +235,7 @@
 
 **Merged pull requests:**
 
+- Added required fields for imported vaccination registrations [\#209](https://github.com/91divoc-ln/harrie-3/pull/209) ([skos001](https://github.com/skos001))
 - added surname [\#171](https://github.com/91divoc-ln/harrie-3/pull/171) ([jaytaph](https://github.com/jaytaph))
 - Renamed no registration field + text [\#170](https://github.com/91divoc-ln/harrie-3/pull/170) ([skos001](https://github.com/skos001))
 - always display dob [\#168](https://github.com/91divoc-ln/harrie-3/pull/168) ([jaytaph](https://github.com/jaytaph))
@@ -200,7 +266,7 @@
 
 **Merged pull requests:**
 
-- Added redirect when password has not changed yet [\#152](https://github.com/91divoc-ln/harrie-3/pull/152) ([jaytaph](https://github.com/jaytaph))
+- feat: make homepage slightly less bananary [\#150](https://github.com/91divoc-ln/harrie-3/pull/150) ([ppvg](https://github.com/ppvg))
 - Add security.txt [\#148](https://github.com/91divoc-ln/harrie-3/pull/148) ([annejan](https://github.com/annejan))
 
 ## [v0.8.0](https://github.com/91divoc-ln/harrie-3/tree/v0.8.0) (2021-01-03)
@@ -343,10 +409,6 @@
 **Closed issues:**
 
 - Crypter omzetten naar libsodium [\#71](https://github.com/91divoc-ln/harrie-3/issues/71)
-
-**Merged pull requests:**
-
-- Use libsodium secretbox for at-rest encryption of names and messages [\#72](https://github.com/91divoc-ln/harrie-3/pull/72) ([annejan](https://github.com/annejan))
 
 ## [v0.5.0](https://github.com/91divoc-ln/harrie-3/tree/v0.5.0) (2020-12-27)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.4.2...v0.5.0)
@@ -532,6 +594,7 @@
 
 **Merged pull requests:**
 
+- Use libsodium secretbox for at-rest encryption of names and messages [\#72](https://github.com/91divoc-ln/harrie-3/pull/72) ([annejan](https://github.com/annejan))
 - Deployment action [\#16](https://github.com/91divoc-ln/harrie-3/pull/16) ([annejan](https://github.com/annejan))
 - Feature user registration [\#14](https://github.com/91divoc-ln/harrie-3/pull/14) ([annejan](https://github.com/annejan))
 - Feature/change auth routes [\#2](https://github.com/91divoc-ln/harrie-3/pull/2) ([annejan](https://github.com/annejan))

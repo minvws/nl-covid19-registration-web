@@ -103,11 +103,13 @@
     "User registered.": "Gebruiker geregistreerd.",
     "Printing failed?": "Printen is niet gelukt?",
     "Show temporary password": "Toon tijdelijk wachtwoord",
-    "Vaccination registered": "Vaccinatie geregistreerd",
+    "Vaccination registered.": "Vaccinatie geregistreerd.",
     "Manage existing user": "Beheer bestaande gebruiker",
     "User onboarded": "Gebruiker is toegevoegd en geactiveerd",
     "Saved": "Opgeslagen",
     "The provided password does not match your current password.": "Het gegeven wachtwoord komt niet overeen met huidige wachtwoord.",
-    "The chosen password is identical to the current password.": "Het gekozen wachtwoord is identiek aan het huidige wachtwoord."
+    "The chosen password is identical to the current password.": "Het gekozen wachtwoord is identiek aan het huidige wachtwoord.",
+    "Numeric BSN 9 digits, no spaces or dots.": "9 cijferig BSN zonder punten of spaties.",
+    "Year of Birth, between 1900 and current year. YYYY format.": "Geboortejaar, tussen 1900 en huidig jaar. JJJJ formaat.",
+    "Date in YYYY-MM-DD format.": "Datum in JJJJ-MM-DD formaat."
 }
-
