@@ -17,7 +17,11 @@ Iodine.addRule("bsn", (value) => {
             sum += amount * (10 - i);
         }
     }
-    return sum % 11 === 0 && char_count >= min_bsn_length;
+    return (
+        sum % 11 === 0 &&
+        char_count >= min_bsn_length &&
+        char_count <= max_bsn_length
+    );
 });
 
 Iodine.addRule("vaccine_name", (value) => {
