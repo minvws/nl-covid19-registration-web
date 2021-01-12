@@ -42,10 +42,10 @@ class Base64 implements Rule
     /**
      * Get the validation error message.
      *
-     * @return string
+     * @return array|string|null
      */
     public function message()
     {
-        return 'Not valid base64 post. Please re-enter data!';
+        return __('Invalid base64 encoding. Please re-enter data.');
     }
 }

@@ -53,8 +53,8 @@
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"
                             id="bsn" name="bsn" type="text" inputmode="numeric"
-                            minlength="9" maxlength="9"
-                            pattern="[0-9]{9}" title="{{ __('Numeric BSN 9 digits, no spaces or dots.') }}"
+                            minlength="8" maxlength="9"
+                            pattern="[0-9]{8,9}" title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
                             autofocus autocomplete="off"/>
                         @error('bsn') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
@@ -104,7 +104,8 @@
                         <x-input onchange="window.resetNotificationPolling()"
                             id="date_of_vaccination" name="date_of_vaccination"
                             type="date" autocomplete="off"
-                            pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$" title="{{ __('Date in YYYY-MM-DD format.') }}" />
+                            pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$" title="{{ __('Date in YYYY-MM-DD format.') }}"
+                            x-init="$el.value = new Date();" />
                         @error('date_of_vaccination') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>

@@ -2,9 +2,14 @@
 import "@kingshott/iodine";
 
 Iodine.addRule("bsn", (value) => {
+    let max_bsn_length = 9;
+    let min_bsn_length = 8;
     let char_count = value.length;
+    if (char_count < max_bsn_length) {
+        value = "0".repeat(max_bsn_length - char_count) + value;
+    }
     let sum = 0;
-    for (let i = 1; i < 10; i++) {
+    for (let i = 1; i <= max_bsn_length; i++) {
         let amount = value.charAt(i - 1);
         if (i === 9) {
             sum -= amount * (10 - i);
@@ -12,12 +17,16 @@ Iodine.addRule("bsn", (value) => {
             sum += amount * (10 - i);
         }
     }
-    return sum % 11 === 0 && char_count === 9;
+    return sum % 11 === 0 && char_count >= min_bsn_length;
 });
 
 Iodine.addRule("vaccine_name", (value) => {
     // TODO: get value dynamically from config/vaccines.php
-    return value === "COVID-19 VACCIN PFIZER INJVLST 0,3ML";
+    let vaccinations = [
+        "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
+        "COVID-19 VACCIN MODERNA INJVLST 0,5ML",
+    ];
+    return vaccinations.indexOf(value) != -1;
 });
 
 const yobPattern = /^(19|20)[0-9]{2}$/;

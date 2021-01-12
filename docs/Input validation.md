@@ -7,7 +7,7 @@ User input via the "register vaccination" form and via the CSV import feature is
 Field|Rules|Required
 --|--|--
 `type`|`bsn`, `zorgnummer` or `no-opt-in`|Yes
-`bsn`|[Valid BSN](https://nl.wikipedia.org/wiki/Burgerservicenummer#11-proef) (9 digits, 11 proof)|Only if `type` is `bsn`
+`bsn`|[Valid BSN](https://nl.wikipedia.org/wiki/Burgerservicenummer#11-proef) (8 or 9 digits, 11 proof)|Only if `type` is `bsn`
 `zorgnummer`|None|Only if `type` is `zorgnummer`
 `surname`|None|Only if `type` is `bsn` or `zorgnummer`
 `date_of_birth`|`YYYY` or `YYYY-MM-DD`|Required if `type` is `bsn` or `zorgnummer`<br>When `type` is `no-opt-in` only `YYYY` is allowed

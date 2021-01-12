@@ -70,18 +70,15 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
 
     Route::middleware(['admin', 'password.chosen'])->group(function() {
         Route::post('/'.config('routes.users'). ".toggle-active/{user}", [UserController::class, 'toggleActive'])
-            ->name(config('routes.users'). ".toggle-active")
-        ;
+            ->name(config('routes.users'). ".toggle-active");
         Route::post('/'.config('routes.users'). ".reset-pass/{user}", [UserController::class, 'resetPassword'])
-            ->name(config('routes.users'). ".reset-pass")
-        ;
+            ->name(config('routes.users'). ".reset-pass");
         Route::post('/'.config('routes.users'). ".reset-2fa/{user}", [UserController::class, 'reset2FA'])
-            ->name(config('routes.users'). ".reset-2fa")
-        ;
-
+            ->name(config('routes.users'). ".reset-2fa");
+        Route::post('/'.config('routes.users'). ".delete-session/{user}", [UserController::class, 'deleteSession'])
+            ->name(config('routes.users'). ".delete-session");
         Route::post('/'.config('routes.users'). ".regenerate/{user}", [UserController::class, 'regenerate'])
-            ->name(config('routes.users'). ".regenerate")
-        ;
+            ->name(config('routes.users'). ".regenerate");
         Route::resource(config('routes.users'), UserController::class)->only([
             'create',
             'store',

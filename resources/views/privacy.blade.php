@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Privacystatement. {{ config('app.name', 'BRBA') }}</title>
+        <title>Privacyverklaring. {{ config('app.name', 'BRBA') }}</title>
         <link rel="preload" media="screen and (max-width: 767px)" href="/img/ro-logo-mobile.svg" as="image">
         <link rel="preload" media="screen and (min-width: 768px)" href="/img/ro-logo.svg" as="image">
         <link rel="preload" href="/fonts/RO-SansWebText-Regular.woff2" as="font">
@@ -242,7 +242,7 @@
                 <span class="organization-name">Ministerie van Volksgezondheid, Welzijn en Sport</span><br>
                 <span class="organization-unit">Directie Bestuurlijke en Politieke Zaken</span><br>
                 <span class="street-address">Postbus 20350</span><br>
-                <span class="postal-code">2500 EJ</span><span class="locality">Den Haag</span>
+                <span class="postal-code">2500 EJ</span> <span class="locality">Den Haag</span>
               </p>
             </div>
 

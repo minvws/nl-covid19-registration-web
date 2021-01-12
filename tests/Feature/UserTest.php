@@ -150,4 +150,91 @@ class UserTest extends TestCase
             ]);
         $response->assertRedirect(config('routes.users').'/'.$userId.'/edit')->assertSessionHasErrors();
     }
+
+    /**
+     * Check the user create page functions.
+     */
+    public function testUserCanNotEditUser(): void
+    {
+        $admin1 = $this->setupUser(['is_admin' => true]);
+        $admin2 = $this->setupUser(['is_admin' => true]);
+        $otherUser = User::factory()->create([
+            'onboarded' => false,
+            'created_by' => $admin2->id
+        ]);
+        $response = $this
+            ->actingAs($admin1)
+            ->get('/'.config('routes.users').'/'.$otherUser->id.'/edit');
+        $response->assertStatus(404);
+        $response = $this
+            ->actingAs($admin1)
+            ->put('/'.config('routes.users').'/'.$otherUser->id, [
+                'code' => 123456
+            ]);
+        $response->assertStatus(404);
+    }
+
+    /**
+     * Check the user create page functions.
+     */
+    public function testUserCanManipulateUser(): void
+    {
+        $admin1 = $this->setupUser(['is_admin' => true]);
+        $admin2 = $this->setupUser(['is_admin' => true]);
+        $otherUser = User::factory()->create([
+            'onboarded' => false,
+            'created_by' => $admin2->id
+        ]);
+        $response = $this
+            ->actingAs($admin1)
+            ->post('/'.config('routes.users'). ".toggle-active/".$otherUser->id);
+        $response->assertStatus(404);
+        $response = $this
+            ->actingAs($admin1)
+            ->post('/'.config('routes.users'). ".reset-pass/".$otherUser->id);
+        $response->assertStatus(404);
+        $response = $this
+            ->actingAs($admin1)
+            ->post('/'.config('routes.users'). ".reset-2fa/".$otherUser->id);
+        $response->assertStatus(404);
+        $response = $this
+            ->actingAs($admin1)
+            ->post('/'.config('routes.users'). ".regenerate/".$otherUser->id);
+        $response->assertStatus(404);
+        $response = $this
+            ->actingAs($admin1)
+            ->post('/'.config('routes.users'). ".delete-session/".$otherUser->id);
+        $response->assertStatus(404);
+    }
+
+    /**
+     * Check the user create page functions.
+     */
+    public function testUserCannotManipulateUser(): void
+    {
+        $admin = $this->setupUser(['is_admin' => true]);
+        $otherUser = User::factory()->create([
+            'onboarded' => false,
+        ]);
+        $response = $this
+            ->actingAs($admin)
+            ->post('/'.config('routes.users'). ".toggle-active/".$otherUser->id);
+        $response->assertStatus(302);
+        $response = $this
+            ->actingAs($admin)
+            ->post('/'.config('routes.users'). ".reset-pass/".$otherUser->id);
+        $response->assertStatus(200);
+        $response = $this
+            ->actingAs($admin)
+            ->post('/'.config('routes.users'). ".reset-2fa/".$otherUser->id);
+        $response->assertStatus(200);
+        $response = $this
+            ->actingAs($admin)
+            ->post('/'.config('routes.users'). ".regenerate/".$otherUser->id);
+        $response->assertStatus(302);
+        $response = $this
+            ->actingAs($admin)
+            ->post('/'.config('routes.users'). ".delete-session/".$otherUser->id);
+        $response->assertStatus(302);
+    }
 }

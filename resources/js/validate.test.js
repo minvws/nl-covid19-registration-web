@@ -4,7 +4,9 @@ describe("validateOne", () => {
     const cases = [
         ["111222333", ["bsn"], false],
         ["123456782", ["bsn"], false],
+        ["12345672", ["bsn"], false],
         ["123456789", ["bsn"], "Voer een geldig BSN in"],
+        ["1234567", ["bsn"], "Voer een geldig BSN in"],
         ["anything", ["required"], false],
         ["", ["required"], "Dit is een verplicht veld"],
         ["1234", ["numeric"], false],

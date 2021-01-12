@@ -25,6 +25,11 @@
                 @csrf
 
                 <div class="ro-content-panel">
+                    @if($user->whereOnboarded(false))
+                    <p>
+                        {{ __('Please have the user read the authentication code provided by their authenticator application to you.') }}
+                    </p>
+                    @else
                     <p>
                         {{-- TODO figure out why :name / $user->name replacement didn't work --}}
                         {{ __('Please have the user scan this QR code using their 2FA application and have them read the resulting code to you.') }}
@@ -32,6 +37,7 @@
                     <div class="py-4 md:py-8 flex justify-center">
                         {!! $user->twoFactorQrCodeSvg() !!}
                     </div>
+                    @endif
 
                     <div class="ro-form-field mt-4">
                         <x-label for="code" value="{{ __('Code') }}" />

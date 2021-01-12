@@ -88,20 +88,26 @@
                         <div class="flex">
                             <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
                                 @csrf
-                                <x-button class="ml-4">
+                                <x-button class="ml-2">
                                     {{ __('Deactivate') }}
                                 </x-button>
                             </form>
                             <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
                                 @csrf
-                                <x-button class="ml-4">
+                                <x-button class="ml-2">
                                     {{ __('Reset 2FA') }}
                                 </x-button>
                             </form>
                             <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
                                 @csrf
-                                <x-button class="ml-4">
+                                <x-button class="ml-2">
                                     {{ __('Reset password') }}
+                                </x-button>
+                            </form>
+                            <form method="POST" action="{{ route(config('routes.users').'.delete-session', $user->id) }}">
+                                @csrf
+                                <x-button class="ml-2">
+                                    {{ __('Delete session') }}
                                 </x-button>
                             </form>
                         </div>
@@ -122,20 +128,26 @@
                         <div class="flex">
                             <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
                                 @csrf
-                                <x-button class="ml-4">
+                                <x-button class="ml-2">
                                     {{ __('Activate') }}
                                 </x-button>
                             </form>
                             <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
                                 @csrf
-                                <x-button class="ml-4">
+                                <x-button class="ml-2">
                                     {{ __('Reset 2FA') }}
                                 </x-button>
                             </form>
                             <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
                                 @csrf
-                                <x-button class="ml-4">
+                                <x-button class="ml-2">
                                     {{ __('Reset password') }}
+                                </x-button>
+                            </form>
+                            <form method="POST" action="{{ route(config('routes.users').'.delete-session', $user->id) }}">
+                                @csrf
+                                <x-button class="ml-4">
+                                    {{ __('Delete session') }}
                                 </x-button>
                             </form>
                         </div>

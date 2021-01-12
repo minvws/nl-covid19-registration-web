@@ -14,6 +14,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
@@ -103,15 +104,10 @@ class UserController extends Controller
     public function toggleActive(User $user): RedirectResponse {
         /** @var User $loggedInUser */
         $loggedInUser = Auth::User();
-
-        // Only allow to toggle when the user is created by the logged in user
-        if ($user->createdBy == null || $user->createdBy->id !== $loggedInUser->id) {
-            return redirect()->route(config('routes.users').'.create');
-        }
-
+        /** @var User $user */
+        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         $user->active = !$user->active;
         $user->save();
-
         $msg = $user->active ? 'User set to active' : 'User set to inactive';
         return redirect()->route(config('routes.users').'.create')
             ->with('success', __($msg));
@@ -125,6 +121,10 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
+        /** @var User $loggedInUser */
+        $loggedInUser = Auth::User();
+        /** @var User $user */
+        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         if ($user->onboarded) {
             return redirect()->route(config('routes.users').'.create')
                 ->with('success', __('User already onboarded!'));
@@ -142,16 +142,18 @@ class UserController extends Controller
      */
     public function regenerate(User $user)
     {
+        /** @var User $loggedInUser */
+        $loggedInUser = Auth::User();
+        /** @var User $user */
+        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         if ($user->onboarded) {
             return redirect()->route(config('routes.users').'.create')
                 ->with('success', __('User already onboarded!'));
         }
-
         // Generate new password
         $password = User::password();
         $user->password = Hash::make($password);
         $user->save();
-
         return redirect()->route(config('routes.users').'.edit', $user)
             ->with('password', $password)
             ->with('success', __('Password regenerated'));
@@ -201,6 +203,10 @@ class UserController extends Controller
      */
     public function update(User $user, UserEditRequest $request): RedirectResponse
     {
+        /** @var User $loggedInUser */
+        $loggedInUser = Auth::User();
+        /** @var User $user */
+        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         if ($user->two_factor_secret === null) {
             $this->set2Fa($user);
             return redirect()->route(config('routes.users').'.create');
@@ -224,6 +230,10 @@ class UserController extends Controller
      */
     public function reset2FA(User $user)
     {
+        /** @var User $loggedInUser */
+        $loggedInUser = Auth::User();
+        /** @var User $user */
+        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         $user->forceFill([
             'onboarded' => true,
             'active' => true,
@@ -238,11 +248,32 @@ class UserController extends Controller
 
     /**
      * @param User $user
+     * @return RedirectResponse
+     */
+    public function deleteSession(User $user)
+    {
+        /** @var User $loggedInUser */
+        $loggedInUser = Auth::User();
+        /** @var User $user */
+        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
+        DB::table(config('session.table', 'sessions'))
+            ->where('user_id', $user->getAuthIdentifier())
+            ->delete();
+        return redirect()->route(config('routes.users').'.create')
+            ->with('success', __('Session deleted'));
+    }
+
+    /**
+     * @param User $user
      * @return Application|Factory|View
      * @throws Exception
      */
     public function resetPassword(User $user)
     {
+        /** @var User $loggedInUser */
+        $loggedInUser = Auth::User();
+        /** @var User $user */
+        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         $password = $user->password();
         $user->password = Hash::make($password);
         $user->onboarded = false;
