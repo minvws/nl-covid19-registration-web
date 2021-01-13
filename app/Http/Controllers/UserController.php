@@ -86,6 +86,7 @@ class UserController extends Controller
                 'password' => Hash::make($password),
             ]);
             $this->set2Fa($user);
+            Session::put('fresh2fa', true);
             return redirect()->route(config('routes.users') . '.edit', $user)
                 ->with('password', $password)
                 ->with('success', __('User registered.'));
@@ -215,6 +216,7 @@ class UserController extends Controller
         if ($this->provider->verify(decrypt($user->two_factor_secret), $request->code)) {
             $user->onboarded = true;
             $user->save();
+            Session::remove('fresh2fa');
             return redirect()->route(config('routes.users').'.create')
                 ->with('success', __('User onboarded.'));
         }
@@ -242,6 +244,7 @@ class UserController extends Controller
             'password_updated_at' => now(),
         ]);
         $user->save();
+        Session::put('fresh2fa', true);
         return view('users.edit')
             ->with('user', $user);
     }

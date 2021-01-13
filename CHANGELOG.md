@@ -1,5 +1,12 @@
 # Change Log
 
+## [v2.3.1](https://github.com/91divoc-ln/harrie-3/tree/v2.3.1) (2021-01-12)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.3.0...v2.3.1)
+
+**Merged pull requests:**
+
+- Validation max length BSN [\#303](https://github.com/91divoc-ln/harrie-3/pull/303) ([underdarknl](https://github.com/underdarknl))
+
 ## [v2.3.0](https://github.com/91divoc-ln/harrie-3/tree/v2.3.0) (2021-01-12)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v2.2.5...v2.3.0)
 
@@ -59,7 +66,6 @@
 - Add styling, semantic shinies to privacy statement [\#275](https://github.com/91divoc-ln/harrie-3/pull/275) ([underdarknl](https://github.com/underdarknl))
 - Jan patterns [\#274](https://github.com/91divoc-ln/harrie-3/pull/274) ([underdarknl](https://github.com/underdarknl))
 - security.txt now links to coronamelder form and mail [\#272](https://github.com/91divoc-ln/harrie-3/pull/272) ([annejan](https://github.com/annejan))
-- Remove and move documentation to the correct repository [\#270](https://github.com/91divoc-ln/harrie-3/pull/270) ([nicktencate](https://github.com/nicktencate))
 - Docs [\#269](https://github.com/91divoc-ln/harrie-3/pull/269) ([annejan](https://github.com/annejan))
 
 ## [v2.2.3](https://github.com/91divoc-ln/harrie-3/tree/v2.2.3) (2021-01-08)
@@ -85,6 +91,7 @@
 
 **Merged pull requests:**
 
+- Remove and move documentation to the correct repository [\#270](https://github.com/91divoc-ln/harrie-3/pull/270) ([nicktencate](https://github.com/nicktencate))
 - fix: logout after fetch [\#267](https://github.com/91divoc-ln/harrie-3/pull/267) ([ppvg](https://github.com/ppvg))
 - fix: instructions after first login [\#266](https://github.com/91divoc-ln/harrie-3/pull/266) ([ppvg](https://github.com/ppvg))
 - fix: csv import initial pageload error [\#264](https://github.com/91divoc-ln/harrie-3/pull/264) ([ppvg](https://github.com/ppvg))
@@ -208,6 +215,7 @@
 - WIP: lowercase email [\#215](https://github.com/91divoc-ln/harrie-3/pull/215) ([annejan](https://github.com/annejan))
 - Added required fields for imported vaccination registrations [\#209](https://github.com/91divoc-ln/harrie-3/pull/209) ([skos001](https://github.com/skos001))
 - feat: csv import frontend [\#208](https://github.com/91divoc-ln/harrie-3/pull/208) ([skos001](https://github.com/skos001))
+- Added type to required list [\#167](https://github.com/91divoc-ln/harrie-3/pull/167) ([jaytaph](https://github.com/jaytaph))
 
 ## [v1.2.1](https://github.com/91divoc-ln/harrie-3/tree/v1.2.1) (2021-01-06)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.2.0...v1.2.1)
@@ -235,7 +243,7 @@
 - wip: CSV import endpoint [\#180](https://github.com/91divoc-ln/harrie-3/pull/180) ([jaytaph](https://github.com/jaytaph))
 
 ## [v1.2.0](https://github.com/91divoc-ln/harrie-3/tree/v1.2.0) (2021-01-05)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/show...v1.2.0)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.1.0...v1.2.0)
 
 **Closed issues:**
 
@@ -249,11 +257,11 @@
 - fix: notifications.poll named route [\#200](https://github.com/91divoc-ln/harrie-3/pull/200) ([ppvg](https://github.com/ppvg))
 - feat: mark notification read [\#192](https://github.com/91divoc-ln/harrie-3/pull/192) ([ppvg](https://github.com/ppvg))
 
-## [show](https://github.com/91divoc-ln/harrie-3/tree/show) (2021-01-05)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.1.0...show)
-
 ## [v1.1.0](https://github.com/91divoc-ln/harrie-3/tree/v1.1.0) (2021-01-05)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.0.4...v1.1.0)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/show...v1.1.0)
+
+## [show](https://github.com/91divoc-ln/harrie-3/tree/show) (2021-01-05)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v1.0.4...show)
 
 **Closed issues:**
 
@@ -295,7 +303,6 @@
 - added surname [\#171](https://github.com/91divoc-ln/harrie-3/pull/171) ([jaytaph](https://github.com/jaytaph))
 - Renamed no registration field + text [\#170](https://github.com/91divoc-ln/harrie-3/pull/170) ([skos001](https://github.com/skos001))
 - always display dob [\#168](https://github.com/91divoc-ln/harrie-3/pull/168) ([jaytaph](https://github.com/jaytaph))
-- Added type to required list [\#167](https://github.com/91divoc-ln/harrie-3/pull/167) ([jaytaph](https://github.com/jaytaph))
 
 ## [v0.10.0](https://github.com/91divoc-ln/harrie-3/tree/v0.10.0) (2021-01-04)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.9.1...v0.10.0)
@@ -556,6 +563,7 @@
 **Merged pull requests:**
 
 - Minor fixes [\#28](https://github.com/91divoc-ln/harrie-3/pull/28) ([annejan](https://github.com/annejan))
+- 2FA sha256 [\#21](https://github.com/91divoc-ln/harrie-3/pull/21) ([annejan](https://github.com/annejan))
 
 ## [v0.3.4](https://github.com/91divoc-ln/harrie-3/tree/v0.3.4) (2020-12-20)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.3...v0.3.4)
@@ -593,16 +601,12 @@
 ## [v0.3.0](https://github.com/91divoc-ln/harrie-3/tree/v0.3.0) (2020-12-19)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.2.1...v0.3.0)
 
+## [v0.2.1](https://github.com/91divoc-ln/harrie-3/tree/v0.2.1) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.2.0...v0.2.1)
+
 **Closed issues:**
 
 - Hide frontend validation messages \(too\) [\#20](https://github.com/91divoc-ln/harrie-3/issues/20)
-
-**Merged pull requests:**
-
-- 2FA sha256 [\#21](https://github.com/91divoc-ln/harrie-3/pull/21) ([annejan](https://github.com/annejan))
-
-## [v0.2.1](https://github.com/91divoc-ln/harrie-3/tree/v0.2.1) (2020-12-19)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.2.0...v0.2.1)
 
 ## [v0.2.0](https://github.com/91divoc-ln/harrie-3/tree/v0.2.0) (2020-12-19)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.6...v0.2.0)
