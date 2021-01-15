@@ -58,6 +58,7 @@ const rules = {
             leeg: "",
         }),
     ],
+    vaccine_name: [trim, replace(/^(?:"{3})(.*)(?:"{3})$/, "$1")],
     note: [],
     default: [trim],
 };

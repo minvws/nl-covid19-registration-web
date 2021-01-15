@@ -36,6 +36,9 @@ describe("normalizeField", () => {
         ["selection_criterion", "  beroep ", "2"],
         ["selection_criterion", "Leeftijd", "3"],
         ["selection_criterion", "LEEG", ""],
+        ["vaccine_name", " test ", "test"],
+        ["vaccine_name", '"""test"""', "test"],
+        ["vaccine_name", '"""test', '"""test'],
     ];
 
     test.each(cases)(

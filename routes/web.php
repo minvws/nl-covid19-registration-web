@@ -3,6 +3,7 @@
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\UziController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
@@ -100,6 +101,14 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
             ->middleware(['guest'])
             ->name('login');
     }
+
+    Route::get('/uzi-login', [UziController::class, 'index'])
+        ->middleware(['guest'])
+        ->name('uzi.login');
+
+    Route::get('/uzi/login', [UziController::class, 'login'])
+        ->middleware(['guest'])
+        ->name('uzi.auth');
 
     $limiter = config('fortify.limiters.login');
 

@@ -34,6 +34,8 @@
                             </a>
                         @endif
 
+                        <a href="{{ route('uzi.login') }}">{{ __('Inloggen met UZI-pas') }}</a>
+
                         <x-button class="ml-4">{{ __('Login') }}</x-button>
                     </div>
                 </form>
