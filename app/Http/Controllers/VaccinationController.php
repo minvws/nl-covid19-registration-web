@@ -64,7 +64,7 @@ class VaccinationController extends Controller
     public function store(VaccinationStoreRequest $request): RedirectResponse
     {
         if ($request->get('js_detected') !== "1") {
-            return redirect()->route(config('routes.vaccinations').'.create', )
+            return redirect()->route(config('routes.vaccinations').'.create')
                 ->withErrors(['bsn' => __('Javascript not detected')]);
         }
         /** @var User $user */
@@ -78,11 +78,11 @@ class VaccinationController extends Controller
                     ]), JSON_THROW_ON_ERROR),
             ]);
         } catch (JsonException $e) {
-            return redirect()->route(config('routes.vaccinations').'.create', )
+            return redirect()->route(config('routes.vaccinations').'.create')
                 ->withErrors(['bsn' => __('Invalid data received!')]);
         }
 
-        return redirect()->route(config('routes.vaccinations').'.create', )
+        return redirect()->route(config('routes.vaccinations').'.create')
             ->with('success', __('Vaccination registered.'));
     }
 

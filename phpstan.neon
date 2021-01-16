@@ -18,3 +18,4 @@ parameters:
         - '#Parameter \#1 \$description of method Laravel\\Jetstream\\Role::description\(\) expects string, array\|string\|null given.#'
         - '#Cannot call method name\(\) on array\|Illuminate\\Routing\\Route#'
         - '#PHPDoc tag @return with type Illuminate\\Http\\RedirectResponse\|Illuminate\\Routing\\Redirector is not subtype of native type Illuminate\\Http\\RedirectResponse.#'
+        - '#Parameter \#2 \$message of function abort expects string, array\|string\|null given.#'

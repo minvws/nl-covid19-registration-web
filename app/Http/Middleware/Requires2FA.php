@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Controllers\UziController;
 use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ class Requires2FA
         if(Auth::check()) {
             /** @var User $user */
             $user = Auth::user();
-            if ($user->two_factor_secret !== null) {
+            if ($user->two_factor_secret !== null || UziController::getUserFromUzi($request)->id === $user->id) {
                 return $next($request);
             }
         }

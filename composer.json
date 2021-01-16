@@ -9,11 +9,11 @@
     "license": "MIT",
     "require": {
         "php": "^7.3|^8.0",
-        "ext-sodium": "*",
-        "ext-openssl": "*",
         "ext-fileinfo": "*",
         "ext-json": "*",
         "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "ext-sodium": "*",
         "doctrine/dbal": "~2.12",
         "fideloper/proxy": "^4.4",
         "fruitcake/laravel-cors": "^2.0",
@@ -22,7 +22,8 @@
         "laravel/framework": "^8.20",
         "laravel/jetstream": "^1.6",
         "laravel/sanctum": "^2.8",
-        "laravel/tinker": "^2.5"
+        "laravel/tinker": "^2.5",
+        "phpseclib/phpseclib": "^3.0"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.8",
