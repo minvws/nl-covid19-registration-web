@@ -110,14 +110,14 @@ class UziController extends Controller
                             abort(403, __('CA OID not UZI register Care Provider or named employee'));
                         }
                         if ($data[1] !== '1') {
-                            abort(403, __('version not 1'));
+                            abort(403, __('UZI version not 1'));
                         }
                         if (!in_array($data[3], self::ALLOWED_UZI_TYPES)) {
-                            abort(403, __('card type not Care Provider or named employee'));
+                            abort(403, __('UZI card type not Care Provider or named employee'));
                         }
                         if (strpos($data[5], self::UZI_ROLE_DOCTOR) !== 0 &&
                             strpos($data[5], self::UZI_ROLE_PHARMACIST) !== 0) {
-                            abort(403, __('role not Doctor or Pharmacist'));
+                            abort(403, __('UZI role not Doctor or Pharmacist'));
                         }
                         $email = $data[2].'@uzi.pas';
                         $user = User::whereEmail($email)->first();
@@ -137,7 +137,7 @@ class UziController extends Controller
             }
         }
         if ($user === null) {
-            abort(403, 'No valid data found.');
+            abort(403, 'No valid UZI data found');
         }
         return $user;
     }

@@ -115,5 +115,25 @@
     "Year of Birth, between 1900 and current year. YYYY format.": "Geboortejaar, tussen 1900 en huidig jaar. JJJJ formaat.",
     "Date in YYYY-MM-DD format.": "Datum in JJJJ-MM-DD formaat.",
     "Please have the user read the authentication code provided by their authenticator application to you.": "Laat de gebruiker a.u.b. de door hun authenticator-toepassing verstrekte authenticatiecode voorlezen.",
-    "Invalid base64 encoding. Please re-enter data.": "Ongeldige base64 encodering. Graag data opnieuw invullen."
+    "Invalid base64 encoding. Please re-enter data.": "Ongeldige base64 encodering. Graag data opnieuw invullen.",
+    "Get back to work": "Ga terug naar het beginscherm.",
+    "CA OID not UZI register Care Provider or named employee": "Voor BRBA heeft u een op naam geregistreerde UZI-pas nodig (CA OID).",
+    "UZI card type not Care Provider or named employee": "Voor BRBA heeft u een op naam geregistreerde UZI-pas nodig (kaart type).",
+    "UZI role not Doctor or Pharmacist": "BRBA is toegankelijk voor artsen en apothekers.",
+    "Error": "Foutcode",
+    "Not found": "Niet gevonden", 
+    "Unauthorized": "Niet geautoriseerd",
+    "Forbidden": "Niet toegestaan", 
+    "Precondition Failed": "De informatie is niet compleet", 
+    "Page Expired": "Pagina verlopen", 
+    "Too Many Requests": "Uw maximum is bereikt", 
+    "Server Error": "Server fout",
+    "Service unavailable": "Service niet beschikbaar", 
+    "No valid UZI data found": "UZI data niet gevonden",
+    "Please let us know": "Kunt u een bericht sturen naar helpdesk@brba.nl?", 
+    "Please wait a while": "Wacht even voor u het weer probeert" 
+    
+    
+    
+    
 }
