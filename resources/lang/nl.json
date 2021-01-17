@@ -121,19 +121,16 @@
     "UZI card type not Care Provider or named employee": "Voor BRBA heeft u een op naam geregistreerde UZI-pas nodig (kaart type).",
     "UZI role not Doctor or Pharmacist": "BRBA is toegankelijk voor artsen en apothekers.",
     "Error": "Foutcode",
-    "Not found": "Niet gevonden", 
+    "Not found": "Niet gevonden",
     "Unauthorized": "Niet geautoriseerd",
-    "Forbidden": "Niet toegestaan", 
-    "Precondition Failed": "De informatie is niet compleet", 
-    "Page Expired": "Pagina verlopen", 
-    "Too Many Requests": "Uw maximum is bereikt", 
+    "Forbidden": "Niet toegestaan",
+    "Precondition Failed": "De informatie is niet compleet",
+    "Page Expired": "Pagina verlopen",
+    "Too Many Requests": "Uw maximum is bereikt",
     "Server Error": "Server fout",
-    "Service unavailable": "Service niet beschikbaar", 
+    "Service unavailable": "Service niet beschikbaar",
     "No valid UZI data found": "UZI data niet gevonden",
-    "Please let us know": "Kunt u een bericht sturen naar helpdesk@brba.nl?", 
-    "Please wait a while": "Wacht even voor u het weer probeert" 
-    
-    
-    
-    
+    "Please let us know": "Kunt u een bericht sturen naar helpdesk@brba.nl?",
+    "Please wait a while": "Wacht even voor u het weer probeert",
+    "Not Found": "Pagina niet gevonden"
 }

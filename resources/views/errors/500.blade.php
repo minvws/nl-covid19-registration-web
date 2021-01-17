@@ -6,7 +6,7 @@
                 {{ __(500) }}
             </h1>
             <h2>{{ $exception->getMessage() ?: __('Server Error') }}</h2>
-            <a href="{{ '/'.config('routes.login') }}">{{ __('Please let us know') }}</a>
+            {{ __('Please let us know') }}
         </div>
     </div>
 </x-guest-layout>

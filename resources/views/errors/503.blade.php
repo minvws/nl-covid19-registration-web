@@ -6,7 +6,7 @@
                 {{ __(503) }}
             </h1>
             <h2>{{ $exception->getMessage() ?: __('Service Unavailable') }}</h2>
-            <a href="{{ '/'.config('routes.login') }}">{{ __('Please wait a while') }}</a>
+            {{ __('Please wait a while') }}
         </div>
     </div>
 </x-guest-layout>
