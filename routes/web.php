@@ -106,9 +106,11 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
         ->middleware(['guest'])
         ->name('uzi.login');
 
-    Route::get('/uzi/login', [UziController::class, 'login'])
+    Route::group(['domain' => config('routes.uzi.domain')], function() {
+        Route::get('/uzi/login', [UziController::class, 'login'])
         ->middleware(['guest'])
         ->name('uzi.auth');
+    });
 
     $limiter = config('fortify.limiters.login');
 
