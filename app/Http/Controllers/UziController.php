@@ -28,6 +28,8 @@ class UziController extends Controller
     const OID_IA5STRING = '2.5.5.5';      // https://oidref.com/2.5.5.5
     const UZI_ROLE_DOCTOR = '01.';        // Reference page 89
     const UZI_ROLE_PHARMACIST = '17.';    // Reference page 89
+    const UZI_ROLE_NURSE = '30.';         // Reference page 89
+    const UZI_ROLE_PHYS_ASSISTANT = '81.';// Reference page 89
     const UZI_TYPE_CARE_PROVIDER = 'Z';   // Reference page 60
     const UZI_TYPE_NAMED_EMPLOYEE = 'N';  // Reference page 60
     const ALLOWED_UZI_TYPES = [
@@ -116,8 +118,10 @@ class UziController extends Controller
                             abort(403, __('UZI card type not Care Provider or named employee'));
                         }
                         if (strpos($data[5], self::UZI_ROLE_DOCTOR) !== 0 &&
-                            strpos($data[5], self::UZI_ROLE_PHARMACIST) !== 0) {
-                            abort(403, __('UZI role not Doctor or Pharmacist'));
+                            strpos($data[5], self::UZI_ROLE_PHARMACIST) !== 0 &&
+                            strpos($data[5], self::UZI_ROLE_PHYS_ASSISTANT) !== 0 &&
+                            strpos($data[5], self::UZI_ROLE_NURSE) !== 0) {
+                            abort(403, __('UZI role not Doctor, Assistant, Nurse or Pharmacist'));
                         }
                         $email = $data[2].'@uzi.pas';
                         $user = User::whereEmail($email)->first();
@@ -127,7 +131,8 @@ class UziController extends Controller
                                 'name' => $name,
                                 'password' => Hash::make(uniqid()),
                                 'onboarded' => true,
-                                'is_admin' => $data[3] === self::UZI_TYPE_CARE_PROVIDER,
+                                'is_admin' => (strpos($data[5], self::UZI_ROLE_DOCTOR) === 0 ||
+                                    strpos($data[5], self::UZI_ROLE_PHARMACIST) === 0),
                             ]);
                             $user->password_updated_at = now();
                             $user->save();

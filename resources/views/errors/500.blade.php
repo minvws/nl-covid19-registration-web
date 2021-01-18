@@ -7,6 +7,7 @@
             </h1>
             <h2>{{ $exception->getMessage() ?: __('Server Error') }}</h2>
             {{ __('Please let us know') }}
+            <p>{{ __('Time of error') }} {{ now()->format('Y-m-d H:i:s') }}</p>
         </div>
     </div>
 </x-guest-layout>

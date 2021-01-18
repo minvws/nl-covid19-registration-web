@@ -119,7 +119,7 @@
     "Get back to work": "Ga terug naar het beginscherm.",
     "CA OID not UZI register Care Provider or named employee": "Voor BRBA heeft u een op naam geregistreerde UZI-pas nodig (CA OID).",
     "UZI card type not Care Provider or named employee": "Voor BRBA heeft u een op naam geregistreerde UZI-pas nodig (kaart type).",
-    "UZI role not Doctor or Pharmacist": "BRBA is toegankelijk voor artsen en apothekers.",
+    "UZI role not Doctor, Assistant, Nurse or Pharmacist": "BRBA is toegankelijk voor artsen, assistenten, verplegend personeel en apothekers.",
     "Error": "Foutcode",
     "Not found": "Niet gevonden",
     "Unauthorized": "Niet geautoriseerd",
@@ -128,9 +128,10 @@
     "Page Expired": "Pagina verlopen",
     "Too Many Requests": "Uw maximum is bereikt",
     "Server Error": "Server fout",
-    "Service unavailable": "Service niet beschikbaar",
+    "Service Unavailable": "Service niet beschikbaar",
     "No valid UZI data found": "UZI data niet gevonden",
     "Please let us know": "Kunt u een bericht sturen naar helpdesk@brba.nl?",
     "Please wait a while": "Wacht even voor u het weer probeert",
-    "Not Found": "Pagina niet gevonden"
+    "Not Found": "Pagina niet gevonden",
+    "Time of error": "Tijdstip van foutmelding"
 }
