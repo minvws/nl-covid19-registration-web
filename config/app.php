@@ -175,6 +175,9 @@ return [
         App\Providers\FortifyServiceProvider::class,
         App\Providers\JetstreamServiceProvider::class,
         App\Providers\SessionServiceProvider::class,
+        App\Providers\HorseBatteryServiceProvider::class,
+        App\Providers\UziServiceProvider::class,
+        App\Providers\SmimeServiceProvider::class,
     ],
 
     /*

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Casts\LowerCast;
 use App\Models\Traits\Encrypted;
 use Eloquent;
 use Exception;
@@ -105,6 +106,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'email' => LowerCast::class,
     ];
 
     /**
@@ -167,35 +169,6 @@ class User extends Authenticatable
     }
 
     /**
-     * Generate xkcd style password from resources/lang/{locale}/wordlist.txt
-     * http://xkcd.com/936/
-     *
-     * @return string
-     * @throws RuntimeException
-     * @throws Exception
-     */
-    public static function password(): string
-    {
-        $lines = file(resource_path('lang/'.config('app.locale').'/wordlist.txt'), FILE_IGNORE_NEW_LINES);
-        if ($lines === false) {
-            throw new RuntimeException('Wordlist not found!');
-        }
-        $length = count($lines);
-        $pw = '';
-        for ($i = 1; $i <= 4; $i++) {
-            $plain = false;
-            while (!$plain) {
-                $key = random_int(0, $length - 1);
-                if ((preg_match("/^[a-zA-Z0-9\-]+$/", $lines[$key]) == 1)) {
-                    $plain = true;
-                    $pw = $pw . ucwords($lines[$key]);
-                }
-            }
-        }
-        return $pw;
-    }
-
-    /**
      * Attach created
      */
     public static function boot(): void
@@ -213,23 +186,5 @@ class User extends Authenticatable
                 $user->created_by = $loggedInUser->id;
             }
         );
-    }
-
-    /**
-     * @param string $value
-     * @return void
-     */
-    public function setEmailAttribute(string $value)
-    {
-        $this->attributes['email'] = strtolower($value);
-    }
-
-    /**
-     * @param string $value
-     * @return string
-     */
-    public function getEmailAttribute(string $value): string
-    {
-        return strtolower($value);
     }
 }

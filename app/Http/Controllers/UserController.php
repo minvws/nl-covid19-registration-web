@@ -6,6 +6,7 @@ use App\Actions\Fortify\PasswordValidationRules;
 use App\Http\Requests\UserEditRequest;
 use App\Http\Requests\UserStoreRequest;
 use App\Models\User;
+use App\Services\HorseBatteryService;
 use Exception;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
@@ -37,16 +38,21 @@ class UserController extends Controller
      * @var TwoFactorAuthenticationProvider
      */
     protected $provider;
+    /**
+     * @var HorseBatteryService
+     */
+    private $horseBatteryService;
 
     /**
      * Create a new controller instance.
      *
      * @param TwoFactorAuthenticationProvider $provider
-     * @return void
+     * @param HorseBatteryService $horseBatteryService
      */
-    public function __construct(TwoFactorAuthenticationProvider $provider)
+    public function __construct(TwoFactorAuthenticationProvider $provider, HorseBatteryService $horseBatteryService)
     {
         $this->provider = $provider;
+        $this->horseBatteryService = $horseBatteryService;
     }
 
     /**
@@ -79,7 +85,7 @@ class UserController extends Controller
     public function store(UserStoreRequest $request): RedirectResponse
     {
         try {
-            $password = User::password();
+            $password = $this->horseBatteryService->generate();
             $user = User::create([
                 'name' => $request->name,
                 'email' => strtolower($request->email),
@@ -152,7 +158,7 @@ class UserController extends Controller
                 ->with('success', __('User already onboarded!'));
         }
         // Generate new password
-        $password = User::password();
+        $password = $this->horseBatteryService->generate();
         $user->password = Hash::make($password);
         $user->save();
         return redirect()->route(config('routes.users').'.edit', $user)
@@ -277,7 +283,7 @@ class UserController extends Controller
         $loggedInUser = Auth::User();
         /** @var User $user */
         $user = $loggedInUser->createdUsers()->findOrFail($user->id);
-        $password = $user->password();
+        $password = $this->horseBatteryService->generate();
         $user->password = Hash::make($password);
         $user->onboarded = false;
         $user->save();

@@ -3,8 +3,11 @@
 namespace App\Providers;
 
 use App\Extensions\DatabaseSessionHandler;
+use App\Listeners\SingleSession;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\ServiceProvider;
+use Symfony\Component\HttpKernel\EventListener\SessionListener;
 
 class SessionServiceProvider extends ServiceProvider
 {
@@ -25,6 +28,10 @@ class SessionServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        App::Bind(SingleSession::class, function ($app) {
+            return new SingleSession(config('session.allow_multiple_admin_sessions', false));
+        });
+
         Session::extend('database', function ($app) {
             $table = $app['config']['session.table'];
             $lifetime = $app['config']['session.lifetime'];

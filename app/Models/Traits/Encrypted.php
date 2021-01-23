@@ -25,26 +25,30 @@ trait Encrypted
     public function getAttribute($key)
     {
         $value = parent::getAttribute($key);
-        if (in_array($key, $this->encrypted)) {
-            $decoded = json_decode(base64_decode($value));
-            if ($decoded === false) {
-                throw new DecryptException('Encoding broken.');
-            }
-            if ($this->getKeyHash() !== $decoded->hash) {
-                throw new DecryptException('Encrypted with different key.');
-            }
-            $plain = sodium_crypto_secretbox_open(
-                sodium_hex2bin($decoded->value),
-                sodium_hex2bin($decoded->nonce),
-                config('crypto.local_key')
-            );
-            sodium_memzero($value);
-            if ($plain === false) {
-                throw new DecryptException('Decoding failed.');
-            }
-            return $plain;
+        if (! in_array($key, $this->encrypted)) {
+            return $value;
         }
-        return $value;
+
+        $decoded = json_decode(base64_decode($value));
+        if ($decoded === false) {
+            throw new DecryptException('Encoding broken.');
+        }
+
+        if ($this->getKeyHash() !== $decoded->hash) {
+            throw new DecryptException('Encrypted with different key.');
+        }
+
+        $plain = sodium_crypto_secretbox_open(
+            sodium_hex2bin($decoded->value),
+            sodium_hex2bin($decoded->nonce),
+            config('crypto.local_key')
+        );
+        sodium_memzero($value);
+        if ($plain === false) {
+            throw new DecryptException('Decoding failed.');
+        }
+
+        return $plain;
     }
 
     /**
@@ -79,11 +83,13 @@ trait Encrypted
                 'hash' => $this->getKeyHash(),
             ]);
             sodium_memzero($value);
+
             if (json_last_error() !== JSON_ERROR_NONE || $payload === false) {
                 throw new EncryptException('Could not encrypt the data.');
             }
             $value = base64_encode($payload);
         }
+
         return parent::setAttribute($key, $value);
     }
 

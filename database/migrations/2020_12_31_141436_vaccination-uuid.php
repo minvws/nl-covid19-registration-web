@@ -13,6 +13,7 @@ class VaccinationUuid extends Migration
      */
     public function up()
     {
+        DB::statement('CREATE EXTENSION IF NOT EXISTS "pgcrypto";');
         # enable uuid extension
         DB::statement('CREATE EXTENSION IF NOT EXISTS "uuid-ossp";');
 

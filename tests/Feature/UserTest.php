@@ -72,8 +72,9 @@ class UserTest extends TestCase
                 'name' => $this->faker->name,
                 'email' => $this->faker->unique()->email,
             ]);
-        // User::get()->last()->id may not respond with the newly inserted user id
-        $response->assertRedirect('/'.config('routes.users').'/'.($user->id + 1).'/edit/')
+
+        $userId = User::get()->last()->id;
+        $response->assertRedirect('/'.config('routes.users').'/'.$userId.'/edit/')
             ->assertSessionHas('password'); // for printing
         $this->assertCount(2, User::all());
     }
@@ -126,7 +127,7 @@ class UserTest extends TestCase
         $newUser->save();
         $response = $this
             ->actingAs($user)
-            ->get('/'.config('routes.users').'/'.User::get()->last()->id.'/edit');
+            ->get('/'.config('routes.users').'/'.$newUser->id.'/edit');
         $response->assertStatus(302);
     }
 
@@ -142,7 +143,9 @@ class UserTest extends TestCase
                 'name' => $this->faker->name,
                 'email' => $this->faker->unique()->email,
             ]);
-        $userId = User::get()->last()->id;
+
+        $userId = User::latest()->first()->id;
+
         $response = $this
             ->actingAs($user)
             ->call('put', '/'.config('routes.users').'/'.$userId, [

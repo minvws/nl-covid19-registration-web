@@ -60,16 +60,20 @@ class TwoFATest extends TestCase
                 'name' => $this->faker->name,
                 'email' => $this->faker->unique()->email,
             ]);
+
         /** @var User $user */
         $user = User::get()->last();
+        $this->assertFalse($user->onboarded);
+
         $engine = new Google2FA;
         $response = $this
             ->actingAs($admin)
-            ->call('put', '/'.config('routes.users').'/'.User::get()->last()->id, [
+            ->call('put', '/'.config('routes.users').'/'.$user->id, [
                 'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
             ]);
         $response->assertRedirect('/'.config('routes.users').'/create')
             ->assertSessionDoesntHaveErrors();
+
         /** @var User $user */
         $user = User::get()->last();
         $this->assertTrue($user->onboarded);

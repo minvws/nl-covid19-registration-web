@@ -20,7 +20,7 @@
             </span>
             @endif
 
-            <form method="POST" action="{{ route(config('routes.users').'.update', $user) }}" autocomplete="off">
+            <form method="POST" data-k6="update-form" action="{{ route(config('routes.users').'.update', $user) }}" autocomplete="off">
                 @method('put')
                 @csrf
 
@@ -30,7 +30,7 @@
                         {{-- TODO figure out why :name / $user->name replacement didn't work --}}
                         {{ __('Please have the user scan this QR code using their 2FA application and have them read the resulting code to you.') }}
                     </p>
-                    <div class="py-4 md:py-8 flex justify-center">
+                    <div class="py-4 md:py-8 flex justify-center" data-2fa-token="{{ decrypt($user->two_factor_secret) }}">
                         {!! $user->twoFactorQrCodeSvg() !!}
                     </div>
                     @else

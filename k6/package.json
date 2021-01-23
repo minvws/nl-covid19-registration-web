@@ -1,0 +1,26 @@
+{
+  "name": "brba-k6",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "scripts": {
+    "k6": "/bin/bash -c 'set -o allexport ; [[ -f .env ]] && source .env ; set +o allexport ; k6 run dist/brba.bundle.js --insecure-skip-tls-verify' ",
+    "bundle": "webpack"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "buffer": "^6.0.3",
+    "regenerator-runtime": "^0.13.7",
+    "totp-generator": "0.0.8"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.10",
+    "@babel/preset-env": "^7.12.11",
+    "babel-loader": "^8.2.2",
+    "core-js": "^3.8.2",
+    "k6": "0.0.0",
+    "webpack": "^5.11.1",
+    "webpack-cli": "^4.3.1"
+  }
+}

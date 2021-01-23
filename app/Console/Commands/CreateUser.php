@@ -25,13 +25,20 @@ class CreateUser extends Command
     protected $description = 'Create a regular user';
 
     /**
+     * @var TwoFactorAuthenticationProvider
+     */
+    protected $authenticationProvider;
+
+    /**
      * Create a new command instance.
      *
-     * @return void
+     * @param TwoFactorAuthenticationProvider $authenticationProvider
      */
-    public function __construct()
+    public function __construct(TwoFactorAuthenticationProvider $authenticationProvider)
     {
         parent::__construct();
+
+        $this->authenticationProvider = $authenticationProvider;
     }
 
     /**
@@ -54,8 +61,13 @@ class CreateUser extends Command
             "is_admin" => false
         ]);
 
-        $provider = new TwoFactorAuthenticationProvider(new Google2FA);
-        $user->forceFill(['onboarded' => true, 'active' => true, 'two_factor_secret' => encrypt($provider->generateSecretKey()), 'two_factor_recovery_codes' => null, 'password_updated_at' => now()]);
+        $user->forceFill([
+            'onboarded' => true,
+            'active' => true,
+            'two_factor_secret' => encrypt($this->authenticationProvider->generateSecretKey()),
+            'two_factor_recovery_codes' => null,
+            'password_updated_at' => now()
+        ]);
         $user->save();
 
         $this->info($user->twoFactorQrCodeUrl());

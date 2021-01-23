@@ -37,7 +37,7 @@
                             </li>
                             <li>
                                 <input x-model="type" type="radio" name="type" id="type-zorgnummer" value="zorgnummer" class="ro-radio">
-                                <label for="type-zorgnummer" class="pl-2">{{ __('Zorgnummer') }}</label>
+                                <label for="type-zorgnummer" class="pl-2">{{ __('COA healtcare number') }}</label>
                             </li>
                             <li>
                                 <input x-model="type" type="radio" name="type" id="type-no-opt-in" value="no-opt-in" class="ro-radio">
@@ -62,7 +62,7 @@
 
                     <div class="ro-form-field mt-4" x-show="type === 'zorgnummer'">
                         <x-label for="zorgnummer">
-                            {{ __('Zorgnummer') }}
+                            {{ __('COA healtcare number') }}
                             <x-required />
                         </x-label>
                         <x-input onchange="window.resetNotificationPolling()"

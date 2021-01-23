@@ -2,8 +2,9 @@
 
 namespace App\Http\Middleware;
 
-use App\Http\Controllers\UziController;
+use App\Exceptions\UziException;
 use App\Models\User;
+use App\Services\UziService;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,6 +18,20 @@ use Illuminate\Support\Facades\Log;
  */
 class Requires2FA
 {
+
+    /** @var UziService */
+    protected $uziService;
+
+    /**
+     * UziController constructor.
+     *
+     * @param UziService $uziService
+     */
+    public function __construct(UziService $uziService)
+    {
+        $this->uziService = $uziService;
+    }
+
     /**
      * Handle an incoming request.
      *
@@ -29,10 +44,24 @@ class Requires2FA
         if(Auth::check()) {
             /** @var User $user */
             $user = Auth::user();
-            if ($user->two_factor_secret !== null || UziController::getUserFromUzi($request)->id === $user->id) {
+            if ($user->two_factor_secret !== null) {
                 return $next($request);
             }
+
+            try {
+                $uziUser = $this->uziService->getUserFromUzi($request);
+                if ($user->id === $uziUser->id) {
+                    return $next($request);
+                }
+            } catch (UziException $exception) {
+                Log::alert($exception->getMessage(), [
+                    'user_id' => $user->id,
+                    'ip_address' => request()->ip()
+                ]);
+                abort(403, __($exception->getMessage()));
+            }
         }
+
         $user = Auth::user();
         Log::alert('User without 2FA attempting usage', [
             'user_id' => $user === null ? null : $user->id,

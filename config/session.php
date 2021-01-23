@@ -198,4 +198,7 @@ return [
 
     'same_site' => 'strict',
 
+
+    // Allow the admin user to have multiple session instead of only a single session. This is needed for loadtesting.
+    'allow_multiple_admin_sessions' => env('SESSION_ALLOW_MULTI_ADMIN', false),
 ];

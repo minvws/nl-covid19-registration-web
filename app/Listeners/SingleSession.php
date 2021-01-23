@@ -8,14 +8,15 @@ use Illuminate\Support\Facades\DB;
 
 class SingleSession
 {
+    /** @var bool  When true, it will allow multiple sessions for admin users. For testing purposes only */
+    protected $allowMultiAdminSessions = false;
+
     /**
-     * Create the event listener.
-     *
-     * @return void
+     * @param bool $allowMultiAdminSessions
      */
-    public function __construct()
+    public function __construct(bool $allowMultiAdminSessions)
     {
-        //
+        $this->allowMultiAdminSessions = $allowMultiAdminSessions;
     }
 
     /**
@@ -32,6 +33,11 @@ class SingleSession
 
         $user = Auth::user();
         if (is_null($user)) {
+            return;
+        }
+
+        if ($this->allowMultiAdminSessions && $user->is_admin) {
+            // Don't remove admins if we allow multiple sessions
             return;
         }
 

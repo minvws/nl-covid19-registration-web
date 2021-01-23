@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Casts\SmimeCast;
 use Eloquent;
 use ErrorException;
 use Illuminate\Support\Facades\App;
@@ -71,6 +72,11 @@ class Vaccination extends Model
         'synchronised_at'
     ];
 
+    protected $casts = [
+        // When filling registration, it must be encrypted with S/MIME
+        'registration' => SmimeCast::class,
+    ];
+
     /**
      * Attach user and crypto info when created.
      */
@@ -83,53 +89,24 @@ class Vaccination extends Model
                 if (!Auth::check() && !App::environment('local')) {
                     throw new ErrorException('Only Authenticated Users can register a Vaccination');
                 }
+
+                $pubKeyClient = base64_decode(config('crypto.pubkey_client'), true);
+                if ($pubKeyClient === false) {
+                    throw new RuntimeException("EC pubkey invalid");
+                }
                 $vaccination->keyid_client = sodium_bin2hex(
-                    sodium_crypto_generichash(
-                        base64_decode(
-                            config('crypto.pubkey_client')
-                        )
-                    )
+                    sodium_crypto_generichash($pubKeyClient)
                 );
+
+                $contents = file_get_contents(config('crypto.certificate_recipient'));
+                if ($contents === false) {
+                    throw new RuntimeException("CMS Certificate not found");
+                }
+
                 /** @var array $info */
-                $info = openssl_x509_parse(
-                    (string)file_get_contents(
-                        config('crypto.certificate_recipient')
-                    )
-                );
+                $info = openssl_x509_parse($contents);
                 $vaccination->keyid_server = $info['serialNumberHex'];
             }
         );
-    }
-
-    /**
-     * @param string $value
-     * @return void
-     * @throws RuntimeException
-     */
-    public function setRegistrationAttribute(string $value) {
-        $descriptor_spec = [
-            ["pipe", "r"],
-            ["pipe", "w"],
-            ["pipe", "w"],
-        ];
-        $cmd = 'openssl cms -stream -encrypt -aes-256-cbc -outform PEM '.config('crypto.certificate_recipient');
-        $process = proc_open($cmd, $descriptor_spec, $pipes);
-        if (is_resource($process)) {
-            fwrite($pipes[0], $value);
-            fclose($pipes[0]);
-            $encryptedValue = stream_get_contents($pipes[1]);
-            fclose($pipes[1]);
-            $error = stream_get_contents($pipes[2]);
-            fclose($pipes[2]);
-            if (proc_close($process) !== 0) {
-                throw new RuntimeException((string)$error);
-            }
-            if (!empty($error)) {
-                Log::error($error);
-            }
-        } else {
-            throw new RuntimeException('Cryptographic Message Syntax Encryption error!');
-        }
-        $this->attributes['registration'] = $encryptedValue;
     }
 }
