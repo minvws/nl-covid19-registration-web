@@ -43,7 +43,7 @@ jobs:
     - name: Directory Permissions
       run: chmod -R 777 storage bootstrap/cache
     - name: Create dist folder and dummy files
-      run: mkdir dist && mkdir dist/css && touch dist/css/app.css && mkdir dist/js && touch dist/js/app.js
+      run: mkdir dist/js && touch dist/js/app.js
     - name: Generate x509 keypair
       run: openssl req -new -x509 -subj /CN=Ontvanger -keyout ontvanger.key -out ontvanger.pem -nodes
     - name: Execute tests (Unit and Feature)

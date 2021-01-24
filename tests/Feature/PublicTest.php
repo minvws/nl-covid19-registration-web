@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\AssetController;
 use Tests\TestCase;
 
 class PublicTest extends TestCase
@@ -26,6 +27,19 @@ class PublicTest extends TestCase
     public function testGetNoJs()
     {
         $response = $this->get('/js/app.js');
+
+        $response->assertStatus(302);
+    }
+
+    /**
+     * An other basic test example.
+     *
+     * @return void
+     */
+    public function testGetNoPdf()
+    {
+        $pdf = reset(AssetController::$PDF);
+        $response = $this->get('/pdf/'.$pdf);
 
         $response->assertStatus(302);
     }

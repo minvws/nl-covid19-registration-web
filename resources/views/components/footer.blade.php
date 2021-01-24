@@ -3,4 +3,9 @@
         {{ __('Version')}}
         {{ App\Http\Kernel::applicationVersion() }}
     </p>
+    @auth
+        <p class="text-sm ml-4">
+            <a href="{{ route('privacy') }}">Privacyverklaring</a>
+        </p>
+    @endauth
 </footer>

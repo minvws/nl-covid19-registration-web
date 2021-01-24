@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\AssetController;
 use App\Models\User;
 use App\Providers\Google2FA;
 use App\Providers\TwoFactorAuthenticationProvider;
@@ -140,6 +141,21 @@ class AuthTest extends TestCase
         $user = $this->setupUser();
         $response = $this->actingAs($user)
             ->get('/js/app.js');
+
+        $response->assertStatus(200);
+    }
+
+    /**
+     * Application PDF can be fetched as a logged-in user.
+     *
+     * @return void
+     */
+    public function testAuthGetPdf()
+    {
+        $pdf = reset(AssetController::$PDF);
+        $user = $this->setupUser();
+        $response = $this->actingAs($user)
+            ->get('/pdf/'.$pdf);
 
         $response->assertStatus(200);
     }

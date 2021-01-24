@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AssetController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UziController;
@@ -31,7 +32,8 @@ Route::get('/', function () {
 
 Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function() {
 
-    Route::get('/js/{file}', [AssetController::class, 'js']);
+    Route::get('/js/{file}', [AssetController::class, 'js'])->name('js');
+    Route::get('/pdf/{file}', [AssetController::class, 'pdf'])->name('pdf');
 
     Route::get('/privacyverklaring', function () {
         return view('privacy');
@@ -67,6 +69,8 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         ]);
         Route::get('/'.config('routes.notifications').'/poll', [NotificationController::class, 'poll'])
             ->name('notifications.poll');
+
+        Route::get('/documentatie', [DocumentController::class, 'index'])->name('documents.index');
     });
 
     Route::middleware(['admin', 'password.chosen'])->group(function() {

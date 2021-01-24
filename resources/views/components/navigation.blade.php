@@ -8,10 +8,13 @@
                         {{ __('Vaccinations') }}
                     </x-nav-link>
                     @if(Auth::user()->is_admin)
-                    <x-nav-link href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
+                    <x-nav-link href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')" class="mr-4">
                         {{ __('Users') }}
                     </x-nav-link>
                     @endif
+                    <x-nav-link href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')" class="mr-4">
+                        {{ __('Additional documentation') }}
+                    </x-nav-link>
                 @endif
             </div>
 

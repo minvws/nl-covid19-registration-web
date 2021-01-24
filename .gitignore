@@ -4,7 +4,7 @@
 /public/version.json
 /storage/*.key
 /vendor
-/dist
+/dist/js
 /env
 .env
 .env.backup

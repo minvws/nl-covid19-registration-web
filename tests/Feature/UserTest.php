@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
@@ -137,21 +138,20 @@ class UserTest extends TestCase
     public function testUserUpdateValidation(): void
     {
         $user = $this->setupUser(['is_admin' => true]);
-        $this
+        $response = $this
             ->actingAs($user)
             ->call('post', '/'.config('routes.users'), [
                 'name' => $this->faker->name,
                 'email' => $this->faker->unique()->email,
             ]);
-
-        $userId = User::latest()->first()->id;
-
-        $response = $this
+        $response->assertRedirect();
+        /** @var RedirectResponse $response */
+        $response2 = $this
             ->actingAs($user)
-            ->call('put', '/'.config('routes.users').'/'.$userId, [
+            ->call('put', str_replace('/edit', '', $response->getTargetUrl()), [
                 'code' => $this->faker->numerify('######')
             ]);
-        $response->assertRedirect(config('routes.users').'/'.$userId.'/edit')->assertSessionHasErrors();
+        $response2->assertRedirect($response->getTargetUrl())->assertSessionHasErrors();
     }
 
     /**
