@@ -3,8 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
-use App\Providers\Google2FA;
-use App\Providers\TwoFactorAuthenticationProvider;
+use App\Services\Google2FA;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
 
@@ -25,20 +24,20 @@ class CreateAdmin extends Command
     protected $description = 'Create the initial admin usr';
 
     /**
-     * @var TwoFactorAuthenticationProvider
+     * @var Google2FA
      */
-    protected $authenticationProvider;
+    protected $google2fa;
 
     /**
      * Create a new command instance.
      *
-     * @param TwoFactorAuthenticationProvider $authenticationProvider
+     * @param Google2FA $google2fa
      */
-    public function __construct(TwoFactorAuthenticationProvider $authenticationProvider)
+    public function __construct(Google2FA $google2fa)
     {
         parent::__construct();
 
-        $this->authenticationProvider = $authenticationProvider;
+        $this->google2fa = $google2fa;
     }
 
     /**
@@ -64,7 +63,7 @@ class CreateAdmin extends Command
         $user->forceFill([
             'onboarded' => true,
             'active' => true,
-            'two_factor_secret' => encrypt($this->authenticationProvider->generateSecretKey()),
+            'two_factor_secret' => encrypt($this->google2fa->generateSecretKey()),
             'two_factor_recovery_codes' => null,
             'password_updated_at' => now()
         ]);

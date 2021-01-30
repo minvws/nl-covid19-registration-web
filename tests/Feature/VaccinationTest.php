@@ -24,7 +24,7 @@ class VaccinationTest extends TestCase
     public function testVaccinationCreateNotAuthenticated(): void
     {
         $response = $this
-            ->get('/'.config('routes.vaccinations').'/create');
+            ->get('/' . config('routes.vaccinations') . '/create');
         $response->assertStatus(302);
     }
 
@@ -38,14 +38,16 @@ class VaccinationTest extends TestCase
         Log::shouldReceive('alert')
             ->withArgs(function ($message, $args) use ($user) {
                 return $message === 'Admin user visiting registrar route' && array_diff(
-                        $args, [
+                    $args,
+                    [
                         'user_id' => $user->id,
                         'ip_address' => request()->ip()
-                    ]) === [];
+                        ]
+                ) === [];
             });
         $response = $this
             ->actingAs($user)
-            ->get('/'.config('routes.vaccinations').'/create');
+            ->get('/' . config('routes.vaccinations') . '/create');
         $response->assertStatus(200);
     }
 
@@ -57,7 +59,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->get('/'.config('routes.vaccinations').'/create');
+            ->get('/' . config('routes.vaccinations') . '/create');
         $response->assertStatus(200);
     }
 
@@ -69,7 +71,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/'.config('routes.vaccinations'), [
+            ->call('post', '/' . config('routes.vaccinations'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -91,7 +93,7 @@ class VaccinationTest extends TestCase
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
             ]);
-        $response->assertRedirect('/'.config('routes.vaccinations').'/create')->assertSessionHasNoErrors();
+        $response->assertRedirect('/' . config('routes.vaccinations') . '/create')->assertSessionHasNoErrors();
         $this->assertCount(1, Vaccination::all());
     }
 
@@ -120,7 +122,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
                ->actingAs($user)
-               ->call('post', '/'.config('routes.vaccinations'), [
+               ->call('post', '/' . config('routes.vaccinations'), [
                    'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                    'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                    'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -155,7 +157,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/'.config('routes.vaccinations'), [
+            ->call('post', '/' . config('routes.vaccinations'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => ($this->faker->bankAccountNumber),
@@ -192,7 +194,7 @@ class VaccinationTest extends TestCase
     {
         $user = $this->setupUser();
         $response = $this->actingAs($user)
-            ->call('post', '/'.config('routes.vaccinations'), [
+            ->call('post', '/' . config('routes.vaccinations'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -227,7 +229,7 @@ class VaccinationTest extends TestCase
     {
         $user = $this->setupUser();
         $this->actingAs($user)
-            ->call('post', '/'.config('routes.vaccinations'), [
+            ->call('post', '/' . config('routes.vaccinations'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -264,7 +266,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/'.config('routes.vaccinations'), [
+            ->call('post', '/' . config('routes.vaccinations'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -306,7 +308,7 @@ class VaccinationTest extends TestCase
             ->actingAs($user)
             ->call(
                 'post',
-                '/'.config('routes.vaccinations')."/import",
+                '/' . config('routes.vaccinations') . "/import",
                 [
                     'vaccinations' => $vaccinations,
                 ]
@@ -333,7 +335,7 @@ class VaccinationTest extends TestCase
 
         $response = $this
             ->actingAs($user)
-            ->call('post', '/'.config('routes.vaccinations')."/import", [
+            ->call('post', '/' . config('routes.vaccinations') . "/import", [
                 'vaccinations' => $vaccinations,
             ]);
         $response->assertStatus(400);
@@ -341,7 +343,7 @@ class VaccinationTest extends TestCase
             'vaccinations.3.row_number' => [
                'Vaccinations.3.row_number is verplicht.',
             ],
-            'vaccinations.12.bsn' =>[
+            'vaccinations.12.bsn' => [
                 'Vaccinations.12.bsn is verplicht.',
             ]
         ]]);
@@ -352,7 +354,8 @@ class VaccinationTest extends TestCase
      *
      * @return array
      */
-    protected function generateFakeVaccination() {
+    protected function generateFakeVaccination()
+    {
         return [
             'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
             'bsn' => base64_encode($this->faker->bankAccountNumber),

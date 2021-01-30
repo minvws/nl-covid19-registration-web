@@ -25,7 +25,7 @@ class UserTest extends TestCase
     public function testUserCreateNotAuthenticated(): void
     {
         $response = $this
-            ->get('/'.config('routes.users').'/create');
+            ->get('/' . config('routes.users') . '/create');
         $response->assertStatus(302);
     }
 
@@ -38,14 +38,16 @@ class UserTest extends TestCase
         Log::shouldReceive('alert')
             ->withArgs(function ($message, $args) use ($user) {
                 return $message === 'Non admin user visiting admin route' && array_diff(
-                        $args, [
+                    $args,
+                    [
                         'user_id' => $user->id,
                         'ip_address' => request()->ip()
-                    ]) === [];
+                        ]
+                ) === [];
             });
         $response = $this
             ->actingAs($user)
-            ->get('/'.config('routes.users').'/create');
+            ->get('/' . config('routes.users') . '/create');
         $response->assertStatus(403);
     }
 
@@ -57,7 +59,7 @@ class UserTest extends TestCase
         $user = $this->setupUser(['is_admin' => true]);
         $response = $this
             ->actingAs($user)
-            ->get('/'.config('routes.users').'/create');
+            ->get('/' . config('routes.users') . '/create');
         $response->assertStatus(200);
     }
 
@@ -69,13 +71,13 @@ class UserTest extends TestCase
         $user = $this->setupUser(['is_admin' => true]);
         $response = $this
             ->actingAs($user)
-            ->call('post', '/'.config('routes.users'), [
+            ->call('post', '/' . config('routes.users'), [
                 'name' => $this->faker->name,
                 'email' => $this->faker->unique()->email,
             ]);
 
         $userId = User::get()->last()->id;
-        $response->assertRedirect('/'.config('routes.users').'/'.$userId.'/edit/')
+        $response->assertRedirect('/' . config('routes.users') . '/' . $userId . '/edit/')
             ->assertSessionHas('password'); // for printing
         $this->assertCount(2, User::all());
     }
@@ -106,7 +108,7 @@ class UserTest extends TestCase
         ]);
         $response = $this
             ->actingAs($user)
-            ->get('/'.config('routes.users').'/'.$otherUser->id.'/edit');
+            ->get('/' . config('routes.users') . '/' . $otherUser->id . '/edit');
         $response->assertStatus(200);
     }
 
@@ -118,7 +120,7 @@ class UserTest extends TestCase
         $user = $this->setupUser(['is_admin' => true]);
         $this
             ->actingAs($user)
-            ->call('post', '/'.config('routes.users'), [
+            ->call('post', '/' . config('routes.users'), [
                 'name' => $this->faker->name,
                 'email' => $this->faker->unique()->email,
             ]);
@@ -128,7 +130,7 @@ class UserTest extends TestCase
         $newUser->save();
         $response = $this
             ->actingAs($user)
-            ->get('/'.config('routes.users').'/'.$newUser->id.'/edit');
+            ->get('/' . config('routes.users') . '/' . $newUser->id . '/edit');
         $response->assertStatus(302);
     }
 
@@ -140,7 +142,7 @@ class UserTest extends TestCase
         $user = $this->setupUser(['is_admin' => true]);
         $response = $this
             ->actingAs($user)
-            ->call('post', '/'.config('routes.users'), [
+            ->call('post', '/' . config('routes.users'), [
                 'name' => $this->faker->name,
                 'email' => $this->faker->unique()->email,
             ]);
@@ -167,11 +169,11 @@ class UserTest extends TestCase
         ]);
         $response = $this
             ->actingAs($admin1)
-            ->get('/'.config('routes.users').'/'.$otherUser->id.'/edit');
+            ->get('/' . config('routes.users') . '/' . $otherUser->id . '/edit');
         $response->assertStatus(404);
         $response = $this
             ->actingAs($admin1)
-            ->put('/'.config('routes.users').'/'.$otherUser->id, [
+            ->put('/' . config('routes.users') . '/' . $otherUser->id, [
                 'code' => 123456
             ]);
         $response->assertStatus(404);
@@ -190,23 +192,23 @@ class UserTest extends TestCase
         ]);
         $response = $this
             ->actingAs($admin1)
-            ->post('/'.config('routes.users'). ".toggle-active/".$otherUser->id);
+            ->post('/' . config('routes.users') . ".toggle-active/" . $otherUser->id);
         $response->assertStatus(404);
         $response = $this
             ->actingAs($admin1)
-            ->post('/'.config('routes.users'). ".reset-pass/".$otherUser->id);
+            ->post('/' . config('routes.users') . ".reset-pass/" . $otherUser->id);
         $response->assertStatus(404);
         $response = $this
             ->actingAs($admin1)
-            ->post('/'.config('routes.users'). ".reset-2fa/".$otherUser->id);
+            ->post('/' . config('routes.users') . ".reset-2fa/" . $otherUser->id);
         $response->assertStatus(404);
         $response = $this
             ->actingAs($admin1)
-            ->post('/'.config('routes.users'). ".regenerate/".$otherUser->id);
+            ->post('/' . config('routes.users') . ".regenerate/" . $otherUser->id);
         $response->assertStatus(404);
         $response = $this
             ->actingAs($admin1)
-            ->post('/'.config('routes.users'). ".delete-session/".$otherUser->id);
+            ->post('/' . config('routes.users') . ".delete-session/" . $otherUser->id);
         $response->assertStatus(404);
     }
 
@@ -221,23 +223,23 @@ class UserTest extends TestCase
         ]);
         $response = $this
             ->actingAs($admin)
-            ->post('/'.config('routes.users'). ".toggle-active/".$otherUser->id);
+            ->post('/' . config('routes.users') . ".toggle-active/" . $otherUser->id);
         $response->assertStatus(302);
         $response = $this
             ->actingAs($admin)
-            ->post('/'.config('routes.users'). ".reset-pass/".$otherUser->id);
+            ->post('/' . config('routes.users') . ".reset-pass/" . $otherUser->id);
         $response->assertStatus(200);
         $response = $this
             ->actingAs($admin)
-            ->post('/'.config('routes.users'). ".reset-2fa/".$otherUser->id);
+            ->post('/' . config('routes.users') . ".reset-2fa/" . $otherUser->id);
         $response->assertStatus(200);
         $response = $this
             ->actingAs($admin)
-            ->post('/'.config('routes.users'). ".regenerate/".$otherUser->id);
+            ->post('/' . config('routes.users') . ".regenerate/" . $otherUser->id);
         $response->assertStatus(302);
         $response = $this
             ->actingAs($admin)
-            ->post('/'.config('routes.users'). ".delete-session/".$otherUser->id);
+            ->post('/' . config('routes.users') . ".delete-session/" . $otherUser->id);
         $response->assertStatus(302);
     }
 }

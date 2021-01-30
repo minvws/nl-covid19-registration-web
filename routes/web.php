@@ -5,6 +5,7 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UziController;
+use App\Http\Controllers\UziWhitelistController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
@@ -26,11 +27,18 @@ use App\Http\Controllers\VaccinationController;
 |
 */
 
+Route::get('ChangeLanguage/{locale}', function ($locale) {
+    if (in_array($locale, \Config::get('app.locales'))) {
+        session(['locale' => $locale]);
+    }
+    return redirect()->back();
+})->name('changelang');
+
 Route::get('/', function () {
-    return redirect('/'.config('routes.login'));
+    return redirect('/' . config('routes.login'));
 });
 
-Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function() {
+Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function () {
 
     Route::get('/js/{file}', [AssetController::class, 'js'])->name('js');
     Route::get('/pdf/{file}', [AssetController::class, 'pdf'])->name('pdf');
@@ -39,7 +47,7 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         return view('privacy');
     })->name('privacy');
 
-    Route::middleware(['password.chosen'])->group(function() {
+    Route::middleware(['password.chosen'])->group(function () {
         Route::resource(config('routes.vaccinations'), VaccinationController::class)->only([
             'create',
             'store'
@@ -47,19 +55,19 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             config('routes.vaccinations') => 'vaccination'
         ]);
 
-        Route::get('/'.config('routes.vaccinations')."/import", function () {
+        Route::get('/' . config('routes.vaccinations') . "/import", function () {
             return view('vaccinations/import');
         })->name('vaccinations.import');
 
-        Route::post('/'.config('routes.vaccinations'). "/import", [
+        Route::post('/' . config('routes.vaccinations') . "/import", [
             VaccinationController::class,
             'import'
         ])->name("vaccinations.import");
 
-        Route::post('/'.config('routes.notifications').'/{notification}/markRead', [
+        Route::post('/' . config('routes.notifications') . '/{notification}/markRead', [
             NotificationController::class,
             'markRead'
-        ])->name(config('routes.notifications').".markRead");
+        ])->name(config('routes.notifications') . ".markRead");
 
         Route::resource(config('routes.notifications'), NotificationController::class)->only([
             'index',
@@ -67,23 +75,23 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         ])->parameters([
             config('routes.notifications') => 'notification'
         ]);
-        Route::get('/'.config('routes.notifications').'/poll', [NotificationController::class, 'poll'])
+        Route::get('/' . config('routes.notifications') . '/poll', [NotificationController::class, 'poll'])
             ->name('notifications.poll');
 
         Route::get('/documentatie', [DocumentController::class, 'index'])->name('documents.index');
     });
 
-    Route::middleware(['admin', 'password.chosen'])->group(function() {
-        Route::post('/'.config('routes.users'). ".toggle-active/{user}", [UserController::class, 'toggleActive'])
-            ->name(config('routes.users'). ".toggle-active");
-        Route::post('/'.config('routes.users'). ".reset-pass/{user}", [UserController::class, 'resetPassword'])
-            ->name(config('routes.users'). ".reset-pass");
-        Route::post('/'.config('routes.users'). ".reset-2fa/{user}", [UserController::class, 'reset2FA'])
-            ->name(config('routes.users'). ".reset-2fa");
-        Route::post('/'.config('routes.users'). ".delete-session/{user}", [UserController::class, 'deleteSession'])
-            ->name(config('routes.users'). ".delete-session");
-        Route::post('/'.config('routes.users'). ".regenerate/{user}", [UserController::class, 'regenerate'])
-            ->name(config('routes.users'). ".regenerate");
+    Route::middleware(['admin', 'password.chosen'])->group(function () {
+        Route::post('/' . config('routes.users') . ".toggle-active/{user}", [UserController::class, 'toggleActive'])
+            ->name(config('routes.users') . ".toggle-active");
+        Route::post('/' . config('routes.users') . ".reset-pass/{user}", [UserController::class, 'resetPassword'])
+            ->name(config('routes.users') . ".reset-pass");
+        Route::post('/' . config('routes.users') . ".reset-2fa/{user}", [UserController::class, 'reset2FA'])
+            ->name(config('routes.users') . ".reset-2fa");
+        Route::post('/' . config('routes.users') . ".delete-session/{user}", [UserController::class, 'deleteSession'])
+            ->name(config('routes.users') . ".delete-session");
+        Route::post('/' . config('routes.users') . ".regenerate/{user}", [UserController::class, 'regenerate'])
+            ->name(config('routes.users') . ".regenerate");
         Route::resource(config('routes.users'), UserController::class)->only([
             'create',
             'store',
@@ -92,6 +100,12 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         ])->parameters([
             config('routes.users') => 'user'
         ]);
+        Route::resource('uzi-whitelist', UziWhitelistController::class)->only([
+            'create',
+            'store',
+        ]);
+        Route::post('/uzi-whitelist.toggle-active/{uziWhitelist}', [UziWhitelistController::class, 'toggleActive'])
+            ->name('uzi-whitelist.toggle-active');
     });
 });
 
@@ -101,7 +115,7 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
 
     // Authentication...
     if ($enableViews) {
-        Route::get('/'.config('routes.login'), [AuthenticatedSessionController::class, 'create'])
+        Route::get('/' . config('routes.login'), [AuthenticatedSessionController::class, 'create'])
             ->middleware(['guest'])
             ->name('login');
     }
@@ -110,7 +124,7 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
         ->middleware(['guest'])
         ->name('uzi.login');
 
-    Route::group(['domain' => config('routes.uzi.domain')], function() {
+    Route::group(['domain' => config('routes.uzi.domain')], function () {
         Route::get('/uzi/login', [UziController::class, 'login'])
         ->middleware(['guest'])
         ->name('uzi.auth');
@@ -118,13 +132,13 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
 
     $limiter = config('fortify.limiters.login');
 
-    Route::post('/'.config('routes.login'), [AuthenticatedSessionController::class, 'store'])
+    Route::post('/' . config('routes.login'), [AuthenticatedSessionController::class, 'store'])
         ->middleware(array_filter([
             'guest',
-            $limiter ? 'throttle:'.$limiter : null,
+            $limiter ? 'throttle:' . $limiter : null,
         ]));
 
-    Route::post('/'.config('routes.logout'), [AuthenticatedSessionController::class, 'destroy'])
+    Route::post('/' . config('routes.logout'), [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 
     // Profile Information...
@@ -141,8 +155,8 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
             ->name('user-password.update');
     }
 
-    Route::post('/'.config('routes.users'). ".change-password", [UserController::class, 'changePassword'])
-        ->name(config('routes.users'). ".change-password")
+    Route::post('/' . config('routes.users') . ".change-password", [UserController::class, 'changePassword'])
+        ->name(config('routes.users') . ".change-password")
     ;
 
     // Password Confirmation...

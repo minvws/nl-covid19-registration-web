@@ -6,8 +6,6 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Class smimeService
- *
- * Author jthijssen@noxlogic.nl
  */
 class SmimeService
 {
@@ -30,13 +28,14 @@ class SmimeService
      * @return string
      * @throws \RuntimeException
      */
-    public function encrypt($value) {
+    public function encrypt($value)
+    {
         $descriptor_spec = [
             ["pipe", "r"],
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -stream -encrypt -aes-256-cbc -outform PEM '.$this->cert;
+        $cmd = 'openssl cms -stream -encrypt -aes-256-cbc -outform PEM ' . $this->cert;
 
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         if (!is_resource($process)) {

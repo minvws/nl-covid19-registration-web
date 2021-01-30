@@ -6,7 +6,7 @@ return [
     'vaccinations' => 'vaccinations',
     'users' => 'users',
     'notifications' => 'notifications',
-    'uzi'=> [
+    'uzi' => [
         'domain' => env('UZI_DOMAIN'),
     ],
 ];

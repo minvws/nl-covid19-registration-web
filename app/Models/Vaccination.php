@@ -6,7 +6,6 @@ use App\Models\Casts\SmimeCast;
 use Eloquent;
 use ErrorException;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Log;
 use RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

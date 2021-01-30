@@ -17,14 +17,14 @@ class AssetController extends Controller
     /**
      * @var string[]
      */
-    static $JS = [
+    protected static $JS = [
         'app.js',
     ];
 
     /**
      * @var string[]
      */
-    static $PDF = [
+    public static $PDF = [
         'Nabestelling Uitnodigingsset 90+ mobiele ouderen naar de GGD.pdf',
     ];
 
@@ -37,7 +37,8 @@ class AssetController extends Controller
         if (!in_array($file, self::$JS)) {
             abort(404);
         }
-        return response((string)file_get_contents(base_path('dist/js/'.$file)), 200, [
+
+        return response((string)file_get_contents(base_path('dist/js/' . $file)), 200, [
             'Content-Type' => 'application/javascript',
         ]);
     }
@@ -51,7 +52,8 @@ class AssetController extends Controller
         if (!in_array($file, self::$PDF)) {
             abort(404);
         }
-        return response((string)file_get_contents(base_path('dist/pdf/'.$file)), 200, [
+
+        return response((string)file_get_contents(base_path('dist/pdf/' . $file)), 200, [
             'Content-Type' => 'application/pdf',
         ]);
     }

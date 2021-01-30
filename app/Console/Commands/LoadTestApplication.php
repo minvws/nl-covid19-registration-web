@@ -65,11 +65,11 @@ class LoadTestApplication extends Command
             return 1;
         }
 
-        $this->info('Adding '.$administrators.' administrators.');
+        $this->info('Adding ' . $administrators . ' administrators.');
 
         $timeStart = microtime(true);
 
-        for($i = 0; $i < $administrators; $i++) {
+        for ($i = 0; $i < $administrators; $i++) {
             $user = User::create([
                 "email" => $faker->unique()->email,
                 "name" => $faker->name,
@@ -81,12 +81,12 @@ class LoadTestApplication extends Command
             $user->save();
         }
 
-        $this->info('Took: '. (microtime(true) - $timeStart));
+        $this->info('Took: ' . (microtime(true) - $timeStart));
 
-        $this->info('Adding '.$registrators.' registerators.');
+        $this->info('Adding ' . $registrators . ' registerators.');
         $timeStart = microtime(true);
 
-        for($i = 0; $i < $registrators; $i++) {
+        for ($i = 0; $i < $registrators; $i++) {
             /** @var User $admin */
             $admin = User::whereIsAdmin(true)->inRandomOrder()->first();
             $user = User::create([
@@ -101,12 +101,12 @@ class LoadTestApplication extends Command
             $user->save();
         }
 
-        $this->info('Took: '. (microtime(true) - $timeStart));
+        $this->info('Took: ' . (microtime(true) - $timeStart));
 
-        $this->info('Adding '.$vaccinations.' vaccinations.');
+        $this->info('Adding ' . $vaccinations . ' vaccinations.');
         $timeStart = microtime(true);
 
-        for($i = 0; $i < $vaccinations; $i++) {
+        for ($i = 0; $i < $vaccinations; $i++) {
             /** @var User $registrator */
             $registrator = User::whereIsAdmin(false)->inRandomOrder()->first();
             Vaccination::create([
@@ -133,7 +133,7 @@ class LoadTestApplication extends Command
             ]);
         }
 
-        $this->info('Took: '. (microtime(true) - $timeStart));
+        $this->info('Took: ' . (microtime(true) - $timeStart));
 
         return 0;
     }

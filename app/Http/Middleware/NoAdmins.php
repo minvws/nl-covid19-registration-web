@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class NoAdmins
  *
+ * Middleware that will allow regular users only
+ *
  * @package App\Http\Middleware
  * @author annejan@noprotocol.nl
  */
@@ -25,7 +27,7 @@ class NoAdmins
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::check()) {
+        if (Auth::check()) {
             /** @var User $user */
             $user = Auth::user();
             if (!$user->is_admin) {

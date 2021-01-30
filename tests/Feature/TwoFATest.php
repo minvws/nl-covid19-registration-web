@@ -3,9 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Services\Google2FA;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use App\Providers\Google2FA;
 use Tests\TestCase;
 
 /**
@@ -24,12 +24,14 @@ class TwoFATest extends TestCase
      */
     public function testUserUpdate2FaValidationFail(): void
     {
-        foreach(User::all() as $u) { $u->delete(); }
+        foreach (User::all() as $u) {
+            $u->delete();
+        }
         $admin = $this->setupUser(['is_admin' => true]);
         $email = $this->faker->unique()->safeEmail;
         $this
             ->actingAs($admin)
-            ->call('post', '/'.config('routes.users'), [
+            ->call('post', '/' . config('routes.users'), [
                 'name' => $this->faker->name,
                 'email' => $email,
             ]);
@@ -38,10 +40,10 @@ class TwoFATest extends TestCase
         $this->assertFalse($user->onboarded);
         $response = $this
             ->actingAs($admin)
-            ->call('put', '/'.config('routes.users').'/'.$user->id, [
+            ->call('put', '/' . config('routes.users') . '/' . $user->id, [
                 'code' => $this->faker->numerify('######')
             ]);
-        $response->assertRedirect('/'.config('routes.users').'/'.$user->id.'/edit')
+        $response->assertRedirect('/' . config('routes.users') . '/' . $user->id . '/edit')
             ->assertSessionHasErrors('code');
         /** @var User $user */
         $user = User::whereEmail($email)->get()->last();
@@ -56,7 +58,7 @@ class TwoFATest extends TestCase
         $admin = $this->setupUser(['is_admin' => true]);
         $this
             ->actingAs($admin)
-            ->call('post', '/'.config('routes.users'), [
+            ->call('post', '/' . config('routes.users'), [
                 'name' => $this->faker->name,
                 'email' => $this->faker->unique()->email,
             ]);
@@ -65,13 +67,13 @@ class TwoFATest extends TestCase
         $user = User::get()->last();
         $this->assertFalse($user->onboarded);
 
-        $engine = new Google2FA;
+        $engine = new Google2FA();
         $response = $this
             ->actingAs($admin)
-            ->call('put', '/'.config('routes.users').'/'.$user->id, [
+            ->call('put', '/' . config('routes.users') . '/' . $user->id, [
                 'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
             ]);
-        $response->assertRedirect('/'.config('routes.users').'/create')
+        $response->assertRedirect('/' . config('routes.users') . '/create')
             ->assertSessionDoesntHaveErrors();
 
         /** @var User $user */

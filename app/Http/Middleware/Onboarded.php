@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class Onboarded
  *
+ * Middleware that checks if the user is onboarded
+ *
  * @package App\Http\Middleware
  * @author annejan@noprotocol.nl
  */
@@ -25,7 +27,7 @@ class Onboarded
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::check()) {
+        if (Auth::check()) {
             /** @var User $user */
             $user = Auth::user();
             if ($user->onboarded) {

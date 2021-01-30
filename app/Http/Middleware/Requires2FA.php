@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class Requires2FA
  *
+ * Middleware that checks if the user has / needs 2FA
+ *
  * @package App\Http\Middleware
  * @author annejan@noprotocol.nl
  */
@@ -41,25 +43,27 @@ class Requires2FA
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::check()) {
+        if (Auth::check()) {
             /** @var User $user */
             $user = Auth::user();
-            if ($user->two_factor_secret !== null) {
+            if ($user->two_factor_secret !== null && !$user->isUziUser()) {
                 return $next($request);
             }
-
-            try {
-                $uziUser = $this->uziService->getUserFromUzi($request);
-                if ($user->id === $uziUser->id) {
-                    return $next($request);
+            if ($user->isUziUser()) {
+                try {
+                    $uziUser = $this->uziService->getUserFromUzi($request);
+                    if ($user->id === $uziUser->id) {
+                        return $next($request);
+                    }
+                } catch (UziException $exception) {
+                    Log::alert($exception->getMessage(), [
+                        'user_id' => $user->id,
+                        'ip_address' => request()->ip()
+                    ]);
+                    abort(403, __($exception->getMessage()));
                 }
-            } catch (UziException $exception) {
-                Log::alert($exception->getMessage(), [
-                    'user_id' => $user->id,
-                    'ip_address' => request()->ip()
-                ]);
-                abort(403, __($exception->getMessage()));
             }
+            abort(403, __('No 2FA options available for user'));
         }
 
         $user = Auth::user();
@@ -67,6 +71,6 @@ class Requires2FA
             'user_id' => $user === null ? null : $user->id,
             'ip_address' => request()->ip()
         ]);
-        abort(403, 'Access denied');
+        abort(401, 'Access denied');
     }
 }

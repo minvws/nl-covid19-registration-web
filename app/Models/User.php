@@ -5,10 +5,8 @@ namespace App\Models;
 use App\Models\Casts\LowerCast;
 use App\Models\Traits\Encrypted;
 use Eloquent;
-use Exception;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Auth;
-use RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,6 +16,7 @@ use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 
@@ -47,6 +46,8 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property-read int|null $user_notifications_count
  * @property-read Collection|User[] $createdUsers
  * @property-read int|null $created_users_count
+ * @property-read Collection|UziWhitelist[] $uziWhitelists
+ * @property-read int|null $uzi_whitelists_count
  * @method static Builder|User newModelQuery()
  * @method static Builder|User newQuery()
  * @method static Builder|User query()
@@ -119,6 +120,25 @@ class User extends Authenticatable
     ];
 
     /**
+     * Attach created
+     */
+    public static function boot(): void
+    {
+        parent::boot();
+
+        static::creating(
+            function (User $user) {
+                $loggedInUser = Auth::user();
+                if (is_null($loggedInUser)) {
+                    // User is created by a non-logged in user
+                    return;
+                }
+                $user->created_by = $loggedInUser->id;
+            }
+        );
+    }
+
+    /**
      * Get the two factor authentication QR code URL.
      * We don't use full email but only the part before the @.
      *
@@ -128,7 +148,7 @@ class User extends Authenticatable
     {
         return app(TwoFactorAuthenticationProvider::class)->qrCodeUrl(
             config('app.name'),
-            substr($this->email, 0, (int)strpos($this->email,'@')),
+            substr($this->email, 0, (int)strpos($this->email, '@')),
             decrypt((string)$this->two_factor_secret)
         );
     }
@@ -155,7 +175,7 @@ class User extends Authenticatable
     /**
      * @return BelongsTo
      */
-    public function createdBy()
+    public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
     }
@@ -169,22 +189,18 @@ class User extends Authenticatable
     }
 
     /**
-     * Attach created
+     * @return HasMany
      */
-    public static function boot(): void
+    public function uziWhitelists(): HasMany
     {
-        parent::boot();
+        return $this->hasMany(UziWhitelist::class, 'created_by');
+    }
 
-        static::creating(
-            function (User $user) {
-                $loggedInUser = Auth::user();
-                if (is_null($loggedInUser)) {
-                    // User is created by a non-logged in user
-                    return;
-                }
-
-                $user->created_by = $loggedInUser->id;
-            }
-        );
+    /**
+     * @return bool
+     */
+    public function isUziUser(): bool
+    {
+        return Str::endsWith($this->email, '@uzi.pas');
     }
 }

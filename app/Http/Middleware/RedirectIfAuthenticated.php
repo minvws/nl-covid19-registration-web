@@ -8,6 +8,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 
+/**
+ * Class RedirectIfAuthenticated
+ *
+ * Middleware that will redirect the user to the correct page based on their settings
+ *
+ * @package App\Http\Middleware
+ */
 class RedirectIfAuthenticated
 {
     /**
@@ -27,11 +34,11 @@ class RedirectIfAuthenticated
                 /** @var User $user */
                 $user = Auth::user();
                 if ($user->is_admin) {
-                    return Redirect::route(config('routes.users').'.create');
+                    return Redirect::route(config('routes.users') . '.create');
                 }
 
                 if ($user->password_updated_at != null) {
-                    return Redirect::route(config('routes.vaccinations').'.create');
+                    return Redirect::route(config('routes.vaccinations') . '.create');
                 } else {
                     return Redirect::route('profile.show');
                 }

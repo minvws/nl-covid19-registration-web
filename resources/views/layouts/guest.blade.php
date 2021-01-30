@@ -14,6 +14,7 @@
     </head>
     <body class="bg-wit text-zwart font-sans antialiased min-h-screen flex flex-col">
         <x-header />
+        <x-language />
         <x-skip-to-content />
         <main id="main" class="flex-grow flex flex-col">
             {{ $slot }}

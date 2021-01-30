@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use App\Models\UziWhitelist;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Exception;
+
+class UziWhitelistController extends Controller
+{
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return Application|Factory|View
+     */
+    public function create()
+    {
+        /** @var User $user */
+        $user = Auth::User();
+        return view('uzi-whitelist.create')
+            ->with(
+                'activeUsers',
+                $user->uziWhitelists()->whereActive(true)->orderBy('name')->get()
+            )
+            ->with(
+                'inactiveUsers',
+                $user->uziWhitelists()->whereActive(false)->orderBy('name')->get()
+            );
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param Request $request
+     * @return RedirectResponse
+     */
+    public function store(Request $request)
+    {
+        UziWhitelist::create([
+            'name' => $request->name,
+            'uzi_number' => $request->uzi_number,
+        ]);
+        return redirect()->route('uzi-whitelist.create')
+            ->with('success', __('User registered.'));
+    }
+
+    /**
+     * Toggle UziWhitelist active/inactive.
+     * Only allowed for users that are created by the logged in admins
+     *
+     * @param UziWhitelist $uziWhitelist
+     * @return RedirectResponse
+     */
+    public function toggleActive(UziWhitelist $uziWhitelist): RedirectResponse
+    {
+        /** @var User $loggedInUser */
+        $loggedInUser = Auth::User();
+
+        /** @var UziWhitelist $uziWhitelist */
+        $uziWhitelist = $loggedInUser->uziWhitelists()->findOrFail($uziWhitelist->id);
+        $uziWhitelist->active = !$uziWhitelist->active;
+        $uziWhitelist->save();
+
+        $msg = $uziWhitelist->active ? 'User set to active' : 'User set to inactive';
+
+        return redirect()->route('uzi-whitelist.create')
+            ->with('success', __($msg));
+    }
+}

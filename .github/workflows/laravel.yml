@@ -75,3 +75,5 @@ jobs:
       run: php artisan ide-helper:generate
     - name: Static analysis with Psalm
       run: vendor/bin/psalm
+    - name: Coding style PSR12 Check
+      run: vendor/bin/phpcs 

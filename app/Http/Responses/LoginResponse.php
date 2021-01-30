@@ -9,6 +9,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 
+/**
+ * Class LoginResponse
+ *
+ * Response after loging that will show the correct page based on the current status of the user
+ *
+ * @package App\Http\Responses
+ */
 class LoginResponse implements LoginResponseContract
 {
     /**
@@ -23,8 +30,8 @@ class LoginResponse implements LoginResponseContract
             return Redirect::route('profile.show');
         }
         if ($user->is_admin) {
-            return Redirect::route(config('routes.users').'.create');
+            return Redirect::route(config('routes.users') . '.create');
         }
-        return Redirect::route(config('routes.vaccinations').'.create');
+        return Redirect::route(config('routes.vaccinations') . '.create');
     }
 }

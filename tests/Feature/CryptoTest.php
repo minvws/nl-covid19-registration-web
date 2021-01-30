@@ -33,7 +33,7 @@ class CryptoTest extends TestCase
     {
         $user = $this->setupUser();
         $response = $this->actingAs($user)
-            ->call('post', '/'.config('routes.vaccinations'), [
+            ->call('post', '/' . config('routes.vaccinations'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -102,7 +102,7 @@ class CryptoTest extends TestCase
         Carbon::setTestNow('2020-01-01 12:34:56');
         $time = now();
         $response = $this->actingAs($user)
-            ->call('post', '/'.config('routes.vaccinations'), [
+            ->call('post', '/' . config('routes.vaccinations'), [
                 'source' => $source,
                 'type' => $type,
                 'bsn' => $bsn,
@@ -131,7 +131,7 @@ class CryptoTest extends TestCase
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -decrypt -inform PEM -inkey '.env('KEY_TEST').' '.env('CERTIFICATE_TEST');
+        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_TEST') . ' ' . env('CERTIFICATE_TEST');
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         $this->assertTrue(is_resource($process));
         fwrite($pipes[0], $vaccination->registration);

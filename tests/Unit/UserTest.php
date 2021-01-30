@@ -64,7 +64,7 @@ class UserTest extends TestCase
     /**
      * Make sure email is always lowercase
      */
-    public function testEmailAlwaysLowercase():void
+    public function testEmailAlwaysLowercase(): void
     {
         /** @var User $user */
         $user = User::factory()->create(['email' => 'Brouwer@AnneJan.com']);

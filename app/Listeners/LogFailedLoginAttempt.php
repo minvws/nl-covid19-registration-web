@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class LogFailedLoginAttempt
  *
+ * Listener that will log any failed login attempts
+ *
  * @author annejan@noprotocol.nl
  * @package App\Listeners
  */

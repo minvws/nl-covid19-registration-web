@@ -24,7 +24,7 @@ use Validator;
  */
 class VaccinationController extends Controller
 {
-    const FIELDS = [
+    protected const FIELDS = [
         "source",
         "type",
         "bsn",
@@ -64,9 +64,10 @@ class VaccinationController extends Controller
     public function store(VaccinationStoreRequest $request): RedirectResponse
     {
         if ($request->get('js_detected') !== "1") {
-            return redirect()->route(config('routes.vaccinations').'.create')
+            return redirect()->route(config('routes.vaccinations') . '.create')
                 ->withErrors(['bsn' => __('Javascript not detected')]);
         }
+
         /** @var User $user */
         $user = Auth::user();
         try {
@@ -75,14 +76,16 @@ class VaccinationController extends Controller
                     array_merge($request->only(self::FIELDS), [
                         'registrant' => $user->email,
                         'datetime' => now()->toIso8601String(),
-                    ]), JSON_THROW_ON_ERROR),
+                    ]),
+                    JSON_THROW_ON_ERROR
+                ),
             ]);
         } catch (JsonException $e) {
-            return redirect()->route(config('routes.vaccinations').'.create')
+            return redirect()->route(config('routes.vaccinations') . '.create')
                 ->withErrors(['bsn' => __('Invalid data received!')]);
         }
 
-        return redirect()->route(config('routes.vaccinations').'.create')
+        return redirect()->route(config('routes.vaccinations') . '.create')
             ->with('success', __('Vaccination registered.'));
     }
 
@@ -92,7 +95,8 @@ class VaccinationController extends Controller
      * @param Request $request
      * @return JsonResponse
      */
-    public function import(Request $request): JsonResponse {
+    public function import(Request $request): JsonResponse
+    {
         if (! Auth::check()) {
             return response()->json([], Response::HTTP_FORBIDDEN);
         }
@@ -110,10 +114,9 @@ class VaccinationController extends Controller
         $errors = [];
         foreach ($request->input('vaccinations') as $idx => $data) {
             try {
-
                 // Filter only allowed fields
                 $allowed = self::FIELDS;
-                $data = array_filter($data,function ($key) use ($allowed) {
+                $data = array_filter($data, function ($key) use ($allowed) {
                     return in_array($key, $allowed);
                 }, ARRAY_FILTER_USE_KEY);
 
@@ -124,12 +127,13 @@ class VaccinationController extends Controller
 
                 Vaccination::create([
                     'registration' => json_encode(array_merge(
-                        $data, [
+                        $data,
+                        [
                             'registrant' => $user->email,
                             'datetime' => now()->toIso8601String(),
-                        ]), JSON_THROW_ON_ERROR),
+                        ]
+                    ), JSON_THROW_ON_ERROR),
                 ]);
-
             } catch (JsonException $e) {
                 $errors[$idx] = "Entry was not correctly imported";
             }

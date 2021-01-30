@@ -18,6 +18,4 @@ class DatabaseSessionHandler extends \Illuminate\Session\DatabaseSessionHandler
 
         return $this;
     }
-
-
 }

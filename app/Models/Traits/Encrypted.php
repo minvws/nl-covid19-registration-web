@@ -54,7 +54,7 @@ trait Encrypted
     /**
      * Store given data in base64 encoded json array.
      * {
-     *   "nonce": "hex encoded 23 random bytes",
+     *   "nonce": "hex encoded 32 random bytes",
      *   "value": "hex encoded sodium secretbox encrypted data",
      *   "hash": "hex encoded sodium generic hash of used key",
      * }

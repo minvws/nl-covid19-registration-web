@@ -64,6 +64,7 @@ class UserController extends Controller
     {
         /** @var User $user */
         $user = Auth::User();
+
         return view('users.create')
             ->with(
                 'activeUsers',
@@ -84,22 +85,18 @@ class UserController extends Controller
      */
     public function store(UserStoreRequest $request): RedirectResponse
     {
-        try {
-            $password = $this->horseBatteryService->generate();
-            $user = User::create([
-                'name' => $request->name,
-                'email' => strtolower($request->email),
-                'password' => Hash::make($password),
-            ]);
-            $this->set2Fa($user);
-            Session::put('fresh2fa', true);
-            return redirect()->route(config('routes.users') . '.edit', $user)
-                ->with('password', $password)
-                ->with('success', __('User registered.'));
-        } catch (Exception $e) {
-            return redirect()->route(config('routes.users').'.create')
-                ->with('success', __('You have found an impossible error, please contact helpdesk! Status code 31137'));
-        }
+        $password = $this->horseBatteryService->generate();
+        $user = User::create([
+            'name' => $request->name,
+            'email' => strtolower($request->email),
+            'password' => Hash::make($password),
+        ]);
+        $this->set2Fa($user);
+        Session::put('fresh2fa', true);
+
+        return redirect()->route(config('routes.users') . '.edit', $user)
+            ->with('password', $password)
+            ->with('success', __('User registered.'));
     }
 
     /**
@@ -108,15 +105,19 @@ class UserController extends Controller
      * @param User $user
      * @return RedirectResponse
      */
-    public function toggleActive(User $user): RedirectResponse {
+    public function toggleActive(User $user): RedirectResponse
+    {
         /** @var User $loggedInUser */
         $loggedInUser = Auth::User();
+
         /** @var User $user */
         $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         $user->active = !$user->active;
         $user->save();
+
         $msg = $user->active ? 'User set to active' : 'User set to inactive';
-        return redirect()->route(config('routes.users').'.create')
+
+        return redirect()->route(config('routes.users') . '.create')
             ->with('success', __($msg));
     }
 
@@ -130,12 +131,15 @@ class UserController extends Controller
     {
         /** @var User $loggedInUser */
         $loggedInUser = Auth::User();
+
         /** @var User $user */
         $user = $loggedInUser->createdUsers()->findOrFail($user->id);
+
         if ($user->onboarded) {
-            return redirect()->route(config('routes.users').'.create')
+            return redirect()->route(config('routes.users') . '.create')
                 ->with('success', __('User already onboarded!'));
         }
+
         return view('users.edit')
             ->with('user', $user);
     }
@@ -151,17 +155,20 @@ class UserController extends Controller
     {
         /** @var User $loggedInUser */
         $loggedInUser = Auth::User();
+
         /** @var User $user */
         $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         if ($user->onboarded) {
-            return redirect()->route(config('routes.users').'.create')
+            return redirect()->route(config('routes.users') . '.create')
                 ->with('success', __('User already onboarded!'));
         }
+
         // Generate new password
         $password = $this->horseBatteryService->generate();
         $user->password = Hash::make($password);
         $user->save();
-        return redirect()->route(config('routes.users').'.edit', $user)
+
+        return redirect()->route(config('routes.users') . '.edit', $user)
             ->with('password', $password)
             ->with('success', __('Password regenerated'));
     }
@@ -171,7 +178,8 @@ class UserController extends Controller
      * @return RedirectResponse|Redirector
      * @throws ValidationException
      */
-    public function changePassword(Request $request): RedirectResponse {
+    public function changePassword(Request $request): RedirectResponse
+    {
         $user = Auth::User();
         if (is_null($user)) {
             return redirect("/");
@@ -183,13 +191,17 @@ class UserController extends Controller
             'password' => $this->passwordRules(),
         ])->after(function ($validator) use ($user, $input) {
             if (! Hash::check($input['current_password'], $user->password)) {
-                $validator->errors()->add('current_password', __('The provided password does not match your current password.'));
-            }
-            else if ($input['current_password'] === $input['password']) {
+                $validator->errors()->add(
+                    'current_password',
+                    __('The provided password does not match your current password.')
+                );
+            } elseif ($input['current_password'] === $input['password']) {
                 $validator->errors()->add('password', __('The chosen password is identical to the current password.'));
-            }
-            else if ($input['password_confirmation'] !== $input['password']) {
-                $validator->errors()->add('password_confirmation', __('The password confirmation does not match the password.'));
+            } elseif ($input['password_confirmation'] !== $input['password']) {
+                $validator->errors()->add(
+                    'password_confirmation',
+                    __('The password confirmation does not match the password.')
+                );
             }
         })->validate();
 
@@ -216,19 +228,19 @@ class UserController extends Controller
         $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         if ($user->two_factor_secret === null) {
             $this->set2Fa($user);
-            return redirect()->route(config('routes.users').'.create');
+            return redirect()->route(config('routes.users') . '.create');
         }
 
         if ($this->provider->verify(decrypt($user->two_factor_secret), $request->code)) {
             $user->onboarded = true;
             $user->save();
             Session::remove('fresh2fa');
-            return redirect()->route(config('routes.users').'.create')
+            return redirect()->route(config('routes.users') . '.create')
                 ->with('success', __('User onboarded.'));
         }
 
         // given 2fa code is invalid
-        return redirect()->route(config('routes.users').'.edit', $user)
+        return redirect()->route(config('routes.users') . '.edit', $user)
             ->withErrors(['code' => __('Code invalid')]);
     }
 
@@ -240,6 +252,7 @@ class UserController extends Controller
     {
         /** @var User $loggedInUser */
         $loggedInUser = Auth::User();
+
         /** @var User $user */
         $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         $user->forceFill([
@@ -250,7 +263,9 @@ class UserController extends Controller
             'password_updated_at' => now(),
         ]);
         $user->save();
+
         Session::put('fresh2fa', true);
+
         return view('users.edit')
             ->with('user', $user);
     }
@@ -263,12 +278,14 @@ class UserController extends Controller
     {
         /** @var User $loggedInUser */
         $loggedInUser = Auth::User();
+
         /** @var User $user */
         $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         DB::table(config('session.table', 'sessions'))
             ->where('user_id', $user->getAuthIdentifier())
             ->delete();
-        return redirect()->route(config('routes.users').'.create')
+
+        return redirect()->route(config('routes.users') . '.create')
             ->with('success', __('Session deleted'));
     }
 
@@ -281,13 +298,16 @@ class UserController extends Controller
     {
         /** @var User $loggedInUser */
         $loggedInUser = Auth::User();
+
         /** @var User $user */
         $user = $loggedInUser->createdUsers()->findOrFail($user->id);
         $password = $this->horseBatteryService->generate();
         $user->password = Hash::make($password);
         $user->onboarded = false;
         $user->save();
+
         Session::put('password', $password);
+
         return view('users.edit')
             ->with('user', $user);
     }

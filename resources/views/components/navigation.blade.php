@@ -11,6 +11,9 @@
                     <x-nav-link href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')" class="mr-4">
                         {{ __('Users') }}
                     </x-nav-link>
+                    <x-nav-link href="{{ route('uzi-whitelist.create') }}" :active="request()->routeIs('uzi-whitelist.*')" class="mr-4">
+                        {{ __('UZI Whitelist') }}
+                    </x-nav-link>
                     @endif
                     <x-nav-link href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')" class="mr-4">
                         {{ __('Additional documentation') }}

@@ -104,7 +104,10 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-004-othername-without-ia5string.cert'));
+        $request->server->set(
+            'SSL_CLIENT_CERT',
+            file_get_contents(__DIR__ . '/certs/mock-004-othername-without-ia5string.cert')
+        );
 
         $service->getUserFromUzi($request);
     }
@@ -118,7 +121,10 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-005-incorrect-san-data.cert'));
+        $request->server->set(
+            'SSL_CLIENT_CERT',
+            file_get_contents(__DIR__ . '/certs/mock-005-incorrect-san-data.cert')
+        );
 
         $service->getUserFromUzi($request);
     }
@@ -132,7 +138,10 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-006-incorrect-san-data.cert'));
+        $request->server->set(
+            'SSL_CLIENT_CERT',
+            file_get_contents(__DIR__ . '/certs/mock-006-incorrect-san-data.cert')
+        );
 
         $service->getUserFromUzi($request);
     }

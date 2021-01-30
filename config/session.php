@@ -128,7 +128,7 @@ return [
 
     'cookie' => env(
         'SESSION_COOKIE',
-        Str::slug(env('APP_NAME', 'laravel'), '_').'_session'
+        Str::slug(env('APP_NAME', 'laravel'), '_') . '_session'
     ),
 
     /*
@@ -199,6 +199,7 @@ return [
     'same_site' => 'strict',
 
 
-    // Allow the admin user to have multiple session instead of only a single session. This is needed for loadtesting.
+    // Allow the admin user to have multiple session instead of only a single session.
+    // This is needed for load testing purposes.
     'allow_multiple_admin_sessions' => env('SESSION_ALLOW_MULTI_ADMIN', false),
 ];

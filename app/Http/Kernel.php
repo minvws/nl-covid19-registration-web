@@ -14,7 +14,6 @@ class Kernel extends HttpKernel
      * @var array
      */
     protected $middleware = [
-//        \App\Http\Middleware\TrustHosts::class,           // TODO do we need/want this?
         \Fruitcake\Cors\HandleCors::class,
         \App\Http\Middleware\PreventRequestsDuringMaintenance::class,
         \Illuminate\Foundation\Http\Middleware\ValidatePostSize::class,
@@ -37,6 +36,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             'throttle:web',
+            \App\Http\Middleware\Locale::class,
         ],
 
         'api' => [
@@ -71,9 +71,11 @@ class Kernel extends HttpKernel
     ];
 
     /**
+     * Returns the version of the application by fetching and displaying the version.json file
+     *
      * @return String URL
      */
-    static function applicationVersion(): string
+    public static function applicationVersion(): string
     {
         try {
             $versionJson = file_get_contents(public_path("/version.json"));
@@ -86,7 +88,7 @@ class Kernel extends HttpKernel
             }
             return 'Unknown';
         } catch (\Exception $e) {
-            return "No version ".$e->getMessage();
+            return "No version " . $e->getMessage();
         }
     }
 }

@@ -1,10 +1,10 @@
 <?php
 
-
 namespace App\Services;
 
 use App\Exceptions\UziException;
 use App\Models\User;
+use App\Models\UziWhitelist;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use phpseclib3\File\X509;
@@ -48,7 +48,7 @@ class UziService
     ];
 
     /** @var bool */
-    protected $strictCAcheck = false;
+    protected $strictCAcheck = true;
 
     /**
      * UziService constructor.
@@ -82,10 +82,10 @@ class UziService
         $surName = null;
         $givenName = null;
 
-        if(!isset($cert['tbsCertificate']['subject']['rdnSequence'])) {
+        if (!isset($cert['tbsCertificate']['subject']['rdnSequence'])) {
             throw new UziException('No subject rdnSequence');
         }
-        foreach($cert['tbsCertificate']['subject']['rdnSequence'] as $sequence) {
+        foreach ($cert['tbsCertificate']['subject']['rdnSequence'] as $sequence) {
             $data = reset($sequence);
             if ($data['type'] === 'id-at-surname') {
                 $surName = $data['value']['utf8String'];
@@ -97,8 +97,8 @@ class UziService
                 continue;
             }
         }
-        $name = ($givenName ?: ''). ' ' . ($surName ?: '');
-        foreach($cert['tbsCertificate']['extensions'] as $extension) {
+        $name = ($givenName ?: '') . ' ' . ($surName ?: '');
+        foreach ($cert['tbsCertificate']['extensions'] as $extension) {
             if ($extension['extnId'] !== "id-ce-subjectAltName") {
                 continue;
             }
@@ -129,9 +129,11 @@ class UziService
                     throw new UziException('Incorrect SAN found');
                 }
 
-                if ($this->strictCAcheck == true &&
+                if (
+                    $this->strictCAcheck == true &&
                     $data[0] !== self::OID_CA_CARE_PROFESSIONAL &&
-                    $data[0] !== self::OID_CA_NAMED_EMPLOYEE) {
+                    $data[0] !== self::OID_CA_NAMED_EMPLOYEE
+                ) {
                     throw new UziException('CA OID not UZI register Care Provider or named employee');
                 }
                 if ($data[1] !== '1') {
@@ -140,10 +142,15 @@ class UziService
                 if (!in_array($data[3], self::ALLOWED_UZI_TYPES)) {
                     throw new UziException('UZI card type not Care Provider or named employee');
                 }
+                $creator = null;
                 if (!in_array(substr($data[5], 0, 3), self::ALLOWED_UZI_ROLES)) {
-                    throw new UziException('UZI role not Doctor, Assistant, Nurse or Pharmacist');
+                    if (UziWhitelist::whereUziNumber($data[2])->whereActive(true)->exists()) {
+                        $creator = UziWhitelist::whereUziNumber($data[2])->whereActive(true)->firstOrFail()->created_by;
+                    } else {
+                        throw new UziException('UZI role not Doctor, Assistant, Nurse or Pharmacist');
+                    }
                 }
-                $email = $data[2].'@uzi.pas';
+                $email = $data[2] . '@uzi.pas';
                 $user = User::whereEmail($email)->first();
                 if ($user === null) {
                     $user = User::create([
@@ -152,6 +159,7 @@ class UziService
                         'password' => Hash::make(uniqid()),
                         'onboarded' => true,
                         'is_admin' => in_array(substr($data[5], 0, 3), self::ADMIN_UZI_ROLES),
+                        'created_by' => $creator,
                     ]);
                     $user->password_updated_at = now();
                     $user->save();

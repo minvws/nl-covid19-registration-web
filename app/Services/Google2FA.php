@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Providers;
+namespace App\Services;
 
 use PragmaRX\Google2FA\Support\Constants;
 

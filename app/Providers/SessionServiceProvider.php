@@ -7,7 +7,6 @@ use App\Listeners\SingleSession;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\ServiceProvider;
-use Symfony\Component\HttpKernel\EventListener\SessionListener;
 
 class SessionServiceProvider extends ServiceProvider
 {
@@ -32,6 +31,7 @@ class SessionServiceProvider extends ServiceProvider
             return new SingleSession(config('session.allow_multiple_admin_sessions', false));
         });
 
+        // Manually extend the session handler with our database session handler
         Session::extend('database', function ($app) {
             $table = $app['config']['session.table'];
             $lifetime = $app['config']['session.lifetime'];

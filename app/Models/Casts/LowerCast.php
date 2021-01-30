@@ -12,11 +12,25 @@ use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 class LowerCast implements CastsAttributes
 {
 
+    /**
+     * @param \Illuminate\Database\Eloquent\Model $model
+     * @param string $key
+     * @param mixed $value
+     * @param array $attributes
+     * @return mixed|string
+     */
     public function get($model, string $key, $value, array $attributes)
     {
         return strtolower($value);
     }
 
+    /**
+     * @param \Illuminate\Database\Eloquent\Model $model
+     * @param string $key
+     * @param mixed $value
+     * @param array $attributes
+     * @return mixed|string
+     */
     public function set($model, string $key, $value, array $attributes)
     {
         return strtolower($value);

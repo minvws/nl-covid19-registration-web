@@ -6,6 +6,14 @@ use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Class SingleSession
+ *
+ * Listener that will only allow single sessions for users
+ *
+ * @package App\Listeners
+ * @author jthijssen@noxlogic.nl
+ */
 class SingleSession
 {
     /** @var bool  When true, it will allow multiple sessions for admin users. For testing purposes only */
@@ -36,11 +44,12 @@ class SingleSession
             return;
         }
 
+        // Don't remove admin sessions if we allow it
         if ($this->allowMultiAdminSessions && $user->is_admin) {
-            // Don't remove admins if we allow multiple sessions
             return;
         }
 
+        // Remove all other sessions for this user
         DB::table(config('session.table', 'sessions'))
             ->where('user_id', $user->getAuthIdentifier())
             ->where('id', '!=', request()->session()->getId())

@@ -34,7 +34,8 @@ class NotificationController extends Controller
                 'notifications' => $user->userNotifications->whereNull('resolved_at'),
             ]);
         }
-        return redirect()->route(config('routes.vaccinations').'.create');
+
+        return redirect()->route(config('routes.vaccinations') . '.create');
     }
 
     /**
@@ -44,6 +45,7 @@ class NotificationController extends Controller
     {
         /** @var User $user */
         $user = Auth::user();
+
         return response()->json($user->hasUnresolvedNotifications());
     }
 
@@ -58,8 +60,10 @@ class NotificationController extends Controller
         /** @var User $user */
         $user = Auth::user();
         (new ValidateUserRead())->validate($user, $notification);
+
         $notification->resolved_at = now();
         $notification->save();
-        return redirect()->route(config('routes.notifications').'.index');
+
+        return redirect()->route(config('routes.notifications') . '.index');
     }
 }

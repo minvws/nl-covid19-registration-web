@@ -60,7 +60,7 @@ class UziController extends Controller
         }
         auth()->login($user);
 
-        return redirect()->route(config('routes.vaccinations').'.create')
+        return redirect()->route(config('routes.vaccinations') . '.create')
             ->with('success', __('Logged in successfully'));
     }
 }

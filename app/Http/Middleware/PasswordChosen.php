@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class PasswordChanged
  *
+ * Middleware that will check if the user has updated their password
+ *
  * @package App\Http\Middleware
  * @author annejan@noprotocol.nl
  */
@@ -25,7 +27,7 @@ class PasswordChosen
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::check()) {
+        if (Auth::check()) {
             /** @var User $user */
             $user = Auth::user();
             if ($user->password_updated_at !== null) {

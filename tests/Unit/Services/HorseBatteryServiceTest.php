@@ -18,7 +18,7 @@ class HorseBatteryServiceTest extends TestCase
     {
         $service = new HorseBatteryService(resource_path('lang/' . config('app.locale') . '/wordlist.txt'));
 
-        for ($i=0; $i!=100; $i++) {
+        for ($i = 0; $i != 100; $i++) {
             $pwd = $service->generate($i);
             // Remove all lowercases, so we have a count of how many words we concatenated
             $c = preg_replace("/[a-z]/", "", $pwd);

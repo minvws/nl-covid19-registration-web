@@ -16,6 +16,7 @@
     <body class="bg-wit text-zwart font-sans antialiased min-h-screen flex flex-col">
         <x-header />
         <x-skip-to-content />
+        <x-language />
         <x-navigation />
         <x-notification-warning />
         <x-success-notification />

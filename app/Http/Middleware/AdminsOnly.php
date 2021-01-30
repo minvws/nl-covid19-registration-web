@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class AdminsOnly
  *
+ * Middleware that will allow admin users only
+ *
  * @package App\Http\Middleware
  * @author annejan@noprotocol.nl
  */
@@ -25,7 +27,7 @@ class AdminsOnly
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::check()) {
+        if (Auth::check()) {
             /** @var User $user */
             $user = Auth::user();
             if ($user->is_admin) {

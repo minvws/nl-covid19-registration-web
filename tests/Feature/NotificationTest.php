@@ -28,7 +28,7 @@ class NotificationTest extends TestCase
         $user = $this->setupUser();
         $this->actingAs($user)
             ->get(config('routes.notifications'))
-            ->assertRedirect(config('routes.vaccinations').'/create');
+            ->assertRedirect(config('routes.vaccinations') . '/create');
     }
 
     /**
@@ -60,7 +60,7 @@ class NotificationTest extends TestCase
         ]);
         $this->actingAs($user)
             ->get(config('routes.notifications'))
-            ->assertRedirect(config('routes.vaccinations').'/create');
+            ->assertRedirect(config('routes.vaccinations') . '/create');
     }
 
     /**
@@ -82,17 +82,17 @@ class NotificationTest extends TestCase
 
         // User 1 cannot mark user2 notification
         $this->actingAs($user1)
-            ->post(config('routes.notifications').'/'.$notification2->id.'/markRead')
+            ->post(config('routes.notifications') . '/' . $notification2->id . '/markRead')
             ->assertStatus(403);
 
         // User 2 cannot mark user1 notification
         $this->actingAs($user2)
-            ->post(config('routes.notifications').'/'.$notification1->id.'/markRead')
+            ->post(config('routes.notifications') . '/' . $notification1->id . '/markRead')
             ->assertStatus(403);
 
         // Users can mark their own notifications
         $this->actingAs($user1)
-            ->post(config('routes.notifications').'/'.$notification1->id.'/markRead')
+            ->post(config('routes.notifications') . '/' . $notification1->id . '/markRead')
             ->assertRedirect(config('routes.notifications'))
         ;
         $this->actingAs($user2)

@@ -39,7 +39,7 @@ class PublicTest extends TestCase
     public function testGetNoPdf()
     {
         $pdf = reset(AssetController::$PDF);
-        $response = $this->get('/pdf/'.$pdf);
+        $response = $this->get('/pdf/' . $pdf);
 
         $response->assertStatus(302);
     }

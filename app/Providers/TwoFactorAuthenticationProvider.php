@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Services\Google2FA;
+
 /**
  * Class TwoFactorAuthenticationProvider.
  * Uses local Google2FA provider to override settings.

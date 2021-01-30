@@ -136,5 +136,11 @@
     "Time of error": "Tijdstip van foutmelding",
     "Logged in successfully": "Succesvol ingelogd",
     "COA healtcare number": "COA zorgnummer",
-    "Additional documentation": "Aanvullende documentatie"
+    "Additional documentation": "Documentatie",
+    "UZI Whitelist": "UZI-pas gebruikers",
+    "Disabled UZI users": "Inactieve UZI-pas gebruikers",
+    "Active UZI users": "Actieve UZI-pas gebruikers",
+    "Please enter the full name and UZI-number of a new registrator.": "Vul hier de volledige naam en het UZI-pas nummer van een nieuwe registrant in.",
+    "UZI-number": "UZI-pas nummer",
+    "No 2FA options available for user": "Gebruiker heeft geen 2FA mogelijkheden."
 }

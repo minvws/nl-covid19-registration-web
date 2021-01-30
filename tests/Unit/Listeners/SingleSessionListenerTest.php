@@ -95,7 +95,8 @@ class SingleSessionListenerTest extends TestCase
         $this->assertEquals(4, $result);
     }
 
-    protected function setupDb() {
+    protected function setupDb()
+    {
         app('config')->set('session.driver', 'database');
 
         DB::table(config('session.table', 'sessions'))->truncate();
