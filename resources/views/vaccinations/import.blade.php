@@ -27,6 +27,7 @@
             >
                 @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
+                <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
 
                 <template x-if="state.status === 'parse_error'">
                     <div class="ro-content-panel bg-ro-rood-tint2 pb-4 sm:pb-8">

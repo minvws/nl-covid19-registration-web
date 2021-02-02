@@ -11,28 +11,28 @@
 
                     <div class="col-12 col-md-6" id="uzi">
                         <div class="readonly-block login-method">
-                            <h2>{{ __('Inloggen met UZI-pas') }}</h2>
+                            <h2>{{ __('Login with UZI card') }}</h2>
                             <div class="login-instructions" style="min-height: 183px;">
                                 <ol style="list-style: decimal">
-                                    <li>{{ __('Plaats uw UZI-pas in de kaartlezer en wacht tot het groene lampje brandt.') }}</li>
-                                    <li>{{ __('Klik op de \'Inloggen met UZI-pas\' knop.') }}</li>
-                                    <li>{{ __('Selecteer uw certificaat en druk op OK.') }}</li>
-                                    <li>{{ __('Voer de pincode van het geselecteerde certificaat in en druk op OK.') }}</li>
+                                    <li>{{ __('Place your UZI card in the card reader and wait until the green light is lit.') }}</li>
+                                    <li>{{ __('Click on the \'Login with UZI card\' button.') }}</li>
+                                    <li>{{ __('Select your certificate and press OK.') }}</li>
+                                    <li>{{ __('Enter the PIN code for the selected certificate and press OK.') }}</li>
                                 </ol>
                                 <p class="mt-4">
-                                    Krijgt u de melding “Certificaat niet gevonden” of “Cannot establish a secure connection to server”?
+                                    {{ __("Are you seeing the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”?") }}
                                 </p>
                                 <p class="mt-4">
-                                    Controleer dan of u de juiste software gebruikt voor uw UZI pas.
+                                    {{ __("Check if you use the correct software for your UZI card") }}
                                 </p>
                                 <p>
-                                    Download de <a href="https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software" target="_blank">officiële software</a> voor uw UZI pas.
+                                    {!! __('Download the <a href="https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software" target="_blank">official software</a> for your UZI card.') !!}
                                 </p>
                             </div>
                             <p class="pb-3 mt-4">
                                 <a href="{{ route('uzi.auth') }}" class="ro-button ml-4">
                                     <img class="uzipas" src="{{ asset('img/uzipas.png') }}" alt="uzipas">
-                                    <span class="ml-2">{{ __('Inloggen met UZI-pas') }}</span>
+                                    <span class="ml-2">{{ __('Login with UZI card') }}</span>
                                 </a>
                             </p>
                         </div>

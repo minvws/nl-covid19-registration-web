@@ -117,8 +117,9 @@ window.submitRegisterVaccination = (event) => {
 window.parseCsv = (form, cb) => {
     // Get the uploaded file from the form
     const file = form.elements.csvfile.files[0];
+    let formData = normalizeRecord(getFormData(form));
 
-    parseCsvFile(file).then(
+    parseCsvFile(file, formData).then(
         (rows) => {
             cb({ status: "ready", rows });
         },

@@ -24,13 +24,25 @@ describe("parseCsvFile", () => {
 
     test.each(validationErrorCases)("ValidationError: %s", async (filename) => {
         const file = readMockFile(filename);
-        await expect(parseCsvFile(file)).rejects.toThrow(ValidationError);
+        const form = { vaccinationBatches: "[]" };
+        await expect(parseCsvFile(file, form)).rejects.toThrow(ValidationError);
     });
 
     const validCases = [["./__test/valid.csv"]];
     test.each(validCases)("valid: %s", async (filename) => {
         const file = readMockFile(filename);
-        await expect(parseCsvFile(file)).resolves.toEqual(expect.any(Array));
+        const form = {
+            vaccinationBatches: JSON.stringify([
+                {
+                    product_name: "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
+                    lot_number: "EJ6795",
+                    entry_date: "2021-01-04",
+                },
+            ]),
+        };
+        await expect(parseCsvFile(file, form)).resolves.toEqual(
+            expect.any(Array)
+        );
     });
 });
 

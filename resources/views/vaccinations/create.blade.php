@@ -21,6 +21,7 @@
                 <input type="hidden" name="source" id="source" value="web">
                 <input type="hidden" name="row_number" id="row_number" value="">
                 <input type="hidden" name="filename" id="filename" value="">
+                <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 @error('pubkey') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
 
                 <p class="text-right text-sm text-ro-grijs-7" aria-hidden>* {{ __('required fields') }}</p>
@@ -118,7 +119,7 @@
                         <div class="ro-select">
                             <select onchange="window.resetNotificationPolling()"
                                 id="vaccine_name" name="vaccine_name" autocomplete="off">
-                                @foreach (config('vaccins') as $vaccin)
+                                @foreach ($vaccineProductNames as $vaccin)
                                     <option value="{{ $vaccin }}">{{ $vaccin }}</option>
                                     {{ $vaccin }}
                                 @endforeach

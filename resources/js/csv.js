@@ -27,7 +27,7 @@ const validColumns = [
  * @param file File
  * @return Promise
  */
-export const parseCsvFile = (file) =>
+export const parseCsvFile = (file, form) =>
     new Promise((resolve, reject) => {
         Papa.parse(file, {
             header: true,
@@ -44,7 +44,7 @@ export const parseCsvFile = (file) =>
                     return reject(new ParseError());
                 }
                 try {
-                    resolve(processCsvData(results.data, file.name));
+                    resolve(processCsvData(results.data, file.name, form));
                 } catch (error) {
                     reject(error);
                 }
@@ -55,7 +55,7 @@ export const parseCsvFile = (file) =>
 /**
  * Normalize, validate and sanitize the CSV rows.
  */
-function processCsvData(data, filename) {
+function processCsvData(data, filename, form) {
     if (!data.length) {
         throw new ParseError();
     }
@@ -64,6 +64,7 @@ function processCsvData(data, filename) {
     const rows = data.map((row, i) => {
         // Normalize the input data
         row = normalizeRecord(row);
+        row["vaccinationBatches"] = form.vaccinationBatches;
 
         // Validate the input and collect any validation errors
         const rowErrors = validateRecord(row);

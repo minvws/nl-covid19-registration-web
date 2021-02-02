@@ -69,7 +69,10 @@ class CreateAdmin extends Command
         ]);
         $user->save();
 
-        $this->info($user->twoFactorQrCodeUrl());
+        $this->info(
+            "Admin user created. Please add the following to your authenticator app: \n" .
+            $user->twoFactorQrCodeUrl()
+        );
 
         return 0;
     }

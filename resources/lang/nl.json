@@ -142,5 +142,19 @@
     "Active UZI users": "Actieve UZI-pas gebruikers",
     "Please enter the full name and UZI-number of a new registrator.": "Vul hier de volledige naam en het UZI-pas nummer van een nieuwe registrant in.",
     "UZI-number": "UZI-pas nummer",
-    "No 2FA options available for user": "Gebruiker heeft geen 2FA mogelijkheden."
+    "No 2FA options available for user": "Gebruiker heeft geen 2FA mogelijkheden.",
+    "User set to active": "Gebruiker op actief gezet",
+    "User set to inactive": "Gebruiker op inactief gezet",
+    "Login with UZI card": "Inloggen met UZI-pas",
+
+
+    "Are you seeing the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”?": "Krijgt u de melding “Certificaat niet gevonden” of “Cannot establish a secure connection to server”?",
+    "Check if you use the correct software for your UZI card": "Controleer dan of u de juiste software gebruikt voor uw UZI pas.",
+
+    "Download the <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">official software</a> for your UZI card.": "Download de <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">officiële software</a> voor uw UZI pas.",
+
+    "Place your UZI card in the card reader and wait until the green light is lit.": "Plaats uw UZI-pas in de kaartlezer en wacht tot het groene lampje brandt.",
+    "Click on the 'Login with UZI card' button.": "Klik op de 'Inloggen met UZI-pas' knop.",
+    "Select your certificate and press OK.": "Selecteer uw certificaat en druk op OK.",
+    "Enter the PIN code for the selected certificate and press OK.": "Voer de pincode van het geselecteerde certificaat in en druk op OK."
 }

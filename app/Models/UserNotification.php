@@ -48,6 +48,10 @@ class UserNotification extends Model
         'user_id',
         'message',
         'registered_at',
+        'source',
+        'source_row',
+        'source_filename',
+        'source_submitted_at',
     ];
 
     /**

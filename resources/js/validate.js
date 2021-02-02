@@ -63,23 +63,38 @@ Iodine.addRule("year_of_birth", isYOB);
 Iodine.addRule("date_string", isDateString);
 Iodine.addRule("date_of_birth", isDateOfBirth);
 
+// Error messages. TODO: Add multiple language support here?
 Iodine.setErrorMessages({
     bsn: "Voer een geldig BSN in",
     required: "Dit is een verplicht veld",
     numeric: "Voer een numerische waarde in",
     minimum: "Voer minimaal [PARAM] tekens in",
     maximum: "Voer maximaal [PARAM] tekens in",
-    in: "Kies één van de voorgeschreven waarden",
-    year_of_birth: "Voer een geldig geboortejaar in, in de vorm YYYY",
+    selection_criterion: "Kies één van de voorgeschreven waarden",
     date_string: "Voer een geldige datum in, in de vorm YYYY-MM-DD",
-    date_of_birth: "Voer een geldige geboortedatum of geboortejaar in",
+    date_of_birth: "Voer een geldig geboortejaar in, in de vorm YYYY",
+    date_of_vaccination: "Voer een geldige toedieningsdatum in",
+    date_of_vaccination_future:
+        "De toedieningsdatum kan niet in de toekomst plaatsvinden",
+    date_of_vaccination_year_of_birth:
+        "De toedieningsdatum kan niet na het geboortejaar plaatsvinden",
+    date_of_vaccination_past:
+        "De toedieningsdatum kan niet voor de introductiedatum van de vaccinaties plaatsvinden",
     vaccine_name: "Voer een geldige G-Standaard vaccin-naam in",
+    lot_number: "Voer een geldig batchnummer in",
 });
 
 export const validateOne = (value, rules) => {
     const result = Iodine.is(value, rules);
     if (typeof result === "string") {
-        return Iodine.getErrorMessage(result);
+        try {
+            return Iodine.getErrorMessage(result);
+        } catch (error) {
+            if (result.includes("in")) {
+                return Iodine.getErrorMessage("selection_criterion");
+            }
+            return "Field is invalid";
+        }
     }
     return false; // as in "no errors", allows for simple truthyness check
 };
@@ -92,7 +107,92 @@ export const validateMulti = (values, rules) => {
             errors.push({ key, error });
         }
     }
+
+    // Validate vaccination date using the value from year of vaccination first
+    const vaccinationDateError = validateVaccinationDate(
+        values["date_of_vaccination"],
+        values["date_of_birth"]
+    );
+    if (vaccinationDateError) {
+        errors.push({
+            key: "date_of_vaccination",
+            error: vaccinationDateError,
+        });
+    }
+    if ("lot_number" in rules) {
+        const vaccinationLotNumberError = validateLotNumber(
+            values["lot_number"],
+            values["date_of_vaccination"],
+            JSON.parse(values["vaccinationBatches"])
+        );
+        if (vaccinationLotNumberError) {
+            errors.push({
+                key: "lot_number",
+                error: vaccinationLotNumberError,
+            });
+        }
+    }
     return errors.length ? errors : false;
+};
+
+/**
+ * Extra validation for the lot number
+ *
+ * Returns error message in string or false if valid
+ *
+ * @param lot_number
+ * @param date_of_vaccination
+ * @param vaccinationBatches
+ * @return string|false
+ */
+export const validateLotNumber = (
+    lot_number,
+    date_of_vaccination,
+    vaccinationBatches
+) => {
+    date_of_vaccination = new Date(date_of_vaccination);
+    for (let index = 0; index < vaccinationBatches.length; index++) {
+        const batch = vaccinationBatches[index];
+        let date_of_batch = new Date(batch.entry_date);
+        if (date_of_batch > date_of_vaccination) {
+            return Iodine.getErrorMessage("lot_number");
+        }
+        if (batch.lot_number === lot_number) {
+            return false;
+        }
+    }
+    return Iodine.getErrorMessage("lot_number");
+};
+
+/**
+ * Extra validation for the vaccination date
+ *
+ * Returns error message in string or false if valid
+ *
+ * @param date_of_vaccination
+ * @param year_of_birth
+ * @return string|false
+ */
+export const validateVaccinationDate = (date_of_vaccination, year_of_birth) => {
+    const now = Date.now();
+    // Date when the vaccination started in NL
+    const nl_vaccination_date = new Date("2021", "0", "4");
+    // Convert to dates
+    date_of_vaccination = new Date(date_of_vaccination);
+    const year_of_vaccination = date_of_vaccination.getFullYear();
+    // date_of_vaccination must be before system date
+    if (date_of_vaccination > now) {
+        return Iodine.getErrorMessage("date_of_vaccination_future");
+    }
+    // date_of_vaccination must be after year of birth if provided
+    if (year_of_birth && year_of_vaccination < year_of_birth) {
+        return Iodine.getErrorMessage("date_of_vaccination_year_of_birth");
+    }
+    // date_of_vaccination must be after the introduction date of all NL vaccines
+    if (date_of_vaccination < nl_vaccination_date) {
+        return Iodine.getErrorMessage("date_of_vaccination_past");
+    }
+    return false;
 };
 
 // Form validation rules
@@ -104,6 +204,7 @@ const baseRules = {
     vaccine_name: ["required", "vaccine_name"],
     vaccination_number: ["required", "in:1,2"],
     selection_criterion: ["optional", "in:1,2,3"],
+    agb_code: ["optional", "maximum:8"],
 };
 
 // Apply specific rules depending on the selected registration `type`
@@ -119,7 +220,7 @@ const rulesByType = {
         date_of_birth: ["required", "date_of_birth"],
     }),
     "no-opt-in": Object.assign({}, baseRules, {
-        date_of_birth: ["optional", "year_of_birth"],
+        date_of_birth: ["optional", "date_of_birth"],
     }),
 };
 

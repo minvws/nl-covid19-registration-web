@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\VaccinationStoreRequest;
 use App\Models\User;
 use App\Models\Vaccination;
+use App\Models\VaccineBatch;
 use App\Rules\VaccinationImportRules;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -52,7 +53,10 @@ class VaccinationController extends Controller
      */
     public function create()
     {
-        return view('vaccinations.create');
+        return view('vaccinations.create', [
+            "vaccineProductNames" => VaccineBatch::distinct("product_name")->pluck("product_name"),
+            "vaccinationBatches" => VaccineBatch::all()
+        ]);
     }
 
     /**
@@ -87,6 +91,18 @@ class VaccinationController extends Controller
 
         return redirect()->route(config('routes.vaccinations') . '.create')
             ->with('success', __('Vaccination registered.'));
+    }
+
+    /**
+     * Get the csv import view
+     *
+     * @return View|Factory
+     */
+    public function getImport()
+    {
+        return view('vaccinations.import', [
+            "vaccinationBatches" => VaccineBatch::all()
+        ]);
     }
 
     /**

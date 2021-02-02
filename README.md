@@ -45,18 +45,18 @@ Safari iOS | 14.0           | 11 | 10 | **11** | 11
 ## Installation
 
 ```bash
-composer install
-cp .env.example .env
-# change DB credentials, add a LOCAL_KEY, etc
-php artisan key:generate
-php artisan migrate
-yarn
-yarn build
+make install-dev
 ```
+This creates an admin user `jane.doe@example.com` with password `123456`.
 
-To generate a LOCAL_KEY:
-```bash
-php -r 'echo base64_encode(random_bytes(32));'
+It also prints an `otpauth://` URL. Either use a QR-code generator to create an image you can scan using 
+Google Authenticator or, if your 2FA app of choice supports it (e.g. Authy), copy the `secret` from the URL and 
+use it to manually add the account.
+
+### Run locally
+```
+make start-dev      # Installs dependencies and serves the application
+make serve-dev      # Only serves the application.
 ```
 
 ### PostgreSQL hardening
@@ -67,113 +67,13 @@ REVOKE ALL ON TABLE vaccinations FROM user_name;
 GRANT INSERT ON TABLE vaccinations TO user_name;
 ```
 
-## Running locally
-
-Generate the required keys:
-```bash
-mkdir -p env
-openssl req -new -x509 -subj /CN=Ontvanger -keyout env/ontvanger.key -out env/ontvanger.pem -nodes
-php -r '$keypair = sodium_crypto_box_keypair(); file_put_contents("env/ec.pub", base64_encode(sodium_crypto_box_publickey($keypair))); file_put_contents("env/ec.priv", base64_encode(sodium_crypto_box_secretkey($keypair))); '
-```
-
-Generate a random 32-byte base64 string:
-```bash
-openssl rand -base64 32
-```
-
-Edit your `.env`:
-```
-PUBKEY_CLIENT="{{contents of env/ec.pub}}"
-LOCAL_KEY="{{the random 32-byte you generated earlier}}"
-CERTIFICATE_RECIPIENT="{{/absolute/path/to/harrie-3}}/env/ontvanger.pem"
-```
-
-Create a test user:
-```bash
-php artisan admin:create <email> <name> <password>
-```
-
-This prints an `otpauth://` URL. Either use a QR-code generator to create an
-image you can scan using Google Authenticator:
-
-```bash
-pip install qrcode
-qr "otpauth://<url>"
-```
-
-...or, if your 2FA app of choice supports it (e.g. Authy), copy the `secret` from
-the URL and use it to manually add the account.
-
-And finally... run the project!
-```bash
-php artisan serve
-```
-
 ## Testing
-
-### Static Analysis
-
-Basic static analysis:
-
-```bash
-vendor/bin/phpstan anaylyse
+To run static analysis and tests:
+```
+make test
 ```
 
-Note this is also done as a pre-commit hook.
-
-More advanced analysis:
-
-```bash
-vendor/bin/psalm
-```
-
-Note: This needs the `_ide_helper.php` file.
-
-```bash
-php artisan ide-helper:generate
-```
-
-### Unit testing
-
-Please create a separate `.env.testing` for testing.
-
-Run all the tests:
-
-```bash
-vendor/bin/pest
-```
-
-Run a test suite (for a list of available suites, see `/phpunit.xml`)
-
-```bash
-vendor/bin/pest --testsuite <suite_name>
-```
-
-Run a specific test file
-
-```bash
-vendor/bin/pest tests/<optional_folders>/TestFileName
-```
-
-Run a specific test case
-
-```bash
-vendor/bin/pest --filter <test_case_name>
-```
-
-Generate code coverage as HTML
-
-```bash
-vendor/bin/pest --coverage-html docs/coverage
-```
-
-This will create the code coverage docs in `docs/coverage/index.html`
-
-Note: It's always smart to clear caches before testing
-
-```bash
-php artisan route:clear && php artisan config:clear
-```
+For more specific testing, see [our testing docs](docs/testing.md).
 
 # TLS connectivity between harrie-3 and postgres
     

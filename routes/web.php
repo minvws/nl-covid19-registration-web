@@ -55,9 +55,10 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             config('routes.vaccinations') => 'vaccination'
         ]);
 
-        Route::get('/' . config('routes.vaccinations') . "/import", function () {
-            return view('vaccinations/import');
-        })->name('vaccinations.import');
+        Route::get('/' . config('routes.vaccinations') . "/import", [
+            VaccinationController::class,
+            'getImport'
+        ])->name('vaccinations.import');
 
         Route::post('/' . config('routes.vaccinations') . "/import", [
             VaccinationController::class,
