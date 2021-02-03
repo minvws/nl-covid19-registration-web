@@ -15,35 +15,46 @@
 # Make commands be run with `bash` instead of the default `sh`
 SHELL='/bin/bash'
 
-install-dev:
+all: help
+
+install-dev: ## Install development settings for local development
+	if [[ -f env/ontvanger.pem ]] ; then echo "env directory already exist. Run 'make clean' first."; exit 1; fi
 	mkdir -p env
 	${MAKE} generate-keys-dev
 	php artisan key:generate
 	#TO DO: create database
 	php artisan migrate
 	#TO DO: seed with some fixture data maybe
-	@echo "Creating test user jane.doe@example.com"
+	echo "Creating test user jane.doe@example.com"
 	php artisan admin:create jane.doe@example.com jane 123456
 
-start-dev:
-	@echo "Installing dependencies"
+clean: ## Clean up local certificates
+	rm ./env/ontvanger.pem
+	rm ./env/ontvanger.key
+
+start-dev:  ## Start local development setup
+	echo "Installing dependencies"
 	composer install
 	yarn
 	yarn build
 	${MAKE} serve-dev
 
-generate-keys-dev:
+generate-keys-dev: ## Generate key dev
 	openssl req -new -x509 -subj /CN=Ontvanger -keyout env/ontvanger.key -out env/ontvanger.pem -nodes
 	php artisan dev:generate-keys
 
-serve-dev:
+serve-dev:  ## Start the local development server
 	php artisan serve
 
-test:
-	@echo "Clearing cache and running tests."
+test: ## Runs tests
+	echo "Clearing cache and running tests."
 	php artisan route:clear && php artisan config:clear
 	vendor/bin/phpstan analyse
 	vendor/bin/pest
 	vendor/bin/psalm
 	vendor/bin/phpcs
 
+help: ## Display available commands
+	echo "Available make commands:"
+	echo
+	grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
