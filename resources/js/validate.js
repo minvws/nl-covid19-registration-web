@@ -24,15 +24,6 @@ Iodine.addRule("bsn", (value) => {
     );
 });
 
-Iodine.addRule("vaccine_name", (value) => {
-    // TODO: get value dynamically from config/vaccines.php
-    let vaccinations = [
-        "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
-        "COVID-19 VACCIN MODERNA INJVLST 0,5ML",
-    ];
-    return vaccinations.indexOf(value) != -1;
-});
-
 const yobPattern = /^(19|20)[0-9]{2}$/;
 const isYOB = (value) =>
     yobPattern.test(value) && parseInt(value, 10) <= new Date().getFullYear();
@@ -119,6 +110,18 @@ export const validateMulti = (values, rules) => {
             error: vaccinationDateError,
         });
     }
+    if ("vaccine_name" in rules) {
+        const vaccineNameError = validateVaccineName(
+            values["vaccine_name"],
+            JSON.parse(values["vaccineProductNames"])
+        );
+        if (vaccineNameError) {
+            errors.push({
+                key: "vaccine_name",
+                error: vaccineNameError,
+            });
+        }
+    }
     if ("lot_number" in rules) {
         const vaccinationLotNumberError = validateLotNumber(
             values["lot_number"],
@@ -133,6 +136,21 @@ export const validateMulti = (values, rules) => {
         }
     }
     return errors.length ? errors : false;
+};
+
+/**
+ * Extra validation for the vaccine product name
+ *
+ * Returns error message in string or false if valid
+ *
+ * @param vaccine_name
+ * @param vaccine_product_names
+ * @return string|false
+ */
+export const validateVaccineName = (vaccine_name, vaccine_product_names) => {
+    const state = vaccine_product_names.indexOf(vaccine_name) != -1;
+    if (!state) return Iodine.getErrorMessage("vaccine_name");
+    return false;
 };
 
 /**
@@ -201,7 +219,7 @@ const baseRules = {
     date_of_vaccination: ["required", "date_string"],
     lot_number: ["required"],
     location: ["required", "string", "minimum:1", "maximum:128"],
-    vaccine_name: ["required", "vaccine_name"],
+    vaccine_name: ["required"],
     vaccination_number: ["required", "in:1,2"],
     selection_criterion: ["optional", "in:1,2,3"],
     agb_code: ["optional", "maximum:8"],

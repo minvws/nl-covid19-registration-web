@@ -29,6 +29,7 @@
         "barryvdh/laravel-ide-helper": "^2.8",
         "facade/ignition": "^2.5",
         "fakerphp/faker": "^1.13",
+        "jorijn/laravel-security-checker": "^2.2",
         "laravel/sail": "^0.0.5",
         "mockery/mockery": "^1.4",
         "nunomaduro/collision": "^5.1",

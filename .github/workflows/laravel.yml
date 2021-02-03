@@ -33,7 +33,7 @@ jobs:
       uses: shivammathur/setup-php@master
       with:
         php-version: ${{ matrix.php-versions }}
-        extensions: xdebug, pgsql
+        extensions: xdebug, pgsql, zip
     - name: Copy .env
       run: php -r "file_exists('.env') || copy('.env.example', '.env');"
     - name: Install Dependencies
@@ -46,6 +46,8 @@ jobs:
       run: mkdir dist/js && touch dist/js/app.js
     - name: Generate x509 keypair
       run: openssl req -new -x509 -subj /CN=Ontvanger -keyout ontvanger.key -out ontvanger.pem -nodes
+    - name: Check for known CVE vulnerabilities
+      run: php artisan security-check:now
     - name: Execute tests (Unit and Feature)
       env:
         DB_CONNECTION: pgsql
@@ -76,4 +78,4 @@ jobs:
     - name: Static analysis with Psalm
       run: vendor/bin/psalm
     - name: Coding style PSR12 Check
-      run: vendor/bin/phpcs 
+      run: vendor/bin/phpcs

@@ -101,6 +101,7 @@ class VaccinationController extends Controller
     public function getImport()
     {
         return view('vaccinations.import', [
+            "vaccineProductNames" => VaccineBatch::distinct("product_name")->pluck("product_name"),
             "vaccinationBatches" => VaccineBatch::all()
         ]);
     }

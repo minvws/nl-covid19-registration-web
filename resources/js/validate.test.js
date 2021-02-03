@@ -80,6 +80,7 @@ describe("validateMulti", () => {
             bsn: "111222333",
             more: "cookies",
             vaccinationBatches: "[]",
+            vaccineProductNames: "[]",
         };
         const rules = {
             bsn: ["required", "numeric", "bsn"],
@@ -124,7 +125,11 @@ describe("validateMulti", () => {
 
 describe("validateRecord", () => {
     test('type: "bsn"', () => {
-        const record = { type: "bsn", vaccinationBatches: "[]" };
+        const record = {
+            type: "bsn",
+            vaccinationBatches: "[]",
+            vaccineProductNames: "[]",
+        };
         const errors = validateRecord(record);
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
@@ -135,12 +140,20 @@ describe("validateRecord", () => {
             { key: "bsn", error: "Dit is een verplicht veld" },
             { key: "surname", error: "Dit is een verplicht veld" },
             { key: "date_of_birth", error: "Dit is een verplicht veld" },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
+            },
             { key: "lot_number", error: "Voer een geldig batchnummer in" },
         ]);
     });
 
     test('type: "zorgnummer"', () => {
-        const record = { type: "zorgnummer", vaccinationBatches: "[]" };
+        const record = {
+            type: "zorgnummer",
+            vaccinationBatches: "[]",
+            vaccineProductNames: "[]",
+        };
         const errors = validateRecord(record);
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
@@ -151,12 +164,20 @@ describe("validateRecord", () => {
             { key: "zorgnummer", error: "Dit is een verplicht veld" },
             { key: "surname", error: "Dit is een verplicht veld" },
             { key: "date_of_birth", error: "Dit is een verplicht veld" },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
+            },
             { key: "lot_number", error: "Voer een geldig batchnummer in" },
         ]);
     });
 
     test('type: "no-opt-in"', () => {
-        const record = { type: "no-opt-in", vaccinationBatches: "[]" };
+        const record = {
+            type: "no-opt-in",
+            vaccinationBatches: "[]",
+            vaccineProductNames: "[]",
+        };
         const errors = validateRecord(record);
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
@@ -164,12 +185,19 @@ describe("validateRecord", () => {
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
+            },
             { key: "lot_number", error: "Voer een geldig batchnummer in" },
         ]);
     });
 
     test("no type", () => {
-        const errors = validateRecord({ vaccinationBatches: "[]" });
+        const errors = validateRecord({
+            vaccinationBatches: "[]",
+            vaccineProductNames: "[]",
+        });
         expect(errors).toEqual([
             { key: "type", error: "Dit is een verplicht veld" },
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
@@ -177,6 +205,10 @@ describe("validateRecord", () => {
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
+            },
             { key: "lot_number", error: "Voer een geldig batchnummer in" },
         ]);
     });
@@ -186,6 +218,7 @@ describe("validateRecord", () => {
             type: "no-opt-in",
             date_of_vaccination: "01/09/2025",
             vaccinationBatches: "[]",
+            vaccineProductNames: "[]",
         };
         const errors = validateRecord(record);
         expect(errors).toEqual([
@@ -202,6 +235,10 @@ describe("validateRecord", () => {
                 error:
                     "De toedieningsdatum kan niet in de toekomst plaatsvinden",
             },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
+            },
             { key: "lot_number", error: "Voer een geldig batchnummer in" },
         ]);
     });
@@ -211,6 +248,7 @@ describe("validateRecord", () => {
             type: "no-opt-in",
             selection_criterion: "bingo",
             vaccinationBatches: "[]",
+            vaccineProductNames: "[]",
         };
         const errors = validateRecord(record);
         expect(errors).toEqual([
@@ -222,6 +260,10 @@ describe("validateRecord", () => {
             {
                 key: "selection_criterion",
                 error: "Kies één van de voorgeschreven waarden",
+            },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
             },
             { key: "lot_number", error: "Voer een geldig batchnummer in" },
         ]);

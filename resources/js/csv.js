@@ -65,6 +65,7 @@ function processCsvData(data, filename, form) {
         // Normalize the input data
         row = normalizeRecord(row);
         row["vaccinationBatches"] = form.vaccinationBatches;
+        row["vaccineProductNames"] = form.vaccineProductNames;
 
         // Validate the input and collect any validation errors
         const rowErrors = validateRecord(row);

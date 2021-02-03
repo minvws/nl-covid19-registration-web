@@ -13,7 +13,7 @@
 .SILENT:
 
 # Make commands be run with `bash` instead of the default `sh`
-SHELL='/bin/bash'
+SHELL='/usr/bin/env bash'
 
 all: help
 
@@ -49,6 +49,7 @@ serve-dev:  ## Start the local development server
 test: ## Runs tests
 	echo "Clearing cache and running tests."
 	php artisan route:clear && php artisan config:clear
+	php artisan security-check:now
 	vendor/bin/phpstan analyse
 	vendor/bin/pest
 	vendor/bin/psalm

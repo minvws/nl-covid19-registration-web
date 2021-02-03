@@ -5,7 +5,7 @@
                 {{ __('Error') }}
                 {{ __(500) }}
             </h1>
-            <h2>{{ $exception->getMessage() ?: __('Server Error') }}</h2>
+            <h2>{{ App::environment('production') ? __('Server Error') : $exception->getMessage() }}</h2>
             {{ __('Please let us know') }}
             <p>{{ __('Time of error') }} {{ now()->format('Y-m-d H:i:s') }}</p>
         </div>
