@@ -142,5 +142,25 @@
     "Active UZI users": "Active UZI users",
     "Please enter the full name and UZI-number of a new registrator.": "Please enter the full name and UZI-number of a new registrator.",
     "UZI-number": "UZI-number",
-    "No 2FA options available for user": "No 2FA options available for user"
+    "No 2FA options available for user": "No 2FA options available for user",
+    
+    "User set to active": "Account set to active",
+    "User set to inactive": "Account set to inactive",
+    "Login with UZI card": "Login with UZI card",
+
+
+    "Are you seeing the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”?": "Did you get the error “Certificate not found” or “Cannot establish a secure connection to server”?",
+    "Download the <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">official software</a> for your UZI card.": "Download the <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">official software</a> for your UZI card.",
+    "Place your UZI card in the card reader and wait until the green light is lit.": "Put your UZI card in the card reader and wait until the green light is lit.",
+    "Click on the 'Login with UZI card' button.": "Click the 'Login with UZI card' button.",
+    "Select your certificate and press OK.": "Select your certificate and press OK.",
+    "Enter the PIN code for the selected certificate and press OK.": "Enter the PIN code for the selected certificate and press OK.",
+    "BSN: Received insufficient data to validate against.": "Insufficient data to validate the BSN.",
+    "BSN: Failed to retrieve persoon data from BSN.": "The system was unable to retrieve the personal information from the register.",
+    "BSN: Failed because year of birth not identical.": "Year of birth does not match the data in the register.",
+    "BSN: Failed because name is not identical or fuzzy matching.": "Surname does not match the data in the register.",
+    "Postal Code: could not extract digits from postal code.": "The digits of the postcode could not be recognized.",
+    "Year of Birth: Could not extract year from birthdate": "The year of birth could not be recognized."
+    
+    
 }

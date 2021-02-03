@@ -156,5 +156,11 @@
     "Place your UZI card in the card reader and wait until the green light is lit.": "Plaats uw UZI-pas in de kaartlezer en wacht tot het groene lampje brandt.",
     "Click on the 'Login with UZI card' button.": "Klik op de 'Inloggen met UZI-pas' knop.",
     "Select your certificate and press OK.": "Selecteer uw certificaat en druk op OK.",
-    "Enter the PIN code for the selected certificate and press OK.": "Voer de pincode van het geselecteerde certificaat in en druk op OK."
+    "Enter the PIN code for the selected certificate and press OK.": "Voer de pincode van het geselecteerde certificaat in en druk op OK.",
+    "BSN: Received insufficient data to validate against.": "Er zijn onvoldoende gegevens om het BSN mee te valideren.",
+    "BSN: Failed to retrieve persoon data from BSN.": "Het is niet gelukt om de persoonsgegevens uit het register op te halen.",
+    "BSN: Failed because year of birth not identical.": "Het geboortejaar komt niet overeen met dat in het register.",
+    "BSN: Failed because name is not identical or fuzzy matching.": "De naam komt niet overeen met die in het register.",
+    "Postal Code: could not extract digits from postal code.": "De vier cijfers uit de postcode werden niet herkend.",
+    "Year of Birth: Could not extract year from birthdate": "Het geboortejaar werd niet herkend."
 }
