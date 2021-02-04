@@ -160,7 +160,6 @@
     "BSN: Failed because year of birth not identical.": "Year of birth does not match the data in the register.",
     "BSN: Failed because name is not identical or fuzzy matching.": "Surname does not match the data in the register.",
     "Postal Code: could not extract digits from postal code.": "The digits of the postcode could not be recognized.",
-    "Year of Birth: Could not extract year from birthdate": "The year of birth could not be recognized."
-    
-    
+    "Year of Birth: Could not extract year from birthdate": "The year of birth could not be recognized.",
+    "The registration of the vaccination failed, please check the information in the form": "Het registreren van de vaccinatie is mislukt, controleer de opgegeven informatie in het bovenstaande formulier."
 }

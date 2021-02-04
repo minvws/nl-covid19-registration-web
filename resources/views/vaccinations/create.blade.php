@@ -23,7 +23,7 @@
                 <input type="hidden" name="filename" id="filename" value="">
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
-                @error('pubkey') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                @error('pubkey') <span class="text-ro-rood" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
 
                 <p class="text-right text-sm text-ro-grijs-7" aria-hidden>* {{ __('required fields') }}</p>
                 <div class="ro-content-panel mb-4">
@@ -58,8 +58,8 @@
                             minlength="8" maxlength="9"
                             pattern="[0-9]{8,9}" title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
                             autofocus autocomplete="off"/>
-                        @error('bsn') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('bsn') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4" x-show="type === 'zorgnummer'">
@@ -70,8 +70,8 @@
                         <x-input onchange="window.resetNotificationPolling()"
                             id="zorgnummer" name="zorgnummer"
                             type="text" autocomplete="off"/>
-                        @error('zorgnummer') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('zorgnummer') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -82,8 +82,8 @@
                         <x-input onchange="window.resetNotificationPolling()"
                             id="date_of_birth" name="date_of_birth" autocomplete="off"
                             pattern="^(19|20)[0-9]{2}$" title="{{ __('Year of Birth, between 1900 and current year. YYYY format.') }}" />
-                        @error('date_of_birth') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('date_of_birth') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4" x-show="type !== 'no-opt-in'">
@@ -94,8 +94,8 @@
                         <x-input onchange="window.resetNotificationPolling()"
                             id="surname" name="surname"
                             type="text" autocomplete="off"/>
-                        @error('surname') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('surname') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -108,8 +108,8 @@
                             type="date" autocomplete="off"
                             pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$" title="{{ __('Date in YYYY-MM-DD format.') }}"
                             x-init="$el.value = new Date();" />
-                        @error('date_of_vaccination') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('date_of_vaccination') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -126,8 +126,8 @@
                                 @endforeach
                             </select>
                         </div>
-                        @error('vaccine_name') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('vaccine_name') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -138,8 +138,8 @@
                         <x-input onchange="window.resetNotificationPolling()"
                             id="lot_number" name="lot_number"
                             type="text" autocomplete="off"/>
-                        @error('lot_number') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('lot_number') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -154,8 +154,8 @@
                                 <option value="2">{{ __('Second') }}</option>
                             </select>
                         </div>
-                        @error('vaccination_number') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('vaccination_number') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -167,8 +167,8 @@
                         <x-input onchange="window.resetNotificationPolling()"
                             id="location" name="location"
                             type="text" autocomplete="off"/>
-                        @error('location') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('location') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -179,8 +179,8 @@
                         <x-input onchange="window.resetNotificationPolling()"
                             id="agb_code" name="agb_code"
                             type="text" autocomplete="off"/>
-                        @error('agb_code') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('agb_code') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -191,8 +191,8 @@
                         <x-input onchange="window.resetNotificationPolling()"
                             id="applicator" name="applicator"
                             type="text" autocomplete="off"/>
-                        @error('applicator') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('applicator') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -203,8 +203,8 @@
                         <x-input onchange="window.resetNotificationPolling()"
                             id="applicator_function" name="applicator_function"
                             type="text" autocomplete="off"/>
-                        @error('applicator_function') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('applicator_function') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -220,8 +220,8 @@
                                 <option value="3">{{ __('Leeftijd') }}</option>
                             </select>
                         </div>
-                        @error('selection_criterion') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('selection_criterion') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -230,12 +230,13 @@
                         </x-label>
                         <textarea onchange="window.resetNotificationPolling()"
                             id="note" name="note" class="to-textarea" autocomplete="off"></textarea>
-                        @error('note') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
+                        @error('note') <span class="text-ro-rood ml-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        <span class="text-ro-rood block mt-2 inline hidden ml-4"></span>
                     </div>
 
-                    <div class="flex items-center justify-end mt-4">
-                        <x-button>
+                    <div class="flex items-center justify-end mt-4 p-4">
+                        <span class="block mt-2 inline hidden text-ro-rood" id="submitError">{{ __('The registration of the vaccination failed, please check the information in the form') }}</span>
+                        <x-button class="ml-4">
                             {{ __('Register') }}
                         </x-button>
                     </div>

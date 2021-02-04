@@ -82,6 +82,11 @@ window.submitRegisterVaccination = (event) => {
         errors.forEach(({ key, error }) => {
             setValidationMessage(key, error);
         });
+        // Display extra error information about the submission
+        const submitErrorBox = document.getElementById("submitError");
+        if (submitErrorBox) {
+            submitErrorBox.classList.remove("hidden");
+        }
         return;
     }
 
