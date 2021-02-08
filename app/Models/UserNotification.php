@@ -80,4 +80,14 @@ class UserNotification extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    /**
+     * @return string
+     */
+    public function getLocalizedRegisteredAt(): string
+    {
+        /** @var Carbon $dateTime */
+        $dateTime = Carbon::createFromFormat('Y-m-d H:i:s', $this->registered_at);
+        return ucfirst($dateTime->isoFormat('LLLL'));
+    }
 }

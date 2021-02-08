@@ -4,7 +4,8 @@
     "Remember me": "Onthoud mijn gegevens",
     "Login": "Inloggen",
     "Login to BRBA": "Inloggen op BRBA",
-    "Please confirm access to your account by entering the authentication code provided by your authenticator application.": "Bevestig toegang tot uw account door de authenticatiecode in te voeren die door uw authenticator-toepassing is verstrekt.",
+    "Please confirm access to your account by entering the authentication code provided by your authenticator application.":
+        "Bevestig toegang tot uw account door de authenticatiecode in te voeren die door uw authenticator-toepassing is verstrekt.",
     "Code": "Authenticatiecode",
     "Manage Account": "Accountbeheer",
     "Profile": "Profiel",
@@ -18,34 +19,49 @@
     "Location": "Locatie",
     "Note": "Notitie (optioneel)",
     "Register": "Registreer",
-    "There is an unread notification for you": "Er staat een ongelezen notificatie klaar",
+    "There is an unread notification for you":
+        "Er staat een ongelezen notificatie klaar",
     "Read notifications": "Lees notificaties",
     "Register user": "Registreer gebruiker",
     "Users": "Gebruikers",
     "User details": "Gebruiker details",
-    "This is where basic user information is registered": "Hier wordt basale accountinformatie opgeslagen",
+    "This is where basic user information is registered":
+        "Hier wordt basale accountinformatie opgeslagen",
     "Name": "Volledige naam",
     "Browser Sessions": "Browser sessies",
-    "Manage and logout your active sessions on other browsers and devices.": "Beheer uw actieve sessies op andere browsers en apparaten en log deze desgewenst uit.",
+    "Manage and logout your active sessions on other browsers and devices.":
+        "Beheer uw actieve sessies op andere browsers en apparaten en log deze desgewenst uit.",
     "Delete Account": "Verwijder account",
-    "Permanently delete your account.": "Permanent verwijderen van uw account.",
+    "Permanently delete your account.":
+        "Permanent verwijderen van uw account.",
     "This device": "Dit apparaat",
     "Logout Other Browser Sessions": "Andere browsersessies afmelden",
-    "If necessary, you may logout of all of your other browser sessions across all of your devices. Some of your recent sessions are listed below; however, this list may not be exhaustive. If you feel your account has been compromised, you should also update your password.": "Indien nodig kunt u op al uw apparaten uitloggen bij al uw andere browsersessies. Enkele van uw recente sessies staan hieronder vermeld; deze lijst is echter mogelijk niet volledig. Als u denkt dat uw account is gehackt, dient u ook contact op te nemen met uw functionaris gegevensbescherming.",
-    "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.": "Zodra uw account is verwijderd, worden al zijn bronnen en gegevens permanent verwijderd. Download alle gegevens of informatie die u wilt bewaren voordat u uw account verwijdert.",
+    "If necessary, you may logout of all of your other browser sessions across all of your devices. Some of your recent sessions are listed below; however, this list may not be exhaustive. If you feel your account has been compromised, you should also update your password.":
+        "Indien nodig kunt u op al uw apparaten uitloggen bij al uw andere browsersessies. Enkele van uw recente sessies staan hieronder vermeld; deze lijst is echter mogelijk niet volledig. Als u denkt dat uw account is gehackt, dient u ook contact op te nemen met uw functionaris gegevensbescherming.",
+    "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.":
+        "Zodra uw account is verwijderd, worden al zijn bronnen en gegevens permanent verwijderd. Download alle gegevens of informatie die u wilt bewaren voordat u uw account verwijdert.",
     "Whoops! Something went wrong.": "Er is een fout opgetreden.",
-    "The provided two factor authentication code was invalid.": "De opgegeven tweefactorauthenticatiecode was ongeldig.",
+    "The provided two factor authentication code was invalid.":
+        "De opgegeven tweefactorauthenticatiecode was ongeldig.",
     "Notifications": "Notificaties",
-    "Please make sure this issue is resolved": "Zorg er voor dat dit probleem opgelost is",
-    "If you do not know how to resolve an issue, please contact a supervisor.": "Indien u niet weet hoe een probleem op te lossen, schakel dan een leidinggevende in.",
-    "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.": "Notificaties betekenen dat informatie die u heeft ingevoerd is afgekeurd. Wanneer u een notificatie als afgehandeld markeert, gaan we ervan uit dat alle problemen met betrekking tot de betreffende registratie zijn opgelost.",
+    "Please make sure this issue is resolved":
+        "Zorg er voor dat dit probleem opgelost is",
+    "If you do not know how to resolve an issue, please contact a supervisor.":
+        "Indien u niet weet hoe een probleem op te lossen, schakel dan een leidinggevende in.",
+    "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.":
+        "Notificaties betekenen dat informatie die u heeft ingevoerd is afgekeurd. Wanneer u een notificatie als afgehandeld markeert, gaan we ervan uit dat alle problemen met betrekking tot de betreffende registratie zijn opgelost.",
     "Mark as resolved": "Markeer als afgehandeld",
-    "The issues related to this registration have been solved": "De problemen met betrekking tot deze registratie zijn opgelost",
-    "Are all issues relating to this registration resolved?": "Zijn alle problemen met betrekking tot deze registratie opgelost?",
+    "The issues related to this registration have been solved":
+        "De problemen met betrekking tot deze registratie zijn opgelost",
+    "Are all issues relating to this registration resolved?":
+        "Zijn alle problemen met betrekking tot deze registratie opgelost?",
     "Nevermind": "Annuleren",
-    "Please enter your password to confirm you would like to logout of your other browser sessions across all of your devices.": "Voer uw wachtwoord in om te bevestigen dat u zich wilt afmelden bij uw andere browsersessies op al uw apparaten.",
-    "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.": "Weet u zeker dat u uw account wilt verwijderen? Zodra uw account is verwijderd, worden al zijn bronnen en gegevens permanent verwijderd. Voer uw wachtwoord in om te bevestigen dat u uw account permanent wilt verwijderen.",
-    "Finish onboarding user": "Verder gaan met het onboarden van de gebruiker",
+    "Please enter your password to confirm you would like to logout of your other browser sessions across all of your devices.":
+        "Voer uw wachtwoord in om te bevestigen dat u zich wilt afmelden bij uw andere browsersessies op al uw apparaten.",
+    "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.":
+        "Weet u zeker dat u uw account wilt verwijderen? Zodra uw account is verwijderd, worden al zijn bronnen en gegevens permanent verwijderd. Voer uw wachtwoord in om te bevestigen dat u uw account permanent wilt verwijderen.",
+    "Finish onboarding user":
+        "Verder gaan met het onboarden van de gebruiker",
     "Regenerate password": "Genereer nieuw wachtwoord",
     "Password regenerated": "Nieuw wachtwoord is gegenereerd",
     "No opt-in": "Geen opt-in",
@@ -60,7 +76,8 @@
     "Applicator": "Toediener",
     "Applicator function": "Functie toediener",
     "Selection criterion": "Selectiecriterium",
-    "Javascript not detected": "Javascript is niet gedetecteerd",
+    "Javascript not detected": "Javascript is niet gedetecteerd, schakel deze in of vraag uw systeembeheerder om hulp.",
+    "Browser to old": "Uw browser is helaas te oud voor deze omgeving. Download een moderne browser om door te gaan of vraag uw systeembeheerder om hulp.",
     "Skip to content": "Ga direct naar inhoud",
     "Registration": "Registratie",
     "Update Password": "Wachtwoord aanpassen",
@@ -68,33 +85,49 @@
     "New Password": "Nieuw wachtwoord",
     "Confirm Password": "Bevestiging wachtwoord",
     "Activate account": "Account activeren",
-    "Choose a new strong password to activate you account.": "Kies een nieuw sterk wachtwoord om uw account te activeren.",
-    "Tip: a good password is long, easy to remember & type, but hard to guess. For example: unless someone who knows you well could guess it, \"quantum danger banana bread puppy\" is a good password.": "Tip: een goed wachtwoord is lang, makkelijk te onhouden & intypen, maar moeilijk om te raden. Bijvoorbeeld: tenzij iemand die u goed kent het zou kunnen raden is \"quantum gevaar bananenbrood puppy\" een prima wachtwoord.",
+    "Choose a new strong password to activate you account.":
+        "Kies een nieuw sterk wachtwoord om uw account te activeren.",
+    "Tip: a good password is long, easy to remember & type, but hard to guess. For example: unless someone who knows you well could guess it, \"quantum danger banana bread puppy\" is a good password.":
+        "Tip: een goed wachtwoord is lang, makkelijk te onhouden & intypen, maar moeilijk om te raden. Bijvoorbeeld: tenzij iemand die u goed kent het zou kunnen raden is \"quantum gevaar bananenbrood puppy\" een prima wachtwoord.",
     "Save": "Opslaan",
     "Activate": "Activeren",
-    "Please have the user scan this QR code using their 2FA application and have them read the resulting code to you.": "Laat de gebruiker a.u.b. deze QR-code scannen met hun 2FA-applicatie en de resulterende code voorlezen.",
-    "You will be logged out automatically in :seconds seconds.": "U wordt over :seconds seconden automatisch uitgelogd.",
+    "Please have the user scan this QR code using their 2FA application and have them read the resulting code to you.":
+        "Laat de gebruiker a.u.b. deze QR-code scannen met hun 2FA-applicatie en de resulterende code voorlezen.",
+    "You will be logged out automatically in :seconds seconds.":
+        "U wordt over :seconds seconden automatisch uitgelogd.",
     "Cancel logout": "Uitloggen annuleren",
     "Surname": "Achternaam / Meisjesnaam",
     "Code invalid": "2FA code is ongeldig",
     "Version": "Versie",
-    "Please enter the full name and email address of a new registrator.": "Vul hier de volledige naam en het email-adres van een nieuwe registrant in.",
-    "A registrator can register vaccinations.": "Een registrant kan vaccinaties registreren.",
-    "Please ensure this person is standing next to you and has installed the authenticator app to scan the QR code.": "Zorg dat deze persoon naast u staat en de authenticator app geinstalleerd heeft voor het scannen van de QR Code.",
-    "You will not be able to use your own email address again here.": "U kunt hier uw eigen emailadres niet nogmaals gebruiken.",
-    "If you want to read the instruction manual first, please click here": "Wilt u eerst de handleiding lezen, kijk dan op ",
+    "Please enter the full name and email address of a new registrator.":
+        "Vul hier de volledige naam en het email-adres van een nieuwe registrant in.",
+    "A registrator can register vaccinations.":
+        "Een registrant kan vaccinaties registreren.",
+    "Please ensure this person is standing next to you and has installed the authenticator app to scan the QR code.":
+        "Zorg dat deze persoon naast u staat en de authenticator app geinstalleerd heeft voor het scannen van de QR Code.",
+    "You will not be able to use your own email address again here.":
+        "U kunt hier uw eigen emailadres niet nogmaals gebruiken.",
+    "If you want to read the instruction manual first, please click here":
+        "Wilt u eerst de handleiding lezen, kijk dan op ",
     "Import vaccinations": "Importeer vaccinaties",
-    "The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.": "Het gekozen bestand kon niet geparsed worden. Controleer a.u.b. of het een geldig CSV-bestand is met exact de juiste kolomtitels.",
-    "The selected file contains one of more invalid values:": "Het gekozen bestand bevat een of meer ongeldige waarden:",
+    "The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.":
+        "Het gekozen bestand kon niet geparsed worden. Controleer a.u.b. of het een geldig CSV-bestand is met exact de juiste kolomtitels.",
+    "The selected file contains one of more invalid values:":
+        "Het gekozen bestand bevat een of meer ongeldige waarden:",
     "Row": "Rij",
     "Import successful": "Importeren succesvol",
     "Import CSV": "Importeer CSV",
     "Import": "Importeer",
-    "Use this tool to register many vaccinations at a time using a CSV file. After you've selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.": "Gebruik deze tool om grote aantallen vaccinaties tegelijk in te voeren via een CSV-bestand. Nadat u een bestand heeft geselecteerd worden opmaak en inhoud gevalideerd. Zijn er bij de validatie problemen dan krijgt u een notificatie met regelnummer en veldnaam.",
-    "For the CSV file specification and examples, consult the manual:": "Raadpleeg voor de specificatie van het CSV bestand en voorbeelden de handleiding:",
-    "If you need help, please contact": "Heeft u hulp nodig, neem dan contact op met",
-    "Never send CSV files with special personal details via e-mail.": "Verstuur CSV-bestanden met bijzondere persoonsgegevens nooit via e-mail.",
-    "This leads to data leaks which need to be reported to the Data Protection Authority.": "Dit leidt tot datalekken die gemeld moeten worden bij de Autoriteit Persoonsgegevens.",
+    "Use this tool to register many vaccinations at a time using a CSV file. After you've selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.":
+        "Gebruik deze tool om grote aantallen vaccinaties tegelijk in te voeren via een CSV-bestand. Nadat u een bestand heeft geselecteerd worden opmaak en inhoud gevalideerd. Zijn er bij de validatie problemen dan krijgt u een notificatie met regelnummer en veldnaam.",
+    "For the CSV file specification and examples, consult the manual:":
+        "Raadpleeg voor de specificatie van het CSV bestand en voorbeelden de handleiding:",
+    "If you need help, please contact":
+        "Heeft u hulp nodig, neem dan contact op met",
+    "Never send CSV files with special personal details via e-mail.":
+        "Verstuur CSV-bestanden met bijzondere persoonsgegevens nooit via e-mail.",
+    "This leads to data leaks which need to be reported to the Data Protection Authority.":
+        "Dit leidt tot datalekken die gemeld moeten worden bij de Autoriteit Persoonsgegevens.",
     "Active users": "Actieve gebruikers",
     "Inactive users": "Inactieve gebruikers",
     "Reset password": "Reset wachtwoord",
@@ -109,17 +142,26 @@
     "User onboarded.": "Gebruiker is toegevoegd en geactiveerd",
     "Saved": "Opgeslagen",
     "Session deleted": "Sessie gesloten, gebruiker is uitgelogd",
-    "The provided password does not match your current password.": "Het gegeven wachtwoord komt niet overeen met huidige wachtwoord.",
-    "The chosen password is identical to the current password.": "Het gekozen wachtwoord is identiek aan het huidige wachtwoord.",
-    "Numeric BSN, 8 or 9 digits, no spaces or dots.": "8 of 9 cijferig BSN zonder punten of spaties.",
-    "Year of Birth, between 1900 and current year. YYYY format.": "Geboortejaar, tussen 1900 en huidig jaar. JJJJ formaat.",
+    "The provided password does not match your current password.":
+        "Het gegeven wachtwoord komt niet overeen met huidige wachtwoord.",
+    "The chosen password is identical to the current password.":
+        "Het gekozen wachtwoord is identiek aan het huidige wachtwoord.",
+    "Numeric BSN, 8 or 9 digits, no spaces or dots.":
+        "8 of 9 cijferig BSN zonder punten of spaties.",
+    "Year of Birth, between 1900 and current year. YYYY format.":
+        "Geboortejaar, tussen 1900 en huidig jaar. JJJJ formaat.",
     "Date in YYYY-MM-DD format.": "Datum in JJJJ-MM-DD formaat.",
-    "Please have the user read the authentication code provided by their authenticator application to you.": "Laat de gebruiker a.u.b. de door hun authenticator-toepassing verstrekte authenticatiecode voorlezen.",
-    "Invalid base64 encoding. Please re-enter data.": "Ongeldige base64 encodering. Graag data opnieuw invullen.",
+    "Please have the user read the authentication code provided by their authenticator application to you.":
+        "Laat de gebruiker a.u.b. de door hun authenticator-toepassing verstrekte authenticatiecode voorlezen.",
+    "Invalid base64 encoding. Please re-enter data.":
+        "Ongeldige base64 encodering. Graag data opnieuw invullen.",
     "Get back to work": "Ga terug naar het beginscherm.",
-    "CA OID not UZI register Care Provider or named employee": "Voor BRBA heeft u een op naam geregistreerde UZI-pas nodig (CA OID).",
-    "UZI card type not Care Provider or named employee": "Voor BRBA heeft u een op naam geregistreerde UZI-pas nodig (kaart type).",
-    "UZI role not Doctor, Assistant, Nurse or Pharmacist": "BRBA is toegankelijk voor artsen, assistenten, verplegend personeel en apothekers.",
+    "CA OID not UZI register Care Provider or named employee":
+        "Voor BRBA heeft u een op naam geregistreerde UZI-pas nodig (CA OID).",
+    "UZI card type not Care Provider or named employee":
+        "Voor BRBA heeft u een op naam geregistreerde UZI-pas nodig (kaart type).",
+    "UZI role not Doctor, Assistant, Nurse or Pharmacist":
+        "BRBA is toegankelijk voor artsen, assistenten, verplegend personeel en apothekers.",
     "Error": "Foutcode",
     "Not found": "Niet gevonden",
     "Unauthorized": "Niet geautoriseerd",
@@ -130,7 +172,8 @@
     "Server Error": "Server fout",
     "Service Unavailable": "Service niet beschikbaar",
     "No valid UZI data found": "UZI data niet gevonden",
-    "Please let us know": "Kunt u een bericht sturen naar helpdesk@brba.nl?",
+    "Please let us know":
+        "Kunt u een bericht sturen naar helpdesk@brba.nl?",
     "Please wait a while": "Wacht even voor u het weer probeert",
     "Not Found": "Pagina niet gevonden",
     "Time of error": "Tijdstip van foutmelding",
@@ -140,28 +183,58 @@
     "UZI Whitelist": "UZI-pas gebruikers",
     "Disabled UZI users": "Inactieve UZI-pas gebruikers",
     "Active UZI users": "Actieve UZI-pas gebruikers",
-    "Please enter the full name and UZI-number of a new registrator.": "Vul hier de volledige naam en het UZI-pas nummer van een nieuwe registrant in.",
+    "Please enter the full name and UZI-number of a new registrator.":
+        "Vul hier de volledige naam en het UZI-pas nummer van een nieuwe registrant in.",
     "UZI-number": "UZI-pas nummer",
-    "No 2FA options available for user": "Gebruiker heeft geen 2FA mogelijkheden.",
+    "No 2FA options available for user":
+        "Gebruiker heeft geen 2FA mogelijkheden.",
     "User set to active": "Gebruiker op actief gezet",
     "User set to inactive": "Gebruiker op inactief gezet",
     "Login with UZI card": "Inloggen met UZI-pas",
-
-
     "Are you seeing the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”?": "Krijgt u de melding “Certificaat niet gevonden” of “Cannot establish a secure connection to server”?",
-    "Check if you use the correct software for your UZI card": "Controleer dan of u de juiste software gebruikt voor uw UZI pas.",
-
-    "Download the <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">official software</a> for your UZI card.": "Download de <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">officiële software</a> voor uw UZI pas.",
-
-    "Place your UZI card in the card reader and wait until the green light is lit.": "Plaats uw UZI-pas in de kaartlezer en wacht tot het groene lampje brandt.",
+      "Place your UZI card in the card reader and wait until the green light is lit.": "Plaats uw UZI-pas in de kaartlezer en wacht tot het groene lampje brandt.",
     "Click on the 'Login with UZI card' button.": "Klik op de 'Inloggen met UZI-pas' knop.",
     "Select your certificate and press OK.": "Selecteer uw certificaat en druk op OK.",
     "Enter the PIN code for the selected certificate and press OK.": "Voer de pincode van het geselecteerde certificaat in en druk op OK.",
-    "BSN: Received insufficient data to validate against.": "Er zijn onvoldoende gegevens om het BSN mee te valideren.",
-    "BSN: Failed to retrieve persoon data from BSN.": "Het is niet gelukt om de persoonsgegevens uit het register op te halen.",
-    "BSN: Failed because year of birth not identical.": "Het geboortejaar komt niet overeen met dat in het register.",
-    "BSN: Failed because name is not identical or fuzzy matching.": "De naam komt niet overeen met die in het register.",
-    "Postal Code: could not extract digits from postal code.": "De vier cijfers uit de postcode werden niet herkend.",
-    "Year of Birth: Could not extract year from birthdate": "Het geboortejaar werd niet herkend.",
-    "The registration of the vaccination failed, please check the information in the form": "Het registreren van de vaccinatie is mislukt, controleer de opgegeven informatie in het bovenstaande formulier."
+      "Please use a valid BSN": "Voer een geldig BSN in",
+    "This is a required field": "Dit is een verplicht veld",
+    "Enter a numeric value": "Voer een numerieke waarde in",
+    "Enter at least [PARAM] character": "Voer minimaal [PARAM] tekens in",
+    "Enter at most [PARAM] characters": "Voer maximaal [PARAM] tekens in",
+    "Select one of the provided values":
+        "Kies één van de voorgeschreven waarden",
+    "Enter a valid date in YYYY-MM-DD format":
+        "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+    "Enter a valid date of birth in YYYY format":
+        "Voer een geldig geboortejaar in, in de vorm YYYY",
+    "Enter a valid vaccination date": "Enter a valid vaccination date",
+    "Vaccination date cannot be in the future":
+        "De toedieningsdatum kan niet in de toekomst plaatsvinden",
+    "Vaccination date cannot be earlier than date of birth":
+        "De toedieningsdatum kan niet vroeger zijn dan het geboortejaar",
+    "Vaccination date cannot be earlier than vaccinations were introduced":
+        "e toedieningsdatum kan niet vroeger zijn dan vaccinaties werden geïntroduceerd",
+    "Enter a valid G-standard vaccination name":
+        "Voer een geldige G-Standaard vaccin-naam in",
+    "Enter a valid lot number": "Voer een geldig batchnummer in",
+    "Are you seeing the message \"Certificate not found\" or \"Cannot establish a secure connection to server\"?":
+        "Krijgt u de melding “Certificaat niet gevonden” of “Cannot establish a secure connection to server”?",
+    "Check if you use the correct software for your UZI card":
+        "Controleer dan of u de juiste software gebruikt voor uw UZI pas.",
+    "Download the <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">official software</a> for your UZI card.":
+        "Download de <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">officiële software</a> voor uw UZI pas.",
+    "BSN: Received insufficient data to validate against.":
+        "Er zijn onvoldoende gegevens om het BSN mee te valideren.",
+    "BSN: Failed to retrieve persoon data from BSN.":
+        "Het is niet gelukt om de persoonsgegevens uit het register op te halen.",
+    "BSN: Failed because year of birth not identical.":
+        "Het geboortejaar komt niet overeen met dat in het register.",
+    "BSN: Failed because name is not identical or fuzzy matching.":
+        "De naam komt niet overeen met die in het register.",
+    "Postal Code: could not extract digits from postal code.":
+        "De vier cijfers uit de postcode werden niet herkend.",
+    "Year of Birth: Could not extract year from birthdate":
+        "Het geboortejaar werd niet herkend.",
+    "The registration of the vaccination failed, please check the information in the form":
+        "Het registreren van de vaccinatie is mislukt, controleer de opgegeven informatie in het bovenstaande formulier."
 }

@@ -43,7 +43,7 @@ Harry 6 heeft toegang tot de complete database en kan daar verwerking
 
 Gezien alle data in de database versleuteld is (zie toelichting)
 is het niet mogelijk om in de database op velden te zoeken.
-Daarom zal bij het opstarten een index van velden worden opgebouwt
+Daarom zal bij het opstarten een index van velden worden opgebouwd
 en deze zal worden opgeslagen in een redis memory-only database.
 
 ### Techniek

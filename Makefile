@@ -13,12 +13,12 @@
 .SILENT:
 
 # Make commands be run with `bash` instead of the default `sh`
-SHELL='/usr/bin/env bash'
+#SHELL='/usr/bin/env bash'
 
 all: help
 
 install-dev: ## Install development settings for local development
-	if [[ -f env/ontvanger.pem ]] ; then echo "env directory already exist. Run 'make clean' first."; exit 1; fi
+	if [[ -f env/ontvanger.pem ]] ; then echo "env directory already exists. Run 'make clean' first."; exit 1; fi
 	mkdir -p env
 	${MAKE} generate-keys-dev
 	php artisan key:generate
@@ -28,9 +28,11 @@ install-dev: ## Install development settings for local development
 	echo "Creating test user jane.doe@example.com"
 	php artisan admin:create jane.doe@example.com jane 123456
 
-clean: ## Clean up local certificates
+clean: ## Clean local certificates and data
+	@echo -n "This will clear your local certs and data. Are you sure you want to do this? [y/N] " && read ans && [ $${ans:-N} = y ]
 	rm ./env/ontvanger.pem
 	rm ./env/ontvanger.key
+	php artisan migrate:fresh
 
 start-dev:  ## Start local development setup
 	echo "Installing dependencies"

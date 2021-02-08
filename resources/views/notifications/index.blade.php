@@ -18,10 +18,17 @@
         @foreach($notifications as $notification)
         <div class="ro-content-panel mt-4">
             <p class="font-bold">
-                {{ $notification->registered_at }}
+                {{ $notification->getLocalizedRegisteredAt() }}
             </p>
             <p class="mt-4">
-                {{ $notification->message }}
+                <table>
+                @foreach(json_decode($notification->message) as $field => $message)
+                    <tr>
+                        <td>{{ __($field) }}</td>
+                        <td>{{ $field === 'message' ? __($message) : $message }}</td>
+                    </tr>
+                @endforeach
+                </table>
             </p>
             <form method="POST" action="{{
                 route(config('routes.notifications').".markRead", ['notification' => $notification])

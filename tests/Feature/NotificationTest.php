@@ -73,11 +73,11 @@ class NotificationTest extends TestCase
 
         $notification1 = UserNotification::factory()->create([
             'user_id' => $user1->id,
-            'message' => 'footest',
+            'message' => json_encode(['message' =>  'footest']),
         ]);
         $notification2 = UserNotification::factory()->create([
             'user_id' => $user2->id,
-            'message' => 'bartest',
+            'message' => json_encode(['message' =>  'bartest']),
         ]);
 
         // User 1 cannot mark user2 notification

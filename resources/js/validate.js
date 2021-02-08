@@ -1,5 +1,6 @@
 /* global Iodine */
 import "@kingshott/iodine";
+import trans from "./translate";
 
 Iodine.addRule("bsn", (value) => {
     let max_bsn_length = 9;
@@ -54,25 +55,27 @@ Iodine.addRule("year_of_birth", isYOB);
 Iodine.addRule("date_string", isDateString);
 Iodine.addRule("date_of_birth", isDateOfBirth);
 
-// Error messages. TODO: Add multiple language support here?
 Iodine.setErrorMessages({
-    bsn: "Voer een geldig BSN in",
-    required: "Dit is een verplicht veld",
-    numeric: "Voer een numerische waarde in",
-    minimum: "Voer minimaal [PARAM] tekens in",
-    maximum: "Voer maximaal [PARAM] tekens in",
-    selection_criterion: "Kies één van de voorgeschreven waarden",
-    date_string: "Voer een geldige datum in, in de vorm YYYY-MM-DD",
-    date_of_birth: "Voer een geldig geboortejaar in, in de vorm YYYY",
-    date_of_vaccination: "Voer een geldige toedieningsdatum in",
-    date_of_vaccination_future:
-        "De toedieningsdatum kan niet in de toekomst plaatsvinden",
-    date_of_vaccination_year_of_birth:
-        "De toedieningsdatum kan niet na het geboortejaar plaatsvinden",
-    date_of_vaccination_past:
-        "De toedieningsdatum kan niet voor de introductiedatum van de vaccinaties plaatsvinden",
-    vaccine_name: "Voer een geldige G-Standaard vaccin-naam in",
-    lot_number: "Voer een geldig batchnummer in",
+    bsn: trans("Please use a valid BSN"),
+    required: trans("This is a required field"),
+    numeric: trans("Enter a numeric value"),
+    minimum: trans("Enter at least [PARAM] character"),
+    maximum: trans("Enter at most [PARAM] characters"),
+    selection_criterion: trans("Select one of the provided values"),
+    date_string: trans("Enter a valid date in YYYY-MM-DD format"),
+    date_of_birth: trans("Enter a valid date of birth in YYYY format"),
+    date_of_vaccination: trans("Enter a valid vaccination date"),
+    date_of_vaccination_future: trans(
+        "Vaccination date cannot be in the future"
+    ),
+    date_of_vaccination_past: trans(
+        "Vaccination date cannot be earlier than date of birth"
+    ),
+    date_of_vaccination_year_of_birth: trans(
+        "Vaccination date cannot be earlier than vaccinations were introduced"
+    ),
+    vaccine_name: trans("Enter a valid G-standard vaccination name"),
+    lot_number: trans("Enter a valid lot number"),
 });
 
 export const validateOne = (value, rules) => {
@@ -203,7 +206,10 @@ export const validateVaccinationDate = (date_of_vaccination, year_of_birth) => {
         return Iodine.getErrorMessage("date_of_vaccination_future");
     }
     // date_of_vaccination must be after year of birth if provided
-    if (year_of_birth && year_of_vaccination < year_of_birth) {
+    if (
+        typeof year_of_birth !== "undefined" &&
+        year_of_vaccination < year_of_birth
+    ) {
         return Iodine.getErrorMessage("date_of_vaccination_year_of_birth");
     }
     // date_of_vaccination must be after the introduction date of all NL vaccines

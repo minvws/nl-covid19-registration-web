@@ -10,7 +10,7 @@ parameters:
     level: 8
     inferPrivatePropertyTypeFromConstructor: true
     checkMissingIterableValueType: false
-    excludes_analyse:
+    excludePaths:
         - public/index.php
         - routes/console.php
     ignoreErrors:

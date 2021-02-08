@@ -22,3 +22,8 @@ public/css/
 public/js/
 docs/coverage
 .vscode
+branie_php_code_coverage.svg
+branie_php_clover.xml
+.coverage
+badges
+branie_node_code_coverage.svg

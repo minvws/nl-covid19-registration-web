@@ -32,6 +32,23 @@ const date = (value) => {
 const applySubstitutions = (substitutions) => (value) =>
     substitutions[value] !== undefined ? substitutions[value] : value;
 
+export const vaccinationBatches = () => {
+    if (document.getElementById("vaccinationBatches")) {
+        return JSON.parse(document.getElementById("vaccinationBatches").value);
+    }
+    return [
+        {
+            hpk_code: 2924528,
+            product_name: "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
+        },
+    ];
+};
+
+let vaccinationHpkNames = {};
+for (const item of vaccinationBatches()) {
+    vaccinationHpkNames[item.hpk_code] = item.product_name;
+}
+
 const rules = {
     type: [
         trim,
@@ -58,7 +75,11 @@ const rules = {
             leeg: "",
         }),
     ],
-    vaccine_name: [trim, replace(/^(?:"{3})(.*)(?:"{3})$/, "$1")],
+    vaccine_name: [
+        applySubstitutions(vaccinationHpkNames),
+        trim,
+        replace(/^(?:"{3})(.*)(?:"{3})$/, "$1"),
+    ],
     note: [],
     default: [trim],
 };

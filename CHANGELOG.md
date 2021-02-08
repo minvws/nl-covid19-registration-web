@@ -1,5 +1,62 @@
 # Change Log
 
+## [v3.5.1](https://github.com/91divoc-ln/harrie-3/tree/v3.5.1) (2021-02-03)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v3.5.0...v3.5.1)
+
+**Implemented enhancements:**
+
+- Stylen privacyverklaring [\#179](https://github.com/91divoc-ln/harrie-3/issues/179)
+
+**Merged pull requests:**
+
+- Json updates ivm notificaties [\#381](https://github.com/91divoc-ln/harrie-3/pull/381) ([ring-ring-ring](https://github.com/ring-ring-ring))
+
+## [v3.5.0](https://github.com/91divoc-ln/harrie-3/tree/v3.5.0) (2021-02-03)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v3.4.1...v3.5.0)
+
+**Merged pull requests:**
+
+- Don't leak errors in production [\#374](https://github.com/91divoc-ln/harrie-3/pull/374) ([annejan](https://github.com/annejan))
+- Removed hardcoded vaccine product names [\#372](https://github.com/91divoc-ln/harrie-3/pull/372) ([yvovonBerg](https://github.com/yvovonBerg))
+- Added CVE checker [\#370](https://github.com/91divoc-ln/harrie-3/pull/370) ([jaytaph](https://github.com/jaytaph))
+
+## [v3.4.1](https://github.com/91divoc-ln/harrie-3/tree/v3.4.1) (2021-02-03)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v3.4.0...v3.4.1)
+
+**Merged pull requests:**
+
+- Bump laravel/framework from 8.22.1 to 8.24.0 [\#369](https://github.com/91divoc-ln/harrie-3/pull/369) ([dependabot[bot]](https://github.com/apps/dependabot))
+- Some updates on the makefile [\#367](https://github.com/91divoc-ln/harrie-3/pull/367) ([jaytaph](https://github.com/jaytaph))
+
+## [v3.4.0](https://github.com/91divoc-ln/harrie-3/tree/v3.4.0) (2021-02-02)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v3.3.0...v3.4.0)
+
+**Implemented enhancements:**
+
+- Vaccinatie datum kan in de toekomst liggen [\#282](https://github.com/91divoc-ln/harrie-3/issues/282)
+
+**Closed issues:**
+
+- vertaling json [\#358](https://github.com/91divoc-ln/harrie-3/issues/358)
+- Needs more English [\#353](https://github.com/91divoc-ln/harrie-3/issues/353)
+- Limiteer Batchnummers [\#342](https://github.com/91divoc-ln/harrie-3/issues/342)
+- UziService kijkt naar whitelist en maakt registrant aan [\#341](https://github.com/91divoc-ln/harrie-3/issues/341)
+- Administrant kan UZI pas nummers toevoegen aan een whitelist [\#340](https://github.com/91divoc-ln/harrie-3/issues/340)
+- Validatie op toedieningsdatum [\#332](https://github.com/91divoc-ln/harrie-3/issues/332)
+- issues RIVM frontend validatie [\#329](https://github.com/91divoc-ln/harrie-3/issues/329)
+- Fix link to documentatie op 'welkom pagina' [\#302](https://github.com/91divoc-ln/harrie-3/issues/302)
+
+**Merged pull requests:**
+
+- Added psalm and phpcs to make test [\#366](https://github.com/91divoc-ln/harrie-3/pull/366) ([annejan](https://github.com/annejan))
+- Feature/improved vaccination validation upgrades [\#365](https://github.com/91divoc-ln/harrie-3/pull/365) ([yvovonBerg](https://github.com/yvovonBerg))
+- Fix path in dev key generation [\#363](https://github.com/91divoc-ln/harrie-3/pull/363) ([paulinevos](https://github.com/paulinevos))
+- Simplify dev setup [\#361](https://github.com/91divoc-ln/harrie-3/pull/361) ([paulinevos](https://github.com/paulinevos))
+- updated translations for UZI cards [\#360](https://github.com/91divoc-ln/harrie-3/pull/360) ([jaytaph](https://github.com/jaytaph))
+- English [\#359](https://github.com/91divoc-ln/harrie-3/pull/359) ([annejan](https://github.com/annejan))
+- Add notification source fields [\#356](https://github.com/91divoc-ln/harrie-3/pull/356) ([renzenicolai](https://github.com/renzenicolai))
+- Set SESSION\_SECURE\_COOKIE to false in .env.example [\#354](https://github.com/91divoc-ln/harrie-3/pull/354) ([paulinevos](https://github.com/paulinevos))
+
 ## [v3.3.0](https://github.com/91divoc-ln/harrie-3/tree/v3.3.0) (2021-01-30)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v3.2.1...v3.3.0)
 
@@ -163,7 +220,6 @@
 - Only admin own registrants  [\#300](https://github.com/91divoc-ln/harrie-3/pull/300) ([annejan](https://github.com/annejan))
 - Don't show QR after returning to edit screen from resetPassword [\#299](https://github.com/91divoc-ln/harrie-3/pull/299) ([skos001](https://github.com/skos001))
 - Added base64 message translation \(also slightly changed message\) [\#297](https://github.com/91divoc-ln/harrie-3/pull/297) ([skos001](https://github.com/skos001))
-- add Moderna vaccin to frontend options [\#293](https://github.com/91divoc-ln/harrie-3/pull/293) ([underdarknl](https://github.com/underdarknl))
 - Jan dev [\#290](https://github.com/91divoc-ln/harrie-3/pull/290) ([underdarknl](https://github.com/underdarknl))
 - fix frontend to allow 8 char bsn [\#288](https://github.com/91divoc-ln/harrie-3/pull/288) ([underdarknl](https://github.com/underdarknl))
 
@@ -198,6 +254,7 @@
 
 **Merged pull requests:**
 
+- add Moderna vaccin to frontend options [\#293](https://github.com/91divoc-ln/harrie-3/pull/293) ([underdarknl](https://github.com/underdarknl))
 - Fix translation not showing up due to missing dot. [\#277](https://github.com/91divoc-ln/harrie-3/pull/277) ([underdarknl](https://github.com/underdarknl))
 - Add styling, semantic shinies to privacy statement [\#275](https://github.com/91divoc-ln/harrie-3/pull/275) ([underdarknl](https://github.com/underdarknl))
 - Jan patterns [\#274](https://github.com/91divoc-ln/harrie-3/pull/274) ([underdarknl](https://github.com/underdarknl))
@@ -466,7 +523,6 @@
 
 - Added redirect when password has not changed yet [\#152](https://github.com/91divoc-ln/harrie-3/pull/152) ([jaytaph](https://github.com/jaytaph))
 - feat: make homepage slightly less bananary [\#150](https://github.com/91divoc-ln/harrie-3/pull/150) ([ppvg](https://github.com/ppvg))
-- Add security.txt [\#148](https://github.com/91divoc-ln/harrie-3/pull/148) ([annejan](https://github.com/annejan))
 
 ## [v0.8.0](https://github.com/91divoc-ln/harrie-3/tree/v0.8.0) (2021-01-03)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.7.3...v0.8.0)
@@ -477,6 +533,7 @@
 
 **Merged pull requests:**
 
+- Add security.txt [\#148](https://github.com/91divoc-ln/harrie-3/pull/148) ([annejan](https://github.com/annejan))
 - CSS via apache, not php  [\#147](https://github.com/91divoc-ln/harrie-3/pull/147) ([annejan](https://github.com/annejan))
 - fix: rename abg\_code to agb\_code [\#145](https://github.com/91divoc-ln/harrie-3/pull/145) ([ppvg](https://github.com/ppvg))
 - chore: better document local dev setup [\#144](https://github.com/91divoc-ln/harrie-3/pull/144) ([ppvg](https://github.com/ppvg))
@@ -539,7 +596,6 @@
 
 - Fixed to ubuntu-18.04 [\#114](https://github.com/91divoc-ln/harrie-3/pull/114) ([jaytaph](https://github.com/jaytaph))
 - UUID [\#111](https://github.com/91divoc-ln/harrie-3/pull/111) ([jaytaph](https://github.com/jaytaph))
-- Field renaming: abg and serial [\#110](https://github.com/91divoc-ln/harrie-3/pull/110) ([jaytaph](https://github.com/jaytaph))
 - refactor: simplify JS polyfills [\#107](https://github.com/91divoc-ln/harrie-3/pull/107) ([ppvg](https://github.com/ppvg))
 - refactor: replace axios with fetch [\#106](https://github.com/91divoc-ln/harrie-3/pull/106) ([ppvg](https://github.com/ppvg))
 - chore: disable JS obfuscation by default [\#105](https://github.com/91divoc-ln/harrie-3/pull/105) ([ppvg](https://github.com/ppvg))
@@ -580,6 +636,7 @@
 
 **Merged pull requests:**
 
+- Field renaming: abg and serial [\#110](https://github.com/91divoc-ln/harrie-3/pull/110) ([jaytaph](https://github.com/jaytaph))
 - Log out other sessions when logged in \(single session only\) [\#78](https://github.com/91divoc-ln/harrie-3/pull/78) ([jaytaph](https://github.com/jaytaph))
 - Refactor to ES6, add tests, reduce bundle size [\#76](https://github.com/91divoc-ln/harrie-3/pull/76) ([ppvg](https://github.com/ppvg))
 
@@ -597,13 +654,13 @@
 - Improve run instructions [\#74](https://github.com/91divoc-ln/harrie-3/pull/74) ([ppvg](https://github.com/ppvg))
 
 ## [v0.5.3](https://github.com/91divoc-ln/harrie-3/tree/v0.5.3) (2020-12-27)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.2...v0.5.3)
-
-## [v0.5.2](https://github.com/91divoc-ln/harrie-3/tree/v0.5.2) (2020-12-27)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.1...v0.5.2)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.1...v0.5.3)
 
 ## [v0.5.1](https://github.com/91divoc-ln/harrie-3/tree/v0.5.1) (2020-12-27)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.0...v0.5.1)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.2...v0.5.1)
+
+## [v0.5.2](https://github.com/91divoc-ln/harrie-3/tree/v0.5.2) (2020-12-27)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.5.0...v0.5.2)
 
 **Closed issues:**
 
@@ -687,7 +744,6 @@
 **Merged pull requests:**
 
 - Design Samenhang [\#31](https://github.com/91divoc-ln/harrie-3/pull/31) ([meneerhenk](https://github.com/meneerhenk))
-- Feature/notification handling [\#30](https://github.com/91divoc-ln/harrie-3/pull/30) ([annejan](https://github.com/annejan))
 
 ## [v0.3.6](https://github.com/91divoc-ln/harrie-3/tree/v0.3.6) (2020-12-22)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.3.5...v0.3.6)
@@ -714,6 +770,7 @@
 
 **Merged pull requests:**
 
+- Feature/notification handling [\#30](https://github.com/91divoc-ln/harrie-3/pull/30) ([annejan](https://github.com/annejan))
 - Authenticated serving of JavaScript [\#27](https://github.com/91divoc-ln/harrie-3/pull/27) ([annejan](https://github.com/annejan))
 
 ## [v0.3.2](https://github.com/91divoc-ln/harrie-3/tree/v0.3.2) (2020-12-20)
@@ -759,13 +816,13 @@
 - Encrypt vaccination dates at rest  [\#19](https://github.com/91divoc-ln/harrie-3/pull/19) ([annejan](https://github.com/annejan))
 
 ## [v0.1.6](https://github.com/91divoc-ln/harrie-3/tree/v0.1.6) (2020-12-19)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.4...v0.1.6)
-
-## [v0.1.4](https://github.com/91divoc-ln/harrie-3/tree/v0.1.4) (2020-12-19)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.5...v0.1.4)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.5...v0.1.6)
 
 ## [v0.1.5](https://github.com/91divoc-ln/harrie-3/tree/v0.1.5) (2020-12-19)
-[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.3...v0.1.5)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.4...v0.1.5)
+
+## [v0.1.4](https://github.com/91divoc-ln/harrie-3/tree/v0.1.4) (2020-12-19)
+[Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.3...v0.1.4)
 
 ## [v0.1.3](https://github.com/91divoc-ln/harrie-3/tree/v0.1.3) (2020-12-19)
 [Full Changelog](https://github.com/91divoc-ln/harrie-3/compare/v0.1.2...v0.1.3)

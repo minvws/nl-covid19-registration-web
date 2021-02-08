@@ -10,7 +10,7 @@ describe("validateOne", () => {
         ["anything", ["required"], false],
         ["", ["required"], "Dit is een verplicht veld"],
         ["1234", ["numeric"], false],
-        ["kaas", ["numeric"], "Voer een numerische waarde in"],
+        ["kaas", ["numeric"], "Voer een numerieke waarde in"],
         ["a", ["minimum:1"], false],
         ["a", ["minimum:2"], "Voer minimaal 2 tekens in"],
         ["kaas", ["maximum:4"], false],

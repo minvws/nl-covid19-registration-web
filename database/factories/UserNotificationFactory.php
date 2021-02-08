@@ -25,7 +25,9 @@ class UserNotificationFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'message' => $this->faker->paragraph,
+            'message' => json_encode([
+                    'message' => $this->faker->paragraph,
+                ]),
             'registered_at' => now()->subHour(),
         ];
     }

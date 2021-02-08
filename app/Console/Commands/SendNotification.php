@@ -21,7 +21,7 @@ class SendNotification extends Command
      *
      * @var string
      */
-    protected $description = 'Send a Notification to the user';
+    protected $description = 'Send a Notification to the user, please use valid json';
 
     /**
      * Create a new command instance.

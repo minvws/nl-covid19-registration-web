@@ -13,6 +13,7 @@
         <link rel="stylesheet" href="{{ url('css/app.css') }}">
     </head>
     <body class="bg-wit text-zwart font-sans antialiased min-h-screen flex flex-col">
+        <x-old-browser-error />
         <x-header />
         <x-language />
         <x-skip-to-content />

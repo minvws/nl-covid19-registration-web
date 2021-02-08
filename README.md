@@ -1,5 +1,8 @@
 # Branie aka harrie-3
 
+![Code Coverage php](https://stinkiewinkie.nl/badges/branie_php_code_coverage.svg)
+![Code Coverage node](https://stinkiewinkie.nl/badges/branie_node_code_coverage.svg)
+
 Use: Registering vaccinations and adding registrants.
 
 Specific documentation (might be in Dutch):

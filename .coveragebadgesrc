@@ -1,0 +1,4 @@
+{
+  "source": "node_modules/.coverage/coverage-summary.json",
+  "attribute": "total.lines.pct"
+}
