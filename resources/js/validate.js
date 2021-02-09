@@ -132,7 +132,8 @@ export const validateMulti = (values, rules) => {
         const vaccinationLotNumberError = validateLotNumber(
             values["lot_number"],
             values["date_of_vaccination"],
-            JSON.parse(values["vaccinationBatches"])
+            JSON.parse(values["vaccinationBatches"]),
+            values["vaccine_name"]
         );
         if (vaccinationLotNumberError) {
             errors.push({
@@ -172,9 +173,16 @@ export const validateVaccineName = (vaccine_name, vaccine_product_names) => {
 const validateLotNumber = (
     lot_number,
     date_of_vaccination,
-    vaccinationBatches
+    vaccinationBatches,
+    vaccine_name
 ) => {
-    if (!lotNumberMatchesVaccineName(lot_number, vaccinationBatches)) {
+    if (
+        !lotNumberMatchesVaccineName(
+            lot_number,
+            vaccinationBatches,
+            vaccine_name
+        )
+    ) {
         return Iodine.getErrorMessage("lot_number_mismatch");
     }
 
@@ -193,20 +201,15 @@ const validateLotNumber = (
     return Iodine.getErrorMessage("lot_number");
 };
 
-const lotNumberMatchesVaccineName = (lotNumber, batches) => {
-    const vaccineName = findVaccineNameValue();
+const lotNumberMatchesVaccineName = (lotNumber, batches, vaccine_name) => {
     const result = batches.filter((batch) => {
         return (
-            vaccineName === batch.product_name && lotNumber === batch.lot_number
+            vaccine_name === batch.product_name &&
+            lotNumber === batch.lot_number
         );
     });
 
     return result.length > 0;
-};
-
-export const findVaccineNameValue = () => {
-    const select = document.getElementById("vaccine_name");
-    return select.options[select.selectedIndex].value;
 };
 
 /**

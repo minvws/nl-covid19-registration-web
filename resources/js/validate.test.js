@@ -321,6 +321,10 @@ describe("validateRecord", () => {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",
             },
+            {
+                key: "lot_number",
+                error: "Dit batchnummer bestaat niet voor dit vaccin",
+            },
         ]);
     });
 });
