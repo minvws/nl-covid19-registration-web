@@ -1,4 +1,11 @@
 import { validateOne, validateMulti, validateRecord } from "./validate";
+import {
+    productFoo,
+    productBar,
+    lotNumberFoo,
+    lotNumberBar,
+    createVaccineNameSelect,
+} from "./__test/helpers/vaccine-name-select-helper";
 
 describe("validateOne", () => {
     const cases = [
@@ -124,6 +131,7 @@ describe("validateMulti", () => {
 });
 
 describe("validateRecord", () => {
+    createVaccineNameSelect();
     test('type: "bsn"', () => {
         const record = {
             type: "bsn",
@@ -144,7 +152,10 @@ describe("validateRecord", () => {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",
             },
-            { key: "lot_number", error: "Voer een geldig batchnummer in" },
+            {
+                key: "lot_number",
+                error: "Dit batchnummer bestaat niet voor dit vaccin",
+            },
         ]);
     });
 
@@ -168,7 +179,10 @@ describe("validateRecord", () => {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",
             },
-            { key: "lot_number", error: "Voer een geldig batchnummer in" },
+            {
+                key: "lot_number",
+                error: "Dit batchnummer bestaat niet voor dit vaccin",
+            },
         ]);
     });
 
@@ -189,7 +203,10 @@ describe("validateRecord", () => {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",
             },
-            { key: "lot_number", error: "Voer een geldig batchnummer in" },
+            {
+                key: "lot_number",
+                error: "Dit batchnummer bestaat niet voor dit vaccin",
+            },
         ]);
     });
 
@@ -209,7 +226,10 @@ describe("validateRecord", () => {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",
             },
-            { key: "lot_number", error: "Voer een geldig batchnummer in" },
+            {
+                key: "lot_number",
+                error: "Dit batchnummer bestaat niet voor dit vaccin",
+            },
         ]);
     });
 
@@ -239,7 +259,10 @@ describe("validateRecord", () => {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",
             },
-            { key: "lot_number", error: "Voer een geldig batchnummer in" },
+            {
+                key: "lot_number",
+                error: "Dit batchnummer bestaat niet voor dit vaccin",
+            },
         ]);
     });
 
@@ -265,7 +288,39 @@ describe("validateRecord", () => {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",
             },
-            { key: "lot_number", error: "Voer een geldig batchnummer in" },
+            {
+                key: "lot_number",
+                error: "Dit batchnummer bestaat niet voor dit vaccin",
+            },
+        ]);
+    });
+
+    test("lot number matches vaccine name", () => {
+        const record = {
+            type: "no-opt-in",
+            lot_number: lotNumberFoo,
+            vaccinationBatches: JSON.stringify([
+                {
+                    product_name: productFoo,
+                    lot_number: lotNumberFoo,
+                },
+                {
+                    product_name: productBar,
+                    lot_number: lotNumberBar,
+                },
+            ]),
+            vaccineProductNames: "[]",
+        };
+        const errors = validateRecord(record);
+        expect(errors).toEqual([
+            { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
+            { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccine_name", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
+            },
         ]);
     });
 });

@@ -105,3 +105,7 @@ Use the `OBFUSCATE` env var to enable JS [obfuscation](https://github.com/javasc
 ```
 OBFUSCATE=true yarn build
 ```
+
+# Displaying the "rijkslogo" on staging
+If - for screenshot purposes for instance - you need to display the rijkslogo instead of the 
+branie logo in staging, you can click on the logo so it will change into the correct logo.

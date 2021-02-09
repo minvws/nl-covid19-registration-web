@@ -1,6 +1,12 @@
 import "alpinejs";
 
-import { parsePubkey, encryptValue } from "./encryption";
+import {
+    parsePubkey,
+    encryptValue,
+    generateKeyPair,
+    toHex,
+    decryptValue,
+} from "./encryption";
 import { fetchNotifications } from "./notifications";
 import { normalizeRecord } from "./normalize";
 import { validateRecord } from "./validate";
@@ -333,6 +339,102 @@ function pollNotifications() {
     }, timeout * 1000);
 }
 
+function generateCsvNotifications(notifications) {
+    // Get the templates for CSV notifications
+    const container = document.getElementById("notificationContainer");
+    const template = document.getElementById("notificationCsv");
+    let newNotification = template.content.cloneNode(true);
+    const templateRow = document.getElementById("notificationCsvRow");
+
+    // Get the source information from the first notification
+    let firstNotification = notifications[0];
+    let source_filename = newNotification.querySelector(".source_filename");
+    let registered_at = newNotification.querySelector(".registered_at");
+    let source_submitted_at = newNotification.querySelector(
+        ".source_submitted_at"
+    );
+    // Set the source information on the template
+    source_filename.innerHTML = firstNotification.source_filename;
+    source_submitted_at.innerHTML = firstNotification.source_submitted_at;
+    registered_at.innerHTML = firstNotification.registered_at;
+
+    notifications.forEach((notification) => {
+        // Make a new row for every notification
+        let newRow = templateRow.content.cloneNode(true);
+        let field_row = newRow.querySelector(".field_row");
+        field_row.innerHTML = notification.source_row;
+
+        let field_reasons = newRow.querySelector(".field_reasons");
+        let field_resolved = newRow.querySelector(".field_resolved");
+        field_resolved.setAttribute("name", notification.id);
+        Object.keys(notification.message).forEach(function (key) {
+            field_reasons.innerHTML += `<p> ${key}: ${notification.message[key]} </p>`;
+        });
+
+        // Append new row to table
+        newNotification.querySelector("tbody").appendChild(newRow);
+    });
+    container.appendChild(newNotification);
+}
+
+function generateNotifications(notifications) {
+    // // Get the templates for normal notifications
+    const container = document.getElementById("notificationContainer");
+    const template = document.getElementById("notification");
+    let newNotification = template.content.cloneNode(true);
+
+    notifications.forEach((notification) => {
+        let registered_at = newNotification.querySelector(".registered_at");
+        registered_at.innerHTML = notification.registered_at;
+
+        let field_reason = newNotification.querySelector(".notificationBody");
+        let field_resolved = newNotification.querySelector(".field_resolved");
+        field_resolved.setAttribute("name", notification.id);
+        Object.keys(notification.message).forEach(function (key) {
+            field_reason.innerHTML += `<p><span class='font-semibold'> ${key}</span>: ${notification.message[key]} </p>`;
+        });
+    });
+    container.appendChild(newNotification);
+}
+
+function addNotifications(notifications) {
+    if (notifications[0].source_filename) {
+        generateCsvNotifications(notifications);
+        return;
+    }
+    generateNotifications(notifications);
+}
+
+async function fetchEncryptedNotifications() {
+    const pair = await generateKeyPair();
+    const notifications = await fetchNotifications(
+        "/notifications/fetch",
+        toHex(pair.publicKey)
+    );
+    const decryptedNotifications = {};
+    for (const notification of notifications.notifications) {
+        const message = await decryptValue(
+            notification.message,
+            pair.publicKey,
+            pair.privateKey
+        );
+        notification.message = JSON.parse(String.fromCharCode(...message));
+        // For csv notifications use the file name and the submitted_at date to group the notifications
+        // For non csv notifications just use the id
+        let groupedLabel = notification.source_filename
+            ? notification.source_filename + notification.source_submitted_at
+            : notification.id;
+
+        if (!(groupedLabel in decryptedNotifications)) {
+            decryptedNotifications[groupedLabel] = [];
+        }
+        decryptedNotifications[groupedLabel].push(notification);
+    }
+    Object.keys(decryptedNotifications).forEach(function (groupedLabel) {
+        addNotifications(decryptedNotifications[groupedLabel]);
+    });
+}
+
 /**
  * Start idle timer for polling notifications.
  */
@@ -345,6 +447,7 @@ const initIdleTimer = () => {
  * Start idle timer and if possible pre-fil fields at page load.
  */
 document.addEventListener("DOMContentLoaded", () => {
+    fetchEncryptedNotifications();
     initLogoutTimeout();
     initIdleTimer();
     // Iterate through fields

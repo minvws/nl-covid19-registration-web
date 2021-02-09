@@ -1,9 +1,17 @@
 import { readFileSync } from "fs";
 import { basename, resolve } from "path";
-
 import { parseCsvFile, ParseError, ValidationError } from "./csv";
+import {
+    productFoo,
+    productBar,
+    lotNumberFoo,
+    lotNumberBar,
+    createVaccineNameSelect,
+} from "./__test/helpers/vaccine-name-select-helper";
 
 describe("parseCsvFile", () => {
+    createVaccineNameSelect();
+
     const parseErrorCases = [
         ["./__test/empty.csv"],
         ["./__test/malformed.csv"],
@@ -36,6 +44,14 @@ describe("parseCsvFile", () => {
                 "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
             ]),
             vaccinationBatches: JSON.stringify([
+                {
+                    product_name: productFoo,
+                    lot_number: lotNumberFoo,
+                },
+                {
+                    product_name: productBar,
+                    lot_number: lotNumberBar,
+                },
                 {
                     product_name: "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
                     lot_number: "EJ6795",

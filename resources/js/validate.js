@@ -69,13 +69,16 @@ Iodine.setErrorMessages({
         "Vaccination date cannot be in the future"
     ),
     date_of_vaccination_past: trans(
-        "Vaccination date cannot be earlier than date of birth"
+        "Vaccination date cannot be earlier than vaccinations were introduced"
     ),
     date_of_vaccination_year_of_birth: trans(
-        "Vaccination date cannot be earlier than vaccinations were introduced"
+        "Vaccination date cannot be earlier than date of birth"
     ),
     vaccine_name: trans("Enter a valid G-standard vaccination name"),
     lot_number: trans("Enter a valid lot number"),
+    lot_number_mismatch: trans(
+        "This lot number does not exist for this vaccine"
+    ),
 });
 
 export const validateOne = (value, rules) => {
@@ -166,11 +169,15 @@ export const validateVaccineName = (vaccine_name, vaccine_product_names) => {
  * @param vaccinationBatches
  * @return string|false
  */
-export const validateLotNumber = (
+const validateLotNumber = (
     lot_number,
     date_of_vaccination,
     vaccinationBatches
 ) => {
+    if (!lotNumberMatchesVaccineName(lot_number, vaccinationBatches)) {
+        return Iodine.getErrorMessage("lot_number_mismatch");
+    }
+
     date_of_vaccination = new Date(date_of_vaccination);
     for (let index = 0; index < vaccinationBatches.length; index++) {
         const batch = vaccinationBatches[index];
@@ -182,7 +189,24 @@ export const validateLotNumber = (
             return false;
         }
     }
+
     return Iodine.getErrorMessage("lot_number");
+};
+
+const lotNumberMatchesVaccineName = (lotNumber, batches) => {
+    const vaccineName = findVaccineNameValue();
+    const result = batches.filter((batch) => {
+        return (
+            vaccineName === batch.product_name && lotNumber === batch.lot_number
+        );
+    });
+
+    return result.length > 0;
+};
+
+export const findVaccineNameValue = () => {
+    const select = document.getElementById("vaccine_name");
+    return select.options[select.selectedIndex].value;
 };
 
 /**

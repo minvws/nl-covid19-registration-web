@@ -18,12 +18,15 @@ describe("fetchNotifications", () => {
     it("should fetch the given route", async () => {
         fetch.mockResponseOnce("false");
 
-        await fetchNotifications("/some-notifications-route");
+        await fetchNotifications("/some-notifications-route", "testKey");
 
         expect(fetch).toHaveBeenCalledTimes(1);
         expect(fetch).toHaveBeenCalledWith("/some-notifications-route", {
             credentials: "same-origin",
-            headers: { "X-Requested-With": "XMLHttpRequest" },
+            headers: {
+                "X-Requested-With": "XMLHttpRequest",
+                "X-PUBKEY": "testKey",
+            },
         });
     });
 
@@ -38,6 +41,7 @@ describe("fetchNotifications", () => {
             credentials: "same-origin",
             headers: {
                 "X-Requested-With": "XMLHttpRequest",
+                "X-PUBKEY": null,
                 "X-XSRF-TOKEN": "b21ub21ub20=",
             },
         });

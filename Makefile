@@ -19,6 +19,7 @@ all: help
 
 install-dev: ## Install development settings for local development
 	if [[ -f env/ontvanger.pem ]] ; then echo "env directory already exists. Run 'make clean' first."; exit 1; fi
+	php artisan ide-helper:generate
 	mkdir -p env
 	${MAKE} generate-keys-dev
 	php artisan key:generate
@@ -54,8 +55,23 @@ test: ## Runs tests
 	php artisan security-check:now
 	vendor/bin/phpstan analyse
 	vendor/bin/pest
-	vendor/bin/psalm
 	vendor/bin/phpcs
+	yarn lint
+	yarn test
+	vendor/bin/psalm
+
+test-php:
+	echo "Clearing cache and running tests"
+	php artisan route:clear && php artisan config:clear
+	php artisan security-check:now
+	vendor/bin/phpstan analyse
+	vendor/bin/pest
+	vendor/bin/phpcs
+	vendor/bin/psalm
+
+test-js:
+	yarn lint
+	yarn test
 
 help: ## Display available commands
 	echo "Available make commands:"

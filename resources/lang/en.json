@@ -50,6 +50,7 @@
     "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.":
         "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.",
     "Mark as resolved": "Mark as resolved",
+    "Mark selected as resolved": "Mark selected as resolved",
     "The issues related to this registration have been solved":
         "The issues related to this registration have been solved",
     "Are all issues relating to this registration resolved?":
@@ -218,15 +219,28 @@
     "BSN: Received insufficient data to validate against.":
         "Insufficient data to validate the BSN.",
     "BSN: Failed to retrieve persoon data from BSN.":
-        "The system was unable to retrieve the personal information from the register.",
+        "The system was unable to retrieve the personal information from the BRP register.",
     "BSN: Failed because year of birth not identical.":
-        "Year of birth does not match the data in the register.",
+        "Year of birth does not match the data in the BRP register.",
     "BSN: Failed because name is not identical or fuzzy matching.":
-        "Surname does not match the data in the register.",
+        "Surname does not match the data in the BRP register.",
     "Postal Code: could not extract digits from postal code.":
         "The digits of the postcode could not be recognized.",
     "Year of Birth: Could not extract year from birthdate":
         "The year of birth could not be recognized.",
     "The registration of the vaccination failed, please check the information in the form":
-        "The registration of the vaccination failed, please check the information in the form."
+        "The registration of the vaccination failed, please check the information in the form.",
+    "message": "Message",
+    "note": "Note",
+    "year_of_birth": "Year of birth",
+    "surname": "Surname",
+    "This lot number does not exist for this vaccine":
+        "This lot number does not exist for this vaccine",
+    "Not all records could be processed from the csv file":
+        "Not all records could be processed from the csv file",
+    "CSV file": "CSV file",
+    "Submitted at": "Submitted at",
+    "Row number": "Row number",
+    "Reason": "Reason for rejection",
+    "Resolved": "Resolved"
 }

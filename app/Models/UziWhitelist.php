@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -18,6 +19,8 @@ use Illuminate\Support\Facades\Auth;
  * @property string $name
  * @property int $created_by
  * @property bool $active
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property-read User $createdBy
  * @method static Builder|UziWhitelist newModelQuery()
  * @method static Builder|UziWhitelist newQuery()
@@ -27,6 +30,8 @@ use Illuminate\Support\Facades\Auth;
  * @method static Builder|UziWhitelist whereId($value)
  * @method static Builder|UziWhitelist whereName($value)
  * @method static Builder|UziWhitelist whereUziNumber($value)
+ * @method static Builder|UziWhitelist whereCreatedAt($value)
+ * @method static Builder|UziWhitelist whereUpdatedAt($value)
  * @mixin Eloquent
  */
 class UziWhitelist extends Model

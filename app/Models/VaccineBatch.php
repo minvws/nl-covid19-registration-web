@@ -2,9 +2,36 @@
 
 namespace App\Models;
 
+use Eloquent;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
+/**
+ * App\Models\VaccineBatch
+ *
+ * @property int $id
+ * @property string $hpk_code
+ * @property string $product_name
+ * @property string $lot_number
+ * @property Carbon $entry_date
+ * @property Carbon $expiration_date
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @method static Builder|VaccineBatch newModelQuery()
+ * @method static Builder|VaccineBatch newQuery()
+ * @method static Builder|VaccineBatch query()
+ * @method static Builder|VaccineBatch whereCreatedAt($value)
+ * @method static Builder|VaccineBatch whereEntryDate($value)
+ * @method static Builder|VaccineBatch whereExpirationDate($value)
+ * @method static Builder|VaccineBatch whereHpkCode($value)
+ * @method static Builder|VaccineBatch whereId($value)
+ * @method static Builder|VaccineBatch whereLotNumber($value)
+ * @method static Builder|VaccineBatch whereProductName($value)
+ * @method static Builder|VaccineBatch whereUpdatedAt($value)
+ * @mixin Eloquent
+ */
 class VaccineBatch extends Model
 {
     use HasFactory;

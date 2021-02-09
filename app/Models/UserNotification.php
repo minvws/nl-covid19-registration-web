@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use SodiumException;
 
 /**
  * App\Models\UserNotification
@@ -18,6 +19,10 @@ use Illuminate\Support\Carbon;
  * @property int $user_id
  * @property string $message
  * @property Carbon $registered_at
+ * @property string|null $source
+ * @property string|null $source_row
+ * @property string|null $source_filename
+ * @property string|null $source_submitted_at
  * @property Carbon|null $resolved_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -32,6 +37,10 @@ use Illuminate\Support\Carbon;
  * @method static Builder|UserNotification whereRegisteredAt($value)
  * @method static Builder|UserNotification whereUpdatedAt($value)
  * @method static Builder|UserNotification whereUserId($value)
+ * @method static Builder|UserNotification whereSource($value)
+ * @method static Builder|UserNotification whereSourceFilename($value)
+ * @method static Builder|UserNotification whereSourceRow($value)
+ * @method static Builder|UserNotification whereSourceSubmittedAt($value)
  * @mixin Eloquent
  */
 class UserNotification extends Model
@@ -89,5 +98,30 @@ class UserNotification extends Model
         /** @var Carbon $dateTime */
         $dateTime = Carbon::createFromFormat('Y-m-d H:i:s', $this->registered_at);
         return ucfirst($dateTime->isoFormat('LLLL'));
+    }
+
+    /**
+     * @param string $key
+     * @return string
+     * @throws SodiumException
+     */
+    public function getLocalizedEncryptedMessage(string $key): string
+    {
+        $message = [];
+        foreach (json_decode($this->message) as $field => $value) {
+            /** @var string $fieldName */
+            $fieldName = __($field);
+            $message[$fieldName] =  $field === 'message' ? __($value) : $value;
+        }
+        /** @var string $message */
+        $message = json_encode($message);
+        $encrypted = sodium_bin2hex(
+            sodium_crypto_box_seal(
+                $message,
+                sodium_hex2bin($key)
+            )
+        );
+        sodium_memzero($message);
+        return $encrypted;
     }
 }

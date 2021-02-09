@@ -65,10 +65,10 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             'import'
         ])->name("vaccinations.import");
 
-        Route::post('/' . config('routes.notifications') . '/{notification}/markRead', [
+        Route::post('/' . config('routes.notifications') . '/markResolved', [
             NotificationController::class,
-            'markRead'
-        ])->name(config('routes.notifications') . ".markRead");
+            'markResolved'
+        ])->name(config('routes.notifications') . ".markResolved");
 
         Route::resource(config('routes.notifications'), NotificationController::class)->only([
             'index',
@@ -78,6 +78,9 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         ]);
         Route::get('/' . config('routes.notifications') . '/poll', [NotificationController::class, 'poll'])
             ->name('notifications.poll');
+
+        Route::get('/' . config('routes.notifications') . '/fetch', [NotificationController::class, 'fetch'])
+        ->name('notifications.fetch');
 
         Route::get('/documentatie', [DocumentController::class, 'index'])->name('documents.index');
     });
@@ -93,6 +96,8 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             ->name(config('routes.users') . ".delete-session");
         Route::post('/' . config('routes.users') . ".regenerate/{user}", [UserController::class, 'regenerate'])
             ->name(config('routes.users') . ".regenerate");
+        Route::get('/' . config('routes.users') . ".{user}/edit", [UserController::class, 'edit'])
+            ->name(config('routes.users') . ".edit");
         Route::resource(config('routes.users'), UserController::class)->only([
             'create',
             'store',

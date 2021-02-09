@@ -117,15 +117,16 @@ class UserTest extends TestCase
      */
     public function testUserEditOnboarded(): void
     {
+        $email = $this->faker->unique()->email;
         $user = $this->setupUser(['is_admin' => true]);
         $this
             ->actingAs($user)
             ->call('post', '/' . config('routes.users'), [
                 'name' => $this->faker->name,
-                'email' => $this->faker->unique()->email,
+                'email' => $email,
             ]);
         /** @var User $newUser */
-        $newUser = User::get()->last();
+        $newUser = User::whereEmail($email)->first();
         $newUser->onboarded = true;
         $newUser->save();
         $response = $this

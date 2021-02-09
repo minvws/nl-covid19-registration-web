@@ -37,6 +37,7 @@ class Kernel extends HttpKernel
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             'throttle:web',
             \App\Http\Middleware\Locale::class,
+            \App\Http\Middleware\Logo::class,
         ],
 
         'api' => [

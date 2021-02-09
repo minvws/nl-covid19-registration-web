@@ -51,6 +51,7 @@
     "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.":
         "Notificaties betekenen dat informatie die u heeft ingevoerd is afgekeurd. Wanneer u een notificatie als afgehandeld markeert, gaan we ervan uit dat alle problemen met betrekking tot de betreffende registratie zijn opgelost.",
     "Mark as resolved": "Markeer als afgehandeld",
+    "Mark selected as resolved": "Markeer selectie als afgehandeld",
     "The issues related to this registration have been solved":
         "De problemen met betrekking tot deze registratie zijn opgelost",
     "Are all issues relating to this registration resolved?":
@@ -226,15 +227,28 @@
     "BSN: Received insufficient data to validate against.":
         "Er zijn onvoldoende gegevens om het BSN mee te valideren.",
     "BSN: Failed to retrieve persoon data from BSN.":
-        "Het is niet gelukt om de persoonsgegevens uit het register op te halen.",
+        "Het is niet gelukt om de persoonsgegevens uit het BRP register op te halen.",
     "BSN: Failed because year of birth not identical.":
-        "Het geboortejaar komt niet overeen met dat in het register.",
+        "Het geboortejaar komt niet overeen met dat in het BRP register.",
     "BSN: Failed because name is not identical or fuzzy matching.":
-        "De naam komt niet overeen met die in het register.",
+        "De naam komt niet overeen met die in het BRP register.",
     "Postal Code: could not extract digits from postal code.":
         "De vier cijfers uit de postcode werden niet herkend.",
     "Year of Birth: Could not extract year from birthdate":
         "Het geboortejaar werd niet herkend.",
     "The registration of the vaccination failed, please check the information in the form":
-        "Het registreren van de vaccinatie is mislukt, controleer de opgegeven informatie in het bovenstaande formulier."
+        "Het registreren van de vaccinatie is mislukt, controleer de opgegeven informatie in het bovenstaande formulier.",
+    "message": "Melding",
+    "note": "Notitie",
+    "year_of_birth": "Geboortejaar",
+    "surname": "Achternaam / Meisjesnaam",
+    "This lot number does not exist for this vaccine":
+        "Dit batchnummer bestaat niet voor dit vaccin",
+    "Not all records could be processed from the csv file":
+        "Niet alle regels in het csv bestanden worden verwerkt",
+    "CSV file": "CSV bestand",
+    "Submitted at": "Verzonden op",
+    "Row number": "Rij nummer",
+    "Reason": "Reden voor afwijziging",
+    "Resolved": "Afgehandeld"
 }
