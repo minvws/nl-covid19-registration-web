@@ -250,5 +250,7 @@
     "Submitted at": "Verzonden op",
     "Row number": "Rij nummer",
     "Reason": "Reden voor afwijziging",
-    "Resolved": "Afgehandeld"
+    "Resolved": "Afgehandeld",
+     "This is NOT a test BSN": "Dit is GEEN test BSN",
+    "This is a test BSN": "Dit is een test BSN"
 }

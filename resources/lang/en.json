@@ -242,5 +242,7 @@
     "Submitted at": "Submitted at",
     "Row number": "Row number",
     "Reason": "Reason for rejection",
-    "Resolved": "Resolved"
+    "Resolved": "Resolved",
+    "This is NOT a test BSN": "This is NOT a test BSN",
+    "This is a test BSN": "This is a test BSN"
 }

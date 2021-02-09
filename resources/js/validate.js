@@ -174,13 +174,13 @@ const validateLotNumber = (
     lot_number,
     date_of_vaccination,
     vaccinationBatches,
-    vaccine_name
+    vaccineName
 ) => {
     if (
         !lotNumberMatchesVaccineName(
             lot_number,
             vaccinationBatches,
-            vaccine_name
+            vaccineName
         )
     ) {
         return Iodine.getErrorMessage("lot_number_mismatch");
@@ -201,11 +201,10 @@ const validateLotNumber = (
     return Iodine.getErrorMessage("lot_number");
 };
 
-const lotNumberMatchesVaccineName = (lotNumber, batches, vaccine_name) => {
+const lotNumberMatchesVaccineName = (lotNumber, batches, vaccineName) => {
     const result = batches.filter((batch) => {
         return (
-            vaccine_name === batch.product_name &&
-            lotNumber === batch.lot_number
+            vaccineName === batch.product_name && lotNumber === batch.lot_number
         );
     });
 
