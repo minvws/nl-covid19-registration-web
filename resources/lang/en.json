@@ -17,7 +17,7 @@
     "Lot number": "Lot number",
     "BSN": "Dutch citizen service number",
     "Location": "Location",
-    "Note": "Note (optional)",
+    "Note": "Note",
     "Register": "Register",
     "There is an unread notification for you":
         "There is an unread notification for you",
@@ -46,7 +46,7 @@
     "Please make sure this issue is resolved":
         "Please make sure this issue is resolved",
     "If you do not know how to resolve an issue, please contact a supervisor.":
-        "If you do not know how to resolve an issue, please contact a supervisor.",
+        "If you cannot resolve a notification, contact helpdesk@brba.nl.",
     "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.":
         "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.",
     "Mark as resolved": "Mark as resolved",

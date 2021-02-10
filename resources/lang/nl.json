@@ -17,7 +17,7 @@
     "Lot number": "Batchnummer",
     "BSN": "Burgerservicenummer",
     "Location": "Locatie",
-    "Note": "Notitie (optioneel)",
+    "Note": "Notitie",
     "Register": "Registreer",
     "There is an unread notification for you":
         "Er staat een ongelezen notificatie klaar",
@@ -47,7 +47,7 @@
     "Please make sure this issue is resolved":
         "Zorg er voor dat dit probleem opgelost is",
     "If you do not know how to resolve an issue, please contact a supervisor.":
-        "Indien u niet weet hoe een probleem op te lossen, schakel dan een leidinggevende in.",
+        "Lukt het niet om de notificaties op te lossen, neem dan contact op met helpdesk@brba.nl",
     "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.":
         "Notificaties betekenen dat informatie die u heeft ingevoerd is afgekeurd. Wanneer u een notificatie als afgehandeld markeert, gaan we ervan uit dat alle problemen met betrekking tot de betreffende registratie zijn opgelost.",
     "Mark as resolved": "Markeer als afgehandeld",
@@ -214,7 +214,7 @@
     "Vaccination date cannot be earlier than date of birth":
         "De toedieningsdatum kan niet vroeger zijn dan het geboortejaar",
     "Vaccination date cannot be earlier than vaccinations were introduced":
-        "e toedieningsdatum kan niet vroeger zijn dan vaccinaties werden geïntroduceerd",
+        "De toedieningsdatum kan niet vroeger zijn dan vaccinaties werden geïntroduceerd",
     "Enter a valid G-standard vaccination name":
         "Voer een geldige G-Standaard vaccin-naam in",
     "Enter a valid lot number": "Voer een geldig batchnummer in",

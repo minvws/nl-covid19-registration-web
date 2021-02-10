@@ -11,6 +11,7 @@
         <link rel="preload" href="/fonts/RO-SansWebText-Bold.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="/fonts/ro-icons-2.1.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="{{ url('css/app.css') }}">
+        <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon"/>
         <script src="{{ url('js/app.js') }}" defer></script>
     </head>
     <body class="bg-wit text-zwart font-sans antialiased min-h-screen flex flex-col">

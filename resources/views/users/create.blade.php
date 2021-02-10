@@ -36,9 +36,12 @@
                         <x-input id="email" name="email" type="email" :value="old('email')"
                             required autocomplete="off" />
                         @error('email')
-                            <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
                             @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->exists())
-                            <a class="underline block mt-2" href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">{{__('Finish onboarding user') }}</a>
+                                <a class="underline block mt-2" href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">{{__('Finish onboarding user') }}</a>
                             @endif
                         @enderror
                     </div>

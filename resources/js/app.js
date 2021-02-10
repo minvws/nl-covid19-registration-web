@@ -258,13 +258,25 @@ function clearFormValidation(form) {
     form.querySelectorAll(".ro-form-field > span").forEach((span) => {
         span.classList.add("hidden");
     });
+
+    form.querySelectorAll(".ro-error-input").forEach((element) => {
+        element.classList.remove("ro-error-input");
+    });
+
+    const submitErrorBox = document.getElementById("submitError");
+    if (submitErrorBox) {
+        submitErrorBox.classList.add("hidden");
+    }
 }
 
 function setValidationMessage(field, message) {
-    const span = document.getElementById(field).nextElementSibling;
+    let fieldElement = document.getElementById(field);
+    // Make border of the input field red
+    fieldElement.classList.add("ro-error-input");
+    const span = fieldElement.nextElementSibling;
     if (span) {
         span.classList.remove("hidden");
-        span.innerHTML = message;
+        span.querySelector(".text").innerHTML = message;
     }
 }
 
@@ -342,6 +354,7 @@ function pollNotifications() {
 function generateCsvNotifications(notifications) {
     // Get the templates for CSV notifications
     const container = document.getElementById("notificationContainer");
+    if (!container) return;
     const template = document.getElementById("notificationCsv");
     let newNotification = template.content.cloneNode(true);
     const templateRow = document.getElementById("notificationCsvRow");
@@ -378,8 +391,9 @@ function generateCsvNotifications(notifications) {
 }
 
 function generateNotifications(notifications) {
-    // // Get the templates for normal notifications
+    // Get the templates for normal notifications
     const container = document.getElementById("notificationContainer");
+    if (!container) return;
     const template = document.getElementById("notification");
     let newNotification = template.content.cloneNode(true);
 
