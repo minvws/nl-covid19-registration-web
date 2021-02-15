@@ -271,6 +271,7 @@ function clearFormValidation(form) {
 
 function setValidationMessage(field, message) {
     let fieldElement = document.getElementById(field);
+    if (!fieldElement) return;
     // Make border of the input field red
     fieldElement.classList.add("ro-error-input");
     const span = fieldElement.nextElementSibling;
@@ -336,8 +337,11 @@ function pollNotifications() {
             if (hasNotifications === true) {
                 for (const field of shouldBeEmptyForNotification) {
                     // Reset polling when field not empty
-                    if (document.getElementById(field).value !== "") {
-                        return window.resetNotificationPolling();
+                    const fieldElement = document.getElementById(field);
+                    if (fieldElement) {
+                        if (fieldElement.value !== "") {
+                            return window.resetNotificationPolling();
+                        }
                     }
                 }
                 document

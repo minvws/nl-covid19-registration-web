@@ -100,10 +100,28 @@ To do this, try the following:
 
 ## JavaScript build options
 
+Install Yarn:
+
+```
+npm install yarn
+```
+
+Install packages:
+
+```
+yarn install
+```
+
 Use the `OBFUSCATE` env var to enable JS [obfuscation](https://github.com/javascript-obfuscator/javascript-obfuscator). E.g.:
 
 ```
 OBFUSCATE=true yarn build
+```
+
+To automatically build Javascript & CSS (Hot reload / watcher for file changes) run this: 
+
+```
+yarn rollup --config rollup.config.js --watch
 ```
 
 # Displaying the "rijkslogo" on staging

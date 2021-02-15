@@ -42,9 +42,24 @@
                                 <label for="type-zorgnummer" class="pl-2">{{ __('COA healtcare number') }}</label>
                             </li>
                             <li>
+                                <input x-model="type" type="radio" name="type" id="type-bescas" value="bescas" class="ro-radio">
+                                <label for="type-bescas" class="pl-2">{{ __('BES and CBA islands') }}</label>
+                            </li>
+                            <li>
                                 <input x-model="type" type="radio" name="type" id="type-no-opt-in" value="no-opt-in" class="ro-radio">
                                 <label for="type-no-opt-in" class="pl-2">{{ __('No opt-in') }}</label>
                             </li>
+                            <input type="hidden" id="type"/>
+                            @error('type')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                            @enderror
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text"></p>
+                            </span>
                         </ul>
                     </fieldset>
 
@@ -317,6 +332,47 @@
                             </select>
                         </div>
                         @error('selection_criterion')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>          
+                    </div>
+
+                    <div class="ro-form-field mt-4" x-show="type == 'bescas'">
+                        <x-label for="applicator_function">
+                            {{ __('Identifier') }}
+                            <x-required class="text-ro-rood" />
+                        </x-label>
+
+                        <x-input onchange="window.resetNotificationPolling()"
+                            id="identifier" name="identifier"
+                            type="text" autocomplete="off"/>
+                        @error('identifier')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>          
+                    </div>
+
+                    <div class="ro-form-field mt-4" x-show="type == 'bescas'">
+                        <x-label for="applicator_function">
+                            {{ __('Gender') }}
+                        </x-label>
+
+                        <x-input onchange="window.resetNotificationPolling()"
+                            id="gender" name="gender"
+                            type="text" autocomplete="off"/>
+                        @error('gender')
                             <span class="flex flex-grow w-full ro-error-panel inline p-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
                                 <span class="flex-2 icon mr-4"></span>
                                 <p class="flex-grow text">{{ $message }}</p>

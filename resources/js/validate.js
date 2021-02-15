@@ -247,7 +247,7 @@ export const validateVaccinationDate = (date_of_vaccination, year_of_birth) => {
 
 // Form validation rules
 const baseRules = {
-    type: ["required", "in:bsn,zorgnummer,no-opt-in"],
+    type: ["required", "in:bsn,zorgnummer,bescas,no-opt-in"],
     date_of_vaccination: ["required", "date_string"],
     lot_number: ["required"],
     location: ["required", "string", "minimum:1", "maximum:128"],
@@ -271,6 +271,11 @@ const rulesByType = {
     }),
     "no-opt-in": Object.assign({}, baseRules, {
         date_of_birth: ["optional", "date_of_birth"],
+    }),
+    bescas: Object.assign({}, baseRules, {
+        identifier: ["required", "string"],
+        surname: ["required", "string"],
+        date_of_birth: ["required", "date_of_birth"],
     }),
 };
 

@@ -1,2 +1,2 @@
-type;bsn;zorgnummer;surname;date_of_birth;date_of_vaccination;lot_number;location;note;vaccine_name;vaccination_number;agb_code;applicator;applicator_function
-bsn;111222333;blablabla;Aap;1980;2021-01-04;12345;Amsterdam;;Pfizer1;1;987654321;Jan Jansen;Applicateur
+type,bsn,zorgnummer,surname,date_of_birth,date_of_vaccination,location,note,vaccine_name,vaccination_number,agb_code,applicator,applicator_function
+bsn,111222333,blablabla,Aap,1980,2021-01-04,Amsterdam,,Pfizer1,1,987654321,Jan Jansen,Applicateur

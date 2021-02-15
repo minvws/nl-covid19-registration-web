@@ -4,24 +4,6 @@ import { normalizeRecord } from "./normalize";
 import { validateRecord } from "./validate";
 import { sanitizeRecord } from "./sanitize";
 
-const validColumns = [
-    "type",
-    "bsn",
-    "zorgnummer",
-    "surname",
-    "date_of_birth",
-    "date_of_vaccination",
-    "lot_number",
-    "location",
-    "vaccine_name",
-    "vaccination_number",
-    "agb_code",
-    "applicator",
-    "applicator_function",
-    "selection_criterion",
-    "note",
-];
-
 /**
  * Parses vaccination registrations form a CSV file.
  * @param file File
@@ -98,12 +80,53 @@ function processCsvData(data, filename, form) {
     return rows;
 }
 
+const requiredColumns = [
+    "type",
+    "bsn",
+    "zorgnummer",
+    "surname",
+    "date_of_birth",
+    "date_of_vaccination",
+    "lot_number",
+    "location",
+    "vaccine_name",
+    "vaccination_number",
+    "applicator",
+    "applicator_function",
+];
+
+const optionalColumns = [
+    "agb_code",
+    "selection_criterion",
+    "note",
+    "identifier",
+    "gender",
+];
+
+/**
+ * Checks if provided columns are valid
+ *
+ * Uses validColumns and optionalColumns to determine if columns are valid
+ *
+ * @param columns array
+ * @return boolean
+ */
 function isValidColumns(columns) {
-    return (
-        columns &&
-        columns.length === validColumns.length &&
-        validColumns.every((column) => columns.indexOf(column) !== -1)
-    );
+    const validRequiredColumns = [];
+    for (let index = 0; index < columns.length; index++) {
+        const column = columns[index];
+        // Check if column is part of required columns
+        if (requiredColumns.indexOf(column) === -1) {
+            // Check if column is part of optionalColumns
+            if (optionalColumns.indexOf(column) === -1) return false;
+        } else {
+            // Found valid required column
+            validRequiredColumns.push(column);
+        }
+    }
+
+    // All required columns should be present in the file
+    return requiredColumns.length == validRequiredColumns.length;
 }
 
 export class ParseError extends Error {

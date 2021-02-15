@@ -44,6 +44,8 @@ class VaccinationController extends Controller
         "selection_criterion",
         "row_number",
         "filename",
+        "gender",
+        "identifier"
     ];
 
     /**
