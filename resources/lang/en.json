@@ -22,6 +22,7 @@
     "There is an unread notification for you":
         "There is an unread notification for you",
     "Read notifications": "Read notifications",
+    "Notifications loading": "Loading notification data, please wait",
     "Register user": "Register user",
     "Users": "Users",
     "User details": "User details",
@@ -72,6 +73,9 @@
     "Second": "Second",
     "Vaccination": "Vaccination",
     "AGB": "AGB-code",
+    "Agb code does not exists": "This AGB code is not known by BRBA, do you still want to enter this code ?",
+    "Yes, enter this AGB code": "I would like to enter a valid AGB code that is not known by BRBA",
+    "Agb code is incremental": "The agb codes have been supplied using incremental numbers, please check if your CSV file is correct.",
     "Applicator": "Applicator",
     "Applicator function": "Applicator function",
     "Selection criterion": "Selection criterion",
@@ -117,6 +121,9 @@
     "Import successful": "Import successful",
     "Import CSV": "Import CSV",
     "Import": "Import",
+    "Import failed": "Import of CSV failed, check your connection and try again",
+    "Importing in progress": "The file is being imported, please wait",
+    "Field": "Field",
     "Use this tool to register many vaccinations at a time using a CSV file. After you've selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.":
         "Upload multiple vaccinations at a time using a CSV file. After you've selected a file its format and contents will be validated. If errors are found you will be notified with a row number and field name.",
     "For the CSV file specification and examples, consult the manual:":
@@ -132,6 +139,8 @@
     "Reset 2FA": "Reset 2FA",
     "Delete session": "Delete session",
     "Deactivate": "Deactivate",
+    "No active users found": "No active users found",
+    "No inactive users found": "No inactive users found",
     "User registered.": "User registered.",
     "Printing failed?": "Printing failed?",
     "Show temporary password": "Show temporary password",
@@ -176,7 +185,7 @@
     "Time of error": "Time of error",
     "Logged in successfully": "Logged in successfully",
     "COA healtcare number": "COA healthcare number",
-    "BES and CBA islands": "Caribbean Netherlands (BES islands) en Caribbean part of kingdom (CAS islands)",
+    "BES and CBA islands": "Caribbean Netherlands (BES islands) and Caribbean parts (CAS islands)",
     "Gender": "Gender",
     "Identifier": "Identifier",
     "Additional documentation": "Additional documentation",
@@ -195,6 +204,7 @@
     "Enter a numeric value": "Enter a numeric value",
     "Enter at least [PARAM] character": "Enter at least [PARAM] character",
     "Enter at most [PARAM] characters": "Enter at most [PARAM] characters",
+    "Vaccination number is not 1 or 2": "Vaccination number is not 1 or 2",
     "Select one of the provided values":
         "Select one of the provided values",
     "Enter a valid date in YYYY-MM-DD format":

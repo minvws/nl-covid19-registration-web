@@ -1,5 +1,6 @@
 /* global Iodine */
 import "@kingshott/iodine";
+import { validateAgbCodes } from "./async-validate";
 import trans from "./translate";
 
 Iodine.addRule("bsn", (value) => {
@@ -76,6 +77,7 @@ Iodine.setErrorMessages({
     ),
     vaccine_name: trans("Enter a valid G-standard vaccination name"),
     lot_number: trans("Enter a valid lot number"),
+    agb_code_incremental: trans("Agb code is incremental"),
     lot_number_mismatch: trans(
         "This lot number does not exist for this vaccine"
     ),
@@ -96,6 +98,15 @@ export const validateOne = (value, rules) => {
     return false; // as in "no errors", allows for simple truthyness check
 };
 
+/**
+ * Validate entire row (multiple fields)
+ *
+ * Returns error messages in string or false if valid
+ *
+ * @param values
+ * @param rules
+ * @return array|false
+ */
 export const validateMulti = (values, rules) => {
     const errors = [];
     for (const [key, rule] of Object.entries(rules)) {
@@ -245,6 +256,43 @@ export const validateVaccinationDate = (date_of_vaccination, year_of_birth) => {
     return false;
 };
 
+/**
+ * Check for incremental agb codes
+ * Usecase: Users might accidentally click and drag in spreadsheet editors
+ * This could cause some fields to be incremental
+ * Returns error message object (row: row range, key: agb_code, error: string)
+ * or false if valid
+ *
+ * @param records
+ * @return object|false
+ */
+function validateAgbIncremental(records) {
+    const maxIncrementals = 3;
+    let currentIncrementals = 0;
+    let previousAgbCode = null;
+    for (let index = 0; index < records.length; index++) {
+        const row = records[index];
+        if (!row) continue;
+        const agbCode = parseInt(row["agb_code"]);
+        if (!agbCode || isNaN(agbCode)) continue;
+
+        // Is the current agbcode incremental compared to the previous one
+        if (agbCode - 1 === previousAgbCode) {
+            currentIncrementals++;
+            if (currentIncrementals > maxIncrementals) {
+                return {
+                    // Report incremental row range to the user (e.g. 5 - 10)
+                    row: `${index - currentIncrementals} - ${index}`,
+                    key: "agb_code",
+                    error: Iodine.getErrorMessage("agb_code_incremental"),
+                };
+            }
+        }
+        previousAgbCode = agbCode;
+    }
+    return false;
+}
+
 // Form validation rules
 const baseRules = {
     type: ["required", "in:bsn,zorgnummer,bescas,no-opt-in"],
@@ -254,7 +302,7 @@ const baseRules = {
     vaccine_name: ["required"],
     vaccination_number: ["required", "in:1,2"],
     selection_criterion: ["optional", "in:1,2,3"],
-    agb_code: ["optional", "maximum:8"],
+    agb_code: ["optional", "minimum:8", "maximum:8"],
 };
 
 // Apply specific rules depending on the selected registration `type`
@@ -282,8 +330,40 @@ const rulesByType = {
 /**
  * Check the (normalized) user input against a set of predefined rules, based
  * on the selected `type`.
+ *
  * @param record
  * @return boolean|string
  */
 export const validateRecord = (record) =>
     validateMulti(record, rulesByType[record.type] || baseRules);
+
+/**
+ * Validate data using backend requests
+ *
+ * Takes multiple rows as argument to reduce backend calls
+ *
+ * @param records
+ * @param routes
+ * @return boolean|string
+ */
+export const validateBackend = async (records, routes) => {
+    let errors = [];
+    const agbErrors = await validateAgbCodes(records, routes);
+    if (agbErrors) errors = errors.concat(agbErrors.errors);
+    return errors;
+};
+
+/**
+ * Do extra checks that need the entire csv file (all rows/records)
+ * Does not get used for normal form submissions, but only when batch importing
+ * vaccinations. (see csv.js)
+ *
+ * @param records
+ * @return boolean|string
+ */
+export const validateRecords = (records) => {
+    const errors = [];
+    const agbIncrementalError = validateAgbIncremental(records);
+    if (agbIncrementalError) errors.push(agbIncrementalError);
+    return errors;
+};

@@ -9,9 +9,9 @@
             {{ __('You will be logged out automatically in :seconds seconds.', ['seconds' => config('frontend.idle_countdown')]) }}
         </p>
         <div class="flex flex-col space-y-2 items-center">
-            <a href="#" onclick="event.preventDefault(); window.resetLogoutTimeout();">
+            <button class="ro-tekst-button">
                 {{ __('Cancel logout') }}
-            </a>
+            </button>
             <progress value="0" max="{{ config('frontend.idle_countdown') }}" id="progressBar" class="h-4"></progress>
         </div>
     </div>

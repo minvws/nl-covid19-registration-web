@@ -1,0 +1,267 @@
+import { onCsvUpload } from "./csv";
+import { getFormData } from "./util";
+import { validateBackend, validateRecord } from "./validate";
+import { sanitizeRecord } from "./sanitize";
+import { normalizeRecord } from "./normalize";
+import { fetchEncryptedNotifications } from "./notifications";
+import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
+import { logout } from "./logout";
+
+// Fields to remember and pre-fill
+const remember = [
+    "location",
+    "vaccine_name",
+    "vaccination_number",
+    "lot_number",
+    "date_of_vaccination",
+    "agb_code",
+    "applicator",
+    "applicator_function",
+    "selection_criterion",
+    "allow_agb_code",
+];
+
+/**
+ * Show temporary password in the edit user view
+ */
+function showtemporaryPassword() {
+    let passwordField = document.getElementById("temp_pwd");
+    passwordField.classList.remove("hidden");
+}
+
+/**
+ * Set old / previous input data on the inputs in the current active form
+ */
+function setOldInputs() {
+    for (const field of remember) {
+        let data = localStorage.getItem(field);
+        if (!data) continue;
+        let input = document.getElementById(field);
+        if (!input) continue;
+        input.value = data;
+        if (input.type == "checkbox") {
+            input.checked = data == "on" ? true : false;
+        }
+    }
+}
+
+/**
+ * Clear all form validation error messages in the form
+ */
+function clearFormValidation(form) {
+    form.querySelectorAll(".ro-form-field > span").forEach((span) => {
+        span.classList.add("hidden");
+    });
+
+    form.querySelectorAll(".ro-error-input").forEach((element) => {
+        element.classList.remove("ro-error-input");
+    });
+
+    const submitErrorBox = document.getElementById("submitError");
+    if (submitErrorBox) {
+        submitErrorBox.classList.add("hidden");
+    }
+}
+
+/**
+ * Add validation messages in the form
+ */
+function setValidationMessage(field, message) {
+    let fieldElement = document.getElementById(field);
+    // Make border of the input field red
+    fieldElement.classList.add("ro-error-input");
+    const span = fieldElement.nextElementSibling;
+    if (span) {
+        span.classList.remove("hidden");
+        span.querySelector(".text").innerHTML = message;
+
+        if (field === "agb_code") return;
+        // Hide the message again after 6 seconds
+        setTimeout(function () {
+            span.classList.add("hidden");
+            fieldElement.classList.remove("ro-error-input");
+        }, 6000);
+    }
+}
+
+/**
+ * Submit the register vaccination form
+ */
+async function submitRegisterVaccination(event) {
+    event.preventDefault();
+    const form = event.target;
+
+    // Clear current validation messages
+    clearFormValidation(form);
+
+    // Get the form's data and normalize and validate them
+    let formData = normalizeRecord(getFormData(form));
+    let errors = validateRecord(formData);
+    errors = errors ? errors : [];
+    let backendErrors = [];
+
+    // Only check extra values in the backend if the entire form is correct
+    // to reduce backend calls
+    if (!errors.length) {
+        backendErrors = await validateBackend([formData], {
+            agbCode: formData["validate_agb_code_route"],
+        });
+        if (backendErrors.length) {
+            const filteredBackendErrors = [];
+            for (let index = 0; index < backendErrors.length; index++) {
+                const backendError = backendErrors[index];
+                // Special case for AGB Code validation
+                // Ask user if they want to proceed or not
+                if (
+                    backendError.key === "agb_code" &&
+                    formData["allow_agb_code"]
+                ) {
+                    continue;
+                }
+                filteredBackendErrors.push(backendError);
+            }
+            errors = errors.concat(filteredBackendErrors);
+        }
+    }
+
+    if (errors.length) {
+        errors.forEach(({ key, error }) => {
+            setValidationMessage(key, error);
+        });
+        // Display extra error information about the submission
+        const submitErrorBox = document.getElementById("submitError");
+        if (submitErrorBox) {
+            submitErrorBox.classList.remove("hidden");
+            // Hide the message again after 6 seconds
+            setTimeout(function () {
+                submitErrorBox.classList.add("hidden");
+            }, 6000);
+        }
+        return;
+    }
+
+    // Iterate through fields to remember
+    for (const field of remember) {
+        let input = document.getElementById(field);
+        if (input) {
+            // Update local storage
+            let value = input.value;
+            if (input.type == "checkbox") {
+                value = input.checked ? "on" : null;
+            }
+            localStorage.setItem(field, value);
+        }
+    }
+
+    // Sanitize and Encrypt the form data
+    formData = sanitizeRecord(formData);
+    const pubkey = parsePubkey(formData.pubkey);
+    const promises = encryptedFields.map(async (field) => {
+        formData[field] = await encryptValue(formData[field], pubkey);
+    });
+
+    Promise.all(promises)
+        .then(() => {
+            formData["js_detected"] = "1";
+
+            // Create duplicate form to set all encrypted values
+            let newForm = document.createElement("form");
+            newForm.method = form.method;
+            newForm.action = form.action;
+            newForm.className = "hidden";
+            document.body.appendChild(newForm);
+
+            // Get encrypted data
+            Object.keys(formData).forEach((key) => {
+                const field = document.createElement("input");
+                field.name = key;
+                field.value = formData[key];
+
+                // Add new field to the duplicated form
+                newForm.appendChild(field);
+            });
+
+            // Do the actual submit
+            newForm.submit();
+        })
+        .catch((error) => {
+            console.error(error);
+        });
+}
+
+/**
+ * Initialize all forms
+ */
+export const initForms = async () => {
+    // Check if there are forms on this page
+    if (!document.querySelector("form")) return;
+
+    // Fetch the encrypted notification forms
+    // and display it on the /notifications page
+    if (document.querySelector("#notificationContainer")) {
+        fetchEncryptedNotifications();
+    }
+
+    // Add submit handler for register vaccination form
+    let registerVaccinationForm = document.forms["register-vaccination"];
+    if (registerVaccinationForm) {
+        // Add event handlers for the type switch
+        const typeElement = registerVaccinationForm.querySelector(
+            "#type-switcher"
+        );
+        typeElement.addEventListener("input", function (event) {
+            const selected_type = event.target.value;
+            registerVaccinationForm.classList = [];
+            registerVaccinationForm.classList.add(selected_type);
+        });
+
+        // Submit handler
+        registerVaccinationForm.addEventListener(
+            "submit",
+            submitRegisterVaccination
+        );
+    }
+
+    // Add submit handler for csv file import
+    let importVaccinationForm = document.querySelector("#import-vaccination");
+    if (importVaccinationForm) {
+        const csvFileInput = importVaccinationForm.querySelector("#csvfile");
+
+        // Add change handler to when file gets added to the form input
+        csvFileInput.addEventListener(
+            "change",
+            async function (event) {
+                // Get all the form data
+                // PubKey, vaccinationBatches and vaccineProductNames
+                let formData = normalizeRecord(
+                    getFormData(importVaccinationForm)
+                );
+                onCsvUpload(event, formData);
+            }.bind(importVaccinationForm)
+        );
+
+        importVaccinationForm["allow_agb_code"].addEventListener(
+            "click",
+            async function () {
+                if (!csvFileInput.files.length) return;
+                let formData = normalizeRecord(
+                    getFormData(importVaccinationForm)
+                );
+                onCsvUpload({ target: csvFileInput }, formData);
+            }.bind(importVaccinationForm)
+        );
+    }
+
+    const logoutLink = document.querySelector("#logout");
+    if (logoutLink) {
+        logoutLink.addEventListener("click", logout);
+    }
+
+    const showTempPassword = document.querySelector("#tempPasswordButton");
+    if (showTempPassword) {
+        showTempPassword.addEventListener("click", showtemporaryPassword);
+    }
+
+    // Set old input data in fields
+    setOldInputs();
+};

@@ -65,6 +65,11 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             'import'
         ])->name("vaccinations.import");
 
+        Route::post('/' . config('routes.vaccinations') . "/validate", [
+            VaccinationController::class,
+            'validateVaccinations'
+        ])->name("vaccinations.validate");
+
         Route::post('/' . config('routes.notifications') . '/markResolved', [
             NotificationController::class,
             'markResolved'

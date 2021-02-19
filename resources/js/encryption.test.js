@@ -1,4 +1,4 @@
-import { parsePubkey, encryptValue } from "./encryption";
+import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
 
 // base64-encoded X25519 keypair
 const dummyPubkey = "9Q6DGh27j5Zin21i0lPGEmSCIoDNb9Qpn4Md418YJmw=";
@@ -28,5 +28,30 @@ describe("encryptValue", () => {
         const result = await encryptValue("kaas", key);
         expect(typeof result).toBe("string");
         // TODO: actually test against dummyPrivkey?
+    });
+});
+
+describe("encryptedFields", () => {
+    it("fields are correct", () => {
+        expect(encryptedFields).toStrictEqual([
+            "type",
+            "source",
+            "bsn",
+            "zorgnummer",
+            "surname",
+            "date_of_birth",
+            "date_of_vaccination",
+            "lot_number",
+            "location",
+            "vaccine_name",
+            "vaccination_number",
+            "applicator",
+            "agb_code",
+            "applicator_function",
+            "selection_criterion",
+            "note",
+            "filename",
+            "row_number",
+        ]);
     });
 });

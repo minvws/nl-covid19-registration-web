@@ -25,7 +25,7 @@
                         </x-label>
                         <x-input id="name" name="name" type="text" :value="old('name')"
                             required autofocus autocomplete="off" />
-                        @error('lot_number') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        @error('lot_number') <span class="text-red-500 hidden-6000">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>
 
@@ -36,7 +36,7 @@
                         <x-input id="email" name="email" type="email" :value="old('email')"
                             required autocomplete="off" />
                         @error('email')
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden-6000">
                                 <span class="flex-2 icon mr-4"></span>
                                 <p class="flex-grow text">{{ $message }}</p>
                             </span>
@@ -84,39 +84,39 @@
             </h1>
 
             <div class="ro-content-panel">
-                <ul>
-                    @foreach($activeUsers as $user)
-                    <li class="flex items-center pb-4 sm:pb-8">
-                        <span class="flex-auto">{{ $user->email }}</span>
-                        <div class="flex">
-                            <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
-                                @csrf
-                                <x-button class="ml-2">
-                                    {{ __('Deactivate') }}
-                                </x-button>
-                            </form>
-                            <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
-                                @csrf
-                                <x-button class="ml-2">
-                                    {{ __('Reset 2FA') }}
-                                </x-button>
-                            </form>
-                            <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
-                                @csrf
-                                <x-button class="ml-2">
-                                    {{ __('Reset password') }}
-                                </x-button>
-                            </form>
-                            <form method="POST" action="{{ route(config('routes.users').'.delete-session', $user->id) }}">
-                                @csrf
-                                <x-button class="ml-2">
-                                    {{ __('Delete session') }}
-                                </x-button>
-                            </form>
-                        </div>
-                    </li>
-                    @endforeach
-                </ul>
+                @forelse($activeUsers as $user)
+                <div class="mb-8">
+                    <strong>{{ $user->email }}</strong>
+                    <div class="flex mt-2 multi-buttons">
+                        <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
+                            @csrf
+                            <x-button>
+                                {{ __('Deactivate') }}
+                            </x-button>
+                        </form>
+                        <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
+                            @csrf
+                            <x-button>
+                                {{ __('Reset 2FA') }}
+                            </x-button>
+                        </form>
+                        <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
+                            @csrf
+                            <x-button>
+                                {{ __('Reset password') }}
+                            </x-button>
+                        </form>
+                        <form method="POST" action="{{ route(config('routes.users').'.delete-session', $user->id) }}">
+                            @csrf
+                            <x-button>
+                                {{ __('Delete session') }}
+                            </x-button>
+                        </form>
+                    </div>
+                </div>
+                @empty
+                    <strong>{{ __('No active users found') }}</strong>
+                @endforelse
             </div>
 
             <h1 class="mt-4">
@@ -124,39 +124,33 @@
             </h1>
 
             <div class="ro-content-panel">
-                <ul>
-                    @foreach($inactiveUsers as $user)
-                    <li class="flex items-center pb-4 sm:pb-8">
-                        <span class="flex-auto">{{ $user->email }}</span>
-                        <div class="flex">
-                            <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
-                                @csrf
-                                <x-button class="ml-2">
-                                    {{ __('Activate') }}
-                                </x-button>
-                            </form>
-                            <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
-                                @csrf
-                                <x-button class="ml-2">
-                                    {{ __('Reset 2FA') }}
-                                </x-button>
-                            </form>
-                            <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
-                                @csrf
-                                <x-button class="ml-2">
-                                    {{ __('Reset password') }}
-                                </x-button>
-                            </form>
-                            <form method="POST" action="{{ route(config('routes.users').'.delete-session', $user->id) }}">
-                                @csrf
-                                <x-button class="ml-4">
-                                    {{ __('Delete session') }}
-                                </x-button>
-                            </form>
-                        </div>
-                    </li>
-                    @endforeach
-                </ul>
+                @forelse($inactiveUsers as $user)
+                <div class="mb-8">
+                    <strong>{{ $user->email }}</strong>
+                    <div class="flex mt-2 multi-buttons">
+                        <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
+                            @csrf
+                            <x-button>
+                                {{ __('Activate') }}
+                            </x-button>
+                        </form>
+                        <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
+                            @csrf
+                            <x-button>
+                                {{ __('Reset 2FA') }}
+                            </x-button>
+                        </form>
+                        <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
+                            @csrf
+                            <x-button>
+                                {{ __('Reset password') }}
+                            </x-button>
+                        </form>
+                    </div>
+                </div>
+                @empty
+                    <strong>{{ __('No inactive users found') }}</strong>
+                @endforelse
             </div>
 
         </div>

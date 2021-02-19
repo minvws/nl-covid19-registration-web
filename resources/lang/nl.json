@@ -22,6 +22,7 @@
     "There is an unread notification for you":
         "Er staat een ongelezen notificatie klaar",
     "Read notifications": "Lees notificaties",
+    "Notifications loading": "De notificaties worden geladen, even geduld",
     "Register user": "Registreer gebruiker",
     "Users": "Gebruikers",
     "User details": "Gebruiker details",
@@ -73,7 +74,11 @@
     "First": "Eerste",
     "Second": "Tweede",
     "Vaccination": "Vaccinatie",
+    "Field": "Veld",
     "AGB": "AGB-code verantwoordelijke praktijk",
+    "Agb code does not exists": "Deze AGB-Code is niet bekend bij BRBA.",
+    "Yes, enter this AGB code": "Ik wil een geldige AGB code invoeren die niet bekend is bij BRBA.",
+    "Agb code is incremental": "De agb codes zijn incrementeel ingevoerd, controleer of het CSV bestand correct is.",
     "Applicator": "Toediener",
     "Applicator function": "Functie toediener",
     "Selection criterion": "Selectiecriterium",
@@ -112,13 +117,15 @@
         "Wilt u eerst de handleiding lezen, kijk dan op ",
     "Import vaccinations": "Importeer vaccinaties",
     "The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.":
-        "Het gekozen bestand kon niet geparsed worden. Controleer a.u.b. of het een geldig CSV-bestand is met exact de juiste kolomtitels.",
+        "Het gekozen bestand kon niet gelezen worden. Controleer a.u.b. of het een geldig CSV-bestand is met exact de juiste kolomtitels.",
     "The selected file contains one of more invalid values:":
         "Het gekozen bestand bevat een of meer ongeldige waarden:",
     "Row": "Rij",
+    "Importing in progress": "Het bestand wordt geïmporteerd, even geduld",
     "Import successful": "Importeren succesvol",
     "Import CSV": "Importeer CSV",
     "Import": "Importeer",
+    "Import failed": "Het importeren van het CSV bestand is mislukt, controleer uw internetverbinding en probeer het opnieuw",
     "Use this tool to register many vaccinations at a time using a CSV file. After you've selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.":
         "Gebruik deze tool om grote aantallen vaccinaties tegelijk in te voeren via een CSV-bestand. Nadat u een bestand heeft geselecteerd worden opmaak en inhoud gevalideerd. Zijn er bij de validatie problemen dan krijgt u een notificatie met regelnummer en veldnaam.",
     "For the CSV file specification and examples, consult the manual:":
@@ -135,6 +142,8 @@
     "Reset 2FA": "Reset 2FA",
     "Delete session": "Sluit sessie",
     "Deactivate": "Deactiveer",
+    "No active users found": "Geen active gebruikers gevonden",
+    "No inactive users found": "Geen inactieve gebruikers gevonden",
     "User registered.": "Gebruiker geregistreerd.",
     "Printing failed?": "Printen is niet gelukt?",
     "Show temporary password": "Toon tijdelijk wachtwoord",
@@ -205,6 +214,7 @@
     "Enter a numeric value": "Voer een numerieke waarde in",
     "Enter at least [PARAM] character": "Voer minimaal [PARAM] tekens in",
     "Enter at most [PARAM] characters": "Voer maximaal [PARAM] tekens in",
+    "Vaccination number is not 1 or 2": "Vaccinatienummer is niet 1 of 2",
     "Select one of the provided values":
         "Kies één van de voorgeschreven waarden",
     "Enter a valid date in YYYY-MM-DD format":

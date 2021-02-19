@@ -2,20 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\VaccinationStoreRequest;
+use Validator;
+use JsonException;
 use App\Models\User;
 use App\Models\Vaccination;
 use App\Models\VaccineBatch;
 use App\Rules\VaccinationImportRules;
+use App\Http\Requests\VaccinationStoreRequest;
+use App\Http\Requests\ValidateVaccinationRequest;
+use App\Models\AgbCode;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use JsonException;
+use Psalm\Report\JsonReport;
 use Symfony\Component\HttpFoundation\Response;
-use Validator;
 
 /**
  * Class VaccinationController.
@@ -109,6 +112,43 @@ class VaccinationController extends Controller
     }
 
     /**
+     * Validates vaccinations using post request
+     *
+     * This method is used to check form values that cannot be validated
+     * client side.
+     *
+     * @param ValidateVaccinationRequest $request
+     * @return JsonResponse
+     */
+    public function validateVaccinations(ValidateVaccinationRequest $request): JsonResponse
+    {
+        $errors = [];
+        foreach ($request->vaccinations as $vaccination) {
+            if (!array_key_exists("row", $vaccination)) {
+                continue;
+            }
+            if (!array_key_exists("agb_code", $vaccination)) {
+                continue;
+            }
+
+            $agbCode = AgbCode::where("code", $vaccination["agb_code"])->first();
+            if (!$agbCode) {
+                $errors[] = collect([
+                    "key" => "agb_code",
+                    "error" => __("Agb code does not exists"),
+                    "row" => $vaccination["row"],
+                    "agb_code" => __("Agb code does not exists")
+                ]);
+            }
+        }
+
+        return new JsonResponse(
+            ["errors" => $errors],
+            count($errors) > 0 ? Response::HTTP_BAD_REQUEST : Response::HTTP_OK
+        );
+    }
+
+    /**
      * Imports a batch of vaccinations
      *
      * @param Request $request
@@ -131,7 +171,7 @@ class VaccinationController extends Controller
         }
 
         $errors = [];
-        foreach ($request->input('vaccinations') as $idx => $data) {
+        foreach ($request->vaccinations as $idx => $data) {
             try {
                 // Filter only allowed fields
                 $allowed = self::FIELDS;

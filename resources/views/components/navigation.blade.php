@@ -39,10 +39,9 @@
             </x-nav-link>
             @endif
 
-            <x-nav-link href="#" :active="false"
-                onclick="event.preventDefault(); window.logout();">
+            <button class=" ro-nav-link" :active="false" id="logout">
                 {{ __('Logout') }}
-            </x-nav-link>
+            </button>
         </div>
     </div>
 </nav>

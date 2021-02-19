@@ -27,13 +27,36 @@ describe("parseCsvFile", () => {
     const validationErrorCases = [
         ["./__test/missing-pii.csv"],
         ["./__test/invalid-date.csv"],
-        ["./__test/invalid-carribean.csv"],
+        ["./__test/invalid-caribean.csv"],
+        ["./__test/incremental-agb-code.csv"],
         ["./__test/invalid-selection-criterion.csv"],
     ];
 
     test.each(validationErrorCases)("ValidationError: %s", async (filename) => {
         const file = readMockFile(filename);
-        const form = { vaccinationBatches: "[]", vaccineProductNames: "[]" };
+        const form = {
+            unitTest: true,
+            vaccinationBatches: JSON.stringify([
+                {
+                    hpk_code: 2924528,
+                    product_name: "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
+                    lot_number: "EJ6795",
+                    entry_date: "2021-01-04",
+                    expiry_date: "2021-04-30",
+                },
+                {
+                    hpk_code: 2924528,
+                    product_name: "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
+                    lot_number: "EJ6796",
+                    entry_date: "2021-01-04",
+                    expiry_date: "2021-04-30",
+                },
+            ]),
+            vaccineProductNames: JSON.stringify([
+                "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
+                "COVID-19 VACCIN MODERNA INJVLST 0,5ML",
+            ]),
+        };
         await expect(parseCsvFile(file, form)).rejects.toThrow(ValidationError);
     });
 
@@ -41,6 +64,7 @@ describe("parseCsvFile", () => {
     test.each(validCases)("valid: %s", async (filename) => {
         const file = readMockFile(filename);
         const form = {
+            unitTest: true,
             vaccineProductNames: JSON.stringify([
                 "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
             ]),

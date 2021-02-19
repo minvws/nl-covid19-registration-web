@@ -50,7 +50,6 @@ class VaccinationStoreRequest extends FormRequest
             'selection_criterion' => ['required', new Base64()],
             'row_number' => ['required', new Base64()],
             'filename' => ['required', new Base64()],
-
             'pubkey' => ['required', new Pubkey()],
         ];
     }

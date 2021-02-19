@@ -11,7 +11,7 @@
                 <span class="py-4 sm:py-8">
                     {{ __('Printing failed?')}}
                 </span>
-                <x-button onclick="window.showTemporaryPassword();" class="ro-button ml-4 mt-4 sm:mt-8">
+                <x-button class="ro-button ml-4 mt-4 sm:mt-8" id="tempPasswordButton">
                     {{ __('Show temporary password')}}
                 </x-button>
             </div>
@@ -42,7 +42,7 @@
                     <div class="ro-form-field mt-4">
                         <x-label for="code" value="{{ __('Code') }}" />
                         <x-input id="code" type="text" inputmode="numeric" pattern="[0-9]*" name="code" required autofocus autocomplete="off" />
-                        @error('code') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        @error('code') <span class="text-red-500 hide-6000">{{ $message }}</span>@enderror
                     </div>
 
                     <div class="flex items-center justify-end mt-4">

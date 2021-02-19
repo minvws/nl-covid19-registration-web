@@ -22,7 +22,7 @@
                         </x-label>
                         <x-input id="name" name="name" type="text" :value="old('name')"
                                  required autofocus autocomplete="off" />
-                        @error('lot_number') <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>@enderror
+                        @error('lot_number') <span class="text-red-500 hidden-6000">{{ $message }}</span>@enderror
                         <span class="text-red-500 block mt-2 inline hidden"></span>
                     </div>
 
@@ -33,7 +33,7 @@
                         <x-input id="uzi_number" name="uzi_number" type="text" :value="old('uzi_number')"
                                  required autocomplete="off" />
                         @error('uzi_number')
-                        <span class="text-red-500" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)">{{ $message }}</span>
+                        <span class="text-red-500 hidden-6000">{{ $message }}</span>
                         @enderror
                     </div>
 

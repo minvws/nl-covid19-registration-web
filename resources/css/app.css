@@ -39,6 +39,59 @@
             @apply text-ro-paars;
         }
     }
+    body.hidden-6000 .hide-6000 {
+        display:none;
+    }
+    form .validation-errors-message,
+    form .failed-message,
+    form .parse-error-message,
+    form .loading-message,
+    form .successfull-message {
+        display: none;
+    }
+
+    form.validation-failed .validation-errors-message,
+    form.failed .parse-error-message,
+    form.success .successfull-message,
+    form.loading .loading-message {
+        display: block;
+    }
+
+    form.bsn label[for="bsn"],
+    form.bsn input[name="bsn"],
+    form.bsn input.no-opt-in-field,
+    form.bescas .bescas-field,
+    form.zorgnummer label[for="zorgnummer"],
+    form.zorgnummer input[name="zorgnummer"] {
+        display: flex;
+    }
+
+    form.bsn span.no-opt-in-field {
+        display: initial;
+    }
+
+    form.no-opt-in .no-opt-in-field,
+    form.no-opt-in label[for="bsn"],
+    form.no-opt-in input[name="bsn"],
+    form.no-opt-in label[for="zorgnummer"],
+    form.no-opt-in input[name="zorgnummer"],
+    form.zorgnummer label[for="bsn"],
+    form.zorgnummer input[name="bsn"],
+    form.bsn label[for="zorgnummer"],
+    form.bsn input[name="zorgnummer"],
+    form.bescas label[for="zorgnummer"],
+    form.bescas input[name="zorgnummer"],
+    form.bescas .bsn-required {
+        display: none;
+    }
+
+    .multi-buttons form {
+        margin-right: 8px;
+    }
+
+    .multi-buttons form button {
+        min-height: 100%;
+    }
 }
 
 @layer components {
@@ -77,8 +130,8 @@
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background: #fff;
-                opacity: 0.4;
+                background: #000;
+                opacity: 0.3;
             }
             & > * {
                 z-index: 1;

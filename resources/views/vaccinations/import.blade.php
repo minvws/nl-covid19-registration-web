@@ -18,59 +18,77 @@
                 <strong>{{ __('Never send CSV files with special personal details via e-mail.') }}</strong> {{ __('This leads to data leaks which need to be reported to the Data Protection Authority.') }}
             </p>
 
-            <form x-ref="form" method="POST" action="{{ route('vaccinations.import') }}"
-                x-data="{ state: { status: 'pending' } }"
-                x-on:submit.prevent="window.importCsv($refs.form, state.rows, (newState) => {
-                    state = newState;
-                    if (state.status === 'done') $refs.fileinput.value = '';
-                })"
-            >
+            <form id="import-vaccination" method="POST" action="{{ route('vaccinations.import') }}">
                 @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
 
-                <template x-if="state.status === 'parse_error'">
-                    <div class="ro-content-panel bg-ro-rood-tint2 pb-4 sm:pb-8">
-                        <strong>{{ __('The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.') }}</strong>
-                    </div>
+                <span class="flex flex-grow w-full ro-error-panel inline p-4 parse-error-message">
+                    <span class="flex-2 icon mr-4 mb-2"></span>
+                    <strong>{{ __('The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.') }}</strong>
+                </span>
+                <template class="error-row-template">
+                    <tr class="border-bottom border-color-ro-grijs-5 p-4">
+                        <td class="font-semibold w-14"><span class="error-row"></span></td>
+                        <td class="error_key w-32"></td>
+                        <td class="error-message text-left"></td>
+                    </tr>
                 </template>
-                <template x-if="state.status === 'validation_errors'">
-                    <div class="ro-content-panel bg-ro-rood-tint2 pb-4 sm:pb-8">
+
+                <div class="flex-2 p-2 pl-4">
+                    <input type="checkbox" id="allow_agb_code" name="allow_agb_code" class="mr-4">
+                    {{ __('Yes, enter this AGB code') }}
+                </div>
+                
+                <div class="validation-errors-message">
+                    <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                        <span class="flex-2 icon mr-4"></span>
                         <strong>{{ __('The selected file contains one of more invalid values:') }}</strong>
-                        <table>
-                            <template x-for="error in state.errors" :key="error">
-                            <tr class="border-bottom border-color-ro-grijs-5">
-                                <td>{{ __('Row') }} <span x-text="error.row"></span></td>
-                                <td x-text="error.key" class="font-bold p-2"></td>
-                                <td x-text="error.error"></td>
-                            </tr>
-                            </template>
+                    </span>
+                    <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                        <table class="w-full table-auto">
+                            <thead>
+                                <tr>
+                                    <th class="text-left w-14"> {{ __('Row') }}</th>
+                                    <th class="text-left w-14"> {{ __('Field') }}</th>
+                                    <th class="text-left"> {{ __('Reason') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
                         </table>
+                    </span>
+                </div>
+                <div class="ro-success-panel flex justify-center bg-ro-groen-tint2 p-4 successfull-message">
+                    <div class="flex flex-grow w-full max-w-4xl space-x-4">
+                        <span class="flex-2 icon"></span>
+                        <p class="flex-grow pt-1">
+                            {{ __('Import successful') }}
+                        </p>
                     </div>
-                </template>
-                <template x-if="state.status === 'failed'">
-                    <div class="ro-content-panel bg-ro-rood-tint2 pb-4 sm:pb-8">
-                        <strong>{{ __('An error occured during encryption or upload.') }}</strong>
+                </div>
+                <div class="loading-message">
+                    <div class="ro-content-panel bg-ro-donkergeel-tint2 p-4">
+                        {{ __('Importing in progress') }}
                     </div>
-                </template>
-                <template x-if="state.status === 'done'">
-                    <div class="ro-content-panel bg-ro-groen-tint2 pb-4 sm:pb-8">
-                        <strong>{{ __('Import successful') }}</strong>
-                    </div>
-                </template>
+                </div>
+
+                <div class="flex flex-grow w-full ro-error-panel inline p-4 failed-message">
+                    <span class="flex-2 icon mr-4"></span>
+                    <strong>{{ __('Import failed') }}</strong>
+                </div>
+
                 <div class="ro-content-panel mb-4">
                     <div class="flex justify-end items-end flex-wrap">
                         <div class="flex-auto pb-4 sm:pb-8">
-                            <input id="csvfile" type="file" class="w-full"
-                                accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-                                x-ref="fileinput" x-on:change="window.parseCsv($refs.form, (newState) => {
-                                    state = newState
-                                })"
-                            />
+                            <input 
+                                id="csvfile"
+                                type="file"
+                                class="w-full"
+                                accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"/>
                             <span id="csvfile_errors" class="bg-ro-rood-tint2 block mt-2 inline hidden"></span>
                         </div>
-                        <x-button x-bind:disabled="state.status !== 'ready'">
+                        <x-button disabled class="import-button">
                             {{ __('Import') }}
                         </x-button>
                     </div>

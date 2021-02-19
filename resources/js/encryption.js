@@ -1,5 +1,27 @@
 import sodium from "libsodium-wrappers";
 
+// Form fields to be encrypted
+export const encryptedFields = [
+    "type",
+    "source",
+    "bsn",
+    "zorgnummer",
+    "surname",
+    "date_of_birth",
+    "date_of_vaccination",
+    "lot_number",
+    "location",
+    "vaccine_name",
+    "vaccination_number",
+    "applicator",
+    "agb_code",
+    "applicator_function",
+    "selection_criterion",
+    "note",
+    "filename",
+    "row_number",
+];
+
 export const parsePubkey = (base64) => {
     const buffer = base64ToUint8Array(base64);
     if (buffer.length !== 32) {
