@@ -54,7 +54,7 @@
                             </li>
                             <input type="hidden" id="type"/>
                             @error('type')
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
                                 <span class="flex-2 icon mr-4"></span>
                                 <p class="flex-grow text">{{ $message }}</p>
                             </span>
@@ -149,6 +149,71 @@
                     </div>
 
                     <div class="ro-form-field mt-4">
+                        <x-label for="location">
+                            {{  __('Location') }}
+                            <x-required class="text-ro-rood" />
+                        </x-label>
+
+                        <x-input 
+                            id="location" name="location"
+                            type="text" autocomplete="off"/>
+                        @error('location')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>
+                    </div>
+
+                    <div class="ro-form-field mt-4 hidden bescas-field">
+                        <x-label for="gender">
+                            {{ __('Identifier') }}
+                            <x-required class="text-ro-rood" />
+                        </x-label>
+                        <x-input  
+                            id="identifier" name="identifier" type="text" autocomplete="off"></x-input>
+                        @error('identifier')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>
+                    </div>
+
+                    <div class="ro-form-field mt-4 hidden bescas-field">
+                        <x-label for="gender">
+                            {{ __('Gender') }}
+                        </x-label>
+                        <div class="ro-select">
+                            <select 
+                                    id="gender" name="gender" autocomplete="off">
+                                    <option value=""></option>
+                                    <option value="male">{{ __('Male') }}</option>
+                                    <option value="female">{{ __('Female') }}</option>
+                                    <option value="other">{{ __('Other') }}</option>
+                            </select>
+                        </div>
+                        @error('gender')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>
+                    </div>
+
+                    <div class="ro-form-field mt-4">
                         <x-label for="date_of_vaccination" >
                             {{ __('Date of injection') }}
                             <x-required class="text-ro-rood" />
@@ -238,27 +303,6 @@
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
                         </span>          
-                    </div>
-
-                    <div class="ro-form-field mt-4">
-                        <x-label for="location">
-                            {{  __('Location') }}
-                            <x-required class="text-ro-rood" />
-                        </x-label>
-
-                        <x-input 
-                            id="location" name="location"
-                            type="text" autocomplete="off"/>
-                        @error('location')
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
-                                <span class="flex-2 icon mr-4"></span>
-                                <p class="flex-grow text">{{ $message }}</p>
-                            </span>
-                        @enderror
-                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
-                            <span class="flex-2 icon mr-4"></span>
-                            <p class="flex-grow text"></p>
-                        </span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -373,43 +417,6 @@
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
                         </span>          
-                    </div>
-
-                    <div class="ro-form-field mt-4 hidden bescas-field">
-                        <x-label for="gender">
-                            {{ __('Identifier') }}
-                            <x-required class="text-ro-rood" />
-                        </x-label>
-                        <x-input  
-                            id="identifier" name="identifier" class="to-textarea" autocomplete="off"></x-input>
-                        @error('identifier')
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
-                                <span class="flex-2 icon mr-4"></span>
-                                <p class="flex-grow text">{{ $message }}</p>
-                            </span>
-                        @enderror
-                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
-                            <span class="flex-2 icon mr-4"></span>
-                            <p class="flex-grow text"></p>
-                        </span>
-                    </div>
-
-                    <div class="ro-form-field mt-4 hidden bescas-field">
-                        <x-label for="gender">
-                            {{ __('Gender') }}
-                        </x-label>
-                        <x-input  
-                            id="gender" name="gender" class="to-textarea" autocomplete="off"></x-input>
-                        @error('gender')
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
-                                <span class="flex-2 icon mr-4"></span>
-                                <p class="flex-grow text">{{ $message }}</p>
-                            </span>
-                        @enderror
-                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
-                            <span class="flex-2 icon mr-4"></span>
-                            <p class="flex-grow text"></p>
-                        </span>
                     </div>
 
                     <div class="flex items-center justify-end mt-4">

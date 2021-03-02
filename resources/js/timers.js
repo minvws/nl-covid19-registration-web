@@ -35,6 +35,7 @@ function startLogoutTimeout() {
 function pollNotifications() {
     const timeout = document.getElementById("idlePolling").value;
     const notificationWarning = document.getElementById("notificationWarning");
+    if (!notificationWarning) return;
     pollInterval = setInterval(async () => {
         try {
             // Fetch route from view

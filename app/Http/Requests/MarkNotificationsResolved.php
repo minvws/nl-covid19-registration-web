@@ -28,4 +28,16 @@ class MarkNotificationsResolved extends FormRequest
             "resolvedIds" => "required"
         ];
     }
+
+    /**
+     * Get the validation error message.
+     *
+     * @return array|string|null
+     */
+    public function messages()
+    {
+        return [
+            "resolvedIds.required" => __('No data provided')
+        ];
+    }
 }

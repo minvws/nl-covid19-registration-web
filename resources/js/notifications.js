@@ -93,14 +93,42 @@ function addNotifications(notifications) {
  */
 function updateResolvedIds(form) {
     let resolvedIdsInput = form["resolvedIds"];
-    resolvedIdsInput.value = "";
-    let resolvedIds = [];
+
+    // Get current selected ids
+    let resolvedIds = resolvedIdsInput.value
+        ? JSON.parse(resolvedIdsInput.value)
+        : [];
+
+    // Loop through every checkbox
     Array.from(form.getElementsByClassName("field_resolved")).forEach(function (
         checkbox
     ) {
-        resolvedIds.push(checkbox.name);
+        const currentIndex = resolvedIds.indexOf(checkbox.name);
+        if (checkbox.checked) {
+            // Add new id to selected array
+            if (currentIndex === -1) resolvedIds.push(checkbox.name);
+        } else {
+            // Remove existing array
+            if (currentIndex !== -1) resolvedIds.splice(currentIndex);
+        }
     });
+    // Toggle the resolved button
+    form.querySelector("button").disabled = !resolvedIds.length;
+    // Save selected ids in the resolvedInput field
     resolvedIdsInput.value = JSON.stringify(resolvedIds);
+}
+
+/**
+ * Checks all checkboxes in the notification table
+ * Event callback from the resolveAll checkbox for csv notifications
+ */
+function selectAll(form) {
+    Array.from(form.getElementsByClassName("field_resolved")).forEach(function (
+        checkbox
+    ) {
+        checkbox.checked = form["resolveAll"].checked;
+    });
+    updateResolvedIds(form);
 }
 
 /**
@@ -150,5 +178,10 @@ export const fetchEncryptedNotifications = async () => {
         form.addEventListener("change", function () {
             updateResolvedIds(form);
         });
+        if (form["resolveAll"]) {
+            form["resolveAll"].addEventListener("change", function () {
+                selectAll(form);
+            });
+        }
     });
 };

@@ -16,7 +16,7 @@
     "required": "verplicht",
     "Lot number": "Batchnummer",
     "BSN": "Burgerservicenummer",
-    "Location": "Locatie",
+    "Location": "Woonplaats",
     "Note": "Notitie",
     "Register": "Registreer",
     "There is an unread notification for you":
@@ -47,6 +47,8 @@
     "Notifications": "Notificaties",
     "Please make sure this issue is resolved":
         "Zorg er voor dat dit probleem opgelost is",
+    "Correct the records from the notifications and re-enter them":
+        "Corrigeer de waardes uit de notificaties en voer ze opnieuw in",
     "If you do not know how to resolve an issue, please contact a supervisor.":
         "Lukt het niet om de notificaties op te lossen, neem dan contact op met helpdesk@brba.nl",
     "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.":
@@ -54,7 +56,9 @@
     "Mark as resolved": "Markeer als afgehandeld",
     "Mark selected as resolved": "Markeer selectie als afgehandeld",
     "The issues related to this registration have been solved":
-        "De problemen met betrekking tot deze registratie zijn opgelost",
+        "Deze registratiegegevens zijn gecorrigeerd en opnieuw ingevoerd",
+    "No data provided":
+        "Geen informatie opgegeven, selecteer de gecorrigeerde waarden in het bovenstaande formulier",
     "Are all issues relating to this registration resolved?":
         "Zijn alle problemen met betrekking tot deze registratie opgelost?",
     "Nevermind": "Annuleren",
@@ -191,14 +195,14 @@
     "COA healtcare number": "COA zorgnummer",
     "BES and CBA islands": "Caribisch Nederland (BES-eilanden) en Caribisch deel (CAS-eilanden)",
     "Gender": "Geslacht",
-    "Identifier": "Identificatie",
+    "Identifier": "Identificatienummer",
     "Additional documentation": "Documentatie",
     "UZI Whitelist": "UZI-pas gebruikers",
     "Disabled UZI users": "Inactieve UZI-pas gebruikers",
     "Active UZI users": "Actieve UZI-pas gebruikers",
     "Please enter the full name and UZI-number of a new registrator.":
-        "Vul hier de volledige naam en het UZI-pas nummer van een nieuwe registrant in.",
-    "UZI-number": "UZI-pas nummer",
+        "Vul hier de volledige naam en het UZI Abonneenummer van een nieuwe registrant in.",
+    "UZI-number": "UZI Abonneenummer",
     "No 2FA options available for user":
         "Gebruiker heeft geen 2FA mogelijkheden.",
     "User set to active": "Gebruiker op actief gezet",
@@ -257,13 +261,16 @@
     "surname": "Achternaam / Meisjesnaam",
     "This lot number does not exist for this vaccine":
         "Dit batchnummer bestaat niet voor dit vaccin",
+    "Not all records could be processed from the vaccination registration":
+        "Niet alle velden in de vaccinatie registratie zijn verwerkt, corrigeer deze velden en voer ze opnieuw in",
     "Not all records could be processed from the csv file":
-        "Niet alle regels in het csv bestanden worden verwerkt",
+        "Niet alle regels in het csv bestanden zijn verwerkt, corrigeer alleen deze regels en voer ze apart (in een nieuw csv bestand) opnieuw in",
     "CSV file": "CSV bestand",
     "Submitted at": "Verzonden op",
     "Row number": "Rij nummer",
     "Reason": "Reden voor afwijziging",
     "Resolved": "Afgehandeld",
      "This is NOT a test BSN": "Dit is GEEN test BSN",
-    "This is a test BSN": "Dit is een test BSN"
+    "This is a test BSN": "Dit is een test BSN",
+    "Logged in as": "Ingelogd als"
 }

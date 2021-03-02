@@ -52,7 +52,7 @@ class NotificationController extends Controller
         /** @var User $user */
         $user = Auth::user();
         $notifications = [];
-        foreach ($user->userNotifications->whereNull('resolved_at') as $notification) {
+        foreach ($user->userNotifications->whereNull('resolved_at')->sortBy("source_row") as $notification) {
             $notifications[] = [
                 'id' => $notification->id,
                 'message' => $notification->getLocalizedEncryptedMessage($pubKey),

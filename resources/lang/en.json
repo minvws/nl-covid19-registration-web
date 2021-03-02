@@ -16,7 +16,7 @@
     "required": "required",
     "Lot number": "Lot number",
     "BSN": "Dutch citizen service number",
-    "Location": "Location",
+    "Location": "Residence",
     "Note": "Note",
     "Register": "Register",
     "There is an unread notification for you":
@@ -53,7 +53,9 @@
     "Mark as resolved": "Mark as resolved",
     "Mark selected as resolved": "Mark selected as resolved",
     "The issues related to this registration have been solved":
-        "The issues related to this registration have been solved",
+        "The registrationinformation have been corrected and re-entered",
+    "No data provided, please provide data":
+        "No data provided, please provide data in the above form",
     "Are all issues relating to this registration resolved?":
         "Have all issues relating to this registration been resolved?",
     "Nevermind": "Cancel",
@@ -187,14 +189,14 @@
     "COA healtcare number": "COA healthcare number",
     "BES and CBA islands": "Caribbean Netherlands (BES islands) and Caribbean parts (CAS islands)",
     "Gender": "Gender",
-    "Identifier": "Identifier",
+    "Identifier": "Identifier number",
     "Additional documentation": "Additional documentation",
     "UZI Whitelist": "UZI user list",
     "Disabled UZI users": "Disabled UZI users",
     "Active UZI users": "Active UZI users",
     "Please enter the full name and UZI-number of a new registrator.":
-        "Please enter the full name and UZI-number of a new registrator.",
-    "UZI-number": "UZI-number",
+        "Please enter the full name and UZI membership number of a new registrator.",
+    "UZI-number": "UZI membership number",
     "Are you seeing the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”?": "Did you get the error “Certificate not found” or “Cannot establish a secure connection to server”?",
     "Download the <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">official software</a> for your UZI card.": "Download the <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">official software</a> for your UZI card.",
     "No 2FA options available for user":
@@ -249,8 +251,10 @@
     "surname": "Surname",
     "This lot number does not exist for this vaccine":
         "This lot number does not exist for this vaccine",
+    "Not all records could be processed from the vaccination registration":
+        "Not all records could be processed from the vaccination registration",
     "Not all records could be processed from the csv file":
-        "Not all records could be processed from the csv file",
+        "Not all records could be processed from the csv file, correct only these records (in a new csv file) and import them again",
     "CSV file": "CSV file",
     "Submitted at": "Submitted at",
     "Row number": "Row number",

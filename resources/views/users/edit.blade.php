@@ -6,12 +6,16 @@
             </h1>
 
             @if(Session::has('password'))
-            <iframe srcdoc="<body onload='window.print()'>{{ Session::get('password') }}</body>" style="display: none"></iframe>
+            <iframe srcdoc="<body
+                @if(env('APP_ENV') == 'prod')
+                onload='window.print()'
+                @endif
+                >{{ Session::get('password') }}</body>" style="display: none"></iframe>
             <div class="flex items-center justify-between mt-4 mb-4 bg-ro-grijs-1 px-4 sm:px-8">
                 <span class="py-4 sm:py-8">
                     {{ __('Printing failed?')}}
                 </span>
-                <x-button class="ro-button ml-4 mt-4 sm:mt-8" id="tempPasswordButton">
+                <x-button cypress-tag="showpwd_btn" id="tempPasswordButton" onclick="window.showTemporaryPassword();" class="ro-button ml-4 mt-4 sm:mt-8">
                     {{ __('Show temporary password')}}
                 </x-button>
             </div>
@@ -30,7 +34,7 @@
                         {{-- TODO figure out why :name / $user->name replacement didn't work --}}
                         {{ __('Please have the user scan this QR code using their 2FA application and have them read the resulting code to you.') }}
                     </p>
-                    <div class="py-4 md:py-8 flex justify-center" data-2fa-token="{{ decrypt($user->two_factor_secret) }}">
+                    <div class="py-4 md:py-8 flex justify-center" {{ cypress("2fa") }} data-2fa-token="{{ decrypt($user->two_factor_secret) }}">
                         {!! $user->twoFactorQrCodeSvg() !!}
                     </div>
                     @else
@@ -46,7 +50,7 @@
                     </div>
 
                     <div class="flex items-center justify-end mt-4">
-                        <x-button class="ml-4">
+                        <x-button cypress-tag="activate_btn" class="ml-4">
                             {{ __('Activate') }}
                         </x-button>
                     </div>

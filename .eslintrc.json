@@ -1,5 +1,8 @@
 {
-    "plugins": ["prettier"],
+    "plugins": [
+        "prettier",
+        "cypress"
+    ],
     "extends": [
         "eslint:recommended",
         "plugin:prettier/recommended",
@@ -12,7 +15,8 @@
     },
     "env": {
         "browser": true,
-        "es6": true
+        "es6": true,
+        "cypress/globals": true
     },
     "globals": {
         "__ENV": true,

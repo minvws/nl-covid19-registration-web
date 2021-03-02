@@ -121,7 +121,8 @@ OBFUSCATE=true yarn build
 To automatically build Javascript & CSS (Hot reload / watcher for file changes) run this: 
 
 ```
-yarn rollup --config rollup.config.js --watch
+yarn build:js --watch
+yarn build:css --verbose --watch
 ```
 
 # Displaying the "rijkslogo" on staging

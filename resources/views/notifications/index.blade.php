@@ -8,16 +8,19 @@
                 {{ __('Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.') }}
             </p>
             <p class="mt-4 mb-4 font-bold">
+                {{ __('Correct the records from the notifications and re-enter them') }}
+            </p>
+            <p class="mt-4 mb-4 font-bold">
                 {{ __('If you do not know how to resolve an issue, please contact a supervisor.') }}
             </p>
 
             <template id="notificationCsvRow">
                 <tr>
-                    <td class="field_row text-left"></td>
-                    <td class="field_reasons text-left"></td>
-                    <td class="text-right">
+                    <td class="text-left">
                         <input type="checkbox" name="resolved" class="field_resolved">
                     </td>
+                    <td class="field_row text-left"></td>
+                    <td class="field_reasons text-left"></td>
                 </tr>
             </template>
 
@@ -27,29 +30,43 @@
                         <span class="registered_at"></span>
                     </p>
                     <p>
-                        {{ __('CSV file') }}: <span class="source_filename"></span>,
-                        {{ __('Submitted at') }}:<span class="source_submitted_at"></span>
+                        {{ __('CSV file') }}: <span class="source_filename ml-2"></span> 
+                    </p>
+                    <p>
+                        {{ __('Submitted at') }}:<span class="source_submitted_at ml-2"></span>
                     </p>
                     <p class="mt-4">
-                        {{ __('Not all records could be processed from the csv file') }}:
+                        {{ __('Not all records could be processed from the csv file') }}: <a href="{{ route(config('routes.vaccinations').'.import') }}" target="_blank">{{ __('Import CSV') }}</a>
                     </p>
+
                     <form method="POST" action="{{ route(config('routes.notifications') .'.markResolved') }}">
                         @csrf
+
                         <input type="hidden" name="resolvedIds" class="resolvedIds" value="">
                         <div class="mt-4 border-t border-ro-grijs-4">
                             <table class="w-full">
                                 <thead>
                                     <tr>
+                                        <th class="text-left"> <input type="checkbox" name="resolveAll" /></th>
                                         <th class="text-left"> {{ __('Row number') }}</th>
                                         <th class="text-left"> {{ __('Reason') }}</th>
-                                        <th class="text-right"> {{ __('Resolved') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
                             </table>
                         </div>
+                        @error('resolvedIds')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text">__('No data provided')</p>
+                        </span>
                         <div class="flex justify-end mt-4">
-                            <x-button>
+                            <x-button disabled>
                                 {{ __('Mark selected as resolved') }}
                             </x-button>
                         </div>
@@ -62,6 +79,9 @@
                     <p class="font-bold">
                         <span class="registered_at"></span>
                     </p>
+                    <p class="mt-4">
+                        {{ __('Not all records could be processed from the vaccination registration') }}: <a href="{{ route(config('routes.vaccinations').'.create') }}" target="_blank">{{ __('Register vaccination') }}</a>
+                    </p>
                     <form method="POST" action="{{ route(config('routes.notifications') .'.markResolved') }}">
                         @csrf
                         <input type="hidden" name="resolvedIds" class="resolvedIds" value="">
@@ -71,8 +91,14 @@
                             <input type="checkbox" name="resolved" class="field_resolved mr-4">
                             {{ __('The issues related to this registration have been solved') }}
                         </p>
+                        @error('resolvedIds')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
                         <div class="flex justify-end mt-4">
-                            <x-button>
+                            <x-button disabled>
                                 {{ __('Mark as resolved') }}
                             </x-button>
                         </div>

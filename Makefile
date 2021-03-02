@@ -33,7 +33,7 @@ clean: ## Clean local certificates and data
 	@echo -n "This will clear your local certs and data. Are you sure you want to do this? [y/N] " && read ans && [ $${ans:-N} = y ]
 	rm ./env/ontvanger.pem
 	rm ./env/ontvanger.key
-	php artisan migrate:fresh
+	php artisan migrate:fresh --seed
 
 start-dev:  ## Start local development setup
 	echo "Installing dependencies"

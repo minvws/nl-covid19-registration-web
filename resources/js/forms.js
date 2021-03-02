@@ -1,11 +1,11 @@
 import { onCsvUpload } from "./csv";
+import { logout } from "./logout";
 import { getFormData } from "./util";
 import { validateBackend, validateRecord } from "./validate";
 import { sanitizeRecord } from "./sanitize";
 import { normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
-import { logout } from "./logout";
 
 // Fields to remember and pre-fill
 const remember = [
@@ -21,6 +21,8 @@ const remember = [
     "allow_agb_code",
 ];
 
+const switchableFields = ["bsn", "zorgnummer", "gender", "identification"];
+
 /**
  * Show temporary password in the edit user view
  */
@@ -34,7 +36,7 @@ function showtemporaryPassword() {
  */
 function setOldInputs() {
     for (const field of remember) {
-        let data = localStorage.getItem(field);
+        let data = sessionStorage.getItem(field);
         if (!data) continue;
         let input = document.getElementById(field);
         if (!input) continue;
@@ -49,8 +51,10 @@ function setOldInputs() {
  * Clear all form validation error messages in the form
  */
 function clearFormValidation(form) {
+    form.classList.remove("failed");
     form.querySelectorAll(".ro-form-field > span").forEach((span) => {
         span.classList.add("hidden");
+        span.classList.remove("fadeout-shrink", "fadein");
     });
 
     form.querySelectorAll(".ro-error-input").forEach((element) => {
@@ -59,7 +63,7 @@ function clearFormValidation(form) {
 
     const submitErrorBox = document.getElementById("submitError");
     if (submitErrorBox) {
-        submitErrorBox.classList.add("hidden");
+        submitErrorBox.classList.add("fadeout", "hidden");
     }
 }
 
@@ -67,21 +71,21 @@ function clearFormValidation(form) {
  * Add validation messages in the form
  */
 function setValidationMessage(field, message) {
-    let fieldElement = document.getElementById(field);
-    // Make border of the input field red
-    fieldElement.classList.add("ro-error-input");
-    const span = fieldElement.nextElementSibling;
+    field.setCustomValidity(message);
+    field.reportValidity();
+    const span = field.nextElementSibling;
     if (span) {
-        span.classList.remove("hidden");
         span.querySelector(".text").innerHTML = message;
-
-        if (field === "agb_code") return;
-        // Hide the message again after 6 seconds
-        setTimeout(function () {
-            span.classList.add("hidden");
-            fieldElement.classList.remove("ro-error-input");
-        }, 6000);
+        span.classList.remove("hidden");
+        span.classList.add("fadein", "fadeout-shrink");
     }
+}
+
+function resetValidity() {
+    document.querySelectorAll("input").forEach((input) => {
+        input.setCustomValidity("");
+        input.reportValidity();
+    });
 }
 
 /**
@@ -125,17 +129,14 @@ async function submitRegisterVaccination(event) {
     }
 
     if (errors.length) {
+        form.classList.add("invalid");
         errors.forEach(({ key, error }) => {
-            setValidationMessage(key, error);
+            setValidationMessage(form[key], error);
         });
         // Display extra error information about the submission
         const submitErrorBox = document.getElementById("submitError");
         if (submitErrorBox) {
             submitErrorBox.classList.remove("hidden");
-            // Hide the message again after 6 seconds
-            setTimeout(function () {
-                submitErrorBox.classList.add("hidden");
-            }, 6000);
         }
         return;
     }
@@ -149,7 +150,7 @@ async function submitRegisterVaccination(event) {
             if (input.type == "checkbox") {
                 value = input.checked ? "on" : null;
             }
-            localStorage.setItem(field, value);
+            sessionStorage.setItem(field, value);
         }
     }
 
@@ -166,6 +167,7 @@ async function submitRegisterVaccination(event) {
 
             // Create duplicate form to set all encrypted values
             let newForm = document.createElement("form");
+            newForm.id = "newForm";
             newForm.method = form.method;
             newForm.action = form.action;
             newForm.className = "hidden";
@@ -209,10 +211,22 @@ export const initForms = async () => {
         const typeElement = registerVaccinationForm.querySelector(
             "#type-switcher"
         );
+
         typeElement.addEventListener("input", function (event) {
-            const selected_type = event.target.value;
+            const selectedType = event.target.value;
             registerVaccinationForm.classList = [];
-            registerVaccinationForm.classList.add(selected_type);
+            registerVaccinationForm.classList.add(selectedType);
+
+            // Reset values from other 'hidden/switchable' fields after
+            // changing the type, prevent validation from getting stuck
+            switchableFields.forEach((field) => {
+                if (registerVaccinationForm[field] && selectedType !== field) {
+                    registerVaccinationForm[field].value = "";
+                }
+            });
+
+            // Clear existing customValidation after switching types
+            resetValidity();
         });
 
         // Submit handler
@@ -220,6 +234,12 @@ export const initForms = async () => {
             "submit",
             submitRegisterVaccination
         );
+
+        registerVaccinationForm
+            .querySelector("button")
+            .addEventListener("click", function () {
+                resetValidity();
+            });
     }
 
     // Add submit handler for csv file import

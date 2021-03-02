@@ -5,29 +5,44 @@ const replace = (pattern, replacement = "") => {
 };
 const remove = (pattern) => replace(pattern, "");
 const lowerCase = (value) => value.toLowerCase();
+
 const date = (value) => {
     const split = value.split(/[-/\\]/);
     if (split.length !== 3) {
         return value;
     }
-    let [y, m, d] = split;
+
+    // Default format: year, month, day
+    let [year, month, day] = split;
+    if (year.length == 2) {
+        // Convert other format: day, month, year
+        let tempDay = day;
+        let tempYear = year;
+        year = tempDay;
+        day = tempYear;
+    }
+
+    // Attempt to normalize date
     if (
-        !parseInt(y) ||
-        y.length !== 4 ||
-        !parseInt(m) ||
-        m.length > 2 ||
-        !parseInt(d) ||
-        d.length > 2
+        !parseInt(year) ||
+        year.length !== 4 ||
+        !parseInt(month) ||
+        month.length > 2 ||
+        !parseInt(day) ||
+        day.length > 2
     ) {
+        // Failed to normalize, pass on to validate.js
         return value;
     }
-    if (m.length === 1) {
-        m = "0" + m;
+
+    // Add leading zero to beginning of number
+    if (month.length === 1) {
+        month = month.padStart(2, "0");
     }
-    if (d.length === 1) {
-        d = "0" + d;
+    if (day.length === 1) {
+        day = day.padStart(2, "0");
     }
-    return `${y}-${m}-${d}`;
+    return `${year}-${month}-${day}`;
 };
 const applySubstitutions = (substitutions) => (value) =>
     substitutions[value] !== undefined ? substitutions[value] : value;

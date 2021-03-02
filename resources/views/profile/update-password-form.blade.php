@@ -28,7 +28,7 @@
             {{ __('Saved.') }}
         </x-jet-action-message>
 
-        <x-button class="ml-4">
+        <x-button cypress-tag="save_btn" class="ml-4">
             {{ __('Save') }}
         </x-button>
     </x-slot>

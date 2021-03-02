@@ -16,11 +16,12 @@
         "test": "jest",
         "test:badges": "yarn test && coverage-badges",
         "fix": "eslint . --fix",
-        "check-browser-compat": "eslint --no-eslintrc --config .eslintrc.browser-compat.json --no-ignore  dist/js/app.js"
+        "check-browser-compat": "eslint --no-eslintrc --config .eslintrc.browser-compat.json --no-ignore  dist/js/app.js",
+        "watch": "concurrently \"yarn build:css --verbose --watch\" \"yarn build:js --watch\""
     },
     "dependencies": {
-        "alpinejs": "^2.8.0",
         "libsodium-wrappers": "^0.7.8",
+        "otplib": "^12.0.1",
         "papaparse": "^5.3.0",
         "path-browserify": "^1.0.1"
     },
@@ -36,12 +37,16 @@
         "add": "^2.0.6",
         "autoprefixer": "^10.1.0",
         "babel-jest": "^26.6.3",
+        "concurrently": "^6.0.0",
         "coverage-badges": "^1.0.4",
         "cross-env": "^7.0",
         "cssnano": "^4.1.10",
+        "cypress": "^6.4.0",
+        "cypress-movie": "^3.0.5",
         "eslint": "^7.16.0",
         "eslint-config-prettier": "^7.1.0",
         "eslint-plugin-compat": "^3.9.0",
+        "eslint-plugin-cypress": "^2.11.2",
         "eslint-plugin-prettier": "^3.3.0",
         "javascript-obfuscator": "^2.9.4",
         "jest": "^26.6.3",

@@ -37,7 +37,7 @@
                     </div>
 
                     <div class="flex items-center justify-end mt-4">
-                        <button class="ro-button ml-4">
+                        <button {{ cypress('save_btn') }} class="ro-button ml-4">
                             <span>{{ __('Save') }}</span>
                         </button>
                     </div>

@@ -92,6 +92,62 @@
     .multi-buttons form button {
         min-height: 100%;
     }
+
+    form.invalid input:invalid {
+        border: border 2px solid red;
+    }
+
+    .fadeout-shrink {
+        -webkit-animation: fadeoutShrink 1s; /* Safari, Chrome and Opera > 12.1 */
+        -moz-animation: fadeoutShrink 1s; /* Firefox < 16 */
+        -o-animation: fadeoutShrink 1s; /* Opera < 12.1 */
+        animation: fadeoutShrink 1s;
+        animation-fill-mode: forwards;
+        animation-delay: 8s;
+    }
+
+    @keyframes fadeoutShrink {
+    from { opacity: 1; height: 64px; }
+    to   { opacity: 0; height: 0px; padding:0; }
+    }
+
+    /* Firefox < 16 */
+    @-moz-keyframes fadeoutShrink {
+        from { opacity: 1; height: 64px; }
+        to   { opacity: 0; height: 0px; padding:0; }
+    }
+
+    /* Safari, Chrome and Opera > 12.1 */
+    @-webkit-keyframes fadeoutShrink {
+        from { opacity: 1; height: 64px; }
+        to   { opacity: 0; height: 0px; padding:0; }
+    }
+
+    .fadeout {
+        -webkit-animation: fadeout 1s; /* Safari, Chrome and Opera > 12.1 */
+        -moz-animation: fadeout 1s; /* Firefox < 16 */
+        -o-animation: fadeout 1s; /* Opera < 12.1 */
+        animation: fadeout 1s;
+        animation-fill-mode: forwards;
+        animation-delay: 8s;
+    }
+
+    @keyframes fadeout {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+    }
+
+    /* Firefox < 16 */
+    @-moz-keyframes fadeout {
+        from { opacity: 1; }
+        to   { opacity: 0; }
+    }
+
+    /* Safari, Chrome and Opera > 12.1 */
+    @-webkit-keyframes fadeout {
+        from { opacity: 1; }
+        to   { opacity: 0; }
+    }
 }
 
 @layer components {

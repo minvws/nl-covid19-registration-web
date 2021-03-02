@@ -1,0 +1,10 @@
+{
+  "baseUrl": "https://harrie3.localdev:8443",
+  "admin": {
+      "email": "<< fill in your admins email >>",
+      "password": "<< fill in your admins password>>",
+      "totp_code": "<<fill in your admins code>>"
+  },
+  "chromeWebSecurity": false,
+  "defaultCommandTimeout": 10000
+}

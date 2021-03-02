@@ -21,7 +21,7 @@
                     </div>
 
                     <div class="flex items-center justify-end mt-4">
-                        <x-button class="ml-4">
+                        <x-button cypress-tag="login_btn" class="ml-4">
                             {{ __('Login') }}
                         </x-button>
                     </div>

@@ -1,5 +1,3 @@
-// TODO: Remove alpinejs once the navigation has been fixed
-import "alpinejs";
 import { initForms } from "./forms";
 import { startTimers } from "./timers";
 import { fetchEncryptedNotifications } from "./notifications";
