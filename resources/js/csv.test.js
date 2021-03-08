@@ -27,7 +27,6 @@ describe("parseCsvFile", () => {
     const validationErrorCases = [
         ["./__test/missing-pii.csv"],
         ["./__test/invalid-date.csv"],
-        ["./__test/invalid-caribean.csv"],
         ["./__test/incremental-agb-code.csv"],
         ["./__test/invalid-selection-criterion.csv"],
     ];

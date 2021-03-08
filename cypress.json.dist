@@ -1,10 +1,19 @@
 {
-  "baseUrl": "https://harrie3.localdev:8443",
-  "admin": {
-      "email": "<< fill in your admins email >>",
-      "password": "<< fill in your admins password>>",
-      "totp_code": "<<fill in your admins code>>"
-  },
-  "chromeWebSecurity": false,
-  "defaultCommandTimeout": 10000
+    "baseUrl": "[baseurl]",
+    "admin": {
+        "email": "[email]",
+        "password": "[password]",
+        "totp_code": "[totp_token]"
+    },
+    "chromeWebSecurity": false,
+    "defaultCommandTimeout": 10000,
+    "reporter": "mochawesome",
+    "reporterOptions": {
+        "reportDir": "cypress/results",
+        "overwrite": false,
+        "html": false,
+        "json": true
+    },
+    "screenshotsFolder": "cypress/reports/screenshots",
+    "videosFolder": "cypress/reports/videos"
 }

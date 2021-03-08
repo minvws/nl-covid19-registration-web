@@ -321,9 +321,8 @@ const rulesByType = {
         date_of_birth: ["optional", "date_of_birth"],
     }),
     bescas: Object.assign({}, baseRules, {
-        identifier: ["required", "string"],
         surname: ["required", "string"],
-        date_of_birth: ["required", "date_of_birth"],
+        date_of_birth: ["optional", "date_of_birth"],
     }),
 };
 
@@ -344,12 +343,15 @@ export const validateRecord = (record) =>
  *
  * @param records
  * @param routes
+ * @param skipAgbCode
  * @return boolean|string
  */
-export const validateBackend = async (records, routes) => {
+export const validateBackend = async (records, routes, skipAgbCode = false) => {
     let errors = [];
-    const agbErrors = await validateAgbCodes(records, routes);
-    if (agbErrors) errors = errors.concat(agbErrors.errors);
+    if (!skipAgbCode) {
+        const agbErrors = await validateAgbCodes(records, routes);
+        if (agbErrors) errors = errors.concat(agbErrors.errors);
+    }
     return errors;
 };
 

@@ -125,6 +125,7 @@
     "Import": "Import",
     "Import failed": "Import of CSV failed, check your connection and try again",
     "Importing in progress": "The file is being imported, please wait",
+    "Validation in progress": "The file is being validated, please wait",
     "Field": "Field",
     "Use this tool to register many vaccinations at a time using a CSV file. After you've selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.":
         "Upload multiple vaccinations at a time using a CSV file. After you've selected a file its format and contents will be validated. If errors are found you will be notified with a row number and field name.",

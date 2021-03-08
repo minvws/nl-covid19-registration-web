@@ -111,7 +111,7 @@
                     <div class="ro-form-field mt-4">
                         <x-label for="date_of_birth">
                             {{ __('Year of birth') }}
-                            <x-required class="text-ro-rood no-opt-in-field" />
+                            <x-required class="text-ro-rood no-opt-in-field no-bescas-field" />
                         </x-label>
                         <x-input 
                             id="date_of_birth" name="date_of_birth" autocomplete="off"
@@ -158,25 +158,6 @@
                             id="location" name="location"
                             type="text" autocomplete="off"/>
                         @error('location')
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
-                                <span class="flex-2 icon mr-4"></span>
-                                <p class="flex-grow text">{{ $message }}</p>
-                            </span>
-                        @enderror
-                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
-                            <span class="flex-2 icon mr-4"></span>
-                            <p class="flex-grow text"></p>
-                        </span>
-                    </div>
-
-                    <div class="ro-form-field mt-4 hidden bescas-field">
-                        <x-label for="gender">
-                            {{ __('Identifier') }}
-                            <x-required class="text-ro-rood" />
-                        </x-label>
-                        <x-input  
-                            id="identifier" name="identifier" type="text" autocomplete="off"></x-input>
-                        @error('identifier')
                             <span class="flex flex-grow w-full ro-error-panel inline p-4">
                                 <span class="flex-2 icon mr-4"></span>
                                 <p class="flex-grow text">{{ $message }}</p>

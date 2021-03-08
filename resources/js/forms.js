@@ -21,7 +21,7 @@ const remember = [
     "allow_agb_code",
 ];
 
-const switchableFields = ["bsn", "zorgnummer", "gender", "identification"];
+const switchableFields = ["bsn", "zorgnummer", "gender"];
 
 /**
  * Show temporary password in the edit user view

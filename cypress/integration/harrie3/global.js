@@ -14,7 +14,7 @@ context("Global tests", () => {
         cy.get("#main").should("contain.text", "Pagina niet gevonden");
 
         // Check if there is a back link and click
-        cy.get("a").eq(3).click();
+        cy.get("[data-cy=back_link]").click();
         cy.url().should("contain", `${Cypress.config().baseUrl}/login`);
     });
 });

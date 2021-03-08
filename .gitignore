@@ -23,7 +23,9 @@ public/js/
 docs/coverage
 .vscode
 cypress.json
-cypress/videos/*
+cypress/reports/videos/*
+cypress/reports/screenshots/*
+cypress/results/*
 branie_php_code_coverage.svg
 branie_php_clover.xml
 .coverage

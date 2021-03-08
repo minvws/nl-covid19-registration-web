@@ -1,0 +1,101 @@
+name: Cypress e2e tests
+
+on:
+  push:
+    branches: [ "*" ]
+
+env:
+  DB_CONNECTION: pgsql
+  DB_HOST: 127.0.0.1
+  DB_PORT: 5432
+  DB_DATABASE: ci_db_test
+  DB_USERNAME: postgres
+  DB_PASSWORD: postgres
+  DB_SSLMODE: prefer
+  PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
+  CERTIFICATE_RECIPIENT: ${{ github.workspace }}/ontvanger.pem
+  CERTIFICATE_TEST: ${{ github.workspace }}/ontvanger.pem
+  KEY_TEST: ${{ github.workspace }}/ontvanger.key
+  LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
+
+jobs:
+  build:
+    runs-on: ubuntu-20.04
+    if: "contains(github.event.head_commit.message, 'cypress') || github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/develop'"
+    services:
+      postgres:
+        image: postgres:12.5
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ci_db_test
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v2
+      - name: Install Node.js
+        uses: actions/setup-node@v1
+        with:
+          node-version: '14.x'
+      - name: Install PHP
+        uses: shivammathur/setup-php@master
+        with:
+          php-version: 7.3
+          extensions: xdebug, pgsql, zip
+
+      - name: Install npm dependencies
+        run: yarn --frozen-lockfile
+      - name: Composer install
+        run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist --no-dev
+
+      - name: Copy .env
+        run: php -r "file_exists('.env') || copy('.env.example', '.env');"
+      - name: Generate key
+        run: php artisan key:generate
+      - name: Directory Permissions
+        run: chmod -R 777 storage bootstrap/cache
+      - name: Create dist folder and dummy files
+        run: mkdir dist/js && touch dist/js/app.js
+      - name: Generate x509 keypair
+        run: openssl req -new -x509 -subj /CN=Ontvanger -keyout ontvanger.key -out ontvanger.pem -nodes
+
+      - name: Run build task
+        run: yarn build
+      - name: Create database migrations
+        run: php artisan migrate
+      - name: Create artisan admin user
+        run: |
+          set -x
+          echo TOTP_TOKEN=$(php artisan admin:create admin@brba.nl "John Admin" secret |  awk -F '[=\&]' '{ printf $2 }') >> $GITHUB_ENV
+          export
+          set +x
+
+      - name: Run local PHP server
+        run: php artisan serve &
+
+      - name: Setup cypress.json
+        run: |
+          cat cypress.json.dist | \
+            sed -e 's/\[email\]/admin@brba.nl/' -e 's/\[password\]/secret/' -e "s/\[totp_token\]/${TOTP_TOKEN}/" -e 's/\[baseurl\]/http:\/\/127.0.0.1:8000/' \
+            > cypress.json
+          export
+          cat cypress.json
+      - name: Run Cypress e2e
+        run: yarn cypress:run || true
+      - name: Generate report
+        run: yarn cypress:report
+
+      - name: Set env
+        run: echo "BRANCH=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
+      - name: Upload report
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.reporting_ssh_host }}
+          username: ${{ secrets.reporting_ssh_user }}
+          key: ${{ secrets.reporting_ssh_key }}
+          port: "22"
+          source: "cypress/reports/*"
+          target: "~/html/cypress/harrie3/${{ env.BRANCH }}"
+          strip_components: 2

@@ -21,13 +21,10 @@ const requiredColumns = [
     "applicator_function",
 ];
 
-const optionalColumns = [
-    "agb_code",
-    "selection_criterion",
-    "note",
-    "identifier",
-    "gender",
-];
+const optionalColumns = ["agb_code", "selection_criterion", "note", "gender"];
+
+// Amount of chunks the 'chunked' import / validation method will use
+const chunksAmount = 1000;
 
 function resetState(form) {
     form.classList = [];
@@ -58,6 +55,15 @@ function clearValidationMessages(form) {
     element.querySelector("tbody").innerHTML = "";
 }
 
+function setValidationLoadingState(form) {
+    form.classList = [];
+    form.classList.add("validation-loading");
+}
+
+function setLoadingProgress(form, value) {
+    form.querySelector("#loading-progress").innerHTML = value;
+}
+
 /**
  * Adds event listeners for csv file upload
  * and displays validation errors in the view
@@ -75,7 +81,9 @@ export const onCsvUpload = async (event, formData) => {
     resetState(form);
 
     try {
+        setValidationLoadingState(form);
         const rows = await parseCsvFile(file, formData);
+        resetState(form);
         importButton.disabled = false;
         // Add event listener to submit button
         form.addEventListener(
@@ -188,18 +196,15 @@ async function processCsvData(data, filename, form) {
 
         return row;
     });
+
+    // Do extra validation by doing post requests to backend
     const backendErrors = form["unitTest"]
         ? []
-        : await validateBackend(rows, { agbCode: "/vaccinations/validate" });
+        : await chunked(rows, 0, rows.length, form, validateRows);
+
     if (backendErrors) {
         for (let index = 0; index < backendErrors.length; index++) {
             const backendError = backendErrors[index];
-            if (
-                backendError.key === "agb_code" &&
-                form["form"]["allow_agb_code"].checked == true
-            ) {
-                continue;
-            }
             errors.push({
                 row: backendError.row,
                 key: backendError.key,
@@ -222,23 +227,21 @@ async function processCsvData(data, filename, form) {
     return rows;
 }
 
-/**
- * Import and register vaccination.
- * Does the actual POST request to the backend with the valid vaccination data.
- * @param event event
- * @param rows rows
- */
-function importRegisterVaccination(event, rows) {
-    event.preventDefault();
-    if (!rows || !rows.length) {
-        return;
-    }
+async function validateRows(rows, form) {
+    return await validateBackend(
+        rows,
+        {
+            agbCode: form.validateAgbCodes,
+        },
+        form["form"].allow_agb_code.checked
+    );
+}
 
-    const pubkey = event.target.pubkey.value;
+async function importRows(rows, form) {
+    const pubkey = form.pubkey.value;
     const parsedPubkey = parsePubkey(pubkey);
-    const route = event.target.action;
-    const form = event.target;
-    setLoadingState(form);
+    const route = form.action;
+    const token = getXSRFToken();
 
     Promise.all(
         rows.map((row) => {
@@ -252,32 +255,118 @@ function importRegisterVaccination(event, rows) {
                 })
             ).then(() => row);
         })
-    )
-        .then(async (vaccinations) => {
-            const token = getXSRFToken();
-            await fetch(route, {
-                credentials: "same-origin",
-                headers: token
-                    ? {
-                          "Content-Type": "application/json",
-                          "X-Requested-With": "XMLHttpRequest",
-                          "X-XSRF-TOKEN": getXSRFToken(),
-                      }
-                    : {
-                          "Content-Type": "application/json",
-                          "X-Requested-With": "XMLHttpRequest",
-                      },
-                method: "POST",
-                body: JSON.stringify({
-                    vaccinations: vaccinations,
-                }),
-            });
-            setSuccessState(form);
+    ).then(async (rows) => {
+        fetch(route, {
+            credentials: "same-origin",
+            headers: token
+                ? {
+                      "Content-Type": "application/json",
+                      "X-Requested-With": "XMLHttpRequest",
+                      "X-XSRF-TOKEN": getXSRFToken(),
+                  }
+                : {
+                      "Content-Type": "application/json",
+                      "X-Requested-With": "XMLHttpRequest",
+                  },
+            method: "POST",
+            body: JSON.stringify({
+                vaccinations: rows,
+            }),
         })
-        .catch((error) => {
-            console.error(error);
-            setFailedState(form);
+            .then(() => {
+                // Tell the progressbar another chunk has been imported
+                const event = new Event("importedChunk");
+                window.dispatchEvent(event);
+            })
+            .catch((error) => {
+                console.error(error);
+                setFailedState(form);
+                return error;
+            });
+    });
+}
+
+/**
+ * Chunked process rows
+ * Divides rows up in 'chunks' and calls callback on every 'chunk'
+ *
+ * @param rows all rows
+ * @param currentChunks the current amount of chunks the method is processing
+ * @param total total amount of rows
+ * @param form
+ * @param callback the callback for every chunk, e.g. importRows
+ * @returns errors
+ */
+async function chunked(rows, currentChunks, total, form, callback) {
+    // Grab a 'chunk' of rows
+    const chunkedRows = rows.slice(currentChunks, currentChunks + chunksAmount);
+    if (!chunkedRows.length) return;
+
+    // Send the chunked rows to the backend
+    const errors = await callback(chunkedRows, form);
+    if (errors !== undefined && errors.length) {
+        errors.forEach((error) => {
+            // Correct the row number, offset it for the current chunk
+            // Row is offset by 2: one because 0-indexed array and one because csv header
+            error.row += currentChunks + 2;
         });
+        return errors;
+    }
+
+    // Check if we have reached the end yet
+    if (currentChunks <= total) {
+        // Validate the next chunk
+        const errors = await chunked(
+            rows,
+            currentChunks + chunksAmount,
+            total,
+            form,
+            callback
+        );
+        if (errors) {
+            return errors;
+        }
+    }
+}
+/**
+ * Import and register vaccination.
+ * Does the actual POST request to the backend with the valid vaccination data.
+ * @param event event
+ * @param rows rows
+ */
+async function importRegisterVaccination(event, rows) {
+    event.preventDefault();
+    if (!rows || !rows.length) {
+        return;
+    }
+
+    const form = event.target;
+
+    // Make loading message visible
+    setLoadingState(form);
+
+    // Divide and import the rows async
+    chunked(rows, 0, rows.length, form, importRows);
+
+    // The amount of jobs to process (from the amount of rows)
+    const importJobs = Math.ceil(rows.length / chunksAmount);
+    let currentImportJobs = 0;
+
+    // Each time a chunk has been imported
+    window.addEventListener("importedChunk", function () {
+        currentImportJobs += 1;
+
+        // Set the progress value
+        setLoadingProgress(
+            form,
+            Math.round((currentImportJobs / importJobs) * 100)
+        );
+
+        // Check if all jobs have been processed
+        if (currentImportJobs === importJobs) {
+            setSuccessState(form);
+        }
+    });
 }
 
 function isValidColumns(columns) {

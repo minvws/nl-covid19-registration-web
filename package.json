@@ -16,11 +16,20 @@
         "test": "jest",
         "test:badges": "yarn test && coverage-badges",
         "fix": "eslint . --fix",
-        "check-browser-compat": "eslint --no-eslintrc --config .eslintrc.browser-compat.json --no-ignore  dist/js/app.js",
-        "watch": "concurrently \"yarn build:css --verbose --watch\" \"yarn build:js --watch\""
+        "watch": "concurrently \"yarn build:css --verbose --watch\" \"yarn build:js --watch\"",
+        "check-browser-compat": "eslint --no-eslintrc --config .eslintrc.browser-compat.json --no-ignore dist/js/app.js",
+        "cypress:run": "yarn cypress:report:clean && cypress run",
+        "cypress:report": "yarn cypress:report:merge && yarn cypress:report:create",
+        "cypress:report:merge": "mochawesome-merge cypress/results/*.json > report-totals.json",
+        "cypress:report:create": "marge --reportDir cypress/reports --charts true --code true --reportTitle 'brba.nl -- end-to-end testsuite' --reportPageTitle='brba E2E' report-totals.json -f index.html",
+        "cypress:report:clean": "rm cypress/results/*.json ; rm report-totals.json ; exit 0"
     },
     "dependencies": {
         "libsodium-wrappers": "^0.7.8",
+        "mocha": "^8.3.0",
+        "mochawesome": "^6.2.2",
+        "mochawesome-merge": "^4.2.0",
+        "mochawesome-report-generator": "^5.2.0",
         "otplib": "^12.0.1",
         "papaparse": "^5.3.0",
         "path-browserify": "^1.0.1"

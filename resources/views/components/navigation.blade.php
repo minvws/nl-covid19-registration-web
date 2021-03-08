@@ -23,7 +23,7 @@
                         {{ __('Profile') }}
                     </x-nav-link>
                     @endif
-                    <button class=" ro-nav-link" :active="false" id="logout">
+                    <button {{ cypress("logout_btn") }} class="ro-nav-link" :active="false" id="logout">
                         {{ __('Logout') }}
                     </button>
                 @endif

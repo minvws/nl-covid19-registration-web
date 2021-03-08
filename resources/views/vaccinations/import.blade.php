@@ -23,6 +23,7 @@
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
+                <input type="hidden" name="validateAgbCodes" id="validateAgbCodes" value="{{ route('vaccinations.validate') }}">
 
                 <span class="flex flex-grow w-full ro-error-panel inline p-4 parse-error-message">
                     <span class="flex-2 icon mr-4 mb-2"></span>
@@ -67,9 +68,15 @@
                         </p>
                     </div>
                 </div>
+                <div class="validation-loading-message">
+                    <div class="ro-content-panel bg-ro-donkergeel-tint2 p-4">
+                        {{ __('Validation in progress') }}
+                    </div>
+                </div>
                 <div class="loading-message">
                     <div class="ro-content-panel bg-ro-donkergeel-tint2 p-4">
                         {{ __('Importing in progress') }}
+                        <span id="loading-progress">0</span>%
                     </div>
                 </div>
 

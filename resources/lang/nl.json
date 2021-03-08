@@ -126,6 +126,7 @@
         "Het gekozen bestand bevat een of meer ongeldige waarden:",
     "Row": "Rij",
     "Importing in progress": "Het bestand wordt geïmporteerd, even geduld",
+    "Validation in progress": "Het bestand wordt gevalideerd, even geduld",
     "Import successful": "Importeren succesvol",
     "Import CSV": "Importeer CSV",
     "Import": "Importeer",

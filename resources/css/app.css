@@ -44,6 +44,7 @@
     }
     form .validation-errors-message,
     form .failed-message,
+    form .validation-loading-message,
     form .parse-error-message,
     form .loading-message,
     form .successfull-message {
@@ -52,6 +53,7 @@
 
     form.validation-failed .validation-errors-message,
     form.failed .parse-error-message,
+    form.validation-loading .validation-loading-message,
     form.success .successfull-message,
     form.loading .loading-message {
         display: block;
@@ -81,6 +83,7 @@
     form.bsn input[name="zorgnummer"],
     form.bescas label[for="zorgnummer"],
     form.bescas input[name="zorgnummer"],
+    form.bescas .no-bescas-field,
     form.bescas .bsn-required {
         display: none;
     }

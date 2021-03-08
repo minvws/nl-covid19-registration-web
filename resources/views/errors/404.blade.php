@@ -6,7 +6,7 @@
                 {{ __(404) }}
             </h1>
             <h2>{{ $exception->getMessage() ?: __('Not Found') }}</h2>
-            <a href="{{ '/'.config('routes.login') }}">{{ __('Get back to work') }}</a>
+            <a {{ cypress("back_link") }} href="{{ '/'.config('routes.login') }}">{{ __('Get back to work') }}</a>
         </div>
     </div>
 </x-guest-layout>

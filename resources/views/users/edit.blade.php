@@ -15,7 +15,7 @@
                 <span class="py-4 sm:py-8">
                     {{ __('Printing failed?')}}
                 </span>
-                <x-button cypress-tag="showpwd_btn" id="tempPasswordButton" onclick="window.showTemporaryPassword();" class="ro-button ml-4 mt-4 sm:mt-8">
+                <x-button cypress-tag="showpwd_btn" id="tempPasswordButton" class="ro-button ml-4 mt-4 sm:mt-8">
                     {{ __('Show temporary password')}}
                 </x-button>
             </div>
