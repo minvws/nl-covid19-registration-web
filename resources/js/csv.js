@@ -64,6 +64,8 @@ function setLoadingProgress(form, value) {
     form.querySelector("#loading-progress").innerHTML = value;
 }
 
+export let validatedRows = [];
+
 /**
  * Adds event listeners for csv file upload
  * and displays validation errors in the view
@@ -82,17 +84,9 @@ export const onCsvUpload = async (event, formData) => {
 
     try {
         setValidationLoadingState(form);
-        const rows = await parseCsvFile(file, formData);
+        validatedRows = await parseCsvFile(file, formData);
         resetState(form);
         importButton.disabled = false;
-        // Add event listener to submit button
-        form.addEventListener(
-            "submit",
-            function (event) {
-                importRegisterVaccination(event, rows);
-                importButton.disabled = true;
-            }.bind(rows)
-        );
     } catch (error) {
         if (error.name == "ValidationError") {
             // Find error row template to show validation errors
@@ -170,11 +164,13 @@ async function processCsvData(data, filename, form) {
     const rows = data.map((row, i) => {
         // Normalize the input data
         row = normalizeRecord(row);
-        row["vaccinationBatches"] = form.vaccinationBatches;
-        row["vaccineProductNames"] = form.vaccineProductNames;
 
         // Validate the input and collect any validation errors
-        const rowErrors = validateRecord(row);
+        const rowErrors = validateRecord(
+            row,
+            form.vaccineProductNames,
+            form.vaccinationBatches
+        );
         if (rowErrors) {
             rowErrors.forEach((error) => {
                 errors.push({
@@ -334,7 +330,7 @@ async function chunked(rows, currentChunks, total, form, callback) {
  * @param event event
  * @param rows rows
  */
-async function importRegisterVaccination(event, rows) {
+export const importRegisterVaccination = async (event, rows) => {
     event.preventDefault();
     if (!rows || !rows.length) {
         return;
@@ -365,9 +361,11 @@ async function importRegisterVaccination(event, rows) {
         // Check if all jobs have been processed
         if (currentImportJobs === importJobs) {
             setSuccessState(form);
+            currentImportJobs = 0;
+            setLoadingProgress(form, 0);
         }
     });
-}
+};
 
 function isValidColumns(columns) {
     const validRequiredColumns = [];

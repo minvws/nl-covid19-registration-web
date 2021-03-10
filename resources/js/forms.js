@@ -1,4 +1,4 @@
-import { onCsvUpload } from "./csv";
+import { importRegisterVaccination, onCsvUpload, validatedRows } from "./csv";
 import { logout } from "./logout";
 import { getFormData } from "./util";
 import { validateBackend, validateRecord } from "./validate";
@@ -100,7 +100,12 @@ async function submitRegisterVaccination(event) {
 
     // Get the form's data and normalize and validate them
     let formData = normalizeRecord(getFormData(form));
-    let errors = validateRecord(formData);
+    let errors = validateRecord(
+        formData,
+        form.vaccineProductNames.value,
+        form.vaccinationBatches.value
+    );
+
     errors = errors ? errors : [];
     let backendErrors = [];
 
@@ -175,12 +180,17 @@ async function submitRegisterVaccination(event) {
 
             // Get encrypted data
             Object.keys(formData).forEach((key) => {
-                const field = document.createElement("input");
-                field.name = key;
-                field.value = formData[key];
+                if (
+                    key != "vaccineProductNames" &&
+                    key != "vaccinationBatches"
+                ) {
+                    const field = document.createElement("input");
+                    field.name = key;
+                    field.value = formData[key];
 
-                // Add new field to the duplicated form
-                newForm.appendChild(field);
+                    // Add new field to the duplicated form
+                    newForm.appendChild(field);
+                }
             });
 
             // Do the actual submit
@@ -269,6 +279,16 @@ export const initForms = async () => {
                 );
                 onCsvUpload({ target: csvFileInput }, formData);
             }.bind(importVaccinationForm)
+        );
+
+        importVaccinationForm.addEventListener(
+            "submit",
+            function handleSubmit(event) {
+                importRegisterVaccination(event, validatedRows);
+                importVaccinationForm.querySelector(
+                    ".import-button"
+                ).disabled = true;
+            }
         );
     }
 

@@ -41,7 +41,7 @@
             // https://en.wikipedia.org/wiki/Google_Chrome_version_history
             // https://en.wikipedia.org/wiki/Firefox_version_history
             const supportedChromeVersion = 87;
-            const supportedFireFoxVersion = 85;
+            const supportedFireFoxVersion = 77;
 
             // Detect which versin of the browser is running
             const isFirefox = typeof InstallTrigger !== 'undefined';

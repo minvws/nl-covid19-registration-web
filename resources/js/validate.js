@@ -105,9 +105,16 @@ export const validateOne = (value, rules) => {
  *
  * @param values
  * @param rules
+ * @param vaccineProductNames
+ * @param vaccinationBatches
  * @return array|false
  */
-export const validateMulti = (values, rules) => {
+export const validateMulti = (
+    values,
+    rules,
+    vaccineProductNames,
+    vaccinationBatches
+) => {
     const errors = [];
     for (const [key, rule] of Object.entries(rules)) {
         const error = validateOne(values[key], rule);
@@ -130,7 +137,7 @@ export const validateMulti = (values, rules) => {
     if ("vaccine_name" in rules) {
         const vaccineNameError = validateVaccineName(
             values["vaccine_name"],
-            JSON.parse(values["vaccineProductNames"])
+            JSON.parse(vaccineProductNames)
         );
         if (vaccineNameError) {
             errors.push({
@@ -143,7 +150,7 @@ export const validateMulti = (values, rules) => {
         const vaccinationLotNumberError = validateLotNumber(
             values["lot_number"],
             values["date_of_vaccination"],
-            JSON.parse(values["vaccinationBatches"]),
+            JSON.parse(vaccinationBatches),
             values["vaccine_name"]
         );
         if (vaccinationLotNumberError) {
@@ -331,10 +338,21 @@ const rulesByType = {
  * on the selected `type`.
  *
  * @param record
+ * @param vaccineProductNames
+ * @param vaccinationBatches
  * @return boolean|string
  */
-export const validateRecord = (record) =>
-    validateMulti(record, rulesByType[record.type] || baseRules);
+export const validateRecord = (
+    record,
+    vaccineProductNames,
+    vaccinationBatches
+) =>
+    validateMulti(
+        record,
+        rulesByType[record.type] || baseRules,
+        vaccineProductNames,
+        vaccinationBatches
+    );
 
 /**
  * Validate data using backend requests

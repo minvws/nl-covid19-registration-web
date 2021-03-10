@@ -86,28 +86,25 @@ describe("validateMulti", () => {
         const values = {
             bsn: "111222333",
             more: "cookies",
-            vaccinationBatches: "[]",
-            vaccineProductNames: "[]",
         };
         const rules = {
             bsn: ["required", "numeric", "bsn"],
             more: ["required", "minimum:4"],
         };
 
-        expect(validateMulti(values, rules)).toBe(false);
+        expect(validateMulti(values, rules, [], [])).toBe(false);
     });
 
     it("returns error if field is missing", () => {
         const values = {
             bsn: "111222333",
-            // no cookies :(
         };
         const rules = {
             bsn: ["required", "numeric", "bsn"],
             more: ["required", "minimum:4"],
         };
 
-        expect(validateMulti(values, rules)).toEqual([
+        expect(validateMulti(values, rules, [], [])).toEqual([
             { key: "more", error: "Dit is een verplicht veld" },
         ]);
     });
@@ -123,7 +120,7 @@ describe("validateMulti", () => {
             tooMany: ["required", "maximum:4"],
         };
 
-        expect(validateMulti(values, rules)).toEqual([
+        expect(validateMulti(values, rules, [], [])).toEqual([
             { key: "bsn", error: "Voer een geldig BSN in" },
             { key: "tooMany", error: "Voer maximaal 4 tekens in" },
         ]);
@@ -135,10 +132,8 @@ describe("validateRecord", () => {
     test('type: "bsn"', () => {
         const record = {
             type: "bsn",
-            vaccinationBatches: "[]",
-            vaccineProductNames: "[]",
         };
-        const errors = validateRecord(record);
+        const errors = validateRecord(record, "[]", "[]");
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
@@ -162,10 +157,8 @@ describe("validateRecord", () => {
     test('type: "zorgnummer"', () => {
         const record = {
             type: "zorgnummer",
-            vaccinationBatches: "[]",
-            vaccineProductNames: "[]",
         };
-        const errors = validateRecord(record);
+        const errors = validateRecord(record, "[]", "[]");
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
@@ -189,10 +182,8 @@ describe("validateRecord", () => {
     test('type: "no-opt-in"', () => {
         const record = {
             type: "no-opt-in",
-            vaccinationBatches: "[]",
-            vaccineProductNames: "[]",
         };
-        const errors = validateRecord(record);
+        const errors = validateRecord(record, "[]", "[]");
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
@@ -211,10 +202,7 @@ describe("validateRecord", () => {
     });
 
     test("no type", () => {
-        const errors = validateRecord({
-            vaccinationBatches: "[]",
-            vaccineProductNames: "[]",
-        });
+        const errors = validateRecord({}, "[]", "[]");
         expect(errors).toEqual([
             { key: "type", error: "Dit is een verplicht veld" },
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
@@ -237,10 +225,8 @@ describe("validateRecord", () => {
         const record = {
             type: "no-opt-in",
             date_of_vaccination: "01/09/2025",
-            vaccinationBatches: "[]",
-            vaccineProductNames: "[]",
         };
-        const errors = validateRecord(record);
+        const errors = validateRecord(record, "[]", "[]");
         expect(errors).toEqual([
             {
                 key: "date_of_vaccination",
@@ -270,10 +256,8 @@ describe("validateRecord", () => {
         const record = {
             type: "no-opt-in",
             selection_criterion: "bingo",
-            vaccinationBatches: "[]",
-            vaccineProductNames: "[]",
         };
-        const errors = validateRecord(record);
+        const errors = validateRecord(record, "[]", "[]");
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
@@ -309,9 +293,8 @@ describe("validateRecord", () => {
                     lot_number: lotNumberBar,
                 },
             ]),
-            vaccineProductNames: "[]",
         };
-        const errors = validateRecord(record);
+        const errors = validateRecord(record, "[]", "[]");
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
