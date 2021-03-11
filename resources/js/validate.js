@@ -343,7 +343,6 @@ const rulesByType = {
         date_of_birth: ["optional", "date_of_birth"],
     }),
     bescas: Object.assign({}, baseRules, {
-        surname: ["required", "string"],
         location: ["required", "bescas_location"],
         date_of_birth: ["optional", "date_of_birth"],
     }),
