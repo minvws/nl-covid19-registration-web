@@ -6,6 +6,11 @@ const replace = (pattern, replacement = "") => {
 const remove = (pattern) => replace(pattern, "");
 const lowerCase = (value) => value.toLowerCase();
 
+const bescasDate = (value) => {
+    if (parseInt(value) < 1931) return "1931";
+    return value;
+};
+
 const date = (value) => {
     const split = value.split(/[-/\\]/);
     if (split.length !== 3) {
@@ -108,8 +113,13 @@ export const normalizeField = (field, value) => {
     return fieldRules.reduce((result, rule) => rule(result), value);
 };
 
-export const normalizeRecord = (record) =>
-    Object.keys(record).reduce((result, key) => {
+export const normalizeRecord = (record) => {
+    if (record["type"] === "bescas") {
+        record["date_of_birth"] = bescasDate(record["date_of_birth"]);
+    }
+
+    return Object.keys(record).reduce((result, key) => {
         result[key] = normalizeField(key, record[key]);
         return result;
     }, {});
+};

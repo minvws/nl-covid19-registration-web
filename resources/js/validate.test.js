@@ -95,6 +95,36 @@ describe("validateMulti", () => {
         expect(validateMulti(values, rules, [], [])).toBe(false);
     });
 
+    it("returns false if no errors", () => {
+        const values = {
+            type: "bescas",
+            location: "AR",
+        };
+        const rules = {
+            location: ["required", "bescas_location"],
+        };
+
+        expect(validateMulti(values, rules, [], [])).toBe(false);
+    });
+
+    it("returns error if invalid island", () => {
+        const values = {
+            type: "bescas",
+            location: "TE",
+        };
+        const rules = {
+            location: ["required", "bescas_location"],
+        };
+
+        expect(validateMulti(values, rules, [], [])).toStrictEqual([
+            {
+                error:
+                    "The ingevoerde locatie waarde is niet correct, toegestaande waardes zijn: AR, BO, CU, SA, SE, SM",
+                key: "location",
+            },
+        ]);
+    });
+
     it("returns error if field is missing", () => {
         const values = {
             bsn: "111222333",

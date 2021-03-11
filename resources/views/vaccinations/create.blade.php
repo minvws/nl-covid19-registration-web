@@ -148,7 +148,7 @@
                         </span>                       
                     </div>
 
-                    <div class="ro-form-field mt-4">
+                    <div class="ro-form-field mt-4 no-bescas-field">
                         <x-label for="location">
                             {{  __('Location') }}
                             <x-required class="text-ro-rood" />
@@ -169,20 +169,24 @@
                         </span>
                     </div>
 
-                    <div class="ro-form-field mt-4 hidden bescas-field">
-                        <x-label for="gender">
-                            {{ __('Gender') }}
+                    <div class="ro-form-field mt-4 bescas-field">
+                        <x-label for="location_bescas">
+                            {{  __('Location') }}
+                            <x-required class="text-ro-rood" />
                         </x-label>
                         <div class="ro-select">
-                            <select 
-                                    id="gender" name="gender" autocomplete="off">
-                                    <option value=""></option>
-                                    <option value="male">{{ __('Male') }}</option>
-                                    <option value="female">{{ __('Female') }}</option>
-                                    <option value="other">{{ __('Other') }}</option>
+                            <select
+                                name="location_bescas">
+                                <option value=""></option>
+                                <option value="AR">Aruba</option>
+                                <option value="BO">Bonaire</option>
+                                <option value="CU">Curaçao</option>
+                                <option value="SA">Saba</option>
+                                <option value="SE">St. Eustatius</option>
+                                <option value="SM">St. Maarten</option>
                             </select>
                         </div>
-                        @error('gender')
+                        @error('location')
                             <span class="flex flex-grow w-full ro-error-panel inline p-4">
                                 <span class="flex-2 icon mr-4"></span>
                                 <p class="flex-grow text">{{ $message }}</p>
@@ -286,7 +290,7 @@
                         </span>          
                     </div>
 
-                    <div class="ro-form-field mt-4">
+                    <div class="ro-form-field mt-4 no-bescas-field">
                         <x-label for="agb_code">
                             {{ __('AGB') }}
                         </x-label>
@@ -310,7 +314,7 @@
                         </span>
                     </div>
 
-                    <div class="ro-form-field mt-4">
+                    <div class="ro-form-field mt-4 no-bescas-field">
                         <div class="flex-2 pb-2">
                             <input type="checkbox" id="allow_agb_code" name="allow_agb_code" class="mr-4">
                             {{ __('Yes, enter this AGB code') }}
@@ -357,7 +361,7 @@
                         </span>          
                     </div>
 
-                    <div class="ro-form-field mt-4">
+                    <div class="ro-form-field mt-4 no-bescas-field">
                         <x-label for="selection_criterion">
                             {{ __('Selection criterion') }}
                         </x-label>

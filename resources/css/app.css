@@ -72,6 +72,7 @@
         display: initial;
     }
 
+    form .bescas-field,
     form.no-opt-in .no-opt-in-field,
     form.no-opt-in label[for="bsn"],
     form.no-opt-in input[name="bsn"],

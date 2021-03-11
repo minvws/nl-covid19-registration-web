@@ -21,7 +21,7 @@ const remember = [
     "allow_agb_code",
 ];
 
-const switchableFields = ["bsn", "zorgnummer", "gender"];
+const switchableFields = ["bsn", "zorgnummer"];
 
 /**
  * Show temporary password in the edit user view
@@ -73,7 +73,8 @@ function clearFormValidation(form) {
 function setValidationMessage(field, message) {
     field.setCustomValidity(message);
     field.reportValidity();
-    const span = field.nextElementSibling;
+    let span = field.nextElementSibling;
+    if (!span) span = field.parentNode.nextElementSibling;
     if (span) {
         span.querySelector(".text").innerHTML = message;
         span.classList.remove("hidden");
@@ -81,8 +82,8 @@ function setValidationMessage(field, message) {
     }
 }
 
-function resetValidity() {
-    document.querySelectorAll("input").forEach((input) => {
+function resetValidity(form) {
+    Array.from(form.elements).forEach((input) => {
         input.setCustomValidity("");
         input.reportValidity();
     });
@@ -100,6 +101,16 @@ async function submitRegisterVaccination(event) {
 
     // Get the form's data and normalize and validate them
     let formData = normalizeRecord(getFormData(form));
+
+    // Swap out the location dropdown data in case of bescas
+    if (formData["type"] === "bescas") {
+        formData["location"] = formData["location_bescas"];
+    }
+
+    // Ignore dropdown data for bescas
+    delete formData["location_bescas"];
+
+    // Validate the formData
     let errors = validateRecord(
         formData,
         form.vaccineProductNames.value,
@@ -136,6 +147,9 @@ async function submitRegisterVaccination(event) {
     if (errors.length) {
         form.classList.add("invalid");
         errors.forEach(({ key, error }) => {
+            if (key === "location" && formData["type"] === "bescas") {
+                key = "location_bescas";
+            }
             setValidationMessage(form[key], error);
         });
         // Display extra error information about the submission
@@ -236,7 +250,7 @@ export const initForms = async () => {
             });
 
             // Clear existing customValidation after switching types
-            resetValidity();
+            resetValidity(registerVaccinationForm);
         });
 
         // Submit handler
@@ -248,7 +262,7 @@ export const initForms = async () => {
         registerVaccinationForm
             .querySelector("button")
             .addEventListener("click", function () {
-                resetValidity();
+                resetValidity(registerVaccinationForm);
             });
     }
 

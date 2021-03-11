@@ -21,7 +21,7 @@ const requiredColumns = [
     "applicator_function",
 ];
 
-const optionalColumns = ["agb_code", "selection_criterion", "note", "gender"];
+const optionalColumns = ["agb_code", "selection_criterion", "note"];
 
 // Amount of chunks the 'chunked' import / validation method will use
 const chunksAmount = 1000;
@@ -247,6 +247,7 @@ async function importRows(rows, form) {
             // Encrypt each row's data
             return Promise.all(
                 encryptedFields.map(async (field) => {
+                    if (row[field] === undefined) row[field] = "";
                     row[field] = await encryptValue(row[field], parsedPubkey);
                 })
             ).then(() => row);

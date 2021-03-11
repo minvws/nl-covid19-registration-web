@@ -189,8 +189,6 @@
     "Logged in successfully": "Logged in successfully",
     "COA healtcare number": "COA healthcare number",
     "BES and CBA islands": "Caribbean Netherlands (BES islands) and Caribbean parts (CAS islands)",
-    "Gender": "Gender",
-    "Identifier": "Identifier number",
     "Additional documentation": "Additional documentation",
     "UZI Whitelist": "UZI user list",
     "Disabled UZI users": "Disabled UZI users",
@@ -262,5 +260,6 @@
     "Reason": "Reason for rejection",
     "Resolved": "Resolved",
     "This is NOT a test BSN": "This is NOT a test BSN",
-    "This is a test BSN": "This is a test BSN"
+    "This is a test BSN": "This is a test BSN",
+    "The provided location is not valid, allowed values are: AR, BO, CU, SA, SE, SM": "The provided island is not valid, allowed values are: AR, BO, CU, SA, SE, SM"
 }

@@ -195,8 +195,6 @@
     "Logged in successfully": "Succesvol ingelogd",
     "COA healtcare number": "COA zorgnummer",
     "BES and CBA islands": "Caribisch Nederland (BES-eilanden) en Caribisch deel (CAS-eilanden)",
-    "Gender": "Geslacht",
-    "Identifier": "Identificatienummer",
     "Additional documentation": "Documentatie",
     "UZI Whitelist": "UZI-pas gebruikers",
     "Disabled UZI users": "Inactieve UZI-pas gebruikers",
@@ -273,5 +271,6 @@
     "Resolved": "Afgehandeld",
      "This is NOT a test BSN": "Dit is GEEN test BSN",
     "This is a test BSN": "Dit is een test BSN",
-    "Logged in as": "Ingelogd als"
+    "Logged in as": "Ingelogd als",
+    "The provided location is not valid, allowed values are: AR, BO, CU, SA, SE, SM": "The ingevoerde locatie waarde is niet correct, toegestaande waardes zijn: AR, BO, CU, SA, SE, SM"
 }

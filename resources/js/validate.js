@@ -49,12 +49,24 @@ const isDateString = (value) => {
     );
 };
 
+const isBescasLocation = (value) => {
+    // AR => Aruba,
+    // BO => Bonaire,
+    // CU = → Curaçao,
+    // SA = → Saba,
+    // SE = → St. Eustatius,
+    // SM = → St. Maarten
+    const bescasIslands = ["AR", "BO", "CU", "SA", "SE", "SM"];
+    return bescasIslands.indexOf(value) !== -1;
+};
+
 const isDateOfBirth = (value) =>
     isYOB(value) || (isDateString(value) && isYOB(value.slice(0, 4)));
 
 Iodine.addRule("year_of_birth", isYOB);
 Iodine.addRule("date_string", isDateString);
 Iodine.addRule("date_of_birth", isDateOfBirth);
+Iodine.addRule("bescas_location", isBescasLocation);
 
 Iodine.setErrorMessages({
     bsn: trans("Please use a valid BSN"),
@@ -78,6 +90,9 @@ Iodine.setErrorMessages({
     vaccine_name: trans("Enter a valid G-standard vaccination name"),
     lot_number: trans("Enter a valid lot number"),
     agb_code_incremental: trans("Agb code is incremental"),
+    bescas_location: trans(
+        "The provided location is not valid, allowed values are: AR, BO, CU, SA, SE, SM"
+    ),
     lot_number_mismatch: trans(
         "This lot number does not exist for this vaccine"
     ),
@@ -329,6 +344,7 @@ const rulesByType = {
     }),
     bescas: Object.assign({}, baseRules, {
         surname: ["required", "string"],
+        location: ["required", "bescas_location"],
         date_of_birth: ["optional", "date_of_birth"],
     }),
 };
