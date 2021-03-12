@@ -131,7 +131,7 @@
                     <div class="ro-form-field mt-4" class="no-opt-in-field">
                         <x-label for="surname">
                             {{ __('Surname') }}
-                            <x-required class="text-ro-rood no-opt-in-field" />
+                            <x-required class="text-ro-rood no-opt-in-field no-bescas-field" />
                         </x-label>
                         <x-input 
                             id="surname" name="surname"
