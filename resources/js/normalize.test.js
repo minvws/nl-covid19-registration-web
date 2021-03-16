@@ -44,6 +44,7 @@ describe("normalizeField", () => {
         ["vaccine_name", '"""test', '"""test'],
         ["vaccine_name", 2924528, "COVID-19 VACCIN PFIZER INJVLST 0,3ML"],
         ["vaccine_name", "2924528", "COVID-19 VACCIN PFIZER INJVLST 0,3ML"],
+        ["vaccine_name", "00002924528", "COVID-19 VACCIN PFIZER INJVLST 0,3ML"],
     ];
 
     test.each(cases)(

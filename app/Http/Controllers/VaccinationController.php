@@ -131,7 +131,8 @@ class VaccinationController extends Controller
                 continue;
             }
 
-            $agbCode = AgbCode::where("code", $vaccination["agb_code"])->first();
+            // Remove leading zeros in the agb code before checking
+            $agbCode = AgbCode::where("code", ltrim($vaccination["agb_code"], '0'))->first();
             if (!$agbCode) {
                 $errors[] = collect([
                     "key" => "agb_code",

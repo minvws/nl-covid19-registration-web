@@ -3,6 +3,14 @@ const replace = (pattern, replacement = "") => {
     const regexp = new RegExp(pattern, "g");
     return (value) => value.replace(regexp, replacement);
 };
+const removeLeadingZeros = (value) => {
+    // Only do this for integers to prevent the removal of '0' in vaccine_name
+    if (parseInt(value)) {
+        return value.toString().replace(/\b0+/g, "");
+    }
+    return value;
+};
+
 const remove = (pattern) => replace(pattern, "");
 const lowerCase = (value) => value.toLowerCase();
 
@@ -96,6 +104,7 @@ const rules = {
         }),
     ],
     vaccine_name: [
+        removeLeadingZeros,
         applySubstitutions(vaccinationHpkNames),
         trim,
         replace(/^(?:"{3})(.*)(?:"{3})$/, "$1"),
