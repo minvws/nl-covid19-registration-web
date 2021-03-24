@@ -151,7 +151,7 @@
                     <div class="ro-form-field mt-4 no-bescas-field">
                         <x-label for="location">
                             {{  __('Location') }}
-                            <x-required class="text-ro-rood" />
+                            <x-required class="text-ro-rood no-bsn-field" />
                         </x-label>
 
                         <x-input 

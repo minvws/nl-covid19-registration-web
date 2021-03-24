@@ -167,7 +167,6 @@ describe("validateRecord", () => {
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
-            { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
             { key: "bsn", error: "Dit is een verplicht veld" },

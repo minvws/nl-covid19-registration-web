@@ -8,8 +8,8 @@ class GenerateKeys extends Command
 {
     private const PUBKEY_CLIENT = 'PUBKEY_CLIENT';
     private const LOCAL_KEY = 'LOCAL_KEY';
-    private const CERTIFICATE_RECIPIENT = 'CERTIFICATE_RECIPIENT';
-    private const CERTIFICATE_TEST = 'CERTIFICATE_TEST';
+    private const RECIPIENT_CERTIFICATES = 'RECIPIENT_CERTIFICATES';
+    private const CERTIFICATE_HSM_TEST = 'CERTIFICATE_HSM_TEST';
 
     /**
      * The name and signature of the console command.
@@ -48,7 +48,7 @@ class GenerateKeys extends Command
      */
     public function handle()
     {
-        if (!$certRecipientPath = realpath($this->rootDir . '/env/ontvanger.pem')) {
+        if (!$certRecipientPath = realpath($this->rootDir . '/env/hsm.pem')) {
             $this->error("Missing certificate recipient file. Please run `make generate-keys-dev` instead.");
             exit;
         }
@@ -62,8 +62,8 @@ class GenerateKeys extends Command
         $vars = [
             self::LOCAL_KEY => $privateKey,
             self::PUBKEY_CLIENT => $publicKey,
-            self::CERTIFICATE_RECIPIENT => $certRecipientPath,
-            self::CERTIFICATE_TEST => $certRecipientPath,
+            self::RECIPIENT_CERTIFICATES => $certRecipientPath,
+            self::CERTIFICATE_HSM_TEST => $certRecipientPath,
         ];
 
         file_put_contents(

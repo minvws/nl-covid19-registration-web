@@ -8,7 +8,7 @@ Product eigen configuratie parameters:
 ```dotenv
 
 PUBKEY_CLIENT=          # X25519 public key (string)
-CERTIFICATE_RECIPIENT=  # X509 certificate recipient (full path to file)
+RECIPIENT_CERTIFICATES=  # X509 certificates recipients (full path to files, seperated by comma , )
 
 # OPTIONAL CONFIGURATION PARAMETERS
 
@@ -17,8 +17,11 @@ IDLE_COUNTDOWN=30       # Notify about logging out for 30 seconds
 IDLE_TIMER=300          # Start checking for notification after 5 minutes idle
 IDLE_POLLING=30         # Poll for notifications every 30 seconds
 
-CERTIFICATE_TEST=       # X509 certificate unit testing (file)
-KEY_TEST=               # RSA private key (file)
+CERTIFICATE_YUBI_TEST=       # X509 certificate unit testing (file)
+KEY_YUBI_TEST=               # RSA private key (file)
+
+CERTIFICATE_HSM_TEST=       # X509 certificate unit testing (file)
+KEY_HSM_TEST=               # RSA private key (file)
 ```
 
 ## Gebruiker types

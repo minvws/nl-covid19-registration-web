@@ -64,18 +64,28 @@ class CryptoTest extends TestCase
                 )
             )
         ), $vaccination->keyid_client);
-        $info = openssl_x509_parse(
-            file_get_contents(
-                config('crypto.certificate_recipient')
-            )
-        );
-        $this->assertEquals($info['serialNumberHex'], $vaccination->keyid_server);
+
+        $certificates = config('crypto.certificates_recipients');
+        $this->assertNotNull($certificates);
+
+        $contents = [];
+        foreach ($certificates as $certificate) {
+            $content = file_get_contents($certificate);
+            $this->assertNotFalse($content);
+            /** @var array $info */
+            $info = openssl_x509_parse($content);
+            $contents[] = $info['serialNumberHex'];
+        }
+
+        $testContents = collect($contents)->join(",");
+        $this->assertEquals($testContents, $vaccination->keyid_server);
     }
 
+
     /**
-     * Check the encrypted json array format.
+     * Check the encrypted json array format for yubi encryption
      */
-    public function testVaccinationEncryptedJsonArray(): void
+    public function testVaccinationYubiEncryptedJsonArray(): void
     {
         $source = base64_encode($this->faker->randomElement(['web', 'csv']));
         $type = base64_encode($this->faker->randomElement(['bsn', 'zorgnummer']));
@@ -95,7 +105,7 @@ class CryptoTest extends TestCase
         $selectionCriterion = base64_encode($this->faker->name);
         $row_number = base64_encode($this->faker->randomNumber(3));
         $filename = base64_encode('foo.csv');
-        Config::set('crypto.certificate_recipient', env('CERTIFICATE_TEST'));
+        Config::set('crypto.certificates_recipients', [env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
 
         // Freeze time for testing
@@ -131,7 +141,102 @@ class CryptoTest extends TestCase
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_TEST') . ' ' . env('CERTIFICATE_TEST');
+        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_YUBI_TEST') . ' ' . env('CERTIFICATE_YUBI_TEST');
+        $process = proc_open($cmd, $descriptor_spec, $pipes);
+        $this->assertTrue(is_resource($process));
+        fwrite($pipes[0], $vaccination->registration);
+        fclose($pipes[0]);
+        $plain = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        $error = stream_get_contents($pipes[2]);
+        fclose($pipes[2]);
+        $this->assertEmpty($error);
+        $this->assertEquals(0, proc_close($process));
+        $this->assertJson($plain);
+        $this->assertJsonStringEqualsJsonString(json_encode([
+            "source" => $source,
+            "type" => $type,
+            "bsn" => $bsn,
+            "zorgnummer" => $zorgNummer,
+            "surname" => $surname,
+            "date_of_birth" => $dateOfBirth,
+            "date_of_vaccination" => $date,
+            "lot_number" => $lotNumber,
+            "location" => $location,
+            "note" => $note,
+            "vaccine_name" => $vaccineName,
+            "vaccination_number" => $vaccinationNumber,
+            "agb_code" => $abgCode,
+            "applicator" => $applicator,
+            "applicator_function" => $function,
+            "selection_criterion" => $selectionCriterion,
+            "registrant" => $user->email,
+            "datetime" => $time->toIso8601String(),
+            "row_number" => $row_number,
+            "filename" => $filename,
+        ]), $plain);
+    }
+
+    /**
+     * Check the encrypted json array format for HSM encryption
+     */
+    public function testVaccinationHSMEncryptedJsonArray(): void
+    {
+        $source = base64_encode($this->faker->randomElement(['web', 'csv']));
+        $type = base64_encode($this->faker->randomElement(['bsn', 'zorgnummer']));
+        $bsn = base64_encode($this->faker->bankAccountNumber);
+        $lotNumber = base64_encode($this->faker->uuid);
+        $location = base64_encode($this->faker->city);
+        $note = base64_encode($this->faker->paragraph);
+        $zorgNummer = base64_encode($this->faker->bankAccountNumber);
+        $surname = base64_encode($this->faker->lastName);
+        $dateOfBirth = base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s'));
+        $date = base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s'));
+        $vaccineName = base64_encode($this->faker->name);
+        $vaccinationNumber = base64_encode($this->faker->name);
+        $abgCode = base64_encode($this->faker->bankAccountNumber);
+        $applicator = base64_encode($this->faker->name);
+        $function = base64_encode($this->faker->title);
+        $selectionCriterion = base64_encode($this->faker->name);
+        $row_number = base64_encode($this->faker->randomNumber(3));
+        $filename = base64_encode('foo.csv');
+        Config::set('crypto.certificates_recipients', [env('CERTIFICATE_HSM_TEST')]);
+        $user = $this->setupUser();
+
+        // Freeze time for testing
+        Carbon::setTestNow('2020-01-01 12:34:56');
+        $time = now();
+        $response = $this->actingAs($user)
+            ->call('post', '/' . config('routes.vaccinations'), [
+                'source' => $source,
+                'type' => $type,
+                'bsn' => $bsn,
+                'lot_number' => $lotNumber,
+                'location' => $location,
+                'note' => $note,
+                'zorgnummer' => $zorgNummer,
+                'surname' => $surname,
+                'date_of_birth' => $dateOfBirth,
+                'date_of_vaccination' => $date,
+                'vaccine_name' => $vaccineName,
+                'vaccination_number' => $vaccinationNumber,
+                'agb_code' => $abgCode,
+                'applicator' => $applicator,
+                'applicator_function' => $function,
+                'selection_criterion' => $selectionCriterion,
+                'row_number' => $row_number,
+                'filename' => $filename,
+                'pubkey' => config('crypto.pubkey_client'),
+                'js_detected' => "1",
+            ]);
+        $response->assertSessionDoesntHaveErrors();
+        $vaccination = Vaccination::firstOrFail();
+        $descriptor_spec = [
+            ["pipe", "r"],
+            ["pipe", "w"],
+            ["pipe", "w"],
+        ];
+        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_HSM_TEST') . ' ' . env('CERTIFICATE_HSM_TEST');
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         $this->assertTrue(is_resource($process));
         fwrite($pipes[0], $vaccination->registration);

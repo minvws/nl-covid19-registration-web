@@ -9,7 +9,6 @@ import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
 
 // Fields to remember and pre-fill
 const remember = [
-    "location",
     "vaccine_name",
     "vaccination_number",
     "lot_number",

@@ -43,7 +43,8 @@ start-dev:  ## Start local development setup
 	${MAKE} serve-dev
 
 generate-keys-dev: ## Generate key dev
-	openssl req -new -x509 -subj /CN=Ontvanger -keyout env/ontvanger.key -out env/ontvanger.pem -nodes
+	openssl req -new -x509 -subj /CN=Ontvanger -keyout env/hsm.key -out env/hsm.pem -nodes
+	openssl req -new -x509 -subj /CN=Ontvanger -keyout yubi.key -out yubi.pem -nodes
 	php artisan dev:generate-keys
 
 serve-dev:  ## Start the local development server

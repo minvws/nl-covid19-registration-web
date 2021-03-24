@@ -25,7 +25,7 @@ class SmimeServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->app->singleton(SmimeService::class, function () {
-            return new SmimeService(config('crypto.certificate_recipient'));
+            return new SmimeService(config('crypto.certificates_recipients'));
         });
     }
 }

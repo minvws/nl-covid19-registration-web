@@ -9,16 +9,16 @@ use Illuminate\Support\Facades\Log;
  */
 class SmimeService
 {
-    /** @var string */
-    protected $cert;
+    /** @var array */
+    protected $certs;
 
     /**
      * Smime Service constructor.
-     * @param string $cert
+     * @param array $certs
      */
-    public function __construct(string $cert)
+    public function __construct(array $certs)
     {
-        $this->cert = $cert;
+        $this->certs = $certs;
     }
 
     /**
@@ -35,7 +35,8 @@ class SmimeService
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -stream -encrypt -aes-256-cbc -outform PEM ' . $this->cert;
+
+        $cmd = 'openssl cms -stream -encrypt -aes-256-cbc -outform PEM ' . collect($this->certs)->implode(" ");
 
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         if (!is_resource($process)) {

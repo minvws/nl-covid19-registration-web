@@ -35,6 +35,11 @@ function setFailedState(form) {
     form.classList.add("failed");
 }
 
+function setServerFailedState(form) {
+    form.classList = [];
+    form.classList.add("failed-server");
+}
+
 function setValidationFailedState(form) {
     form.classList = [];
     form.classList.add("validation-failed");
@@ -270,7 +275,11 @@ async function importRows(rows, form) {
                 vaccinations: rows,
             }),
         })
-            .then(() => {
+            .then((response) => {
+                if (response.status != 200) {
+                    setServerFailedState(form);
+                    return;
+                }
                 // Tell the progressbar another chunk has been imported
                 const event = new Event("importedChunk");
                 window.dispatchEvent(event);

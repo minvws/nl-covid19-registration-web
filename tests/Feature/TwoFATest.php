@@ -64,7 +64,7 @@ class TwoFATest extends TestCase
             ]);
 
         /** @var User $user */
-        $user = User::get()->last();
+        $user = User::get()->first();
         $this->assertFalse($user->onboarded);
 
         $engine = new Google2FA();

@@ -333,6 +333,7 @@ const rulesByType = {
         bsn: ["required", "numeric", "bsn"],
         surname: ["required", "string"],
         date_of_birth: ["required", "date_of_birth"],
+        location: ["optional", "string", "minimum:1", "maximum:128"],
     }),
     zorgnummer: Object.assign({}, baseRules, {
         zorgnummer: ["required"],

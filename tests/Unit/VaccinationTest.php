@@ -49,13 +49,13 @@ class VaccinationTest extends TestCase
     }
 
     /**
-     * Store a vaccination.
+     * Store a vaccination. (HSM encryption)
      *
      * @return void
      */
-    public function testVaccinationEncryption()
+    public function testVaccinationHSMEncryption()
     {
-        Config::set('crypto.certificate_recipient', env('CERTIFICATE_TEST'));
+        Config::set('crypto.certificates_recipients', explode(",", env('CERTIFICATE_HSM_TEST')));
         $user = User::factory()->create();
         $this->be($user);
         $vaccination = Vaccination::create([
@@ -66,7 +66,39 @@ class VaccinationTest extends TestCase
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_TEST') . ' ' . env('CERTIFICATE_TEST');
+        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_HSM_TEST') . ' ' . env('CERTIFICATE_HSM_TEST');
+        $process = proc_open($cmd, $descriptor_spec, $pipes);
+        $this->assertTrue(is_resource($process));
+        fwrite($pipes[0], $vaccination->registration);
+        fclose($pipes[0]);
+        $plain = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        $error = stream_get_contents($pipes[2]);
+        fclose($pipes[2]);
+        $this->assertEmpty($error);
+        $this->assertEquals(0, proc_close($process));
+        $this->assertEquals('DUMMY', $plain);
+    }
+
+    /**
+     * Store a vaccination. (Yubi encryption)
+     *
+     * @return void
+     */
+    public function testVaccinationYubiEncryption()
+    {
+        Config::set('crypto.certificates_recipients', explode(",", env('CERTIFICATE_YUBI_TEST')));
+        $user = User::factory()->create();
+        $this->be($user);
+        $vaccination = Vaccination::create([
+            'registration' => 'DUMMY',
+        ]);
+        $descriptor_spec = [
+            ["pipe", "r"],
+            ["pipe", "w"],
+            ["pipe", "w"],
+        ];
+        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_YUBI_TEST') . ' ' . env('CERTIFICATE_YUBI_TEST');
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         $this->assertTrue(is_resource($process));
         fwrite($pipes[0], $vaccination->registration);

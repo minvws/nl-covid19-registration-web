@@ -54,6 +54,7 @@
     form.validation-failed .validation-errors-message,
     form.failed .parse-error-message,
     form.validation-loading .validation-loading-message,
+    form.failed-server .failed-message,
     form.success .successfull-message,
     form.loading .loading-message {
         display: block;
@@ -73,6 +74,7 @@
     }
 
     form .bescas-field,
+    form.bsn .no-bsn-field,
     form.no-opt-in .no-opt-in-field,
     form.no-opt-in label[for="bsn"],
     form.no-opt-in input[name="bsn"],

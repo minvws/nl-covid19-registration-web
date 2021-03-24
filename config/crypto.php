@@ -2,7 +2,7 @@
 
 return [
     // X509 certificate for encrypting SMIME packages
-    'certificate_recipient' => env('CERTIFICATE_RECIPIENT'),
+    'certificates_recipients' => explode(",", env('RECIPIENT_CERTIFICATES')),
 
     // Ed25519 public key part for client (javascript) side encryption of data before it enters the backend
     'pubkey_client' => env('PUBKEY_CLIENT'),

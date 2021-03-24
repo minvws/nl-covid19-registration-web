@@ -44,8 +44,10 @@ jobs:
       run: chmod -R 777 storage bootstrap/cache
     - name: Create dist folder and dummy files
       run: mkdir dist/js && touch dist/js/app.js
-    - name: Generate x509 keypair
-      run: openssl req -new -x509 -subj /CN=Ontvanger -keyout ontvanger.key -out ontvanger.pem -nodes
+    - name: Generate x509 keypair (hsm)
+      run: openssl req -new -x509 -subj /CN=Ontvanger -keyout hsm.key -out hsm.pem -nodes
+    - name: Generate x509 keypair (yubi)
+      run: openssl req -new -x509 -subj /CN=Ontvanger -keyout yubi.key -out yubi.pem -nodes
     - name: Check for known CVE vulnerabilities
       run: php artisan security-check:now
     - name: Execute tests (Unit and Feature)
@@ -58,9 +60,11 @@ jobs:
         DB_PASSWORD: postgres
         DB_SSLMODE: prefer
         PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
-        CERTIFICATE_RECIPIENT: ${{ github.workspace }}/ontvanger.pem
-        CERTIFICATE_TEST: ${{ github.workspace }}/ontvanger.pem
-        KEY_TEST: ${{ github.workspace }}/ontvanger.key
+        RECIPIENT_CERTIFICATES: ${{ github.workspace }}/hsm.pem,${{ github.workspace }}/yubi.pem
+        CERTIFICATE_HSM_TEST: ${{ github.workspace }}/hsm.pem
+        CERTIFICATE_YUBI_TEST: ${{ github.workspace }}/yubi.pem
+        KEY_HSM_TEST: ${{ github.workspace }}/hsm.key
+        KEY_YUBI_TEST: ${{ github.workspace }}/yubi.key
         LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
       run: vendor/bin/phpunit --coverage-clover branie_php_clover.xml
     - name: Static analysis with PHPStan

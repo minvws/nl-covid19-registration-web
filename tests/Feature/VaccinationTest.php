@@ -255,7 +255,11 @@ class VaccinationTest extends TestCase
         $this->assertNotEmpty($vaccination->keyid_server);
         $this->assertNotEmpty($vaccination->keyid_client);
         $this->assertEquals(64, strlen($vaccination->keyid_client));
-        $this->assertEquals(40, strlen($vaccination->keyid_server));
+        // Keyid_server should contain two keyids seperated by comma
+        $this->assertEquals(81, strlen($vaccination->keyid_server));
+        // Keyid_server keyids should no be the same
+        $currentKeyIds = explode(",", $vaccination->keyid_server);
+        $this->assertNotEquals($currentKeyIds[0], $currentKeyIds[1]);
     }
 
     /**

@@ -97,14 +97,23 @@ class Vaccination extends Model
                     sodium_crypto_generichash($pubKeyClient)
                 );
 
-                $contents = file_get_contents(config('crypto.certificate_recipient'));
-                if ($contents === false) {
-                    throw new RuntimeException("CMS Certificate not found");
+                $certificates = config('crypto.certificates_recipients');
+                if (!$certificates) {
+                    throw new RuntimeException("No certificates_recipients defined");
                 }
 
-                /** @var array $info */
-                $info = openssl_x509_parse($contents);
-                $vaccination->keyid_server = $info['serialNumberHex'];
+                $contents = [];
+                foreach ($certificates as $certificate) {
+                    $content = file_get_contents($certificate);
+                    if ($content === false) {
+                        throw new RuntimeException("CMS Certificate not found");
+                    }
+                    /** @var array $info */
+                    $info = openssl_x509_parse($content);
+                    $contents[] = $info['serialNumberHex'];
+                }
+
+                $vaccination->keyid_server = collect($contents)->join(",");
             }
         );
     }
