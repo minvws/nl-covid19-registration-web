@@ -144,13 +144,14 @@ class UziService
                 }
                 $creator = null;
                 if (!in_array(substr($data[5], 0, 3), self::ALLOWED_UZI_ROLES)) {
-                    if (
-                        UziWhitelist::whereUziNumber($data[2])->whereActive(true)->exists() ||
-                        UziWhitelist::whereUziNumber($data[4])->whereActive(true)->exists()
-                    ) {
-                        $creator = UziWhitelist::whereUziNumber($data[2])->whereActive(true)->exists() ?
-                            UziWhitelist::whereUziNumber($data[2])->whereActive(true)->firstOrFail()->created_by :
-                            UziWhitelist::whereUziNumber($data[4])->whereActive(true)->firstOrFail()->created_by;
+                    if (UziWhitelist::whereUziNumber($data[2])->whereActive(true)->exists()) {
+                        /** @var UziWhitelist $whitelist */
+                        $whitelist = UziWhitelist::whereUziNumber($data[2])->whereActive(true)->firstOrFail();
+                        $creator = $whitelist->created_by;
+                    } elseif (UziWhitelist::whereUziNumber($data[4])->whereActive(true)->exists()) {
+                        /** @var UziWhitelist $whitelist */
+                        $whitelist = UziWhitelist::whereUziNumber($data[4])->whereActive(true)->firstOrFail();
+                        $creator = $whitelist->created_by;
                     } else {
                         throw new UziException('UZI role not Doctor, Assistant, Nurse or Pharmacist');
                     }
