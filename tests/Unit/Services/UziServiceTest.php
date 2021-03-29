@@ -182,7 +182,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("UZI card type not allowed");
+        $this->expectExceptionMessage("UZI role not Doctor, Assistant, Nurse or Pharmacist");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");

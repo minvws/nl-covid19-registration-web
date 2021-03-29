@@ -191,7 +191,7 @@
     "BES and CBA islands": "Caribbean Netherlands (BES islands) and Caribbean parts (CAS islands)",
     "Sedula": "Sédula ID number",
     "Sedula field": "Sédula number",
-    "This date cannot be in the future": "This date cannot be in the future and has to be a valid date dd-mm-yyyy",
+    "This date cannot be in the future": "This date cannot be in the future",
     "The vaccination date is before the entry date of this vaccine": "The vaccination date is before the entry date of this vaccine",
     "Enter a known island code": "Enter a known island code",
     "Numeric sedula 9 digits": "Numeric Sedula 9 digits",

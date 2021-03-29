@@ -196,7 +196,7 @@
     "COA healtcare number": "COA zorgnummer",
     "BES and CBA islands": "Caribisch Nederland (BES-eilanden) en Caribisch deel (CAS-eilanden)",
     "Sedula": "Sédula ID nummer",
-    "This date cannot be in the future": "Deze datum kan niet in de toekomst plaatsvinden en moet een geldige datum zijn dd-mm-yyyy",
+    "This date cannot be in the future": "Deze datum kan niet in de toekomst plaatsvinden",
     "Sedula field": "Sédula nummer",
     "Enter a known island code": "Voer een bekende eiland code in",
     "Numeric sedula 9 digits": "Numerieke Sédula = ID-nummer in PIVA 9 cijfers",
@@ -263,8 +263,6 @@
         "De vier cijfers uit de postcode werden niet herkend.",
     "Year of Birth: Could not extract year from birthdate":
         "Het geboortejaar werd niet herkend.",
-    "If you see the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”, check you are using the correct <a href=\"https://www.uziregister.nl/uzi-pas/activeer-en-installeer-uw-uzi-pas\" rel=\"external\" target=\"_blank\">card reader and software</a> for your UZI card":
-        "Krijgt u de melding “Certificaat niet gevonden” of “Cannot establish a secure connection to server”? Controleer dan of u de juiste <a href=\"https://www.uziregister.nl/uzi-pas/activeer-en-installeer-uw-uzi-pas\" rel=\"external\" target=\"_blank\">kaartlezer en software</a> gebruikt voor uw UZI-pas.",
     "The registration of the vaccination failed, please check the information in the form":
         "Het registreren van de vaccinatie is mislukt, controleer de opgegeven informatie in het bovenstaande formulier.",
     "message": "Melding",

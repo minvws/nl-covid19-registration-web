@@ -76,8 +76,6 @@
     form.no-opt-in input[name="bsn"],
     form.no-opt-in label[for="zorgnummer"],
     form.no-opt-in input[name="zorgnummer"],
-    form.no-opt-in label[for="surname"],
-    form.no-opt-in input[name="surname"],
     form.zorgnummer label[for="bsn"],
     form.zorgnummer input[name="bsn"],
     form.bsn label[for="zorgnummer"],

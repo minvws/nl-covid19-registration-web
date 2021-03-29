@@ -7,7 +7,7 @@ return [
     // True if the CA must be checked on the x509 certificate
     'strict_ca_check' => env('UZI_STRICT_CA_CHECK', true),
 
-    'allowed_types' => [
+    'allowes_types' => [
         UziConstants::UZI_TYPE_CARE_PROVIDER,
         UziConstants::UZI_TYPE_NAMED_EMPLOYEE
     ],
