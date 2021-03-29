@@ -23,6 +23,7 @@
         "laravel/jetstream": "^1.6",
         "laravel/sanctum": "^2.8",
         "laravel/tinker": "^2.5",
+        "minvws/puzi-php": "^0.5",
         "phpseclib/phpseclib": "^3.0"
     },
     "require-dev": {

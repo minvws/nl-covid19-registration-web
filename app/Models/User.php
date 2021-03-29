@@ -106,6 +106,7 @@ class User extends Authenticatable
      * @var string[]
      */
     protected $casts = [
+        'last_login_at' => 'datetime',
         'email_verified_at' => 'datetime',
         'email' => LowerCast::class,
     ];

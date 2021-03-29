@@ -71,7 +71,7 @@
                             {{ __('BSN') }}
                             <x-required class="text-ro-rood bsn-required"/>
                         </x-label>
-                        <x-input 
+                        <x-input
                             id="bsn" name="bsn" type="text" inputmode="numeric"
                             minlength="8" maxlength="9"
                             pattern="[0-9]{8,9}" title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
@@ -93,7 +93,7 @@
                             {{ __('COA healtcare number') }}
                             <x-required class="text-ro-rood" />
                         </x-label>
-                        <x-input 
+                        <x-input
                             id="zorgnummer" name="zorgnummer"
                             type="text" autocomplete="off"/>
                         @error('zorgnummer')
@@ -105,7 +105,7 @@
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden ">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
-                        </span>                    
+                        </span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -113,7 +113,7 @@
                             {{ __('Year of birth') }}
                             <x-required class="text-ro-rood no-opt-in-field no-bescas-field" />
                         </x-label>
-                        <x-input 
+                        <x-input
                             id="date_of_birth" name="date_of_birth" autocomplete="off"
                             pattern="^(19|20)[0-9]{2}$" title="{{ __('Year of Birth, between 1900 and current year. YYYY format.') }}" />
                         @error('date_of_birth')
@@ -133,7 +133,7 @@
                             {{ __('Surname') }}
                             <x-required class="text-ro-rood no-opt-in-field no-bescas-field" />
                         </x-label>
-                        <x-input 
+                        <x-input
                             id="surname" name="surname"
                             type="text" autocomplete="off"/>
                         @error('surname')
@@ -145,7 +145,7 @@
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
-                        </span>                       
+                        </span>
                     </div>
 
                     <div class="ro-form-field mt-4 no-bescas-field">
@@ -154,7 +154,7 @@
                             <x-required class="text-ro-rood no-bsn-field" />
                         </x-label>
 
-                        <x-input 
+                        <x-input
                             id="location" name="location"
                             type="text" autocomplete="off"/>
                         @error('location')
@@ -203,10 +203,10 @@
                             {{ __('Date of injection') }}
                             <x-required class="text-ro-rood" />
                         </x-label>
-                        <x-input 
+                        <x-input
                             id="date_of_vaccination" name="date_of_vaccination"
                             type="date" autocomplete="off"
-                            pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$" title="{{ __('Date in YYYY-MM-DD format.') }}"
+                            pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
                             x-init="$el.value = new Date();" />
                         @error('date_of_vaccination')
                             <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
@@ -217,7 +217,7 @@
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden ">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
-                        </span>          
+                        </span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -226,7 +226,7 @@
                             <x-required class="text-ro-rood" />
                         </x-label>
                         <div class="ro-select">
-                            <select 
+                            <select
                                 id="vaccine_name" name="vaccine_name" autocomplete="off">
                                 @foreach ($vaccineProductNames as $vaccin)
                                     <option value="{{ $vaccin }}">{{ $vaccin }}</option>
@@ -243,7 +243,7 @@
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
-                        </span>          
+                        </span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -251,7 +251,7 @@
                             {{  __('Lot number') }}
                             <x-required class="text-ro-rood" />
                         </x-label>
-                        <x-input 
+                        <x-input
                             id="lot_number" name="lot_number"
                             type="text" autocomplete="off"/>
                         @error('lot_number')
@@ -263,7 +263,7 @@
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
-                        </span>          
+                        </span>
                     </div>
 
                     <div class="ro-form-field mt-4">
@@ -272,7 +272,7 @@
                             <x-required class="text-ro-rood" />
                         </x-label>
                         <div class="ro-select">
-                            <select 
+                            <select
                                 id="vaccination_number" name="vaccination_number" autocomplete="off">
                                 <option value="1" selected>{{ __('First') }}</option>
                                 <option value="2">{{ __('Second') }}</option>
@@ -287,7 +287,7 @@
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden ">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
-                        </span>          
+                        </span>
                     </div>
 
                     <div class="ro-form-field mt-4 no-bescas-field">
@@ -295,7 +295,7 @@
                             {{ __('AGB') }}
                         </x-label>
 
-                        <x-input 
+                        <x-input
                             id="agb_code" name="agb_code"
                             maxlength="8"
                             type="number" min="0" autocomplete="off"/>
@@ -326,7 +326,7 @@
                             {{ __('Applicator') }}
                         </x-label>
 
-                        <x-input 
+                        <x-input
                             id="applicator" name="applicator"
                             type="text" autocomplete="off"/>
                         @error('applicator')
@@ -346,7 +346,7 @@
                             {{ __('Applicator function') }}
                         </x-label>
 
-                        <x-input 
+                        <x-input
                             id="applicator_function" name="applicator_function"
                             type="text" autocomplete="off"/>
                         @error('applicator_function')
@@ -358,7 +358,7 @@
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
-                        </span>          
+                        </span>
                     </div>
 
                     <div class="ro-form-field mt-4 no-bescas-field">
@@ -366,7 +366,7 @@
                             {{ __('Selection criterion') }}
                         </x-label>
                         <div class="ro-select">
-                            <select 
+                            <select
                                 id="selection_criterion" name="selection_criterion">
                                 <option value=""></option>
                                 <option value="1">{{ __('Medisch') }}</option>
@@ -383,14 +383,14 @@
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
-                        </span>          
+                        </span>
                     </div>
 
                     <div class="ro-form-field mt-4">
                         <x-label for="note">
                             {{ __('Note') }}
                         </x-label>
-                        <textarea 
+                        <textarea
                             id="note" name="note" class="to-textarea" autocomplete="off"></textarea>
                         @error('note')
                             <span class="flex flex-grow w-full ro-error-panel inline p-4">
@@ -401,7 +401,7 @@
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
-                        </span>          
+                        </span>
                     </div>
 
                     <div class="flex items-center justify-end mt-4">

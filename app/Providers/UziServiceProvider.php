@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Services\UziService;
 use Illuminate\Support\ServiceProvider;
+use MinVWS\PUZI\UziReader;
+use MinVWS\PUZI\UziValidator;
 
 class UziServiceProvider extends ServiceProvider
 {
@@ -25,7 +27,14 @@ class UziServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->app->singleton(UziService::class, function () {
-            return new UziService(config("uzi.strict_ca_check", true));
+            $reader = new UziReader();
+            $validator = new UziValidator(
+                config("uzi.strict_ca_check", true),
+                config('uzi.allowed_types', []),
+                config('uzi.allowed_roles', []),
+            );
+
+            return new UziService($reader, $validator);
         });
     }
 }

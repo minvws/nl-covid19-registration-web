@@ -74,10 +74,12 @@
     <body class="bg-wit text-zwart font-sans antialiased min-h-screen flex flex-col">
       <x-header />
       <x-skip-to-content />
+      <x-language />
+      <x-navigation />
 
       <main class="privacystatement">
         <article class="content">
-          <header>
+          <header class="mt-8">
             <h1>Privacyverklaring BRBA.</h1>
           </header>
 

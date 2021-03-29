@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Listeners\LogFailedLoginAttempt;
 use App\Listeners\SingleSession;
+use App\Listeners\StoreLastLogin;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Registered;
@@ -26,6 +27,7 @@ class EventServiceProvider extends ServiceProvider
         ],
         Login::class => [
             SingleSession::class,
+            StoreLastLogin::class,
         ]
     ];
 

@@ -38,14 +38,14 @@ Route::get('/', function () {
     return redirect('/' . config('routes.login'));
 });
 
+Route::get('/privacyverklaring', function () {
+    return view('privacy');
+})->name('privacy');
+
 Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function () {
 
     Route::get('/js/{file}', [AssetController::class, 'js'])->name('js');
     Route::get('/pdf/{file}', [AssetController::class, 'pdf'])->name('pdf');
-
-    Route::get('/privacyverklaring', function () {
-        return view('privacy');
-    })->name('privacy');
 
     Route::middleware(['password.chosen'])->group(function () {
         Route::resource(config('routes.vaccinations'), VaccinationController::class)->only([

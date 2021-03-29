@@ -2,10 +2,13 @@
 
 namespace Tests\Unit\Services;
 
-use App\Exceptions\UziException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use App\Services\UziService;
+use MinVWS\PUZI\Exceptions\UziException;
+use MinVWS\PUZI\UziConstants;
+use MinVWS\PUZI\UziReader;
+use MinVWS\PUZI\UziValidator;
 use Tests\TestCase;
 
 /**
@@ -19,10 +22,10 @@ class UziServiceTest extends TestCase
 
     public function testCheckRequestHasNoCert(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("Apache client cert check not passed");
+        $this->expectExceptionMessage("Webserver client cert check not passed");
 
         $request = new Request();
         $service->getUserFromUzi($request);
@@ -30,10 +33,10 @@ class UziServiceTest extends TestCase
 
     public function testCheckSSLClientFailed(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("Apache client cert check not passed");
+        $this->expectExceptionMessage("Webserver client cert check not passed");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "failed");
@@ -42,7 +45,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckNoClientCert(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
         $this->expectExceptionMessage("No client certificate presented");
@@ -55,7 +58,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckCertWithoutValidData(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
         $this->expectExceptionMessage("No valid UZI data found");
@@ -69,7 +72,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckCertWithInvalidSAN(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
         $this->expectExceptionMessage("No valid UZI data found");
@@ -83,7 +86,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckCertWithInvalidOthername(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
         $this->expectExceptionMessage("No valid UZI data found");
@@ -97,7 +100,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckCertWithoutIa5string(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
         $this->expectExceptionMessage("No ia5String");
@@ -114,7 +117,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckCertIncorrectSanData(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
         $this->expectExceptionMessage("Incorrect SAN found");
@@ -131,7 +134,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckCertIncorrectSanData2(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
         $this->expectExceptionMessage("Incorrect SAN found");
@@ -148,7 +151,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckCheckStrictCA(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
         $this->expectExceptionMessage("CA OID not UZI register Care Provider or named employee");
@@ -162,7 +165,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckCheckStrictCA2(): void
     {
-        $service = new UziService(false);
+        $service = $this->getService(false);
 
         $this->expectException(UziException::class);
         $this->expectExceptionMessage("UZI version not 1");
@@ -176,10 +179,10 @@ class UziServiceTest extends TestCase
 
     public function testCheckNotAllowedTypes(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("UZI card type not Care Provider or named employee");
+        $this->expectExceptionMessage("UZI role not Doctor, Assistant, Nurse or Pharmacist");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -190,7 +193,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckNotAllowedRoles(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $this->expectException(UziException::class);
         $this->expectExceptionMessage("UZI role not Doctor, Assistant, Nurse or Pharmacist");
@@ -204,7 +207,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckValidCert(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -217,7 +220,7 @@ class UziServiceTest extends TestCase
 
     public function testCheckValidAdminCert(): void
     {
-        $service = new UziService(true);
+        $service = $this->getService(true);
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -226,5 +229,23 @@ class UziServiceTest extends TestCase
         $user = $service->getUserFromUzi($request);
         $this->assertEquals("11111111@uzi.pas", $user->email);
         $this->assertTrue($user->is_admin);
+    }
+
+    private function getService(bool $strict_ca_check): UziService
+    {
+        $allowed_types = [
+            UziConstants::UZI_TYPE_CARE_PROVIDER,
+            UziConstants::UZI_TYPE_NAMED_EMPLOYEE
+        ];
+        $allowed_roles = [
+            UziConstants::UZI_ROLE_DOCTOR,
+            UziConstants::UZI_ROLE_PHARMACIST,
+            UziConstants::UZI_ROLE_NURSE,
+            UziConstants::UZI_ROLE_PHYS_ASSISTANT,
+        ];
+        $reader = new UziReader();
+        $validator = new UziValidator($strict_ca_check, $allowed_types, $allowed_roles);
+
+        return new UziService($reader, $validator);
     }
 }

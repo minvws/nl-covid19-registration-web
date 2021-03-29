@@ -198,6 +198,7 @@
     "Additional documentation": "Documentatie",
     "UZI Whitelist": "UZI-pas gebruikers",
     "Disabled UZI users": "Inactieve UZI-pas gebruikers",
+    "The date of the vaccination date is before the entry date of this vaccine": "De datum van de vaccinatie ligt voor de begindatum van deze batch",
     "Active UZI users": "Actieve UZI-pas gebruikers",
     "Please enter the full name and UZI-number of a new registrator.":
         "Vul hier de volledige naam en het UZI Abonneenummer van een nieuwe registrant in.",

@@ -2,17 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Exceptions\UziException;
-use App\Models\User;
 use App\Services\UziService;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Hash;
-use phpseclib3\File\X509;
+use MinVWS\PUZI\Exceptions\UziException;
 
 /**
  * Class UziController.

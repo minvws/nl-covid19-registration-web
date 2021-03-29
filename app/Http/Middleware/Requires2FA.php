@@ -2,13 +2,13 @@
 
 namespace App\Http\Middleware;
 
-use App\Exceptions\UziException;
 use App\Models\User;
 use App\Services\UziService;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use MinVWS\PUZI\Exceptions\UziException;
 
 /**
  * Class Requires2FA

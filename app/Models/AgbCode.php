@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @method static Builder|AgbCode whereCode($value)
  * @method static Builder|AgbCode whereUpdatedAt($value)
  * @mixin Eloquent
+ * @method static Builder|AgbCode whereId($value)
  */
 class AgbCode extends Model
 {

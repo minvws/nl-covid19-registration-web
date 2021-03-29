@@ -96,6 +96,9 @@ Iodine.setErrorMessages({
     lot_number_mismatch: trans(
         "This lot number does not exist for this vaccine"
     ),
+    lot_number_date_mismatch: trans(
+        "The date of the vaccination date is before the entry date of this vaccine"
+    ),
 });
 
 export const validateOne = (value, rules) => {
@@ -219,19 +222,17 @@ const validateLotNumber = (
         return Iodine.getErrorMessage("lot_number_mismatch");
     }
 
-    date_of_vaccination = new Date(date_of_vaccination);
-    for (let index = 0; index < vaccinationBatches.length; index++) {
-        const batch = vaccinationBatches[index];
-        let date_of_batch = new Date(batch.entry_date);
-        if (date_of_batch > date_of_vaccination) {
-            return Iodine.getErrorMessage("lot_number");
-        }
-        if (batch.lot_number === lot_number) {
-            return false;
-        }
+    if (
+        !lotNumberEntryDateIsValid(
+            lot_number,
+            vaccinationBatches,
+            new Date(date_of_vaccination)
+        )
+    ) {
+        return Iodine.getErrorMessage("lot_number_date_mismatch");
     }
 
-    return Iodine.getErrorMessage("lot_number");
+    return false;
 };
 
 const lotNumberMatchesVaccineName = (lotNumber, batches, vaccineName) => {
@@ -241,6 +242,16 @@ const lotNumberMatchesVaccineName = (lotNumber, batches, vaccineName) => {
         );
     });
 
+    return result.length > 0;
+};
+
+const lotNumberEntryDateIsValid = (lotNumber, batches, date) => {
+    const result = batches.filter((batch) => {
+        const state =
+            date >= new Date(batch.entry_date) &&
+            lotNumber === batch.lot_number;
+        return state;
+    });
     return result.length > 0;
 };
 
