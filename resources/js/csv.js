@@ -21,7 +21,16 @@ const requiredColumns = [
     "applicator_function",
 ];
 
-const optionalColumns = ["agb_code", "selection_criterion", "note"];
+const optionalColumns = [
+    "agb_code",
+    "selection_criterion",
+    "note",
+    "sedula",
+    "first_name",
+    "street_name",
+    "prefix_surname",
+    "island_code",
+];
 
 // Amount of chunks the 'chunked' import / validation method will use
 const chunksAmount = 1000;

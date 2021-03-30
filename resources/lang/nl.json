@@ -196,7 +196,7 @@
     "COA healtcare number": "COA zorgnummer",
     "BES and CBA islands": "Caribisch Nederland (BES-eilanden) en Caribisch deel (CAS-eilanden)",
     "Sedula": "Sédula ID nummer",
-    "This date cannot be in the future": "Deze datum kan niet in de toekomst plaatsvinden",
+    "This date cannot be in the future": "Deze datum kan niet in de toekomst plaatsvinden en moet een geldige datum zijn dd-mm-yyyy",
     "Sedula field": "Sédula nummer",
     "Enter a known island code": "Voer een bekende eiland code in",
     "Numeric sedula 9 digits": "Numerieke Sédula = ID-nummer in PIVA 9 cijfers",
