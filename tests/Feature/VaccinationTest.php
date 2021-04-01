@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Vaccination;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 /**
@@ -26,29 +25,6 @@ class VaccinationTest extends TestCase
         $response = $this
             ->get('/' . config('routes.vaccinations') . '/create');
         $response->assertStatus(302);
-    }
-
-    /**
-     * Check the vaccination create page functions.
-     * Not available for admins.
-     */
-    public function testVaccinationCreateAdminUser(): void
-    {
-        $user = $this->setupUser(['is_admin' => true]);
-        Log::shouldReceive('alert')
-            ->withArgs(function ($message, $args) use ($user) {
-                return $message === 'Admin user visiting registrar route' && array_diff(
-                    $args,
-                    [
-                        'user_id' => $user->id,
-                        'ip_address' => request()->ip()
-                        ]
-                ) === [];
-            });
-        $response = $this
-            ->actingAs($user)
-            ->get('/' . config('routes.vaccinations') . '/create');
-        $response->assertStatus(200);
     }
 
     /**
@@ -85,6 +61,11 @@ class VaccinationTest extends TestCase
                 'vaccine_name' => base64_encode($this->faker->name),
                 'vaccination_number' => base64_encode($this->faker->name),
                 'agb_code' => base64_encode($this->faker->bankAccountNumber),
+                'sedula' => base64_encode($this->faker->bankAccountNumber),
+                'first_name' => base64_encode($this->faker->name),
+                'prefix_surname' => base64_encode($this->faker->name),
+                'island_code' => base64_encode("3001"),
+                'street_name' => base64_encode($this->faker->city),
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
@@ -136,6 +117,11 @@ class VaccinationTest extends TestCase
                    'vaccine_name' => base64_encode($this->faker->name),
                    'vaccination_number' => base64_encode($this->faker->name),
                    'agb_code' => base64_encode($this->faker->bankAccountNumber),
+                   'sedula' => base64_encode($this->faker->bankAccountNumber),
+                   'first_name' => base64_encode($this->faker->name),
+                   'prefix_surname' => base64_encode($this->faker->name),
+                   'island_code' => base64_encode("3001"),
+                   'street_name' => base64_encode($this->faker->city),
                    'applicator' => base64_encode($this->faker->name),
                    'applicator_function' => base64_encode($this->faker->title),
                    'selection_criterion' => base64_encode($this->faker->name),
@@ -173,6 +159,11 @@ class VaccinationTest extends TestCase
                 'agb_code' => ($this->faker->bankAccountNumber),
                 'applicator' => ($this->faker->name),
                 'applicator_function' => ($this->faker->title),
+                'sedula' => base64_encode($this->faker->bankAccountNumber),
+                'first_name' => base64_encode($this->faker->name),
+                'prefix_surname' => base64_encode($this->faker->name),
+                'island_code' => base64_encode("3001"),
+                'street_name' => base64_encode($this->faker->city),
                 'selection_criterion' => ($this->faker->name),
                 'row_number' => base64_encode($this->faker->randomNumber(3)),
                 'filename' => base64_encode('foo.csv'),
@@ -212,6 +203,11 @@ class VaccinationTest extends TestCase
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
                 'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'sedula' => base64_encode($this->faker->bankAccountNumber),
+                'first_name' => base64_encode($this->faker->name),
+                'prefix_surname' => base64_encode($this->faker->name),
+                'island_code' => base64_encode("3001"),
+                'street_name' => base64_encode($this->faker->city),
                 'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
@@ -247,6 +243,11 @@ class VaccinationTest extends TestCase
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
                 'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'sedula' => base64_encode($this->faker->bankAccountNumber),
+                'first_name' => base64_encode($this->faker->name),
+                'prefix_surname' => base64_encode($this->faker->name),
+                'island_code' => base64_encode("3001"),
+                'street_name' => base64_encode($this->faker->city),
                 'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
@@ -254,11 +255,11 @@ class VaccinationTest extends TestCase
         $vaccination = Vaccination::firstOrFail();
         $this->assertNotEmpty($vaccination->keyid_server);
         $this->assertNotEmpty($vaccination->keyid_client);
-        $this->assertEquals(64, strlen($vaccination->keyid_client));
-        // Keyid_server should contain two keyids seperated by comma
-        $this->assertEquals(81, strlen($vaccination->keyid_server));
-        // Keyid_server keyids should no be the same
+
+        $this->assertNotFalse(base64_decode($vaccination->keyid_client));
         $currentKeyIds = explode(",", $vaccination->keyid_server);
+        $this->assertNotFalse(base64_decode($currentKeyIds[0]));    // hsm
+        $this->assertNotFalse(base64_decode($currentKeyIds[1]));    // yubi
         $this->assertNotEquals($currentKeyIds[0], $currentKeyIds[1]);
     }
 
@@ -288,6 +289,11 @@ class VaccinationTest extends TestCase
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
                 'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'sedula' => base64_encode($this->faker->bankAccountNumber),
+                'first_name' => base64_encode($this->faker->name),
+                'prefix_surname' => base64_encode($this->faker->name),
+                'island_code' => base64_encode("3001"),
+                'street_name' => base64_encode($this->faker->city),
                 'filename' => base64_encode('foo.csv'),
                 'pubkey' => $this->faker->sha256,
                 'js_detected' => "1",
@@ -376,6 +382,11 @@ class VaccinationTest extends TestCase
             'applicator' => base64_encode($this->faker->name),
             'applicator_function' => base64_encode($this->faker->title),
             'selection_criterion' => base64_encode($this->faker->name),
+            'sedula' => base64_encode($this->faker->bankAccountNumber),
+            'first_name' => base64_encode($this->faker->name),
+            'prefix_surname' => base64_encode($this->faker->name),
+            'island_code' => base64_encode("3001"),
+            'street_name' => base64_encode($this->faker->city),
             'pubkey' => config('crypto.pubkey_client'),
             'row_number' => base64_encode($this->faker->randomNumber(3)),
             'filename' => base64_encode('foo.csv'),

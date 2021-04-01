@@ -70,6 +70,7 @@ function clearFormValidation(form) {
  * Add validation messages in the form
  */
 function setValidationMessage(field, message) {
+    if (!field) return;
     field.setCustomValidity(message);
     field.reportValidity();
     let span = field.nextElementSibling;
@@ -106,8 +107,14 @@ async function submitRegisterVaccination(event) {
         formData["location"] = formData["location_bescas"];
     }
 
+    // Swap out the date of birth in case of sedula
+    if (formData["type"] === "sedula") {
+        formData["date_of_birth"] = formData["date_of_birth_sedula"];
+    }
+
     // Ignore dropdown data for bescas
     delete formData["location_bescas"];
+    delete formData["date_of_birth_sedula"];
 
     // Validate the formData
     let errors = validateRecord(
@@ -148,6 +155,9 @@ async function submitRegisterVaccination(event) {
         errors.forEach(({ key, error }) => {
             if (key === "location" && formData["type"] === "bescas") {
                 key = "location_bescas";
+            }
+            if (key === "date_of_birth" && formData["type"] === "sedula") {
+                key = "date_of_birth_sedula";
             }
             setValidationMessage(form[key], error);
         });

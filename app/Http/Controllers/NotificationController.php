@@ -22,7 +22,7 @@ use SodiumException;
  * @package App\Http\Controllers
  * @author annejan@noprotocol.nl
  */
-class NotificationController extends Controller
+class NotificationController extends BrbaController
 {
     /**
      * Show a users notifications, or lack there of.

@@ -7,6 +7,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 
+/**
+ * Checks the session for a specific locale, and if matches a configured locale, set the apps locale to it.
+ *
+ * @package App\Http\Middleware
+ */
 class Locale
 {
     /**

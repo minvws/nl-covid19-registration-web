@@ -49,6 +49,20 @@ const isDateString = (value) => {
     );
 };
 
+const IsBeforeFuture = (value) => {
+    const match = value.match(datePattern);
+    if (!match) {
+        return false;
+    }
+    const year = parseInt(match[1]);
+    const month = parseInt(match[2]) - 1; // Jan is 0
+    const day = parseInt(match[3]); // Jan is 0
+    const date = new Date(year, month, day);
+
+    const now = new Date();
+    return date <= now;
+};
+
 const isBescasLocation = (value) => {
     // AR => Aruba,
     // BO => Bonaire,
@@ -60,6 +74,18 @@ const isBescasLocation = (value) => {
     return bescasIslands.indexOf(value) !== -1;
 };
 
+const isIslandCode = (value) => {
+    // Aruba => 3001
+    // Bonaire =>  3002
+    // Curaçao => 3003
+    // Saba => 3004
+    // St. Eustatius => 3005
+    // St. Maarten => 3006
+    // Onbekend => 0000
+    const islands = ["3001", "3002", "3003", "3004", "3005", "3006", "0000"];
+    return islands.indexOf(value) !== -1;
+};
+
 const isDateOfBirth = (value) =>
     isYOB(value) || (isDateString(value) && isYOB(value.slice(0, 4)));
 
@@ -67,9 +93,12 @@ Iodine.addRule("year_of_birth", isYOB);
 Iodine.addRule("date_string", isDateString);
 Iodine.addRule("date_of_birth", isDateOfBirth);
 Iodine.addRule("bescas_location", isBescasLocation);
+Iodine.addRule("island_code", isIslandCode);
+Iodine.addRule("before_future", IsBeforeFuture);
 
 Iodine.setErrorMessages({
     bsn: trans("Please use a valid BSN"),
+    island_code: trans("Enter a known island code"),
     required: trans("This is a required field"),
     numeric: trans("Enter a numeric value"),
     minimum: trans("Enter at least [PARAM] character"),
@@ -96,6 +125,7 @@ Iodine.setErrorMessages({
     lot_number_mismatch: trans(
         "This lot number does not exist for this vaccine"
     ),
+    before_future: trans("This date cannot be in the future"),
     lot_number_date_mismatch: trans(
         "The date of the vaccination date is before the entry date of this vaccine"
     ),
@@ -328,7 +358,7 @@ function validateAgbIncremental(records) {
 
 // Form validation rules
 const baseRules = {
-    type: ["required", "in:bsn,zorgnummer,bescas,no-opt-in"],
+    type: ["required", "in:bsn,zorgnummer,bescas,no-opt-in,sedula"],
     date_of_vaccination: ["required", "date_string"],
     lot_number: ["required"],
     location: ["required", "string", "minimum:1", "maximum:128"],
@@ -357,6 +387,16 @@ const rulesByType = {
     bescas: Object.assign({}, baseRules, {
         location: ["required", "bescas_location"],
         date_of_birth: ["optional", "date_of_birth"],
+    }),
+    sedula: Object.assign({}, baseRules, {
+        sedula: ["required", "minimum:9", "maximum:9"],
+        date_of_birth: ["required", "before_future"],
+        first_name: ["required"],
+        prefix_surname: ["optional"],
+        surname: ["required"],
+        island_code: ["required", "island_code"],
+        location: ["required"],
+        street_name: ["required"],
     }),
 };
 

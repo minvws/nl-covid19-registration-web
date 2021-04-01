@@ -45,6 +45,10 @@
                                 <label for="type-zorgnummer" class="pl-2">{{ __('COA healtcare number') }}</label>
                             </li>
                             <li>
+                                <input type="radio" name="type" id="type-sedula" value="sedula" class="ro-radio">
+                                <label for="type-sedula" class="pl-2">{{ __('Sedula') }}</label>
+                            </li>
+                            <li>
                                 <input type="radio" name="type" id="type-bescas" value="bescas" class="ro-radio">
                                 <label for="type-bescas" class="pl-2">{{ __('BES and CBA islands') }}</label>
                             </li>
@@ -65,6 +69,28 @@
                             </span>
                         </ul>
                     </fieldset>
+
+                    <div class="ro-form-field mt-4" id="sedula-field">
+                        <x-label for="sedula">
+                            {{ __('Sedula field') }}
+                            <x-required class="text-ro-rood"/>
+                        </x-label>
+                        <x-input
+                            id="sedula" name="sedula" type="text" inputmode="numeric"
+                            minlength="8" maxlength="9"
+                            pattern="[0-9]{8,9}" title="{{ __('Numeric sedula 9 digits') }}"
+                            autofocus autocomplete="off"/>
+                        @error('bsn')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>
+                    </div>
 
                     <div class="ro-form-field mt-4" id="bsn-field">
                         <x-label for="bsn">
@@ -108,7 +134,29 @@
                         </span>
                     </div>
 
-                    <div class="ro-form-field mt-4">
+                    <div class="ro-form-field mt-4 sedula-field">
+                        <x-label for="date_of_birth_sedula" >
+                            {{ __('Date of birth') }}
+                            <x-required class="text-ro-rood" />
+                        </x-label>
+                        <x-input
+                            id="date_of_birth_sedula" name="date_of_birth_sedula"
+                            type="date" autocomplete="off"
+                            pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
+                            x-init="$el.value = new Date();" />
+                        @error('date_of_birth')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden ">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>
+                    </div>
+
+                    <div class="ro-form-field mt-4 no-sedula-field">
                         <x-label for="date_of_birth">
                             {{ __('Year of birth') }}
                             <x-required class="text-ro-rood no-opt-in-field no-bescas-field" />
@@ -128,7 +176,47 @@
                         </span>
                     </div>
 
-                    <div class="ro-form-field mt-4" class="no-opt-in-field">
+                    <div class="ro-form-field mt-4" class="sedula-field">
+                        <x-label for="first_name">
+                            {{ __('First name') }}
+                            <x-required class="text-ro-rood" />
+                        </x-label>
+                        <x-input
+                            id="first_name" name="first_name"
+                            type="text" autocomplete="off"/>
+                        @error('first_name')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>
+                    </div>
+
+                    <div class="ro-form-field mt-4" class="sedula-field">
+                        <x-label for="prefix_surname">
+                            {{ __('Prefix surname') }}
+                            <x-required class="text-ro-rood no-opt-in-field no-bescas-field no-sedula-field " />
+                        </x-label>
+                        <x-input
+                            id="prefix_surname" name="prefix_surname"
+                            type="text" autocomplete="off"/>
+                        @error('prefix_surname')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>
+                    </div>
+
+                    <div class="ro-form-field mt-4" class="sedula-field no-opt-in-field">
                         <x-label for="surname">
                             {{ __('Surname') }}
                             <x-required class="text-ro-rood no-opt-in-field no-bescas-field" />
@@ -138,6 +226,36 @@
                             type="text" autocomplete="off"/>
                         @error('surname')
                             <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>
+                    </div>
+
+                    <div class="ro-form-field mt-4 sedula-field">
+                        <x-label for="island_code">
+                            {{  __('Island code') }}
+                            <x-required class="text-ro-rood" />
+                        </x-label>
+                        <div class="ro-select">
+                            <select
+                                name="island_code">
+                                <option value=""></option>
+                                <option value="3001">Aruba</option>
+                                <option value="3002">Bonaire</option>
+                                <option value="3003">Curaçao</option>
+                                <option value="3004">Saba</option>
+                                <option value="3005">St. Eustatius</option>
+                                <option value="3006">St. Maarten</option>
+                                <option value="0000">Onbekend</option>
+                            </select>
+                        </div>
+                        @error('island_code')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
                                 <span class="flex-2 icon mr-4"></span>
                                 <p class="flex-grow text">{{ $message }}</p>
                             </span>
@@ -187,6 +305,27 @@
                             </select>
                         </div>
                         @error('location')
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text">{{ $message }}</p>
+                            </span>
+                        @enderror
+                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex-2 icon mr-4"></span>
+                            <p class="flex-grow text"></p>
+                        </span>
+                    </div>
+
+                    <div class="ro-form-field mt-4 sedula-field">
+                        <x-label for="location">
+                            {{  __('Streetname') }}
+                            <x-required class="text-ro-rood no-bsn-field" />
+                        </x-label>
+
+                        <x-input
+                            id="street_name" name="street_name"
+                            type="text" autocomplete="off"/>
+                        @error('street_name')
                             <span class="flex flex-grow w-full ro-error-panel inline p-4">
                                 <span class="flex-2 icon mr-4"></span>
                                 <p class="flex-grow text">{{ $message }}</p>

@@ -52,6 +52,11 @@ describe("encryptedFields", () => {
             "note",
             "filename",
             "row_number",
+            "first_name",
+            "prefix_surname",
+            "island_code",
+            "street_name",
+            "sedula",
         ]);
     });
 });

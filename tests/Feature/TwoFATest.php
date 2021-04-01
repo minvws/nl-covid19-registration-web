@@ -55,16 +55,18 @@ class TwoFATest extends TestCase
      */
     public function testUserUpdate2FaValidation(): void
     {
+        $email = $this->faker->unique()->email;
+
         $admin = $this->setupUser(['is_admin' => true]);
         $this
             ->actingAs($admin)
             ->call('post', '/' . config('routes.users'), [
                 'name' => $this->faker->name,
-                'email' => $this->faker->unique()->email,
+                'email' => $email,
             ]);
 
         /** @var User $user */
-        $user = User::get()->first();
+        $user = User::whereEmail($email)->get()->first();
         $this->assertFalse($user->onboarded);
 
         $engine = new Google2FA();

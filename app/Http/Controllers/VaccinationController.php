@@ -17,7 +17,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Psalm\Report\JsonReport;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -26,7 +25,7 @@ use Symfony\Component\HttpFoundation\Response;
  * @package App\Http\Controllers
  * @author annejan@noprotocol.nl
  */
-class VaccinationController extends Controller
+class VaccinationController extends BrbaController
 {
     protected const FIELDS = [
         "source",
@@ -48,7 +47,12 @@ class VaccinationController extends Controller
         "row_number",
         "filename",
         "gender",
-        "identifier"
+        "identifier",
+        "first_name",
+        "sedula",
+        "prefix_surname",
+        "island_code",
+        "street_name"
     ];
 
     /**

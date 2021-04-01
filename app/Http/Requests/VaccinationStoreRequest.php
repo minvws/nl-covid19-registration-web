@@ -49,6 +49,11 @@ class VaccinationStoreRequest extends FormRequest
             'applicator_function' => ['required', new Base64()],
             'selection_criterion' => ['required', new Base64()],
             'row_number' => ['required', new Base64()],
+            'sedula' => ['required', new Base64()],
+            'first_name' => ['required', new Base64()],
+            'prefix_surname' => ['required', new Base64()],
+            'island_code' => ['required', new Base64()],
+            'street_name' => ['required', new Base64()],
             'filename' => ['required', new Base64()],
             'pubkey' => ['required', new Pubkey()],
         ];

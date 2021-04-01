@@ -1,7 +1,7 @@
 <nav class="bg-ro-geel px-4 sm:flex justify-center items-center" style="min-height: 70px">
     <div class="w-full max-w-4xl sm:flex">
         <div class="flex">
-            <div class="sm:block md:flex w-full md:w-auto text-left text-bold mt-5 md:mt-0 border-t-2 md:border-none flex-1">
+            <div class="sm:block md:flex w-full md:w-auto text-left text-bold mt-5 md:mt-0 border-t-2 md:border-none">
             @auth
                 @if(Auth::user()->password_updated_at !== null)
                     <x-nav-link href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'.*')" class="mr-4 block md:inline-block">

@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
- use App\Models\UserNotification;
+use App\Models\UserNotification;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 

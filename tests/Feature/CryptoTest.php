@@ -50,6 +50,11 @@ class CryptoTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
+                'sedula' => base64_encode($this->faker->bankAccountNumber),
+                'first_name' => base64_encode($this->faker->name),
+                'prefix_surname' => base64_encode($this->faker->name),
+                'island_code' => base64_encode("3001"),
+                'street_name' => base64_encode($this->faker->city),
                 'row_number' => base64_encode($this->faker->randomNumber(3)),
                 'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
@@ -104,6 +109,11 @@ class CryptoTest extends TestCase
         $function = base64_encode($this->faker->title);
         $selectionCriterion = base64_encode($this->faker->name);
         $row_number = base64_encode($this->faker->randomNumber(3));
+        $sedula = base64_encode($this->faker->bankAccountNumber);
+        $first_name = base64_encode($this->faker->name);
+        $prefix_surname = base64_encode($this->faker->name);
+        $island_code = base64_encode("3001");
+        $street_name = base64_encode($this->faker->city);
         $filename = base64_encode('foo.csv');
         Config::set('crypto.certificates_recipients', [env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
@@ -129,6 +139,11 @@ class CryptoTest extends TestCase
                 'applicator' => $applicator,
                 'applicator_function' => $function,
                 'selection_criterion' => $selectionCriterion,
+                'sedula' => $sedula,
+                'first_name' => $first_name,
+                'prefix_surname' => $prefix_surname,
+                'island_code' => $island_code,
+                'street_name' => $street_name,
                 'row_number' => $row_number,
                 'filename' => $filename,
                 'pubkey' => config('crypto.pubkey_client'),
@@ -169,6 +184,13 @@ class CryptoTest extends TestCase
             "agb_code" => $abgCode,
             "applicator" => $applicator,
             "applicator_function" => $function,
+            'sedula' => $sedula,
+            'first_name' => $first_name,
+            'prefix_surname' => $prefix_surname,
+            'island_code' => $island_code,
+            'street_name' => $street_name,
+            "row_number" => $row_number,
+            "filename" => $filename,
             "selection_criterion" => $selectionCriterion,
             "registrant" => $user->email,
             "datetime" => $time->toIso8601String(),
@@ -199,6 +221,11 @@ class CryptoTest extends TestCase
         $function = base64_encode($this->faker->title);
         $selectionCriterion = base64_encode($this->faker->name);
         $row_number = base64_encode($this->faker->randomNumber(3));
+        $sedula = base64_encode($this->faker->bankAccountNumber);
+        $first_name = base64_encode($this->faker->name);
+        $prefix_surname = base64_encode($this->faker->name);
+        $island_code = base64_encode("3001");
+        $street_name = base64_encode($this->faker->city);
         $filename = base64_encode('foo.csv');
         Config::set('crypto.certificates_recipients', [env('CERTIFICATE_HSM_TEST')]);
         $user = $this->setupUser();
@@ -224,6 +251,11 @@ class CryptoTest extends TestCase
                 'applicator' => $applicator,
                 'applicator_function' => $function,
                 'selection_criterion' => $selectionCriterion,
+                'sedula' => $sedula,
+                'first_name' => $first_name,
+                'prefix_surname' => $prefix_surname,
+                'island_code' => $island_code,
+                'street_name' => $street_name,
                 'row_number' => $row_number,
                 'filename' => $filename,
                 'pubkey' => config('crypto.pubkey_client'),
@@ -264,6 +296,11 @@ class CryptoTest extends TestCase
             "agb_code" => $abgCode,
             "applicator" => $applicator,
             "applicator_function" => $function,
+            'sedula' => $sedula,
+            'first_name' => $first_name,
+            'prefix_surname' => $prefix_surname,
+            'island_code' => $island_code,
+            'street_name' => $street_name,
             "selection_criterion" => $selectionCriterion,
             "registrant" => $user->email,
             "datetime" => $time->toIso8601String(),

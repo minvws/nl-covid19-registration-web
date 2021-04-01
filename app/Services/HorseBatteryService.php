@@ -3,7 +3,7 @@
 namespace App\Services;
 
 /**
- * Class HorseBatteryService
+ * Class HorseBatteryService. A password generator inspired by https://xkcd.com/936/
  *
  * Author jthijssen@noxlogic.nl
  */

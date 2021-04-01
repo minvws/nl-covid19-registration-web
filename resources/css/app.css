@@ -60,21 +60,17 @@
         display: block;
     }
 
-    form.bsn label[for="bsn"],
-    form.bsn input[name="bsn"],
-    form.bsn input.no-opt-in-field,
-    form.bescas .bescas-field,
-    form.zorgnummer label[for="zorgnummer"],
-    form.zorgnummer input[name="zorgnummer"] {
-        display: flex;
-    }
-
     form.bsn span.no-opt-in-field {
         display: initial;
     }
 
+    form .sedula-field,
     form .bescas-field,
     form.bsn .no-bsn-field,
+    form label[for="sedula"],
+    form input[name="sedula"],
+    form label[for="first_name"],
+    form input[name="first_name"],
     form.no-opt-in .no-opt-in-field,
     form.no-opt-in label[for="bsn"],
     form.no-opt-in input[name="bsn"],
@@ -86,9 +82,33 @@
     form.bsn input[name="zorgnummer"],
     form.bescas label[for="zorgnummer"],
     form.bescas input[name="zorgnummer"],
+    form.sedula label[for="bsn"],
+    form.sedula input[name="bsn"],
+    form.sedula label[for="zorgnummer"],
+    form.sedula input[name="zorgnummer"],
+    form label[for="prefix_surname"],
+    form input[name="prefix_surname"],
+    form.sedula .no-sedula-field,
+    form.sedula .no-sedula-field,
     form.bescas .no-bescas-field,
     form.bescas .bsn-required {
         display: none;
+    }
+
+    form.sedula .sedula-field,
+    form.sedula label[for="sedula"],
+    form.sedula input[name="sedula"],
+    form.sedula label[for="first_name"],
+    form.sedula input[name="first_name"],
+    form.sedula label[for="prefix_surname"],
+    form.sedula input[name="prefix_surname"],
+    form.bsn label[for="bsn"],
+    form.bsn input[name="bsn"],
+    form.bsn input.no-opt-in-field,
+    form.bescas .bescas-field,
+    form.zorgnummer label[for="zorgnummer"],
+    form.zorgnummer input[name="zorgnummer"] {
+        display: flex;
     }
 
     .multi-buttons form {

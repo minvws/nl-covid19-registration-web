@@ -174,12 +174,11 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         App\Providers\FortifyServiceProvider::class,
-        App\Providers\JetstreamServiceProvider::class,
         App\Providers\SessionServiceProvider::class,
         App\Providers\HorseBatteryServiceProvider::class,
         App\Providers\UziServiceProvider::class,
         App\Providers\SmimeServiceProvider::class,
-        App\Providers\GlobalFunctionsServiceProvider::class,
+        App\Providers\CypressServiceProvider::class,
     ],
 
     /*

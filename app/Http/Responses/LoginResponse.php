@@ -12,7 +12,7 @@ use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 /**
  * Class LoginResponse
  *
- * Response after loging that will show the correct page based on the current status of the user
+ * Response after logging in that will show the correct page based on the current status of the user
  *
  * @package App\Http\Responses
  */

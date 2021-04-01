@@ -28,7 +28,7 @@ use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
  * @package App\Http\Controllers
  * @author annejan@noprotocol.nl
  */
-class UserController extends Controller
+class UserController extends BrbaController
 {
     use PasswordValidationRules;
 

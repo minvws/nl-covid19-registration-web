@@ -16,24 +16,6 @@ use Laravel\Fortify\Http\Controllers\ProfileInformationController;
 use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticatedSessionController;
 use App\Http\Controllers\VaccinationController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
-
-Route::get('ChangeLanguage/{locale}', function ($locale) {
-    if (in_array($locale, \Config::get('app.locales'))) {
-        session(['locale' => $locale]);
-    }
-    return redirect()->back();
-})->name('changelang');
-
 Route::get('/', function () {
     return redirect('/' . config('routes.login'));
 });
@@ -42,8 +24,15 @@ Route::get('/privacyverklaring', function () {
     return view('privacy');
 })->name('privacy');
 
-Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function () {
+// Change the language of the page
+Route::get('ChangeLanguage/{locale}', function ($locale) {
+    if (in_array($locale, \Config::get('app.locales'))) {
+        session(['locale' => $locale]);
+    }
+    return redirect()->back();
+})->name('changelang');
 
+Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function () {
     Route::get('/js/{file}', [AssetController::class, 'js'])->name('js');
     Route::get('/pdf/{file}', [AssetController::class, 'pdf'])->name('pdf');
 

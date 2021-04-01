@@ -44,7 +44,7 @@ class SingleSession
             return;
         }
 
-        // Don't remove admin sessions if we allow it
+        // Don't remove admin sessions if we allow them
         if ($this->allowMultiAdminSessions && $user->is_admin) {
             return;
         }

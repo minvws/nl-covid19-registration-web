@@ -208,6 +208,34 @@ describe("validateRecord", () => {
         ]);
     });
 
+    test('type: "sedula"', () => {
+        const record = {
+            type: "sedula",
+        };
+        const errors = validateRecord(record, "[]", "[]");
+        expect(errors).toEqual([
+            { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
+            { key: "lot_number", error: "Dit is een verplicht veld" },
+            { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccine_name", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            { key: "sedula", error: "Dit is een verplicht veld" },
+            { key: "date_of_birth", error: "Dit is een verplicht veld" },
+            { key: "first_name", error: "Dit is een verplicht veld" },
+            { key: "surname", error: "Dit is een verplicht veld" },
+            { key: "island_code", error: "Dit is een verplicht veld" },
+            { key: "street_name", error: "Dit is een verplicht veld" },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
+            },
+            {
+                key: "lot_number",
+                error: "Dit batchnummer bestaat niet voor dit vaccin",
+            },
+        ]);
+    });
+
     test('type: "no-opt-in"', () => {
         const record = {
             type: "no-opt-in",

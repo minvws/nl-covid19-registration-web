@@ -1,3 +1,5 @@
+# K6 load testing suite
+
 Create your .env file:
 
     $ cp .env.dist .env

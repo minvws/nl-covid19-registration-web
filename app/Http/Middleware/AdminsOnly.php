@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class AdminsOnly
  *
- * Middleware that will allow admin users only
+ * Middleware that will only allow admin users only
  *
  * @package App\Http\Middleware
  * @author annejan@noprotocol.nl

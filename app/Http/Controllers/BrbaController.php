@@ -8,10 +8,10 @@ use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
 
 /**
- * Class Controller
+ * Class BrbaController
  * @package App\Http\Controllers
  */
-class Controller extends BaseController
+abstract class BrbaController extends BaseController
 {
     use AuthorizesRequests;
     use DispatchesJobs;

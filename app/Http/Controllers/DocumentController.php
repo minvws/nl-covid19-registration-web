@@ -11,7 +11,7 @@ use Illuminate\Contracts\View\View;
  * @package App\Http\Controllers
  * @author annejan@noprotocol.nl
  */
-class DocumentController extends Controller
+class DocumentController extends BrbaController
 {
     /**
      * Show some interesting documents and links to more info.

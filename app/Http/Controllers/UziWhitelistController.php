@@ -10,9 +10,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Exception;
 
-class UziWhitelistController extends Controller
+class UziWhitelistController extends BrbaController
 {
     /**
      * Show the form for creating a new resource.

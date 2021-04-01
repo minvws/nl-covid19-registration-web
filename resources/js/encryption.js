@@ -20,6 +20,11 @@ export const encryptedFields = [
     "note",
     "filename",
     "row_number",
+    "first_name",
+    "prefix_surname",
+    "island_code",
+    "street_name",
+    "sedula",
 ];
 
 export const parsePubkey = (base64) => {

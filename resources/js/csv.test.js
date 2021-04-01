@@ -53,7 +53,11 @@ describe("parseCsvFile", () => {
         await expect(parseCsvFile(file, form)).rejects.toThrow(ValidationError);
     });
 
-    const validCases = [["./__test/valid.csv"], ["./__test/caribbean.csv"]];
+    const validCases = [
+        ["./__test/valid.csv"],
+        ["./__test/caribbean.csv"],
+        ["./__test/caribbean-sedula.csv"],
+    ];
     test.each(validCases)("valid: %s", async (filename) => {
         const file = readMockFile(filename);
         const form = {

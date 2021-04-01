@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider as TwoFactorAuthenticationProviderContract;
 use Laravel\Fortify\Fortify;
+use App\Http\Responses\LoginResponse;
+use Laravel\Fortify\Contracts\TwoFactorLoginResponse as TwoFactorLoginResponseContract;
+use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 
 /**
  * Class FortifyServiceProvider.
@@ -57,5 +60,14 @@ class FortifyServiceProvider extends ServiceProvider
                 return $user;
             }
         });
+
+        $this->app->singleton(
+            TwoFactorLoginResponseContract::class,
+            LoginResponse::class
+        );
+        $this->app->singleton(
+            LoginResponseContract::class,
+            LoginResponse::class
+        );
     }
 }

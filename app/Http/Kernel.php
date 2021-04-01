@@ -39,11 +39,6 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\Locale::class,
             \App\Http\Middleware\Logo::class,
         ],
-
-        'api' => [
-            'throttle:api',
-            \Illuminate\Routing\Middleware\SubstituteBindings::class,
-        ],
     ];
 
     /**
@@ -64,7 +59,6 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'admin' => \App\Http\Middleware\AdminsOnly::class,
-        'not.admin' => \App\Http\Middleware\NoAdmins::class,
         '2fa' => \App\Http\Middleware\Requires2FA::class,
         'onboarded' => \App\Http\Middleware\Onboarded::class,
         'active' => \App\Http\Middleware\Active::class,

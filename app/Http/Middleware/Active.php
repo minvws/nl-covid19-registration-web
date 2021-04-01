@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class Active
  *
- * Middleware that will decline non-active users
+ * Middleware that will decline non-active users from requesting pages
  *
  * @package App\Http\Middleware
  * @author jthijssen@noxlogic.nl
