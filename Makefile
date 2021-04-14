@@ -18,6 +18,7 @@
 all: help
 
 install-dev: ## Install development settings for local development
+	composer install
 	if [[ -f env/hsm.pem ]] ; then echo "env directory already exists. Run 'make clean' first."; exit 1; fi
 	php artisan ide-helper:generate
 	mkdir -p env
