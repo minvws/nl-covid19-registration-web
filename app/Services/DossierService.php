@@ -60,7 +60,7 @@ class DossierService
 
         try {
             return Dossier::create([
-                'dossier_id' => $this->generateCode(),
+                'dossier_id' => $this->generateUniqueCode(),
                 'registration' => json_encode(array_merge(
                     $data,
                     [
@@ -105,6 +105,19 @@ class DossierService
             $dossierId .= $map[$value];
         }
         return $dossierId;
+    }
+
+
+    /**
+     * @return string
+     */
+    public function generateUniqueCode()
+    {
+        $code = $this->generateCode();
+        while (Dossier::where('dossier_id', $code)->exists()) {
+            $code = $this->generateCode();
+        }
+        return $code;
     }
 
     /**
