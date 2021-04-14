@@ -58,7 +58,7 @@ return [
     |
     */
 
-    'zkvi_bsn_endpoint' => env('ZKVI_BSN_ENDPOINT'),
+    'zkvi_bsn_endpoint' => env('BSN_ENDPOINT'),
 
     /*
     |--------------------------------------------------------------------------
