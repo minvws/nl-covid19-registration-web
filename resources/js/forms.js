@@ -6,6 +6,8 @@ import { sanitizeRecord } from "./sanitize";
 import { normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
+import { submitDossier, requestNameData } from "./dossier";
+import trans from "./translate";
 
 // Fields to remember and pre-fill
 const remember = [
@@ -76,7 +78,9 @@ function setValidationMessage(field, message) {
     let span = field.nextElementSibling;
     if (!span) span = field.parentNode.nextElementSibling;
     if (span) {
-        span.querySelector(".text").innerHTML = message;
+        const spanText = span.querySelector(".text");
+        if (!spanText) return;
+        spanText.innerHTML = message;
         span.classList.remove("hidden");
         span.classList.add("fadein", "fadeout-shrink");
     }
@@ -183,9 +187,11 @@ async function submitRegisterVaccination(event) {
     }
 
     // Sanitize and Encrypt the form data
+    const zkviMode = formData["type"] == "dossier";
     formData = sanitizeRecord(formData);
     const pubkey = parsePubkey(formData.pubkey);
     const promises = encryptedFields.map(async (field) => {
+        if (formData[field] === undefined) formData[field] = "";
         formData[field] = await encryptValue(formData[field], pubkey);
     });
 
@@ -217,7 +223,11 @@ async function submitRegisterVaccination(event) {
             });
 
             // Do the actual submit
-            newForm.submit();
+            if (zkviMode) {
+                submitDossier(newForm, formData, form);
+            } else {
+                newForm.submit();
+            }
         })
         .catch((error) => {
             console.error(error);
@@ -313,6 +323,101 @@ export const initForms = async () => {
                 ).disabled = true;
             }
         );
+    }
+
+    // Add dossier form
+    let dossierForm = document.querySelector("#import-dossier");
+    if (dossierForm) {
+        dossierForm.addEventListener("submit", submitRegisterVaccination);
+
+        // Add event listener for looking up names
+        const requestDataButton = document.querySelector("#requestData");
+        requestDataButton.addEventListener("click", function () {
+            let formData = normalizeRecord(getFormData(dossierForm));
+            const zkviPubkey = parsePubkey(formData.zkviPubKey);
+            const bsn = formData["bsn"];
+            const date_of_birth = formData["date_of_birth"];
+            if (!bsn || !date_of_birth) {
+                // TODO: handle this
+                console.log(
+                    "not enough information supplied to lookup endpoint"
+                );
+            } else {
+                requestNameData(dossierForm, bsn, date_of_birth, zkviPubkey);
+            }
+        });
+
+        const printButton = document.querySelector("#executePrint");
+        printButton.addEventListener("click", function () {
+            window.print();
+        });
+
+        dossierForm
+            .querySelector("button[type='submit']")
+            .addEventListener("click", function () {
+                resetValidity(dossierForm);
+            });
+    }
+
+    let dossierImportVaccinationForm = document.querySelector(
+        "#import-dossier-vaccination"
+    );
+    if (dossierImportVaccinationForm) {
+        dossierImportVaccinationForm.addEventListener(
+            "submit",
+            submitRegisterVaccination
+        );
+
+        // Add event listener for looking up names
+        const qrCodeField = document.querySelector("#qr_code");
+        qrCodeField.addEventListener("change", function (event) {
+            const qrCodeData = event.target.value;
+            let parsedQrData = null;
+            try {
+                parsedQrData = JSON.parse(qrCodeData);
+            } catch (error) {
+                // TODO handle this
+                console.error(error);
+                namePreview.innerHTML = trans("Failed to read Qr code");
+                return;
+            }
+            const namePreview = document.getElementById("confirm_name");
+            // const dossierIdField = document.getElementById("dossier_id");
+            if (!parsedQrData) {
+                // TODO handle this
+                return;
+            }
+
+            if (!parsedQrData.dossier_id || !parsedQrData.label) {
+                // TODO handle this
+                namePreview.innerHTML = trans("Failed to read Qr code");
+                return;
+            }
+
+            namePreview.innerHTML = parsedQrData.label;
+            [
+                "dossier_id",
+                "date_of_vaccination",
+                "vaccine_name",
+                "location",
+                "lot_number",
+                "vaccination_number",
+                "selection_criterion",
+            ].forEach((fieldId) => {
+                if (parsedQrData[fieldId]) {
+                    const field = document.getElementById(fieldId);
+                    if (field) {
+                        field.value = parsedQrData[fieldId];
+                    }
+                }
+            });
+        });
+
+        dossierImportVaccinationForm
+            .querySelector("button[type='submit']")
+            .addEventListener("click", function () {
+                resetValidity(dossierImportVaccinationForm);
+            });
     }
 
     const logoutLink = document.querySelector("#logout");

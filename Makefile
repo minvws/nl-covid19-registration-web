@@ -18,7 +18,7 @@
 all: help
 
 install-dev: ## Install development settings for local development
-	if [[ -f env/ontvanger.pem ]] ; then echo "env directory already exists. Run 'make clean' first."; exit 1; fi
+	if [[ -f env/hsm.pem ]] ; then echo "env directory already exists. Run 'make clean' first."; exit 1; fi
 	php artisan ide-helper:generate
 	mkdir -p env
 	${MAKE} generate-keys-dev
@@ -31,8 +31,8 @@ install-dev: ## Install development settings for local development
 
 clean: ## Clean local certificates and data
 	@echo -n "This will clear your local certs and data. Are you sure you want to do this? [y/N] " && read ans && [ $${ans:-N} = y ]
-	rm ./env/ontvanger.pem
-	rm ./env/ontvanger.key
+	rm ./env/hsm.pem
+	rm ./env/yubi.key
 	php artisan migrate:fresh --seed
 
 start-dev:  ## Start local development setup
@@ -44,7 +44,7 @@ start-dev:  ## Start local development setup
 
 generate-keys-dev: ## Generate key dev
 	openssl req -new -x509 -subj /CN=Ontvanger -keyout env/hsm.key -out env/hsm.pem -nodes
-	openssl req -new -x509 -subj /CN=Ontvanger -keyout yubi.key -out yubi.pem -nodes
+	openssl req -new -x509 -subj /CN=Ontvanger -keyout env/yubi.key -out env/yubi.pem -nodes
 	php artisan dev:generate-keys
 
 serve-dev:  ## Start the local development server

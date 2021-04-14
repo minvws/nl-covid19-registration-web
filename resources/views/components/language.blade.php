@@ -1,4 +1,4 @@
-<div class="px-4 sm:flex justify-center items-center" style="margin-left:auto">
+<div class="px-4 sm:flex justify-center items-center language" style="margin-left:auto">
     @auth
     {{ __("Logged in as") }}: {{ Auth::user()->name }} &bull;
     @endauth

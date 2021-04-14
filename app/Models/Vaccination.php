@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use App\Models\Casts\SmimeCast;
+use App\Models\Traits\HasClientSidePublicKey;
+use App\Models\Traits\HasServerSidePublicKey;
 use Eloquent;
 use ErrorException;
 use Illuminate\Support\Facades\App;
-use RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -37,6 +38,8 @@ use Illuminate\Support\Facades\Auth;
 class Vaccination extends Model
 {
     use HasFactory;
+    use HasClientSidePublicKey;
+    use HasServerSidePublicKey;
 
     /**
      * @var bool
@@ -77,44 +80,14 @@ class Vaccination extends Model
     ];
 
     /**
-     * Attach user and crypto info when created.
+     * @throws ErrorException
      */
     public static function boot(): void
     {
         parent::boot();
 
-        static::creating(
-            function (Vaccination $vaccination) {
-                if (!Auth::check() && !App::environment('local')) {
-                    throw new ErrorException('Only Authenticated Users can register a Vaccination');
-                }
-
-                $pubKeyClient = base64_decode(config('crypto.pubkey_client'), true);
-                if ($pubKeyClient === false) {
-                    throw new RuntimeException("EC pubkey invalid");
-                }
-                $vaccination->keyid_client = sodium_bin2hex(
-                    sodium_crypto_generichash($pubKeyClient)
-                );
-
-                $certificates = config('crypto.certificates_recipients');
-                if (!$certificates) {
-                    throw new RuntimeException("No certificates_recipients defined");
-                }
-
-                $contents = [];
-                foreach ($certificates as $certificate) {
-                    $content = file_get_contents($certificate);
-                    if ($content === false) {
-                        throw new RuntimeException("CMS Certificate not found");
-                    }
-                    /** @var array $info */
-                    $info = openssl_x509_parse($content);
-                    $contents[] = $info['serialNumberHex'];
-                }
-
-                $vaccination->keyid_server = collect($contents)->join(",");
-            }
-        );
+        if (!Auth::check() && !App::environment('local')) {
+            throw new ErrorException('Only Authenticated Users can register a Vaccination');
+        }
     }
 }

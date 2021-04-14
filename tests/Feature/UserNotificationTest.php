@@ -172,4 +172,53 @@ class UserNotificationTest extends TestCase
             ])
             ->assertRedirect(config('routes.notifications'));
     }
+
+    public function testFetchNotifications()
+    {
+        $user = $this->setupUser();
+        UserNotification::factory()->create([
+            'user_id' => $user->id,
+            'message' => json_encode(['note' =>  'This is a required field']),
+        ]);
+
+        UserNotification::factory()->create([
+            'user_id' => $user->id,
+            'message' => json_encode(['surname' => 'BSN: Failed because name is not identical or fuzzy matching.']),
+        ]);
+
+        // Javascript client side code makes a new keypair to encrypt the notifications against
+        // Sending the new created public key as hex header
+        $keypair = sodium_crypto_box_keypair();
+        $response = $this->actingAs($user)->get(config("routes.notifications") . '/fetch', [
+            "X-PUBKEY" => sodium_bin2hex(sodium_crypto_box_publickey($keypair)),
+        ]);
+        $response->assertStatus(200);
+
+        // Get the actual content from the response
+        $content = json_decode($response->getContent(), true);
+        $results = $content["notifications"];
+        $this->assertCount(2, $results);
+
+        // Decrypt the message from the first notification
+        $decryptedMessage = sodium_crypto_box_seal_open(
+            sodium_hex2bin($results[0]["message"]),
+            $keypair
+        );
+
+        // Note: UserNotification::getLocalizedEncryptedMessage does translate the key of the message
+        $this->assertEquals(json_encode(['Notitie' =>  'This is a required field']), $decryptedMessage);
+
+        // Decrypt the message from the first notification
+        $decryptedMessage = sodium_crypto_box_seal_open(
+            sodium_hex2bin($results[1]["message"]),
+            $keypair
+        );
+
+        $this->assertEquals(
+            json_encode([
+                'Achternaam / Meisjesnaam' =>  'BSN: Failed because name is not identical or fuzzy matching.'
+            ]),
+            $decryptedMessage
+        );
+    }
 }

@@ -123,6 +123,14 @@
         border: border 2px solid red;
     }
 
+    .ZKVIQrCode {
+        /* border: 5px solid red; */
+    }
+
+    .red {
+        color: red;
+    }
+
     .fadeout-shrink {
         -webkit-animation: fadeoutShrink 1s; /* Safari, Chrome and Opera > 12.1 */
         -moz-animation: fadeoutShrink 1s; /* Firefox < 16 */

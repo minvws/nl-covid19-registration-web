@@ -25,6 +25,7 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationCreate()
     {
+        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = User::factory()->create();
         $this->be($user);
         $vaccination = Vaccination::create([
@@ -49,13 +50,13 @@ class VaccinationTest extends TestCase
     }
 
     /**
-     * Store a vaccination. (HSM encryption)
+     * Store a vaccination.
      *
      * @return void
      */
-    public function testVaccinationHSMEncryption()
+    public function testVaccinationEncryption()
     {
-        Config::set('crypto.certificates_recipients', explode(",", env('CERTIFICATE_HSM_TEST')));
+        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = User::factory()->create();
         $this->be($user);
         $vaccination = Vaccination::create([
@@ -81,13 +82,13 @@ class VaccinationTest extends TestCase
     }
 
     /**
-     * Store a vaccination. (Yubi encryption)
+     * Store a vaccination.
      *
      * @return void
      */
-    public function testVaccinationYubiEncryption()
+    public function testVaccinationEncryptionYubi()
     {
-        Config::set('crypto.certificates_recipients', explode(",", env('CERTIFICATE_YUBI_TEST')));
+        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = User::factory()->create();
         $this->be($user);
         $vaccination = Vaccination::create([

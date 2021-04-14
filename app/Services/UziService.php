@@ -61,7 +61,7 @@ class UziService
         $creator = null;
         try {
             $this->validator->validate($uziUser);
-        } catch (UziAllowedTypeException | UziAllowedRoleException $e) {
+        } catch (UziAllowedRoleException $e) {
             // Role or type are not correct. Check whitelist to see if we are allowed anyways
             if (UziWhitelist::whereUziNumber($uziUser->getUziNumber())->whereActive(true)->exists()) {
                 /** @var UziWhitelist $whitelist */

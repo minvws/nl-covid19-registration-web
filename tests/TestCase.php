@@ -2,10 +2,11 @@
 
 namespace Tests;
 
+use SodiumException;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
-use SodiumException;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
 
 /**
  * Class TestCase.
@@ -16,6 +17,15 @@ use SodiumException;
 abstract class TestCase extends BaseTestCase
 {
     use CreatesApplication;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Forcing refresh database to work properly for every method
+        // See: vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php
+        // Looks like it's only refreshing the database once at the beginning of the test suite
+        RefreshDatabaseState::$migrated = false;
+    }
 
     /**
      * @param array $attributes

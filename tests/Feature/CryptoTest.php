@@ -31,6 +31,7 @@ class CryptoTest extends TestCase
      */
     public function testVaccinationKeyIds(): void
     {
+        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this->actingAs($user)
             ->call('post', '/' . config('routes.vaccinations'), [
@@ -92,6 +93,7 @@ class CryptoTest extends TestCase
      */
     public function testVaccinationYubiEncryptedJsonArray(): void
     {
+        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $source = base64_encode($this->faker->randomElement(['web', 'csv']));
         $type = base64_encode($this->faker->randomElement(['bsn', 'zorgnummer']));
         $bsn = base64_encode($this->faker->bankAccountNumber);
@@ -115,7 +117,6 @@ class CryptoTest extends TestCase
         $island_code = base64_encode("3001");
         $street_name = base64_encode($this->faker->city);
         $filename = base64_encode('foo.csv');
-        Config::set('crypto.certificates_recipients', [env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
 
         // Freeze time for testing
@@ -202,8 +203,9 @@ class CryptoTest extends TestCase
     /**
      * Check the encrypted json array format for HSM encryption
      */
-    public function testVaccinationHSMEncryptedJsonArray(): void
+    public function testVaccinationEncryptedHsmJsonArray(): void
     {
+        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $source = base64_encode($this->faker->randomElement(['web', 'csv']));
         $type = base64_encode($this->faker->randomElement(['bsn', 'zorgnummer']));
         $bsn = base64_encode($this->faker->bankAccountNumber);
@@ -227,7 +229,6 @@ class CryptoTest extends TestCase
         $island_code = base64_encode("3001");
         $street_name = base64_encode($this->faker->city);
         $filename = base64_encode('foo.csv');
-        Config::set('crypto.certificates_recipients', [env('CERTIFICATE_HSM_TEST')]);
         $user = $this->setupUser();
 
         // Freeze time for testing

@@ -8,7 +8,7 @@
             </div>
 
             <p class="mb-4">
-                {{ __('If you want to read the instruction manual first, please click here')}} <a href="https://docs.brba.eu/handleidingen/" target="_blank" rel="noreferrer">https://docs.brba.eu/handleidingen/</a>
+                {{ __('If you want to read the instruction manual first, please click here')}} <a href="{{ config('app.documentation_link') }}" target="_blank" rel="noreferrer">{{ config('app.documentation_link') }}</a>
             </p>
 
             <h2>

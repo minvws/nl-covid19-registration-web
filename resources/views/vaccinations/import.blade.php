@@ -12,7 +12,7 @@
                 {{ __('For the CSV file specification and examples, consult the manual:') }} <a href="https://docs.brba.eu/handleidingen" target="_blank" rel="noreferrer">https://docs.brba.eu/handleidingen</a>.
             </p>
             <p class="mb-4">
-                {{ __('If you need help, please contact') }} <a href="mailto:helpdesk@brba.nl">helpdesk@brba.nl</a>.
+                {{ __('If you need help, please contact') }} <a href="mailto:{{ config('app.support_email') }}">{{ config('app.support_email') }}</a>.
             </p>
             <p class="mb-4">
                 <strong>{{ __('Never send CSV files with special personal details via e-mail.') }}</strong> {{ __('This leads to data leaks which need to be reported to the Data Protection Authority.') }}
@@ -39,7 +39,7 @@
 
                 <div class="flex-2 p-2 pl-4">
                     <input type="checkbox" id="allow_agb_code" name="allow_agb_code" class="mr-4">
-                    {{ __('Yes, enter this AGB code') }}
+                    {{ __('Yes, enter this AGB code') }} {{ config('app.name') }}
                 </div>
                 
                 <div class="validation-errors-message">

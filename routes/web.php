@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\DossierController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UziController;
 use App\Http\Controllers\UziWhitelistController;
+use App\Http\Controllers\VaccinationApiController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
@@ -54,10 +56,32 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             'import'
         ])->name("vaccinations.import");
 
+        Route::get('/' . config('routes.vaccinations') . "/dossierImport", [
+            VaccinationController::class,
+            'getDossierImport'
+        ])->name("vaccinations.dossier.import");
+
         Route::post('/' . config('routes.vaccinations') . "/validate", [
             VaccinationController::class,
             'validateVaccinations'
         ])->name("vaccinations.validate");
+
+        Route::post('/' . config('routes.vaccinations') . "/dossier", [
+            VaccinationController::class,
+            'storeDossierVaccination'
+        ])->name("vaccinations.dossier.store");
+
+        Route::resource(config('routes.dossier'), DossierController::class)->only([
+            'create',
+            'store',
+        ])->parameters([
+            config('routes.dossier') => 'dossier'
+        ]);
+
+        Route::post('/' . config('routes.dossier') . '/lookup', [
+            DossierController::class,
+            'lookup'
+        ])->name(config('routes.dossier') . ".lookup");
 
         Route::post('/' . config('routes.notifications') . '/markResolved', [
             NotificationController::class,
@@ -184,4 +208,18 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
         Route::post('/two-factor-challenge', [TwoFactorAuthenticatedSessionController::class, 'store'])
             ->middleware(['guest']);
     }
+});
+
+
+// Machine 2 machine interface
+Route::group(["prefix" => 'v1'], function () {
+    Route::get('pubkey', [VaccinationApiController::class, 'getPubkey'])->name("api.v1.pubkey");
+
+    Route::middleware(['api'])->group(function () {
+        Route::post('upload', [VaccinationApiController::class, 'upload'])->name("api.v1.upload");
+        Route::get('notifications', [VaccinationApiController::class, 'getNotifications'])
+            ->name("api.v1.notifications");
+        Route::post('notifications/markResolved', [VaccinationApiController::class, 'markNotificationResolved'])
+            ->name("api.v1.notification.resolve");
+    });
 });

@@ -1,0 +1,11 @@
+nav,
+header,
+.language,
+.no-print
+{
+    display:none;
+}
+
+@page {
+    size: 50%;   /* auto is the initial value */
+}

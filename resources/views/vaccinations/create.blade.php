@@ -5,9 +5,18 @@
                 <h1 class="flex-auto">
                     {{ __('Register vaccination') }}
                 </h1>
-                <a href="{{ route(config('routes.vaccinations').'.import') }}" class="flex-none ro-tekst-button">
-                    {{ __('Import CSV') }}
-                </a>
+                <div class="flex-1">
+                    <a href="{{ route(config('routes.vaccinations').'.import') }}" class="ro-tekst-button">
+                        {{ __('Import CSV') }}
+                    </a>
+                </div>
+                @if(config('app.mode') == 'ZKVI')
+                    <div class="flex-1">
+                        <a href="{{ route(config('routes.vaccinations').'.dossier.import') }}" class="ro-tekst-button">
+                            {{ __('Zkvi registration') }}
+                        </a>
+                    </div>
+                @endif
             </div>
 
             <form
@@ -36,6 +45,21 @@
                             <x-required class="text-ro-rood" />
                         </div>
                         <ul id="type-switcher" name="type-switcher">
+                            <div class="ro-label" id="registration-legend">
+                                <strong>{{ __('No opt-in') }}</strong>
+                            </div>
+                            <li>
+                                <input type="radio" name="type" id="type-no-opt-in" value="no-opt-in" class="ro-radio">
+                                <label for="type-no-opt-in" class="pl-2">{{ __('No opt-in') }}</label>
+                            </li>
+                            <li>
+                                <input type="radio" name="type" id="type-bescas" value="bescas" class="ro-radio">
+                                <label for="type-bescas" class="pl-2">{{ __('BES and CBA islands') }}</label>
+                            </li>
+                            <br />
+                            <div class="ro-label" id="registration-legend">
+                                <strong>{{ __('Opt-in allowed') }}</strong>
+                            </div>
                             <li>
                                 <input type="radio" name="type" checked id="type-bsn" value="bsn" class="ro-radio">
                                 <label for="type-bsn" class="pl-2"> {{ __('BSN') }}</label>
@@ -47,14 +71,6 @@
                             <li>
                                 <input type="radio" name="type" id="type-sedula" value="sedula" class="ro-radio">
                                 <label for="type-sedula" class="pl-2">{{ __('Sedula') }}</label>
-                            </li>
-                            <li>
-                                <input type="radio" name="type" id="type-bescas" value="bescas" class="ro-radio">
-                                <label for="type-bescas" class="pl-2">{{ __('BES and CBA islands') }}</label>
-                            </li>
-                            <li>
-                                <input type="radio" name="type" id="type-no-opt-in" value="no-opt-in" class="ro-radio">
-                                <label for="type-no-opt-in" class="pl-2">{{ __('No opt-in') }}</label>
                             </li>
                             <input type="hidden" id="type"/>
                             @error('type')
@@ -456,7 +472,7 @@
                     <div class="ro-form-field mt-4 no-bescas-field">
                         <div class="flex-2 pb-2">
                             <input type="checkbox" id="allow_agb_code" name="allow_agb_code" class="mr-4">
-                            {{ __('Yes, enter this AGB code') }}
+                            {{ __('Yes, enter this AGB code') }} {{ config('app.name') }}
                         </div>
                     </div>
 

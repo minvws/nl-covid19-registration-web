@@ -15,6 +15,14 @@
             <p class="mb-4 text-sm">{{ __('Tip: a good password is long, easy to remember & type, but hard to guess. For example: unless someone who knows you well could guess it, "quantum danger banana bread puppy" is a good password.') }}</p>
             @endif
 
+            <p class="mb-4">{{ __('Your password must adhere to the following rules:') }}</p>
+            <ul class="mb-4 list-square list-inside">
+                <li>{{ __('It must be at least 14 characters long.') }}</li>
+                <li>{{ __('Cannot be similar to your name or email address.') }}</li>
+                <li>{{ __('Is not a "common" password.') }}</li>
+                <li>{{ __('Cannot contain only numerics.') }}</li>
+            </ul>
+
             <form method="post" action="{{ route(config('routes.users').'.change-password') }}">
                 @csrf
                 <div class="ro-content-panel">

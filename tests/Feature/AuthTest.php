@@ -267,8 +267,8 @@ class AuthTest extends TestCase
         $response = $this
             ->post('/' . config('routes.users') . '.change-password', [
                 'current_password' => 'password',
-                'password' => 'newpassword',
-                'password_confirmation' => 'newpassword',
+                'password' => 'newpassword1111111',
+                'password_confirmation' => 'newpassword1111111',
             ]);
         $response->assertStatus(302)
             ->assertRedirect('/');

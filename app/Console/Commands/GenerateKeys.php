@@ -10,6 +10,9 @@ class GenerateKeys extends Command
     private const LOCAL_KEY = 'LOCAL_KEY';
     private const RECIPIENT_CERTIFICATES = 'RECIPIENT_CERTIFICATES';
     private const CERTIFICATE_HSM_TEST = 'CERTIFICATE_HSM_TEST';
+    private const CERTIFICATE_YUBI_TEST = 'CERTIFICATE_YUBI_TEST';
+    private const KEY_HSM_TEST = 'KEY_HSM_TEST';
+    private const KEY_YUBI_TEST = 'KEY_YUBI_TEST';
 
     /**
      * The name and signature of the console command.
@@ -48,10 +51,19 @@ class GenerateKeys extends Command
      */
     public function handle()
     {
-        if (!$certRecipientPath = realpath($this->rootDir . '/env/hsm.pem')) {
+        if (!$hsmCertificatePath = realpath($this->rootDir . '/env/hsm.pem')) {
             $this->error("Missing certificate recipient file. Please run `make generate-keys-dev` instead.");
             exit;
         }
+
+        if (!$yubiCertificatePath = realpath($this->rootDir . '/env/yubi.pem')) {
+            $this->error("Missing certificate recipient file. Please run `make generate-keys-dev` instead.");
+            exit;
+        }
+
+        $testHsmKeyPath = realpath($this->rootDir . '/env/hsm.key');
+        $testYubiKeyPath = realpath($this->rootDir . '/env/yubi.key');
+        $recipientCertificates = $hsmCertificatePath . "," . $yubiCertificatePath;
 
         $keyPair = sodium_crypto_box_keypair();
         $publicKey = base64_encode(sodium_crypto_box_publickey($keyPair));
@@ -62,8 +74,11 @@ class GenerateKeys extends Command
         $vars = [
             self::LOCAL_KEY => $privateKey,
             self::PUBKEY_CLIENT => $publicKey,
-            self::RECIPIENT_CERTIFICATES => $certRecipientPath,
-            self::CERTIFICATE_HSM_TEST => $certRecipientPath,
+            self::RECIPIENT_CERTIFICATES => $recipientCertificates,
+            self::CERTIFICATE_HSM_TEST => $hsmCertificatePath,
+            self::CERTIFICATE_YUBI_TEST => $yubiCertificatePath,
+            self::KEY_HSM_TEST => $testHsmKeyPath,
+            self::KEY_YUBI_TEST => $testYubiKeyPath,
         ];
 
         file_put_contents(

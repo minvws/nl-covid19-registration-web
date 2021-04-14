@@ -2,22 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DossierVaccinationRequest;
 use Validator;
+use Dossiers;
+use Vaccinations;
 use JsonException;
 use App\Models\User;
+use App\Models\AgbCode;
 use App\Models\Vaccination;
 use App\Models\VaccineBatch;
-use App\Rules\VaccinationImportRules;
-use App\Http\Requests\VaccinationStoreRequest;
-use App\Http\Requests\ValidateVaccinationRequest;
-use App\Models\AgbCode;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Contracts\View\View;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
+use App\Rules\VaccinationImportRules;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Contracts\View\Factory;
+use App\Http\Requests\VaccinationStoreRequest;
 use Symfony\Component\HttpFoundation\Response;
+use App\Http\Requests\ValidateVaccinationRequest;
 
 /**
  * Class VaccinationController.
@@ -27,34 +30,6 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class VaccinationController extends BrbaController
 {
-    protected const FIELDS = [
-        "source",
-        "type",
-        "bsn",
-        "zorgnummer",
-        "surname",
-        "date_of_birth",
-        "date_of_vaccination",
-        "lot_number",
-        "location",
-        "note",
-        "vaccine_name",
-        "vaccination_number",
-        "agb_code",
-        "applicator",
-        "applicator_function",
-        "selection_criterion",
-        "row_number",
-        "filename",
-        "gender",
-        "identifier",
-        "first_name",
-        "sedula",
-        "prefix_surname",
-        "island_code",
-        "street_name"
-    ];
-
     /**
      * Show the form for creating a new resource.
      *
@@ -63,8 +38,8 @@ class VaccinationController extends BrbaController
     public function create()
     {
         return view('vaccinations.create', [
-            "vaccineProductNames" => VaccineBatch::distinct("product_name")->pluck("product_name"),
-            "vaccinationBatches" => VaccineBatch::all()
+            'vaccineProductNames' => VaccineBatch::distinct()->pluck('product_name'),
+            'vaccinationBatches' => VaccineBatch::all()
         ]);
     }
 
@@ -83,17 +58,8 @@ class VaccinationController extends BrbaController
 
         /** @var User $user */
         $user = Auth::user();
-        try {
-            Vaccination::create([
-                'registration' => json_encode(
-                    array_merge($request->only(self::FIELDS), [
-                        'registrant' => $user->email,
-                        'datetime' => now()->toIso8601String(),
-                    ]),
-                    JSON_THROW_ON_ERROR
-                ),
-            ]);
-        } catch (JsonException $e) {
+        $errors = Vaccinations::import([$request->all()], $user);
+        if ($errors) {
             return redirect()->route(config('routes.vaccinations') . '.create')
                 ->withErrors(['bsn' => __('Invalid data received!')]);
         }
@@ -110,9 +76,54 @@ class VaccinationController extends BrbaController
     public function getImport()
     {
         return view('vaccinations.import', [
-            "vaccineProductNames" => VaccineBatch::distinct("product_name")->pluck("product_name"),
-            "vaccinationBatches" => VaccineBatch::all()
+            'vaccineProductNames' => VaccineBatch::distinct()->pluck('product_name'),
+            'vaccinationBatches' => VaccineBatch::all()
         ]);
+    }
+
+    /**
+     * Get the zkvi import view
+     *
+     * @return View|Factory
+     */
+    public function getDossierImport()
+    {
+        return view('vaccinations.dossierImport', [
+            'vaccineProductNames' => VaccineBatch::distinct()->pluck('product_name'),
+            'vaccinationBatches' => VaccineBatch::all()
+        ]);
+    }
+
+    /**
+     * Store dossier vaccination
+     *
+     * @return View|Factory|RedirectResponse
+     */
+    public function storeDossierVaccination(DossierVaccinationRequest $request)
+    {
+        $dossier = Dossiers::findByDossierId($request->dossier_id);
+        if (!$dossier) {
+            // TODO: do this check and redirect in the request
+            return redirect()->route(config('routes.vaccinations') . '.dossier.import')
+                ->withErrors(['dossier_id' => __('Dossier id is invalid')]);
+        }
+
+        if ($dossier->synchronised_at) {
+            // The dossier has been synchronised already, don't allow this entry
+            return redirect()->route(config('routes.vaccinations') . '.dossier.import')
+                ->withErrors(['dossier_id' => __('Dossier id has been used before')]);
+        }
+
+        /** @var User $user */
+        $user = Auth::user();
+        $errors = Vaccinations::import([$request->all()], $user);
+        if ($errors) {
+            return redirect()->route(config('routes.vaccinations') . '.dossier.import')
+                ->withErrors(['dossier_id' => __('Invalid data received!')]);
+        }
+
+        return redirect()->route(config('routes.vaccinations') . '.dossier.import')
+        ->with('success', __('Vaccination registered.'));
     }
 
     /**
@@ -175,33 +186,7 @@ class VaccinationController extends BrbaController
             return new JsonResponse(['errors' => $validator->errors()], Response::HTTP_BAD_REQUEST);
         }
 
-        $errors = [];
-        foreach ($request->vaccinations as $idx => $data) {
-            try {
-                // Filter only allowed fields
-                $allowed = self::FIELDS;
-                $data = array_filter($data, function ($key) use ($allowed) {
-                    return in_array($key, $allowed);
-                }, ARRAY_FILTER_USE_KEY);
-
-                if (is_null($data)) {
-                    // No data found
-                    continue;
-                }
-
-                Vaccination::create([
-                    'registration' => json_encode(array_merge(
-                        $data,
-                        [
-                            'registrant' => $user->email,
-                            'datetime' => now()->toIso8601String(),
-                        ]
-                    ), JSON_THROW_ON_ERROR),
-                ]);
-            } catch (JsonException $e) {
-                $errors[$idx] = "Entry was not correctly imported";
-            }
-        }
+        $errors = Vaccinations::import($request->vaccinations, $user);
 
         $status = count($errors) ? Response::HTTP_BAD_REQUEST : Response::HTTP_OK;
         return new JsonResponse(['errors' => $errors], $status);

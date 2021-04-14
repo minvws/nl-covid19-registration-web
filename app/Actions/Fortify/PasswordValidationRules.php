@@ -13,6 +13,6 @@ trait PasswordValidationRules
      */
     protected function passwordRules()
     {
-        return ['required', 'string', new Password(), 'confirmed'];
+        return [ 'required', 'string', 'min:14', 'brba_commonlist', 'brba_numeric', 'brba_similarity', 'confirmed' ];
     }
 }

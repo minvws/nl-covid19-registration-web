@@ -229,7 +229,7 @@
               hier vinden op de site van de Autoriteit Persoonsgegevens. Voor BRBA
               heeft u bijvoorbeeld het recht op inzage van de persoonsgegevens die
               wij van u verwerken. U kunt de rechten uitoefenen door een bericht te
-              sturen naar privacy@brba.nl</p>
+              sturen naar {{ config("app.privacy_email") }}</p>
 
           <address>
             <p>Voor een specifieke

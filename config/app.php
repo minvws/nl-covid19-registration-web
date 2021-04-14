@@ -17,6 +17,62 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Application Mode
+    |--------------------------------------------------------------------------
+    |
+    | This value is the mode of the application, currently we support two modes:
+    | 1. BRBA 2. ZKVI
+    |
+    */
+
+    'mode' => env('APP_MODE', 'BRBA'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Support email
+    |--------------------------------------------------------------------------
+    |
+    | This value is the email of the support inbox
+    |
+    */
+
+    'support_email' => env('SUPPORT_EMAIL', 'helpdesk@brba.nl'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Privacy email
+    |--------------------------------------------------------------------------
+    |
+    | This value is the email of the privacy inbox
+    |
+    */
+
+    'privacy_email' => env('PRIVACY_EMAIL', 'privacy@brba.nl'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | ZKVI_HARRIE5_BSN_ENDPOINT host
+    |--------------------------------------------------------------------------
+    |
+    | This value is the host of the external BSN api (used during ZKVI mode)
+    |
+    */
+
+    'zkvi_bsn_endpoint' => env('ZKVI_BSN_ENDPOINT'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Documentation link
+    |--------------------------------------------------------------------------
+    |
+    | This value is the url to the documentation for the application
+    |
+    */
+
+    'documentation_link' => env('DOCS_LINK', 'https://docs.brba.eu/handleidingen/'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |
@@ -179,6 +235,9 @@ return [
         App\Providers\UziServiceProvider::class,
         App\Providers\SmimeServiceProvider::class,
         App\Providers\CypressServiceProvider::class,
+        App\Providers\NotificationServiceProvider::class,
+        App\Providers\VaccinationServiceProvider::class,
+        App\Providers\DossierServiceProvider::class,
     ],
 
     /*
@@ -227,6 +286,9 @@ return [
         'Str' => Illuminate\Support\Str::class,
         'URL' => Illuminate\Support\Facades\URL::class,
         'Validator' => Illuminate\Support\Facades\Validator::class,
-        'View' => Illuminate\Support\Facades\View::class
+        'View' => Illuminate\Support\Facades\View::class,
+        'Notifications' => App\Facades\NotificationsFacade::class,
+        'Dossiers' => App\Facades\DossiersFacade::class,
+        'Vaccinations' => App\Facades\VaccinationsFacade::class,
     ],
 ];

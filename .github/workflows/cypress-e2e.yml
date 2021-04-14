@@ -44,7 +44,7 @@ jobs:
       - name: Install PHP
         uses: shivammathur/setup-php@master
         with:
-          php-version: 7.3
+          php-version: 7.4
           extensions: xdebug, pgsql, zip
 
       - name: Install npm dependencies

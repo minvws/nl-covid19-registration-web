@@ -7,12 +7,12 @@ context("Language Switching", () => {
 
     it("Check language switch", () => {
         cy.get("[data-cy=lang-nl]").click();
-        cy.get("body").should("contain.text", "Inloggen op BRBA");
+        cy.get("body").should("contain.text", "Inloggen op");
 
         cy.get("[data-cy=lang-en]").click();
-        cy.get("body").should("contain.text", "Login to BRBA");
+        cy.get("body").should("contain.text", "Login to");
 
         cy.get("[data-cy=lang-nl]").click();
-        cy.get("body").should("contain.text", "Inloggen op BRBA");
+        cy.get("body").should("contain.text", "Inloggen op");
     });
 });

@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Providers;
+
+use App\Services\VaccinationService;
+use Illuminate\Support\ServiceProvider;
+
+class VaccinationServiceProvider extends ServiceProvider
+{
+    /**
+     * Register services.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        //
+    }
+
+    /**
+     * Bootstrap services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        $this->app->singleton("vaccinations", function ($app) {
+            return new VaccinationService();
+        });
+    }
+}

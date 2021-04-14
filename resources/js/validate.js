@@ -358,7 +358,10 @@ function validateAgbIncremental(records) {
 
 // Form validation rules
 const baseRules = {
-    type: ["required", "in:bsn,zorgnummer,bescas,no-opt-in,sedula"],
+    type: [
+        "required",
+        "in:bsn,zorgnummer,bescas,no-opt-in,sedula,dossier,dossier_vaccination",
+    ],
     date_of_vaccination: ["required", "date_string"],
     lot_number: ["required"],
     location: ["required", "string", "minimum:1", "maximum:128"],
@@ -387,6 +390,14 @@ const rulesByType = {
     bescas: Object.assign({}, baseRules, {
         location: ["required", "bescas_location"],
         date_of_birth: ["optional", "date_of_birth"],
+    }),
+    dossier: Object.assign({}, baseRules, {
+        bsn: ["required", "numeric", "bsn"],
+        date_of_birth: ["required", "date_of_birth"],
+        checked_bsn: ["required"],
+        health_declaration: ["required"],
+        health_declaration_notes: ["optional"],
+        rivm_opt_in: ["optional"],
     }),
     sedula: Object.assign({}, baseRules, {
         sedula: ["required", "minimum:9", "maximum:9"],
