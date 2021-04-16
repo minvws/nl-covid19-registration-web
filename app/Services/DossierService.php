@@ -29,7 +29,8 @@ class DossierService
         "agb_code",
         "applicator_function",
         "selection_criterion",
-        "rivm_opt_in"
+        "rivm_opt_in",
+        "doctor_opt_in"
     ];
 
     /**
@@ -77,33 +78,30 @@ class DossierService
     /**
      * Generate code for the dossier
      *
-     * Uses z-32
+     * Uses Crockford's Base32
      *
      * @return string
      */
     public function generateCode()
     {
-        // 0    y   8   e   16  o   24  a
-        // 1    b   9   j   17  t   25  3
-        // 2    n   10  k   18  1   26  4
-        // 3    d   11  m   19  u   27  5
-        // 4    r   12  c   20  w   28  h
-        // 5    f   13  p   21  i   29  7
-        // 6    g   14  q   22  s   30  6
-        // 7    8   15  x   23  z   31  9
-        // https://en.wikipedia.org/wiki/Base32#z-base-32
-
-        $map = [
-            "y", "b", "n", "d", "r", "f", "g", "8", "e", "j", "k", "m",
-            "c", "p", "q", "x", "o", "t", "1", "u", "w", "i", "s", "z",
-            "a", "3", "4", "5", "h", "7", "6", "9"
+        $symbols = [
+            '0', '1', '2', '3', '4',
+            '5', '6', '7', '8', '9',
+            'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H',
+            'J', 'K', 'M', 'N', 'P', 'Q', 'R', 'S',
+            'T', 'V', 'W', 'X', 'Y', 'Z',
+            '*', '~', '$', '=', 'U',
         ];
 
         $dossierId = "";
-        for ($i = 0; $i < 6; $i++) {
-            $value = random_int(0, 31);
-            $dossierId .= $map[$value];
+        for ($i = 0; $i < 5; $i++) {
+            $number = random_int(0, 31);
+            $dossierId .= $symbols[$number];
         }
+
+        // Add the check sumbol
+        $dossierId .= $symbols[random_int(0, 37) % 37];
+
         return $dossierId;
     }
 
@@ -140,12 +138,38 @@ class DossierService
             throw new Exception("zkvi api tokenis not set");
         }
 
+        $cert = Config::get("crypto.zkvi_bsn_certificate");
+        if (!$cert) {
+            throw new Exception("Zkvi bsn certificate not set");
+        }
+
+        $sslKey = Config::get("crypto.zkvi_bsn_ssl");
+        if (!$sslKey) {
+            throw new Exception("Zkvi bsn ssl key not set");
+        }
+
+        $caCert = Config::get("crypto.zkvi_bsn_ca");
+        if (!$caCert) {
+            throw new Exception("Zkvi bsn CA key not set");
+        }
+
         $response = Http::post($zkviHost, [
             'bsn' => $request->bsn,
             'date_of_birth' => $request->date_of_birth,
             'access_token' => $token,
             "public_key" => $request->pubkey,
+            'cert' => $cert,
+            'ssl_key' => $sslKey,
+            'verify' => $caCert,
         ]);
+
+        if ($response->status() == 500) {
+            throw new Exception("Server failure on BSN endpoint");
+        }
+
+        if ($response->status() == 400) {
+            throw new Exception("Invalid request sent to BSN endpoint");
+        }
 
         $result = $response->json();
 

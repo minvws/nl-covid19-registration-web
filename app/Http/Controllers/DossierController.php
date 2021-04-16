@@ -83,11 +83,11 @@ class DossierController extends BrbaController
             ]);
         }
 
-        // TODO: service method should return something cleaner here
         return response()->json([
-            "firstNames" => $result["firstNames"]["Werkelijk"],
-            "prefixSurname" => $result["prefixSurname"]["Werkelijk"],
-            "surname" => $result["surname"]["Werkelijk"],
+            "firstNames" => $result["firstNames"],
+            "prefixSurname" => $result["prefixSurname"],
+            "surname" => $result["surname"],
+            "location" => $result["location"],
         ]);
     }
 }

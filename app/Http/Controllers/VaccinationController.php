@@ -82,19 +82,6 @@ class VaccinationController extends BrbaController
     }
 
     /**
-     * Get the zkvi import view
-     *
-     * @return View|Factory
-     */
-    public function getDossierImport()
-    {
-        return view('vaccinations.dossierImport', [
-            'vaccineProductNames' => VaccineBatch::distinct()->pluck('product_name'),
-            'vaccinationBatches' => VaccineBatch::all()
-        ]);
-    }
-
-    /**
      * Store dossier vaccination
      *
      * @return View|Factory|RedirectResponse
@@ -104,13 +91,13 @@ class VaccinationController extends BrbaController
         $dossier = Dossiers::findByDossierId($request->dossier_id);
         if (!$dossier) {
             // TODO: do this check and redirect in the request
-            return redirect()->route(config('routes.vaccinations') . '.dossier.import')
+            return redirect()->route(config('routes.vaccinations') . '.create')
                 ->withErrors(['dossier_id' => __('Dossier id is invalid')]);
         }
 
         if ($dossier->synchronised_at) {
             // The dossier has been synchronised already, don't allow this entry
-            return redirect()->route(config('routes.vaccinations') . '.dossier.import')
+            return redirect()->route(config('routes.vaccinations') . '.create')
                 ->withErrors(['dossier_id' => __('Dossier id has been used before')]);
         }
 
@@ -118,11 +105,11 @@ class VaccinationController extends BrbaController
         $user = Auth::user();
         $errors = Vaccinations::import([$request->all()], $user);
         if ($errors) {
-            return redirect()->route(config('routes.vaccinations') . '.dossier.import')
+            return redirect()->route(config('routes.vaccinations') . '.create')
                 ->withErrors(['dossier_id' => __('Invalid data received!')]);
         }
 
-        return redirect()->route(config('routes.vaccinations') . '.dossier.import')
+        return redirect()->route(config('routes.vaccinations') . '.create')
         ->with('success', __('Vaccination registered.'));
     }
 

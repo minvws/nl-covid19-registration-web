@@ -14,8 +14,7 @@
                     name="import-dossier"
                     class="dossier"
                     method="POST" action="{{ route(config('routes.dossier').'.store') }}"
-                    id="import-dossier" autocomplete="off"
-                >
+                    id="import-dossier" autocomplete="off">
                     @csrf
                     <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                     <input type="hidden" name="zkviPubKey" id="zkviPubkey" value="{{ config('crypto.zkvi_pubkey_client') }}">
@@ -58,84 +57,63 @@
                             </span>
                         </div>
 
-                        <div class="ro-form-field mt-4 no-sedula-field">
-                            <x-label for="date_of_birth">
-                                {{ __('Year of birth') }}
-                                <x-required class="text-ro-rood no-opt-in-field" />
+                        <div class="ro-form-field mt-4 ">
+                            <x-label for="date_of_birth_sedula" >
+                                {{ __('Date of birth') }}
+                                <x-required class="text-ro-rood" />
                             </x-label>
                             <x-input
-                                id="date_of_birth" name="date_of_birth" autocomplete="off"
-                                pattern="^(19|20)[0-9]{2}$" title="{{ __('Year of Birth, between 1900 and current year. YYYY format.') }}" />
+                                id="date_of_birth" name="date_of_birth"
+                                type="date" autocomplete="off"
+                                pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
+                                x-init="$el.value = new Date();" />
                             @error('date_of_birth')
                                 <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
                                     <span class="flex-2 icon mr-4"></span>
                                     <p class="flex-grow text">{{ $message }}</p>
                                 </span>
                             @enderror
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
-                                <span class="flex-2 icon mr-4"></span>
-                                <p class="flex-grow text"></p>
-                            </span>
-                        </div>
-
-                        <div class="ro-form-field mt-4">
-                            <x-label for="location">
-                                {{  __('Location') }}
-                                <x-required class="text-ro-rood" />
-                            </x-label>
-
-                            <x-input
-                                id="location" name="location"
-                                type="text" autocomplete="off"/>
-                            @error('location')
-                                <span class="flex flex-grow w-full ro-error-panel inline p-4">
-                                    <span class="flex-2 icon mr-4"></span>
-                                    <p class="flex-grow text">{{ $message }}</p>
-                                </span>
-                            @enderror
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden ">
                                 <span class="flex-2 icon mr-4"></span>
                                 <p class="flex-grow text"></p>
                             </span>
                         </div>
 
                         <div class="flex items-center justify-end mt-4">
-                            <x-button type="button" class="ml-4" id="requestData">
-                                {{ __('Request name data') }}
-                            </x-button>
+                            <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden" id="name_status_text">
+                                <span class="flex-2 icon mr-4"></span>
+                                <p class="flex-grow text"></p>
+                            </span>
                         </div>
 
-                        <div class="ro-label">
-                            <strong>{{ __('Resultaat') }}</strong>
+                        <div class="mt-4">
+                            <p class="text-sm font-semibold idPreviewLabel">
+                                {{  __('Dutch ID name label') }}
+                            </p>
+
+                            <span id="result_prefix_surname" class="font-semibold"></span> <span id="result_surname" class="font-semibold"></span>
                         </div>
 
-                        <div class="ro-form-field mt-4">
-                            <x-label>
-                                {{  __('First name') }}
-                            </x-label>
+                        <div class="mt-4">
+                            <p class="text-sm font-semibold idPreviewLabel">
+                                {{  __('Dutch id first name label') }}
+                            </p>
 
-                            <div id="result_first_name"></div>
+                            <span id="result_first_name"></span>
                         </div>
 
-                        <div class="ro-form-field mt-4">
-                            <x-label>
-                                {{  __('Prefix surname') }}
-                            </x-label>
+                        <div class="mt-4">
+                            <p class="text-sm font-semibold idPreviewLabel">
+                                {{  __('Location') }}
+                            </p>
 
-                            <div id="result_prefix_surname"></div>
-                        </div>
-
-                        <div class="ro-form-field mt-4">
-                            <x-label>
-                                {{  __('Surname') }}
-                            </x-label>
-
-                            <div id="result_surname"></div>
+                            <span id="result_location"></span>
+                            <input name="location" id="location" type="hidden" />
                         </div>
 
                         <div class="ro-form-field mt-4">
                             <input type="checkbox" id="checked_bsn" name="checked_bsn" class="mr-4">
-                            {{ __('Yes, I have checked above data') }}
+                            <label for="checked_bsn">{{ __('Yes, I have checked above data') }}</label>
                             @error('checked_bsn')
                             <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
                                 <span class="flex-2 icon mr-4"></span>
@@ -147,6 +125,11 @@
                                 <p class="flex-grow text"></p>
                             </span>
                         </div>
+                        <div class="flex items-center justify-end mt-4">
+                            <x-button type="button" class="ml-4" id="requestData">
+                                {{ __('Request name data') }}
+                            </x-button>
+                        </div>
 
                         <div class="ro-label mt-8">
                             <strong>{{ __('Health declaration') }}</strong>
@@ -154,7 +137,7 @@
 
                         <div class="ro-form-field mt-4">
                             <input type="checkbox" id="health_declaration" name="health_declaration" class="mr-4">
-                            {{ __('Health declaration check') }}
+                            <label for="health_declaration">{{ __('Health declaration check') }}</label>
                             @error('health_declaration')
                             <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
                                 <span class="flex-2 icon mr-4"></span>
@@ -329,15 +312,34 @@
                         <div class="ro-form-field mt-4">
                             <div class="flex-2 pb-2">
                                 <input type="checkbox" id="allow_agb_code" name="allow_agb_code" class="mr-4">
-                                {{ __('Yes, enter this AGB code') }} {{ config('app.name') }}
+                                <label for="allow_agb_code">{{ __('Yes, enter this AGB code') }} {{ config('app.name') }}</label>
                             </div>
                         </div>
 
                         <div class="ro-form-field mt-4">
                             <div class="flex-2 pb-2">
                                 <input type="checkbox" id="rivm_opt_in" name="rivm_opt_in" class="mr-4">
-                                {{ __('RIVM opt-in') }}
+                                <label for="rivm_opt_in">{{ __('RIVM opt-in') }}</label>
                                 @error('rivm_opt_in')
+                                <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                                    <span class="flex-2 icon mr-4"></span>
+                                    <p class="flex-grow text">{{ $message }}</p>
+                                </span>
+                                @enderror
+                                <span class="hidden ro-error-panel">
+                                    <div class="flex w-full ro-error-panel inline p-4">
+                                        <span class="flex-2 icon mr-4"></span>
+                                        <p class="flex text"></p>
+                                    </div>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="ro-form-field mt-4">
+                            <div class="flex-2 pb-2">
+                                <input type="checkbox" id="doctor_opt_in" name="doctor_opt_in" class="mr-4">
+                                <label for="doctor_opt_in">{{ __('doctor opt-in') }}</label>
+                                @error('doctor_opt_in')
                                 <span class="flex flex-grow w-full ro-error-panel inline p-4">
                                     <span class="flex-2 icon mr-4"></span>
                                     <p class="flex-grow text">{{ $message }}</p>
@@ -371,7 +373,7 @@
                         <h1 class="flex-auto">
                             {{ __('Medical dossier') }}
                         </h1>
-                        <h1 id="confirm_dossier_id" class="red"></h1>
+                        <h1 id="confirm_dossier_id" class="text-ro-rood"></h1>
                     </div>
 
                     <div lcass="flex-1">
@@ -428,6 +430,13 @@
                             {{ __('RIVM opt-in') }}:
                         </x-label>
                         <div class="ro-label flex-1" id="confirm_rivm_opt_in"></div>
+                    </div>
+
+                    <div class="ro-form-field">
+                        <x-label class="flex-1">
+                            {{ __('doctor opt-in') }}:
+                        </x-label>
+                        <div class="ro-label flex-1" id="confirm_doctor_opt_in"></div>
                     </div>
 
                     <div class="ro-label mt-4">

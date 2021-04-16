@@ -56,11 +56,6 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             'import'
         ])->name("vaccinations.import");
 
-        Route::get('/' . config('routes.vaccinations') . "/dossierImport", [
-            VaccinationController::class,
-            'getDossierImport'
-        ])->name("vaccinations.dossier.import");
-
         Route::post('/' . config('routes.vaccinations') . "/validate", [
             VaccinationController::class,
             'validateVaccinations'

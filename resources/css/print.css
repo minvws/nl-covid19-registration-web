@@ -1,8 +1,7 @@
 nav,
 header,
 .language,
-.no-print
-{
+.no-print {
     display:none;
 }
 

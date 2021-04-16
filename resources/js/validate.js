@@ -195,6 +195,12 @@ export const validateMulti = (
         }
     }
     if ("lot_number" in rules) {
+        if (
+            rules["lot_number"][0] == "optional" &&
+            values["lot_number"] == ""
+        ) {
+            return errors.length ? errors : false;
+        }
         const vaccinationLotNumberError = validateLotNumber(
             values["lot_number"],
             values["date_of_vaccination"],
@@ -391,14 +397,35 @@ const rulesByType = {
         location: ["required", "bescas_location"],
         date_of_birth: ["optional", "date_of_birth"],
     }),
-    dossier: Object.assign({}, baseRules, {
-        bsn: ["required", "numeric", "bsn"],
-        date_of_birth: ["required", "date_of_birth"],
-        checked_bsn: ["required"],
-        health_declaration: ["required"],
-        health_declaration_notes: ["optional"],
-        rivm_opt_in: ["optional"],
-    }),
+    dossier_vaccination: Object.assign(
+        {},
+        {
+            dossier_id: ["required"],
+            vaccine_name: ["required"],
+            lot_number: ["required"],
+            vaccination_number: ["required"],
+            date_of_vaccination: ["required", "date_string"],
+            selection_criterion: ["optional", "in:1,2,3"],
+        }
+    ),
+    dossier: Object.assign(
+        {},
+        {
+            bsn: ["required", "numeric", "bsn"],
+            date_of_birth: ["required", "date_of_birth"],
+            checked_bsn: ["required"],
+            health_declaration: ["required"],
+            health_declaration_notes: ["optional"],
+            rivm_opt_in: ["optional"],
+            date_of_vaccination: ["required", "date_string"],
+            lot_number: ["optional"],
+            location: ["required", "string", "minimum:1", "maximum:128"],
+            vaccine_name: ["optional"],
+            vaccination_number: ["required", "in:1,2"],
+            selection_criterion: ["optional", "in:1,2,3"],
+            agb_code: ["optional", "minimum:8", "maximum:8"],
+        }
+    ),
     sedula: Object.assign({}, baseRules, {
         sedula: ["required", "minimum:9", "maximum:9"],
         date_of_birth: ["required", "before_future"],

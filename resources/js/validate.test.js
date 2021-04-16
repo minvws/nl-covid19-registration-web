@@ -258,6 +258,49 @@ describe("validateRecord", () => {
         ]);
     });
 
+    test('type: "dossier"', () => {
+        const record = {
+            type: "dossier",
+            lot_number: "",
+        };
+        const errors = validateRecord(record, "[]", "[]");
+        expect(errors).toEqual([
+            { key: "bsn", error: "Dit is een verplicht veld" },
+            { key: "date_of_birth", error: "Dit is een verplicht veld" },
+            { key: "checked_bsn", error: "Dit is een verplicht veld" },
+            { key: "health_declaration", error: "Dit is een verplicht veld" },
+            { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
+            { key: "location", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
+            },
+        ]);
+    });
+
+    test('type: "dossier_vaccination"', () => {
+        const record = {
+            type: "dossier_vaccination",
+        };
+        const errors = validateRecord(record, "[]", "[]");
+        expect(errors).toEqual([
+            { key: "dossier_id", error: "Dit is een verplicht veld" },
+            { key: "vaccine_name", error: "Dit is een verplicht veld" },
+            { key: "lot_number", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
+            },
+            {
+                key: "lot_number",
+                error: "Dit batchnummer bestaat niet voor dit vaccin",
+            },
+        ]);
+    });
+
     test("no type", () => {
         const errors = validateRecord({}, "[]", "[]");
         expect(errors).toEqual([

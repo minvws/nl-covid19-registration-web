@@ -111,6 +111,10 @@
         display: flex;
     }
 
+    .idPreviewLabel {
+        color: #0035ec;
+    }
+
     .multi-buttons form {
         margin-right: 8px;
     }
@@ -121,14 +125,6 @@
 
     form.invalid input:invalid {
         border: border 2px solid red;
-    }
-
-    .ZKVIQrCode {
-        /* border: 5px solid red; */
-    }
-
-    .red {
-        color: red;
     }
 
     .fadeout-shrink {

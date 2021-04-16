@@ -290,6 +290,7 @@
     "The provided location is not valid, allowed values are: AR, BO, CU, SA, SE, SM": "The ingevoerde locatie waarde is niet correct, toegestaande waardes zijn: AR, BO, CU, SA, SE, SM",
     "Yes, I have checked above data": "Ik heb de bovenstaande gegevens gecontroleerd",
     "RIVM opt-in": "Geeft toestemming om informatie te delen met RIVM",
+    "doctor opt-in": "Geeft toestemming om informatie te delen met de huisarts",
     "Health declaration": "Gezondheidsverklaring",
     "Health declaration check": "Gezondheidsverklaring goedgekeurd",
     "Create dossier": "Maak dossier",
@@ -307,5 +308,12 @@
     "It must be at least 14 characters long.": "Het dient minimaal 14 karakters lang te zijn.",
     "Cannot be similar to your name or email address.": "Het mag niet lijken op uw naam of email adres.",
     "Is not a \"common\" password.": "Het is niet een algemeen wachtwoord",
-    "Cannot contain only numerics.": "Het mag niet alleen numerieke karakters bevatten"
+    "Cannot contain only numerics.": "Het mag niet alleen numerieke karakters bevatten",
+    "Request name details failed": "Het ophalen van naamgegevens is mislukt, probeer het opnieuw",
+    "This is field is required": "Dit veld is verplicht",
+    "Dutch ID name label": "naam / surname",
+    "Dutch id first name label": "voornamen / given names",
+    "Yes": "Ja",
+    "Day of birth": "Geboortedag",
+    "Month of birth": "Geboortemaand"
 }

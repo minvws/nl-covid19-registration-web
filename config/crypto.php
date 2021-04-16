@@ -16,4 +16,13 @@ return [
 
     // Token to request name details using BSN numbers
     'zkvi_pubkey_client' => env("ZKVI_PUBKEY_CLIENT"),
+
+    // Zkvi certificate to talk to BSN endpoint (harrie-12)
+    'zkvi_bsn_certificate' => env("BSN_CERTIFICATE"),
+
+    // Zkvi certificate to talk to BSN endpoint (harrie-12)
+    'zkvi_bsn_ssl' => env("BSN_SSL_KEY"),
+
+    // Zkvi ca certificate to talk to BSN endpoint (harrie-12)
+    'zkvi_bsn_ca' => env("BSN_CA"),
 ];

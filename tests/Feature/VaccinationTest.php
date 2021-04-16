@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Dossier;
 use Config;
 use App\Models\Vaccination;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -80,6 +81,61 @@ class VaccinationTest extends TestCase
         $response->assertRedirect('/' . config('routes.vaccinations') . '/create')->assertSessionHasNoErrors();
         $this->assertCount(1, Vaccination::all());
     }
+
+    /**
+     * Check the vaccination can be stored.
+     */
+    public function testVaccinationZkviStore(): void
+    {
+        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
+
+        $user = $this->setupUser();
+        $dossier = Dossier::create([
+            "dossier_id" => "1EreEr",
+            'registration' => json_encode(array_merge(
+                [
+                    "bsn" => base64_encode("000000012"),
+                ],
+                [
+                    'registrant' => $user->email,
+                    'datetime' => now()->toIso8601String(),
+                ]
+            ))
+        ]);
+        $response = $this
+            ->actingAs($user)
+            ->call('post', '/' . config('routes.vaccinations') . '/dossier', [
+                'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
+                'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
+                'bsn' => base64_encode($this->faker->bankAccountNumber),
+                'lot_number' => base64_encode($this->faker->uuid),
+                'location' => base64_encode($this->faker->city),
+                'note' => base64_encode($this->faker->paragraph),
+                'zorgnummer' => base64_encode($this->faker->bankAccountNumber),
+                'surname' => base64_encode($this->faker->lastName),
+                'date_of_birth' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+                'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
+                'vaccine_name' => base64_encode($this->faker->name),
+                'vaccination_number' => base64_encode($this->faker->name),
+                'agb_code' => base64_encode($this->faker->bankAccountNumber),
+                'sedula' => base64_encode($this->faker->bankAccountNumber),
+                'first_name' => base64_encode($this->faker->name),
+                'prefix_surname' => base64_encode($this->faker->name),
+                'island_code' => base64_encode("3001"),
+                'street_name' => base64_encode($this->faker->city),
+                'applicator' => base64_encode($this->faker->name),
+                'applicator_function' => base64_encode($this->faker->title),
+                'selection_criterion' => base64_encode($this->faker->name),
+                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'filename' => base64_encode('foo.csv'),
+                'dossier_id' => $dossier->dossier_id,
+                'pubkey' => config('crypto.pubkey_client'),
+                'js_detected' => "1",
+            ]);
+        $response->assertRedirect('/' . config('routes.vaccinations') . '/create')->assertSessionHasNoErrors();
+        $this->assertCount(1, Vaccination::all());
+    }
+
 
     /**
      * Check the vaccination field validations.

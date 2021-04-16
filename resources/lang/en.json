@@ -279,6 +279,7 @@
     "The provided location is not valid, allowed values are: AR, BO, CU, SA, SE, SM": "The provided island is not valid, allowed values are: AR, BO, CU, SA, SE, SM",
     "Yes, I have checked above data": "I have checked above data",
     "RIVM opt-in": "Opt-in for sharing data with RIVM",
+    "doctor opt-in": "Opt-in for sharing data with doctors",
     "Health declaration": "Health declaration",
     "Health declaration check": "Health declaration approved",
     "Create dossier": "Maak dossier",
@@ -291,5 +292,12 @@
     "Failed to read Qr code": "Failed to read Qr code",
     "Dossier id has been used before": "Dossier id has been used before",
     "Dossier id is invalid": "Dossier id is invalid",
-    "Zkvi registration": "Zkvi registration"
+    "Zkvi registration": "Zkvi registration",
+    "Request name details failed": "Requesting of name details failed, try again",
+    "This is field is required": "This field is required",
+    "Dutch ID name label": "naam / surname",
+    "Dutch id first name label": "voornamen / given names",
+    "Yes": "Yes",
+    "Day of birth": "Day of birth",
+    "Month of birth": "Month of birth"
 }
