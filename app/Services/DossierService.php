@@ -153,14 +153,15 @@ class DossierService
             throw new Exception("Zkvi bsn CA key not set");
         }
 
-        $response = Http::post($zkviHost, [
+        $response = Http::withOptions([
+            'cert' => $cert,
+            'ssl_key' => $sslKey,
+            'verify' => $caCert,
+        ])->post($zkviHost."/lookup", [
             'bsn' => $request->bsn,
             'date_of_birth' => $request->date_of_birth,
             'access_token' => $token,
             "public_key" => $request->pubkey,
-            'cert' => $cert,
-            'ssl_key' => $sslKey,
-            'verify' => $caCert,
         ]);
 
         if ($response->status() == 500) {
