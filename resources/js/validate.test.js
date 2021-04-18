@@ -119,7 +119,7 @@ describe("validateMulti", () => {
         expect(validateMulti(values, rules, [], [])).toStrictEqual([
             {
                 error:
-                    "The ingevoerde locatie waarde is niet correct, toegestaande waardes zijn: AR, BO, CU, SA, SE, SM",
+                    "De ingevoerde locatie is niet correct, toegestaande waardes zijn: AR, BO, CU, SA, SE, SM",
                 key: "location",
             },
         ]);

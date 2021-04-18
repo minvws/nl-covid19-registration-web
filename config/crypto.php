@@ -12,17 +12,17 @@ return [
     'local_key' => base64_decode(env('LOCAL_KEY')),
 
     // Token to request name details using BSN numbers
-    'zkvi_token' => env("ZKVI_TOKEN"),
+    'zkvi_bsn_token' => env("BSN_TOKEN"),
 
     // Token to request name details using BSN numbers
     'zkvi_pubkey_client' => env("ZKVI_PUBKEY_CLIENT"),
 
     // Zkvi certificate to talk to BSN endpoint (harrie-12)
-    'zkvi_bsn_certificate' => env("BSN_CERTIFICATE"),
+    'zkvi_bsn_certificate' => env("BSN_SSL_CERTIFICATE"),
 
     // Zkvi certificate to talk to BSN endpoint (harrie-12)
     'zkvi_bsn_ssl' => env("BSN_SSL_KEY"),
 
     // Zkvi ca certificate to talk to BSN endpoint (harrie-12)
-    'zkvi_bsn_ca' => env("BSN_CA"),
+    'zkvi_bsn_ca' => env("BSN_SSL_CA"),
 ];

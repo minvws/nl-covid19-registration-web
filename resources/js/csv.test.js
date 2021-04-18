@@ -6,16 +6,106 @@ import { createVaccineNameSelect } from "./__test/helpers/vaccine-name-select-he
 describe("parseCsvFile", () => {
     createVaccineNameSelect();
 
-    const parseErrorCases = [
-        ["./__test/empty.csv"],
-        ["./__test/malformed.csv"],
-        ["./__test/missing-columns.csv"],
-        ["./__test/invalid-columns.csv"],
-    ];
+    test("ParseError: empty.csv", async () => {
+        expect.assertions(2);
+        try {
+            const file = readMockFile("./__test/empty.csv");
+            await parseCsvFile(file);
+        } catch (error) {
+            expect(error).toBeInstanceOf(ParseError);
+            expect(error.errors).toEqual([
+                {
+                    row: 1,
+                    key: "",
+                    error: "Kolomkoppen ontbreken of zijn onjuist gescheiden",
+                },
+            ]);
+        }
+    });
 
-    test.each(parseErrorCases)("ParseError: %s", async (filename) => {
-        const file = readMockFile(filename);
-        await expect(parseCsvFile(file)).rejects.toThrow(ParseError);
+    test("ParseError: invalid-columns.csv", async () => {
+        expect.assertions(2);
+        try {
+            const file = readMockFile("./__test/invalid-columns.csv");
+            await parseCsvFile(file);
+        } catch (error) {
+            expect(error).toBeInstanceOf(ParseError);
+            expect(error.errors).toEqual([
+                {
+                    row: 1,
+                    key: "",
+                    error: "Kolomkoppen ontbreken of zijn onjuist gescheiden",
+                },
+            ]);
+        }
+    });
+
+    test("ParseError: missing-columns.csv", async () => {
+        expect.assertions(2);
+        try {
+            const file = readMockFile("./__test/missing-columns.csv");
+            await parseCsvFile(file);
+        } catch (error) {
+            expect(error).toBeInstanceOf(ParseError);
+            expect(error.errors).toEqual([
+                {
+                    row: 1,
+                    key: "lot_number",
+                    error: "Ontbrekende kolom",
+                },
+            ]);
+        }
+    });
+
+    test("ParseError: extra-columns.csv", async () => {
+        expect.assertions(2);
+        try {
+            const file = readMockFile("./__test/extra-columns.csv");
+            await parseCsvFile(file);
+        } catch (error) {
+            expect(error).toBeInstanceOf(ParseError);
+            expect(error.errors).toEqual([
+                {
+                    row: 1,
+                    key: "extracolumn",
+                    error: "Onbekende of ongeldige kolom",
+                },
+            ]);
+        }
+    });
+
+    test("ParseError: too-many-fields.csv", async () => {
+        expect.assertions(2);
+        try {
+            const file = readMockFile("./__test/too-many-fields.csv");
+            await parseCsvFile(file);
+        } catch (error) {
+            expect(error).toBeInstanceOf(ParseError);
+            expect(error.errors).toEqual([
+                {
+                    row: 2,
+                    key: "",
+                    error: "Aantal kolommen komt niet overeen met kolomkoppen",
+                },
+            ]);
+        }
+    });
+
+    test("ParseError: too-few-fields.csv", async () => {
+        expect.assertions(2);
+        try {
+            const file = readMockFile("./__test/too-few-fields.csv");
+            await parseCsvFile(file);
+        } catch (error) {
+            expect(error).toBeInstanceOf(ParseError);
+            expect(error.errors).toEqual([
+                {
+                    row: 2,
+                    key: "",
+                    error: "Aantal kolommen komt niet overeen met kolomkoppen",
+                },
+            ]);
+        }
     });
 
     const validationErrorCases = [

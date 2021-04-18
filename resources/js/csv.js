@@ -5,6 +5,7 @@ import { validateBackend, validateRecord, validateRecords } from "./validate";
 import { sanitizeRecord } from "./sanitize";
 import { getXSRFToken } from "./util";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
+import __ from "./translate";
 
 const requiredColumns = [
     "type",
@@ -102,7 +103,7 @@ export const onCsvUpload = async (event, formData) => {
         resetState(form);
         importButton.disabled = false;
     } catch (error) {
-        if (error.name == "ValidationError") {
+        if (error instanceof ValidationError || error instanceof ParseError) {
             // Find error row template to show validation errors
             setValidationFailedState(form);
             const errorRowTemplate = form.querySelector(".error-row-template");
@@ -128,7 +129,6 @@ export const onCsvUpload = async (event, formData) => {
         }
     }
 };
-
 /**
  * Parses vaccination registrations form a CSV file.
  * This method is public for unit test reasons
@@ -142,16 +142,62 @@ export const parseCsvFile = async (file, form) => {
             header: true,
             skipEmptyLines: true,
             error: (error) => {
-                console.error(error);
-                reject(new ParseError());
+                console.error("Error reading CSV file", error);
+                reject(
+                    new ParseError([
+                        {
+                            row: "",
+                            key: "",
+                            error: __("The file could not be read"),
+                        },
+                    ])
+                );
             },
             complete: (results) => {
-                if (
-                    results.errors.length ||
-                    !isValidColumns(results.meta.fields)
-                ) {
-                    return reject(new ParseError());
+                if (results.errors.length) {
+                    const errors = [];
+                    results.errors.forEach((error, i) => {
+                        if (error.type === "Delimiter") {
+                            errors.push({
+                                row: 1,
+                                key: "",
+                                error: __(
+                                    "Column headers missing or incorrectly delimited"
+                                ),
+                            });
+                        } else if (error.type === "FieldMismatch") {
+                            errors.push({
+                                row: i + 2,
+                                key: "",
+                                error: __(
+                                    "Number of columns does not match column headers"
+                                ),
+                            });
+                        }
+                    });
+                    return reject(new ParseError(errors));
                 }
+
+                const columnResult = checkColumns(results.meta.fields);
+                if (!columnResult.valid) {
+                    const errors = [];
+                    columnResult.missing.forEach((column) => {
+                        errors.push({
+                            row: 1,
+                            key: column,
+                            error: __("Missing column"),
+                        });
+                    });
+                    columnResult.extra.forEach((column) => {
+                        errors.push({
+                            row: 1,
+                            key: column,
+                            error: __("Unknown or invalid column"),
+                        });
+                    });
+                    return reject(new ParseError(errors));
+                }
+
                 try {
                     resolve(processCsvData(results.data, file.name, form));
                 } catch (error) {
@@ -386,28 +432,39 @@ export const importRegisterVaccination = async (event, rows) => {
     });
 };
 
-function isValidColumns(columns) {
+function checkColumns(columns) {
     const validRequiredColumns = [];
+    const extraColumnsFound = [];
+
     for (let index = 0; index < columns.length; index++) {
         const column = columns[index];
-        // Check if column is part of required columns
-        if (requiredColumns.indexOf(column) === -1) {
-            // Check if column is part of optionalColumns
-            if (optionalColumns.indexOf(column) === -1) return false;
-        } else {
+        // Check if column is required, optional, or invalid
+        if (requiredColumns.indexOf(column) !== -1) {
             // Found valid required column
             validRequiredColumns.push(column);
+        } else if (optionalColumns.indexOf(column) === -1) {
+            // Found invalid extra column
+            extraColumnsFound.push(column);
         }
     }
 
     // All required columns should be present in the file
-    return requiredColumns.length == validRequiredColumns.length;
+    return {
+        valid:
+            requiredColumns.length === validRequiredColumns.length &&
+            extraColumnsFound.length === 0,
+        missing: requiredColumns.filter(
+            (x) => validRequiredColumns.indexOf(x) === -1
+        ),
+        extra: extraColumnsFound,
+    };
 }
 
 export class ParseError extends Error {
-    constructor() {
+    constructor(errors) {
         super();
         this.name = "ParseError";
+        this.errors = errors;
     }
 }
 

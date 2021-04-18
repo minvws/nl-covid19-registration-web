@@ -1,7 +1,7 @@
 /* global Iodine */
 import "@kingshott/iodine";
 import { validateAgbCodes } from "./async-validate";
-import trans from "./translate";
+import __ from "./translate";
 
 Iodine.addRule("bsn", (value) => {
     let max_bsn_length = 9;
@@ -97,36 +97,32 @@ Iodine.addRule("island_code", isIslandCode);
 Iodine.addRule("before_future", IsBeforeFuture);
 
 Iodine.setErrorMessages({
-    bsn: trans("Please use a valid BSN"),
-    island_code: trans("Enter a known island code"),
-    required: trans("This is a required field"),
-    numeric: trans("Enter a numeric value"),
-    minimum: trans("Enter at least [PARAM] character"),
-    maximum: trans("Enter at most [PARAM] characters"),
-    selection_criterion: trans("Select one of the provided values"),
-    date_string: trans("Enter a valid date in YYYY-MM-DD format"),
-    date_of_birth: trans("Enter a valid date of birth in YYYY format"),
-    date_of_vaccination: trans("Enter a valid vaccination date"),
-    date_of_vaccination_future: trans(
-        "Vaccination date cannot be in the future"
-    ),
-    date_of_vaccination_past: trans(
+    bsn: __("Please use a valid BSN"),
+    island_code: __("Enter a known island code"),
+    required: __("This is a required field"),
+    numeric: __("Enter a numeric value"),
+    minimum: __("Enter at least [PARAM] character"),
+    maximum: __("Enter at most [PARAM] characters"),
+    selection_criterion: __("Select one of the provided values"),
+    date_string: __("Enter a valid date in YYYY-MM-DD format"),
+    date_of_birth: __("Enter a valid date of birth in YYYY format"),
+    date_of_vaccination: __("Enter a valid vaccination date"),
+    date_of_vaccination_future: __("Vaccination date cannot be in the future"),
+    date_of_vaccination_past: __(
         "Vaccination date cannot be earlier than vaccinations were introduced"
     ),
-    date_of_vaccination_year_of_birth: trans(
+    date_of_vaccination_year_of_birth: __(
         "Vaccination date cannot be earlier than date of birth"
     ),
-    vaccine_name: trans("Enter a valid G-standard vaccination name"),
-    lot_number: trans("Enter a valid lot number"),
-    agb_code_incremental: trans("Agb code is incremental"),
-    bescas_location: trans(
+    vaccine_name: __("Enter a valid G-standard vaccination name"),
+    lot_number: __("Enter a valid lot number"),
+    agb_code_incremental: __("Agb code is incremental"),
+    bescas_location: __(
         "The provided location is not valid, allowed values are: AR, BO, CU, SA, SE, SM"
     ),
-    lot_number_mismatch: trans(
-        "This lot number does not exist for this vaccine"
-    ),
-    before_future: trans("This date cannot be in the future"),
-    lot_number_date_mismatch: trans(
+    lot_number_mismatch: __("This lot number does not exist for this vaccine"),
+    before_future: __("This date cannot be in the future"),
+    lot_number_date_mismatch: __(
         "The date of the vaccination date is before the entry date of this vaccine"
     ),
 });

@@ -1,4 +1,4 @@
-import trans from "./translate";
+import translate from "./translate";
 import getLocale from "./locale";
 
 jest.mock("./locale", () => {
@@ -12,14 +12,14 @@ getLocale.mockImplementation(() => "nl");
 
 describe("translateMessages", () => {
     it("translates to a value from a given key", () => {
-        expect(trans("Password")).toBe(messageNl);
+        expect(translate("Password")).toBe(messageNl);
     });
     it("uses the correct locale", () => {
         getLocale.mockImplementation(() => "en");
-        expect(trans("Password")).toBe(messageEn);
+        expect(translate("Password")).toBe(messageEn);
     });
     it("falls back to key if translated value is missing", () => {
         const message = "This message does not exist.";
-        expect(trans(message)).toBe(message);
+        expect(translate(message)).toBe(message);
     });
 });

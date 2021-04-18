@@ -120,8 +120,6 @@
     "Import vaccinations": "Import vaccinations",
     "The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.":
         "The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.",
-    "The selected file contains one of more invalid values:":
-        "The selected file contains one of more invalid values:",
     "Row": "Row",
     "Import successful": "Import successful",
     "Import CSV": "Import CSV",

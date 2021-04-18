@@ -130,12 +130,12 @@ class DossierService
     {
         $zkviHost = Config::get("app.zkvi_bsn_endpoint");
         if (!$zkviHost) {
-            throw new Exception("zkviHost is not set");
+            throw new Exception("Zkvi host is not set");
         }
 
-        $token = Config::get("crypto.zkvi_token");
+        $token = Config::get("crypto.zkvi_bsn_token");
         if (!$token) {
-            throw new Exception("zkvi api tokenis not set");
+            throw new Exception("Zkvi bsn  api token is not set");
         }
 
         $cert = Config::get("crypto.zkvi_bsn_certificate");
@@ -157,7 +157,7 @@ class DossierService
             'cert' => $cert,
             'ssl_key' => $sslKey,
             'verify' => $caCert,
-        ])->post($zkviHost."/lookup", [
+        ])->post($zkviHost . "/lookup", [
             'bsn' => $request->bsn,
             'date_of_birth' => $request->date_of_birth,
             'access_token' => $token,

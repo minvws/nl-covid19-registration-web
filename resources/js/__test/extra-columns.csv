@@ -1,0 +1,2 @@
+type,bsn,zorgnummer,surname,date_of_birth,date_of_vaccination,location,vaccine_name,vaccination_number,applicator,applicator_function,extracolumn,lot_number
+bsn,111222333,blablabla,Aap,1980,2021-01-04,Amsterdam,Pfizer1,1,Jan Jansen,Applicateur,foobar,1

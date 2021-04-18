@@ -41,11 +41,11 @@
                     <input type="checkbox" id="allow_agb_code" name="allow_agb_code" class="mr-4">
                     {{ __('Yes, enter this AGB code') }} {{ config('app.name') }}
                 </div>
-                
+
                 <div class="validation-errors-message">
                     <span class="flex flex-grow w-full ro-error-panel inline p-4">
                         <span class="flex-2 icon mr-4"></span>
-                        <strong>{{ __('The selected file contains one of more invalid values:') }}</strong>
+                        <strong>{{ __('The selected file contains one or more errors:') }}</strong>
                     </span>
                     <span class="flex flex-grow w-full ro-error-panel inline p-4">
                         <table class="w-full table-auto">
@@ -88,7 +88,7 @@
                 <div class="ro-content-panel mb-4">
                     <div class="flex justify-end items-end flex-wrap">
                         <div class="flex-auto pb-4 sm:pb-8">
-                            <input 
+                            <input
                                 id="csvfile"
                                 type="file"
                                 class="w-full"
