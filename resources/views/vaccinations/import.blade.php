@@ -9,7 +9,7 @@
                 {{ __('Use this tool to register many vaccinations at a time using a CSV file. After you\'ve selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.') }}
             </p>
             <p class="mb-4">
-                {{ __('For the CSV file specification and examples, consult the manual:') }} <a href="https://docs.brba.eu/handleidingen" target="_blank" rel="noreferrer">https://docs.brba.eu/handleidingen</a>.
+                {{ __('For the CSV file specification and examples, consult the manual:') }} <a href="{{config('app.documentation_link')}}" target="_blank" rel="noreferrer">{{config('app.documentation_link')}}</a>.
             </p>
             <p class="mb-4">
                 {{ __('If you need help, please contact') }} <a href="mailto:{{ config('app.support_email') }}">{{ config('app.support_email') }}</a>.

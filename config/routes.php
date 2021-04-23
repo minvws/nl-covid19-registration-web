@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\InspectionRequestController;
+
 return [
     'login' => 'login',
     'logout' => 'logout',
@@ -10,4 +12,5 @@ return [
     'uzi' => [
         'domain' => env('UZI_DOMAIN'),
     ],
+    InspectionRequestController::INSPECTION_REQUESTS => InspectionRequestController::INSPECTION_REQUESTS,
 ];

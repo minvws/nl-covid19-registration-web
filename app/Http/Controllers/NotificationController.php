@@ -16,12 +16,12 @@ use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Auth\Access\AuthorizationException;
 
 /**
- * Class UserController.
+ * Class NotificationController.
  *
  * @package App\Http\Controllers
  * @author annejan@noprotocol.nl
  */
-class NotificationController extends BrbaController
+class NotificationController extends BaseController
 {
     /**
      * Show a users notifications, or lack there of.

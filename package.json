@@ -25,6 +25,7 @@
         "cypress:report:clean": "rm cypress/results/*.json ; rm report-totals.json ; exit 0"
     },
     "dependencies": {
+        "base-64": "^1.0.0",
         "@kingshott/iodine": "^3.1.0",
         "libsodium-wrappers": "^0.7.8",
         "otplib": "^12.0.1",
@@ -70,6 +71,7 @@
         "rollup": "^2.45.2",
         "rollup-plugin-analyzer": "^4.0.0",
         "rollup-plugin-dotenv": "^0.3.0",
+        "rollup-plugin-web-worker-loader": "^1.6.1",
         "tailwindcss": "^1.9.6",
         "terser": "^5.5.1",
         "yarn": "^1.22.10"

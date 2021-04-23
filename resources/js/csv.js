@@ -4,7 +4,7 @@ import { normalizeRecord } from "./normalize";
 import { validateBackend, validateRecord, validateRecords } from "./validate";
 import { sanitizeRecord } from "./sanitize";
 import { getXSRFToken } from "./util";
-import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
+import WebWorker from "web-worker:./encryption-worker";
 import __ from "./translate";
 
 const requiredColumns = [
@@ -295,24 +295,23 @@ async function validateRows(rows, form) {
 
 async function importRows(rows, form) {
     const pubkey = form.pubkey.value;
-    const parsedPubkey = parsePubkey(pubkey);
     const route = form.action;
     const token = getXSRFToken();
 
-    Promise.all(
-        rows.map((row) => {
-            // Add base64 pubkey to each row
-            row.pubkey = pubkey;
+    const worker = new WebWorker();
+    worker.addEventListener("error", () => {
+        // @TODO log error ?
+        setFailedState(form);
+    });
 
-            // Encrypt each row's data
-            return Promise.all(
-                encryptedFields.map(async (field) => {
-                    if (row[field] === undefined) row[field] = "";
-                    row[field] = await encryptValue(row[field], parsedPubkey);
-                })
-            ).then(() => row);
-        })
-    ).then(async (rows) => {
+    worker.addEventListener("message", (event) => {
+        if (event.type === "error") {
+            // @TODO: handle error
+            setFailedState(form);
+            return;
+        }
+
+        // event.type === "success"
         fetch(route, {
             credentials: "same-origin",
             headers: token
@@ -327,7 +326,7 @@ async function importRows(rows, form) {
                   },
             method: "POST",
             body: JSON.stringify({
-                vaccinations: rows,
+                vaccinations: event.data.data,
             }),
         })
             .then((response) => {
@@ -342,8 +341,12 @@ async function importRows(rows, form) {
             .catch((error) => {
                 console.error(error);
                 setFailedState(form);
-                return error;
             });
+    });
+
+    worker.postMessage({
+        rows: rows,
+        key: pubkey,
     });
 }
 
@@ -473,5 +476,12 @@ export class ValidationError extends Error {
         super();
         this.name = "ValidationError";
         this.errors = errors;
+    }
+}
+
+export class EncryptionError extends Error {
+    constructor() {
+        super();
+        this.name = "EncryptionError";
     }
 }

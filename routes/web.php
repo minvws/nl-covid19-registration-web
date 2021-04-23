@@ -3,6 +3,7 @@
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DossierController;
+use App\Http\Controllers\InspectionRequestController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UziController;
@@ -23,7 +24,8 @@ Route::get('/', function () {
 });
 
 Route::get('/privacyverklaring', function () {
-    return view('privacy');
+    // @phpstan-ignore-next-line
+    return view('privacy-' . strtolower(env('APP_MODE', '')));
 })->name('privacy');
 
 // Change the language of the page
@@ -125,6 +127,15 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         ]);
         Route::post('/uzi-whitelist.toggle-active/{uziWhitelist}', [UziWhitelistController::class, 'toggleActive'])
             ->name('uzi-whitelist.toggle-active');
+
+        Route::resource(
+            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS),
+            InspectionRequestController::class
+        )->only([
+            'create',
+            'store',
+            'index',
+        ])->middleware('feature-flag');
     });
 });
 

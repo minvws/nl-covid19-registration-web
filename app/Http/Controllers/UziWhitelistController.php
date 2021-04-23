@@ -11,7 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class UziWhitelistController extends BrbaController
+class UziWhitelistController extends BaseController
 {
     /**
      * Show the form for creating a new resource.

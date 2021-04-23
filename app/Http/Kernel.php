@@ -64,6 +64,7 @@ class Kernel extends HttpKernel
         'onboarded' => \App\Http\Middleware\Onboarded::class,
         'active' => \App\Http\Middleware\Active::class,
         'password.chosen' => \App\Http\Middleware\PasswordChosen::class,
+        'feature-flag' => \App\Http\Middleware\FeatureFlag::class,
     ];
 
     /**

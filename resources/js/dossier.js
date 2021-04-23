@@ -173,12 +173,7 @@ export const submitDossier = async (form, formData, otherForm) => {
             size: 200,
             value: JSON.stringify({
                 dossier_id: data.dossierId,
-                lot_number: previousFormData["lot_number"],
                 date_of_vaccination: previousFormData["date_of_vaccination"],
-                vaccination_number: previousFormData["vaccination_number"],
-                selection_criterion: previousFormData["selection_criterion"],
-                vaccine_name: previousFormData["vaccine_name"],
-                location: previousFormData["location"],
                 label: `${previousFormData["first_name"]} ${previousFormData["prefix_surname"]} ${previousFormData["surname"]}`,
             }),
         });

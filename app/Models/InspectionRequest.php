@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Exceptions\InspectionRequestCreationException;
 use App\Models\Casts\SmimeCast;
 use Carbon\Carbon;
 use Eloquent;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use ErrorException;
@@ -28,6 +30,10 @@ use App\Models\Traits\HasUuid;
  * @property string $keyid_server
  * @property string $request
  * @property string $response
+ * @method static Builder|Vaccination newModelQuery()
+ * @method static Builder|Vaccination newQuery()
+ * @method static Builder|Vaccination query()
+ * @method static Builder|Vaccination whereId($value)
  * @mixin Eloquent
  */
 final class InspectionRequest extends Model
@@ -37,10 +43,15 @@ final class InspectionRequest extends Model
     use HasClientSidePublicKey;
     use HasServerSidePublicKey;
 
+    protected $primaryKey = 'id';
+
+    protected $fillable = [
+        'request',
+    ];
+
     protected $casts = [
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
-        'requester' => SmimeCast::class,
         'request' => SmimeCast::class,
     ];
 
@@ -50,15 +61,12 @@ final class InspectionRequest extends Model
 
         static::creating(
             function (InspectionRequest $request) {
-                if (!Auth::check()) {
-                    throw new ErrorException('Only authenticated Users can file an Inspection Request.');
+                $user = Auth::user();
+                if (!$user instanceof User) {
+                    throw InspectionRequestCreationException::notLoggedIn();
                 }
 
-                $requester = Auth::getUser();
-
-                if ($requester) {
-                    $request->requester = $requester->getAttribute('email');
-                }
+                $request->requester = $user->email;
             }
         );
     }

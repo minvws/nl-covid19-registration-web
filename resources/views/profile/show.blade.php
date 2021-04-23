@@ -3,7 +3,7 @@
         <div class="w-full sm:max-w-2xl">
             @if(Auth::user()->password_updated_at !== null)
             <h1 class="mb-4">
-                {{ __('Profile') }}
+                {{ __('Profile') }} <small><small>(id: {{ Auth::user()->profileId() }})</small></small>
             </h1>
 
             <h2>{{ __('Update Password') }}</h2>

@@ -1,0 +1,92 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Http\Controllers\InspectionRequestController;
+use App\Models\InspectionRequest;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\WithFaker;
+use Tests\TestCase;
+use Config;
+
+final class InspectionRequestTest extends TestCase
+{
+    use RefreshDatabase;
+    use WithFaker;
+
+    private const FEATURE_FLAG_ENABLED = [
+        InspectionRequestController::INSPECTION_REQUESTS . '/*' => true,
+    ];
+
+    /**
+     * @test
+     */
+    public function storesInspectionRequest(): void
+    {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        Config::set(
+            'crypto.certificates_recipients',
+            [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]
+        );
+
+        $user = $this->setupUser(['is_admin' => true]);
+
+        $response = $this
+            ->actingAs($user)
+            ->post(
+                route('inspection-requests.store'),
+                [
+                    'bsn' => base64_encode($this->faker->bankAccountNumber),
+                    'lot_number' => base64_encode($this->faker->uuid)
+                ]
+            );
+
+        self::assertCount(1, InspectionRequest::all());
+
+        $inspectionRequest = InspectionRequest::orderBy('created_at')->first();
+        self::assertNull($inspectionRequest->response);
+
+        $response->assertRedirect(route('inspection-requests.create'));
+    }
+
+    /**
+     * @test
+     */
+    public function shouldNotAllowNonAdminUserToFileRequest(): void
+    {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+
+        $user = $this->setupUser();
+        $response = $this
+            ->actingAs($user)
+            ->call(
+                'post',
+                '/' . config('routes.' . InspectionRequestController::INSPECTION_REQUESTS),
+                [
+                    'bsn' => base64_encode($this->faker->bankAccountNumber),
+                    'lot_number' => base64_encode($this->faker->uuid)
+                ]
+            );
+        $response->assertStatus(403);
+    }
+
+    /**
+     * @test
+     */
+    public function should404WhenFeatureFlagDisabled(): void
+    {
+        Config::set('feature-flag', []);
+
+        $user = $this->setupUser(['is_admin' => true]);
+        $response = $this
+            ->actingAs($user)
+            ->call(
+                'post',
+                '/' . config('routes.' . InspectionRequestController::INSPECTION_REQUESTS),
+            );
+
+        $response->assertStatus(404);
+    }
+}

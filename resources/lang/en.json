@@ -48,8 +48,6 @@
     "Notifications": "Notifications",
     "Please make sure this issue is resolved":
         "Please make sure this issue is resolved",
-    "If you do not know how to resolve an issue, please contact a supervisor.":
-        "If you cannot resolve a notification, contact helpdesk@brba.nl.",
     "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.":
         "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.",
     "Mark as resolved": "Mark as resolved",

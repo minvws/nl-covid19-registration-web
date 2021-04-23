@@ -6,6 +6,7 @@ import resolve from "@rollup/plugin-node-resolve";
 import { minify } from "terser";
 import { obfuscate, getOptionsByPreset } from "javascript-obfuscator";
 import analyze from "rollup-plugin-analyzer";
+import webWorkerLoader from "rollup-plugin-web-worker-loader";
 
 const production = process.env.NODE_ENV !== "development";
 const obfuscationEnabled = process.env.OBFUSCATE === "true";
@@ -25,6 +26,7 @@ export default {
         sourcemap: !production,
     },
     plugins: [
+        webWorkerLoader(),
         commonjs(),
         dotenv(),
         json(),

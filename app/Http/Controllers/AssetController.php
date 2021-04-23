@@ -12,7 +12,7 @@ use Illuminate\Http\Response;
  * @package App\Http\Controllers
  * @author annejan@noprotocol.nl
  */
-class AssetController extends BrbaController
+class AssetController extends BaseController
 {
     /**
      * @var string[]

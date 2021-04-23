@@ -5,25 +5,13 @@ namespace App\Validators;
 use Illuminate\Contracts\Validation\Validator;
 
 /**
- * Class BrbaCommonList
+ * Class NotNumeric
  *
+ * @package App\Rules
  * @author jthijssen@noxlogic.nl
  */
-class BrbaCommonList
+class NotNumeric
 {
-    /** @var array */
-    protected $commons = [];
-
-    /**
-     * BrbaCommonList constructor.
-     */
-    public function __construct()
-    {
-        $f = file(base_path('resources/upgraded-common-passwords.txt'), FILE_IGNORE_NEW_LINES);
-        $this->commons =  $f !== false ? $f : [];
-    }
-
-
     /**
      * @param mixed $field
      * @param mixed $value
@@ -33,10 +21,10 @@ class BrbaCommonList
      */
     public function check($field, $value, $param, Validator $validator)
     {
-        if (in_array($value, $this->commons)) {
-            $msg = __('Password cannot be a common password.');
+        if (preg_match('/^[0-9]+$/', $value)) {
+            $msg = __('Password cannot be all numerical.');
             if (! is_string($msg)) {
-                $msg = 'Password cannot be a common password.';
+                $msg = 'Password cannot be all numerical.';
             }
 
             $validator->errors()->add($field, $msg);

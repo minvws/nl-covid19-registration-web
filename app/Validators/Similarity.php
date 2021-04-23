@@ -6,12 +6,12 @@ use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Class BrbaSimilarity
+ * Class Similarity
  *
  * @package App\Rules
  * @author jthijssen@noxlogic.nl
  */
-class BrbaSimilarity
+class Similarity
 {
     public const THRESHOLD = 5;
 

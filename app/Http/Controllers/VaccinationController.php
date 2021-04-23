@@ -6,10 +6,8 @@ use App\Http\Requests\DossierVaccinationRequest;
 use Validator;
 use Dossiers;
 use Vaccinations;
-use JsonException;
 use App\Models\User;
 use App\Models\AgbCode;
-use App\Models\Vaccination;
 use App\Models\VaccineBatch;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
@@ -28,7 +26,7 @@ use App\Http\Requests\ValidateVaccinationRequest;
  * @package App\Http\Controllers
  * @author annejan@noprotocol.nl
  */
-class VaccinationController extends BrbaController
+class VaccinationController extends BaseController
 {
     /**
      * Show the form for creating a new resource.

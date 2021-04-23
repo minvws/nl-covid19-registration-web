@@ -13,8 +13,22 @@ use Ramsey\Uuid\Uuid;
  */
 trait HasUuid
 {
-    protected function initializeHasUuid(): void
+    protected static function bootHasUuid(): void
     {
-        $this->id = Uuid::uuid4()->toString();
+        static::saving(function ($model) {
+            if (empty($model->{$model->getKeyName()})) {
+                $model->{$model->getKeyName()} = Uuid::uuid4()->toString();
+            }
+        });
+    }
+
+    public function getIncrementing()
+    {
+        return false;
+    }
+
+    public function getKeyType()
+    {
+        return 'string';
     }
 }

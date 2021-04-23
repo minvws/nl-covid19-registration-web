@@ -216,7 +216,7 @@ class UserNotificationTest extends TestCase
 
         $this->assertEquals(
             json_encode([
-                'Achternaam / Meisjesnaam' =>  'BSN: Failed because name is not identical or fuzzy matching.'
+                'Achternaam / Geboortenaam' =>  'BSN: Failed because name is not identical or fuzzy matching.'
             ]),
             $decryptedMessage
         );

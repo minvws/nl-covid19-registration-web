@@ -2,12 +2,12 @@
 
 namespace Tests\Unit\Validators;
 
-use App\Validators\BrbaCommonList;
+use App\Validators\CommonList;
 use Illuminate\Validation\Validator;
 use Mockery;
 use Tests\TestCase;
 
-class BrbaCommonlistTest extends TestCase
+class CommonlistTest extends TestCase
 {
     public function correctProvider()
     {
@@ -33,7 +33,7 @@ class BrbaCommonlistTest extends TestCase
      */
     public function testNumericsCorrect($value)
     {
-        $rule = new BrbaCommonList();
+        $rule = new CommonList();
 
         $validator = Mockery::mock(Validator::class);
         $this->assertTrue($rule->check('password', $value, null, $validator));
@@ -45,7 +45,7 @@ class BrbaCommonlistTest extends TestCase
      */
     public function testNumericsIncorrect($value)
     {
-        $rule = new BrbaCommonList();
+        $rule = new CommonList();
 
         $validator = Mockery::mock(Validator::class);
         $validator->shouldReceive('errors->add');

@@ -2,12 +2,12 @@
 
 namespace Tests\Unit\Validators;
 
-use App\Validators\BrbaNumeric;
+use App\Validators\NotNumeric;
 use Illuminate\Validation\Validator;
 use Mockery;
 use Tests\TestCase;
 
-class BrbaNumericTest extends TestCase
+class NotNumericTest extends TestCase
 {
     public function correctProvider()
     {
@@ -42,9 +42,9 @@ class BrbaNumericTest extends TestCase
      * @dataProvider correctProvider
      * @param $value
      */
-    public function testNumericsCorrect($value)
+    public function testNotNumericsCorrect($value)
     {
-        $rule = new BrbaNumeric();
+        $rule = new NotNumeric();
 
         $validator = Mockery::mock(Validator::class);
         $this->assertTrue($rule->check('password', $value, null, $validator));
@@ -54,9 +54,9 @@ class BrbaNumericTest extends TestCase
      * @dataProvider incorrectProvider
      * @param $value
      */
-    public function testNumericsIncorrect($value)
+    public function testNotNumericsIncorrect($value)
     {
-        $rule = new BrbaNumeric();
+        $rule = new NotNumeric();
 
         $validator = Mockery::mock(Validator::class);
         $validator->shouldReceive('errors->add');

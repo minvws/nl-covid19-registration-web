@@ -3,13 +3,13 @@
 namespace Tests\Unit\Validators;
 
 use App\Models\User;
-use App\Validators\BrbaSimilarity;
+use App\Validators\Similarity;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Validator;
 use Mockery;
 use Tests\TestCase;
 
-class BrbaSimilarityTest extends TestCase
+class SimilarityTest extends TestCase
 {
     public function correctProvider()
     {
@@ -40,7 +40,7 @@ class BrbaSimilarityTest extends TestCase
      */
     public function testSimilarityCorrect($value)
     {
-        $rule = new BrbaSimilarity();
+        $rule = new Similarity();
 
         $user = new User();
         $user->email = "john@example.org";
@@ -57,7 +57,7 @@ class BrbaSimilarityTest extends TestCase
      */
     public function testSimilarityIncorrect($value)
     {
-        $rule = new BrbaSimilarity();
+        $rule = new Similarity();
 
         $user = new User();
         $user->email = "john@example.org";

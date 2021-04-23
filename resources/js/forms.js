@@ -377,7 +377,7 @@ export const initForms = async () => {
 
         // Add event listener for looking up names
         const qrCodeField = document.querySelector("#qr_code");
-        qrCodeField.addEventListener("change", parseQrCode);
+        qrCodeField.addEventListener("input", parseQrCode);
 
         dossierImportVaccinationForm.addEventListener("input", function () {
             resetValidity(dossierImportVaccinationForm);

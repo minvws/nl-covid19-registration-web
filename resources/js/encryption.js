@@ -1,4 +1,5 @@
 import sodium from "libsodium-wrappers";
+import base64 from "base-64";
 
 // Form fields to be encrypted
 export const encryptedFields = [
@@ -72,9 +73,9 @@ export const toHex = (value) => {
 };
 
 const base64ToUint8Array = (input) =>
-    Uint8Array.from(window.atob(input), (c) => c.charCodeAt(0));
+    Uint8Array.from(base64.decode(input), (c) => c.charCodeAt(0));
 
 const uint8ArrayToBase64 = (input) =>
-    window.btoa(
+    base64.encode(
         input.reduce((acc, char) => acc + String.fromCharCode(char), "")
     );

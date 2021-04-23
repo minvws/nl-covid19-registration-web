@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Auth;
  * @method static Builder|Vaccination whereSynchronisedAt($value)
  * @method static Builder|Vaccination whereSynchronised($value)
  * @mixin Eloquent
+ * @method static \Database\Factories\VaccinationFactory factory(...$parameters)
  */
 class Vaccination extends Model
 {
@@ -61,8 +62,6 @@ class Vaccination extends Model
      */
     protected $fillable = [
         'registration',
-        'keyid_client',
-        'keyid_server',
     ];
 
     /**

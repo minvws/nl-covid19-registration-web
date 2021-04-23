@@ -399,9 +399,7 @@ const rulesByType = {
             dossier_id: ["required"],
             vaccine_name: ["required"],
             lot_number: ["required"],
-            vaccination_number: ["required"],
             date_of_vaccination: ["required", "date_string"],
-            selection_criterion: ["optional", "in:1,2,3"],
         }
     ),
     dossier: Object.assign(
@@ -414,11 +412,9 @@ const rulesByType = {
             health_declaration_notes: ["optional"],
             rivm_opt_in: ["optional"],
             date_of_vaccination: ["required", "date_string"],
-            lot_number: ["optional"],
             location: ["required", "string", "minimum:1", "maximum:128"],
-            vaccine_name: ["optional"],
             vaccination_number: ["required", "in:1,2"],
-            selection_criterion: ["optional", "in:1,2,3"],
+            selection_criterion: ["required", "in:1,2,3"],
             agb_code: ["optional", "minimum:8", "maximum:8"],
         }
     ),

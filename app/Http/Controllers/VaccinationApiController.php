@@ -17,7 +17,7 @@ use App\Http\Requests\ApiResolveNotificationRequest;
  *
  * @package App\Http\Controllers
  */
-class VaccinationApiController extends BrbaController
+class VaccinationApiController extends BaseController
 {
 
     /** @var UziService */

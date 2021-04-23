@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Dossier;
 use Config;
 use Exception;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -153,6 +154,9 @@ class DossierService
             throw new Exception("Zkvi bsn CA key not set");
         }
 
+        /** @var User $user */
+        $user = Auth::user();
+
         $response = Http::withOptions([
             'cert' => $cert,
             'ssl_key' => $sslKey,
@@ -161,7 +165,8 @@ class DossierService
             'bsn' => $request->bsn,
             'date_of_birth' => $request->date_of_birth,
             'access_token' => $token,
-            "public_key" => $request->pubkey,
+            'public_key' => $request->pubkey,
+            'user_id' => $user->id
         ]);
 
         if ($response->status() == 500) {

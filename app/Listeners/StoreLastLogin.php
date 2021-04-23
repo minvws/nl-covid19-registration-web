@@ -2,8 +2,8 @@
 
 namespace App\Listeners;
 
-use Carbon\Carbon;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 /**

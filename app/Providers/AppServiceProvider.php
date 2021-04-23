@@ -23,8 +23,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Validator::extend('brba_commonlist', 'App\Validators\BrbaCommonList@check');
-        Validator::extend('brba_numeric', 'App\Validators\BrbaNumeric@check');
-        Validator::extend('brba_similarity', 'App\Validators\BrbaSimilarity@check');
+        // Add specific module language files if possible
+        $mode = env('APP_MODE', '');
+        if ($mode != "") {
+            // Prevent dir traversal issue caused by rogue APP_MODE setting
+            $realPath = realpath($this->app->resourcePath('lang/' . strtolower($mode)));
+            if ($realPath != false && strpos($realPath, $this->app->resourcePath('lang')) === 0) {
+                $this->app['translation.loader']->addJsonPath($realPath);
+            }
+        }
+
+        Validator::extend('commonlist', 'App\Validators\CommonList@check');
+        Validator::extend('not_numeric', 'App\Validators\NotNumeric@check');
+        Validator::extend('similarity', 'App\Validators\Similarity@check');
     }
 }

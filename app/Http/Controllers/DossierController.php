@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Auth;
 use Dossiers;
+use Auth;
 use App\Models\User;
 use App\Models\VaccineBatch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Contracts\View\View;
 use App\Http\Requests\LookupBsnRequest;
 use App\Http\Requests\DossierStoreRequest;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
-use Illuminate\Contracts\Foundation\Application;
 
 /**
  * Class DossierController.
@@ -21,7 +19,7 @@ use Illuminate\Contracts\Foundation\Application;
  *
  * @package App\Http\Controllers
  */
-class DossierController extends BrbaController
+class DossierController extends BaseController
 {
     /**
      * Get the medical dossier create page

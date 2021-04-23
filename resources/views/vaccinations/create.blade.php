@@ -19,8 +19,7 @@
                 class="dossier"
                 name="import-dossier-vaccination"
                 method="POST" action="{{ route(config('routes.vaccinations').'.dossier.store') }}"
-                autocomplete="off"
-            >
+                autocomplete="off">
                 @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="validate_agb_code_route" value="{{ route(config('routes.vaccinations').'.validate') }}">
@@ -95,6 +94,7 @@
                     <div class="ro-form-field mt-4">
                         <x-label for="vaccine_name">
                             {{  __('Vaccine name') }}
+                            <x-required class="text-ro-rood" />
                         </x-label>
                         <div class="ro-select">
                             <select
@@ -120,6 +120,7 @@
                     <div class="ro-form-field mt-4">
                         <x-label for="lot_number">
                             {{  __('Lot number') }}
+                            <x-required class="text-ro-rood" />
                         </x-label>
                         <x-input
                             id="lot_number" name="lot_number"
@@ -131,29 +132,6 @@
                             </span>
                         @enderror
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
-                            <span class="flex-2 icon mr-4"></span>
-                            <p class="flex-grow text"></p>
-                        </span>
-                    </div>
-
-                    <div class="ro-form-field mt-4">
-                        <x-label for="vaccination_number">
-                            {{ __('Vaccination') }}
-                        </x-label>
-                        <div class="ro-select">
-                            <select
-                                id="vaccination_number" name="vaccination_number" autocomplete="off">
-                                <option value="1" selected>{{ __('First') }}</option>
-                                <option value="2">{{ __('Second') }}</option>
-                            </select>
-                        </div>
-                        @error('vaccination_number')
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
-                                <span class="flex-2 icon mr-4"></span>
-                                <p class="flex-grow text">{{ $message }}</p>
-                            </span>
-                        @enderror
-                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden ">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
                         </span>
@@ -176,31 +154,6 @@
                             </span>
                         @enderror
                         <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden ">
-                            <span class="flex-2 icon mr-4"></span>
-                            <p class="flex-grow text"></p>
-                        </span>
-                    </div>
-
-                    <div class="ro-form-field mt-4">
-                        <x-label for="selection_criterion">
-                            {{ __('Selection criterion') }}
-                        </x-label>
-                        <div class="ro-select">
-                            <select
-                                id="selection_criterion" name="selection_criterion">
-                                <option value=""></option>
-                                <option value="1">{{ __('Medisch') }}</option>
-                                <option value="2">{{ __('Beroeps') }}</option>
-                                <option value="3">{{ __('Leeftijd') }}</option>
-                            </select>
-                        </div>
-                        @error('selection_criterion')
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4">
-                                <span class="flex-2 icon mr-4"></span>
-                                <p class="flex-grow text">{{ $message }}</p>
-                            </span>
-                        @enderror
-                        <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
                             <span class="flex-2 icon mr-4"></span>
                             <p class="flex-grow text"></p>
                         </span>

@@ -252,7 +252,7 @@ class VaccinationApiControllerTest extends TestCase
         $decryptedMessage = sodium_crypto_box_seal_open(sodium_hex2bin($results[1]["message"]), $keypair);
 
         $this->assertEquals(json_encode([
-            'Achternaam / Meisjesnaam' =>  'BSN: Failed because name is not identical or fuzzy matching.'
+            'Achternaam / Geboortenaam' =>  'BSN: Failed because name is not identical or fuzzy matching.'
         ]), $decryptedMessage);
     }
 

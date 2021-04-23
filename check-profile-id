@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+if [ "$#" -ne 2 ] ; then 
+  echo "Usage: $0 <email> <profile-passphrase>"
+  exit 1
+fi
+
+PROFILE_ID=`echo -n $1 | openssl dgst -sha256 -r -hmac $2 | cut -c-8`
+
+echo "Profile ID for $1: ${PROFILE_ID}"

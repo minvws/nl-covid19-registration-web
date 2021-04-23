@@ -67,6 +67,13 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @method static Builder|User whereUpdatedAt($value)
  * @method static Builder|User whereActive($value)
  * @mixin Eloquent
+ * @property Carbon|null $last_login_at
+ * @property bool $synchronised
+ * @property string|null $synchronised_at
+ * @method static \Database\Factories\UserFactory factory(...$parameters)
+ * @method static Builder|User whereLastLoginAt($value)
+ * @method static Builder|User whereSynchronised($value)
+ * @method static Builder|User whereSynchronisedAt($value)
  */
 class User extends Authenticatable
 {
@@ -203,5 +210,15 @@ class User extends Authenticatable
     public function isUziUser(): bool
     {
         return Str::endsWith($this->email, '@uzi.pas');
+    }
+
+    /**
+     * @return string
+     */
+    public function profileId(): string
+    {
+        $sha = hash_hmac('sha256', $this->email, env('PROFILE_PASSPHRASE'));
+
+        return substr($sha, 0, 8);
     }
 }

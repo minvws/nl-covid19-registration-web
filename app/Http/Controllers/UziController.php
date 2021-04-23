@@ -19,7 +19,7 @@ use MinVWS\PUZI\Exceptions\UziException;
  * @package App\Http\Controllers
  * @author annejan@noprotocol.nl
  */
-class UziController extends BrbaController
+class UziController extends BaseController
 {
 
     /** @var UziService */

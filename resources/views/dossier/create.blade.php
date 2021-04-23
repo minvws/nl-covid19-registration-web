@@ -168,6 +168,44 @@
                             </span>
                         </div>
 
+                        <div class="ro-form-field mt-4">
+                            <div class="flex-2 pb-2">
+                                <input type="checkbox" id="rivm_opt_in" name="rivm_opt_in" class="mr-4">
+                                <label for="rivm_opt_in">{{ __('RIVM opt-in') }}</label>
+                                @error('rivm_opt_in')
+                                <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                                    <span class="flex-2 icon mr-4"></span>
+                                    <p class="flex-grow text">{{ $message }}</p>
+                                </span>
+                                @enderror
+                                <span class="hidden ro-error-panel">
+                                    <div class="flex w-full ro-error-panel inline p-4">
+                                        <span class="flex-2 icon mr-4"></span>
+                                        <p class="flex text"></p>
+                                    </div>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="ro-form-field mt-4">
+                            <div class="flex-2 pb-2">
+                                <input type="checkbox" id="doctor_opt_in" name="doctor_opt_in" class="mr-4">
+                                <label for="doctor_opt_in">{{ __('doctor opt-in') }}</label>
+                                @error('doctor_opt_in')
+                                <span class="flex flex-grow w-full ro-error-panel inline p-4">
+                                    <span class="flex-2 icon mr-4"></span>
+                                    <p class="flex-grow text">{{ $message }}</p>
+                                </span>
+                                @enderror
+                                <span class="hidden ro-error-panel">
+                                    <div class="flex w-full ro-error-panel inline p-4">
+                                        <span class="flex-2 icon mr-4"></span>
+                                        <p class="flex text"></p>
+                                    </div>
+                                </span>
+                            </div>
+                        </div>
+
                         <div class="ro-label mt-8">
                             <strong>{{ __('Vaccination') }}</strong>
                         </div>
@@ -218,39 +256,21 @@
                         </div>
 
                         <div class="ro-form-field mt-4">
-                            <x-label for="vaccine_name">
-                                {{  __('Vaccine name') }}
+                            <x-label for="selection_criterion">
+                                {{ __('Selection criterion') }}
+                                <x-required class="text-ro-rood"/>
                             </x-label>
                             <div class="ro-select">
                                 <select
-                                    id="vaccine_name" name="vaccine_name" autocomplete="off">
-                                    @foreach ($vaccineProductNames as $vaccin)
-                                        <option value="{{ $vaccin }}">{{ $vaccin }}</option>
-                                        {{ $vaccin }}
-                                    @endforeach
+                                    id="selection_criterion" name="selection_criterion">
+                                    <option value=""></option>
+                                    <option value="1">{{ __('Medisch') }}</option>
+                                    <option value="2">{{ __('Beroeps') }}</option>
+                                    <option value="3" selected="selected">{{ __('Leeftijd') }}</option>
                                 </select>
                             </div>
-                            @error('vaccine_name')
-                                <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
-                                    <span class="flex-2 icon mr-4"></span>
-                                    <p class="flex-grow text">{{ $message }}</p>
-                                </span>
-                            @enderror
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
-                                <span class="flex-2 icon mr-4"></span>
-                                <p class="flex-grow text"></p>
-                            </span>
-                        </div>
-
-                        <div class="ro-form-field mt-4">
-                            <x-label for="lot_number">
-                                {{  __('Lot number') }}
-                            </x-label>
-                            <x-input
-                                id="lot_number" name="lot_number"
-                                type="text" autocomplete="off"/>
-                            @error('lot_number')
-                                <span class="flex flex-grow w-full ro-error-panel inline p-4 ">
+                            @error('selection_criterion')
+                                <span class="flex flex-grow w-full ro-error-panel inline p-4">
                                     <span class="flex-2 icon mr-4"></span>
                                     <p class="flex-grow text">{{ $message }}</p>
                                 </span>
@@ -264,6 +284,7 @@
                         <div class="ro-form-field mt-4">
                             <x-label for="vaccination_number">
                                 {{ __('Vaccination') }}
+                                <x-required class="text-ro-rood"/>
                             </x-label>
                             <div class="ro-select">
                                 <select
@@ -285,72 +306,9 @@
                         </div>
 
                         <div class="ro-form-field mt-4">
-                            <x-label for="selection_criterion">
-                                {{ __('Selection criterion') }}
-                            </x-label>
-                            <div class="ro-select">
-                                <select
-                                    id="selection_criterion" name="selection_criterion">
-                                    <option value=""></option>
-                                    <option value="1">{{ __('Medisch') }}</option>
-                                    <option value="2">{{ __('Beroeps') }}</option>
-                                    <option value="3">{{ __('Leeftijd') }}</option>
-                                </select>
-                            </div>
-                            @error('selection_criterion')
-                                <span class="flex flex-grow w-full ro-error-panel inline p-4">
-                                    <span class="flex-2 icon mr-4"></span>
-                                    <p class="flex-grow text">{{ $message }}</p>
-                                </span>
-                            @enderror
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden">
-                                <span class="flex-2 icon mr-4"></span>
-                                <p class="flex-grow text"></p>
-                            </span>
-                        </div>
-
-                        <div class="ro-form-field mt-4">
                             <div class="flex-2 pb-2">
                                 <input type="checkbox" id="allow_agb_code" name="allow_agb_code" class="mr-4">
                                 <label for="allow_agb_code">{{ __('Yes, enter this AGB code') }} {{ config('app.name') }}</label>
-                            </div>
-                        </div>
-
-                        <div class="ro-form-field mt-4">
-                            <div class="flex-2 pb-2">
-                                <input type="checkbox" id="rivm_opt_in" name="rivm_opt_in" class="mr-4">
-                                <label for="rivm_opt_in">{{ __('RIVM opt-in') }}</label>
-                                @error('rivm_opt_in')
-                                <span class="flex flex-grow w-full ro-error-panel inline p-4">
-                                    <span class="flex-2 icon mr-4"></span>
-                                    <p class="flex-grow text">{{ $message }}</p>
-                                </span>
-                                @enderror
-                                <span class="hidden ro-error-panel">
-                                    <div class="flex w-full ro-error-panel inline p-4">
-                                        <span class="flex-2 icon mr-4"></span>
-                                        <p class="flex text"></p>
-                                    </div>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="ro-form-field mt-4">
-                            <div class="flex-2 pb-2">
-                                <input type="checkbox" id="doctor_opt_in" name="doctor_opt_in" class="mr-4">
-                                <label for="doctor_opt_in">{{ __('doctor opt-in') }}</label>
-                                @error('doctor_opt_in')
-                                <span class="flex flex-grow w-full ro-error-panel inline p-4">
-                                    <span class="flex-2 icon mr-4"></span>
-                                    <p class="flex-grow text">{{ $message }}</p>
-                                </span>
-                                @enderror
-                                <span class="hidden ro-error-panel">
-                                    <div class="flex w-full ro-error-panel inline p-4">
-                                        <span class="flex-2 icon mr-4"></span>
-                                        <p class="flex text"></p>
-                                    </div>
-                                </span>
                             </div>
                         </div>
 
@@ -472,20 +430,6 @@
                             {{ __('Agb code') }}:
                         </x-label>
                         <div class="ro-label flex-1" id="confirm_agb_code"></div>
-                    </div>
-
-                    <div class="ro-form-field">
-                        <x-label class="flex-1">
-                            {{  __('Vaccine name') }}:
-                        </x-label>
-                        <div class="ro-label flex-1" id="confirm_vaccine_name"></div>
-                    </div>
-
-                    <div class="ro-form-field">
-                        <x-label class="flex-1">
-                            {{ __('Lot number') }}:
-                        </x-label>
-                        <div class="ro-label flex-1" id="confirm_lot_number"></div>
                     </div>
 
                     <div class="ro-form-field">

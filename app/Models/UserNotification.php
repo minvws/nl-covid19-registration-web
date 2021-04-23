@@ -42,6 +42,7 @@ use SodiumException;
  * @method static Builder|UserNotification whereSourceRow($value)
  * @method static Builder|UserNotification whereSourceSubmittedAt($value)
  * @mixin Eloquent
+ * @method static \Database\Factories\UserNotificationFactory factory(...$parameters)
  */
 class UserNotification extends Model
 {
