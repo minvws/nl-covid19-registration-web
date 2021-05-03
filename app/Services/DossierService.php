@@ -24,7 +24,7 @@ class DossierService
         "date_of_vaccination",
         "lot_number",
         "location",
-        "note",
+        "health_declaration_notes",
         "vaccine_name",
         "vaccination_number",
         "agb_code",
@@ -166,7 +166,7 @@ class DossierService
             'date_of_birth' => $request->date_of_birth,
             'access_token' => $token,
             'public_key' => $request->pubkey,
-            'user_id' => $user->id
+            'user_email' => $user->email
         ]);
 
         if ($response->status() == 500) {

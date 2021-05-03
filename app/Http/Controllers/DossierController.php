@@ -86,6 +86,7 @@ class DossierController extends BaseController
             "prefixSurname" => $result["prefixSurname"],
             "surname" => $result["surname"],
             "location" => $result["location"],
+            "dossiers" => $result["dossiers"]
         ]);
     }
 }

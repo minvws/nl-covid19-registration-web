@@ -1,7 +1,11 @@
-<div class="px-4 sm:flex justify-center items-center language" style="margin-left:auto">
+<div class="page-meta">
     @auth
-    {{ __("Logged in as") }}: {{ Auth::user()->name }} &bull;
+        <div class="login-meta">
+            <p>{{ __("Logged in as") }}: {{ Auth::user()->name }} &bull;</p>
+        </div>
     @endauth
-    [ <a {{ cypress("lang-nl") }} href="{{route('changelang', ['locale' => 'nl'])}}">Nederlands</a> ]
-    [ <a {{ cypress("lang-en") }} href="{{route('changelang', ['locale' => 'en'])}}">English</a> ]
+    <div class="language">
+        <a {{ cypress("lang-nl") }} href="{{route('changelang', ['locale' => 'nl'])}}">Nederlands</a>
+        <a {{ cypress("lang-en") }} href="{{route('changelang', ['locale' => 'en'])}}">English</a>
+    </div>
 </div>

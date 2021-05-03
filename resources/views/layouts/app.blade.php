@@ -13,19 +13,20 @@
         <link rel="stylesheet" href="{{ url('css/app.css') }}">
         <link rel="stylesheet" type="text/css" media="print" href="{{ url('css/print.css') }}">
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon"/>
-        <script src="{{ url('js/app.js') }}" defer></script>
+        <script defer src="/js/navigation.min.js"></script>
+        <script defer src="{{ url('js/app.js') }}"></script>
     </head>
-    <body class="bg-wit text-zwart font-sans antialiased min-h-screen flex flex-col">
-        <x-header />
+    <body>
         <x-old-browser-error />
-        <x-skip-to-content />
         <x-language />
-        <x-navigation />
+        <x-header>
+            <x-navigation />
+        </x-header>
         <x-notification-warning />
         <x-success-notification />
         <x-idle-warning />
 
-        <main id="main" class="flex-grow flex flex-col mt-4 sm:mt-8">
+        <main id="main">
             {{ $slot }}
         </main>
 

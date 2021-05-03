@@ -1,4 +1,9 @@
-import { validateOne, validateMulti, validateRecord } from "./validate";
+import {
+    isRequiredField,
+    validateOne,
+    validateMulti,
+    validateRecord,
+} from "./validate";
 import {
     productFoo,
     productBar,
@@ -405,5 +410,19 @@ describe("validateRecord", () => {
                 error: "Dit batchnummer bestaat niet voor dit vaccin",
             },
         ]);
+    });
+});
+
+describe("isRequiredField", () => {
+    it("should return undefined if no rule for field", () => {
+        expect(isRequiredField("unknown_field", "bsn")).toBe(undefined);
+    });
+
+    it('should return true if field rules include "required"', () => {
+        expect(isRequiredField("bsn", "bsn")).toBe(true);
+    });
+
+    it('should return false if field rules do not include "required"', () => {
+        expect(isRequiredField("location", "bsn")).toBe(false);
     });
 });

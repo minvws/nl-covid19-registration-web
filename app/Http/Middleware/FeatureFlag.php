@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Middleware;
 
 use App\Services\FeatureFlagging\FeatureFlaggingServiceInterface;
-use App\Services\FeatureFlagging\PathFeatureFlaggingService;
 use Closure;
 use Illuminate\Http\Request;
 
@@ -21,17 +20,29 @@ use Illuminate\Http\Request;
  */
 final class FeatureFlag
 {
+
+    /** @var FeatureFlaggingServiceInterface */
+    protected $featureFlaggingService;
+
+    /**
+     * FeatureFlag constructor
+     *
+     * @param FeatureFlaggingServiceInterface $featureFlaggingService
+     */
+    public function __construct(FeatureFlaggingServiceInterface $featureFlaggingService)
+    {
+        $this->featureFlaggingService = $featureFlaggingService;
+    }
+
     /**
      * @return mixed
      */
     public function handle(Request $request, Closure $next)
     {
         $path = $request->route()->uri ?? '';
-        $feature = new PathFeatureFlaggingService(config('feature-flag'));
-
-        if (! $feature->isEnabled($path)) {
+        if (! $this->featureFlaggingService->isEnabled($path)) {
             abort(404);
-        };
+        }
 
         return $next($request);
     }

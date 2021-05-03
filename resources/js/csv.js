@@ -36,47 +36,59 @@ const optionalColumns = [
 // Amount of chunks the 'chunked' import / validation method will use
 const chunksAmount = 1000;
 
-function resetState(form) {
-    form.classList = [];
+function resetMessages(form) {
+    form.querySelector("#csv-error").classList.add("hidden");
+    form.querySelector("#csv-explanation").classList.add("hidden");
+    form.querySelector("#csv-confirmation").classList.add("hidden");
 }
 
-function setFailedState(form) {
-    form.classList = [];
-    form.classList.add("failed");
+function setError(form, message) {
+    const errorElement = form.querySelector("#csv-error");
+    const p = document.createElement("p");
+    p.innerText = message;
+    errorElement.replaceChildren(p);
+    errorElement.classList.remove("hidden");
 }
 
-function setServerFailedState(form) {
-    form.classList = [];
-    form.classList.add("failed-server");
+function setExplanation(form, message) {
+    const explanationElement = form.querySelector("#csv-explanation");
+    explanationElement.innerText = message;
+    explanationElement.classList.remove("hidden");
 }
 
-function setValidationFailedState(form) {
-    form.classList = [];
-    form.classList.add("validation-failed");
+function setConfirmation(form, message) {
+    const confirmationElement = form.querySelector("#csv-confirmation");
+    confirmationElement.innerText = message;
+    confirmationElement.classList.remove("hidden");
 }
 
-function setSuccessState(form) {
-    form.classList = [];
-    form.classList.add("success");
+function setValidationErrors(form, errors) {
+    const errorElement = form.querySelector("#csv-error");
+    const tableTemplate = form.querySelector("#error-table-template");
+    const rowTemplate = form.querySelector("#error-row-template");
+
+    const table = tableTemplate.content.cloneNode(true);
+    const tbody = table.querySelector("tbody");
+
+    for (const error of errors) {
+        const tr = rowTemplate.content.cloneNode(true);
+        for (const field of ["row", "key", "error"]) {
+            const td = document.createElement("td");
+            td.innerText = error[field];
+            tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+    }
+
+    errorElement.classList.remove("hidden");
+    errorElement.replaceChildren(table);
 }
 
-function setLoadingState(form) {
-    form.classList = [];
-    form.classList.add("loading");
-}
-
-function clearValidationMessages(form) {
-    const element = form.querySelector(".validation-errors-message");
-    element.querySelector("tbody").innerHTML = "";
-}
-
-function setValidationLoadingState(form) {
-    form.classList = [];
-    form.classList.add("validation-loading");
-}
-
-function setLoadingProgress(form, value) {
-    form.querySelector("#loading-progress").innerHTML = value;
+function setLoading(form, message, value) {
+    const explanationElement = form.querySelector("#csv-explanation");
+    explanationElement.innerText =
+        value == null ? message : message + ": " + value + "%";
+    explanationElement.classList.remove("hidden");
 }
 
 export let validatedRows = [];
@@ -90,42 +102,28 @@ export let validatedRows = [];
 export const onCsvUpload = async (event, formData) => {
     const file = event.target.files[0];
     const form = event.target.closest("form");
-    let importButton = form.querySelector(".import-button");
+    let importButton = form.querySelector("button");
     formData["form"] = form;
 
     importButton.disabled = true;
-    clearValidationMessages(form);
-    resetState(form);
+    resetMessages(form);
 
     try {
-        setValidationLoadingState(form);
+        setExplanation(form, __("Validation in progress"));
         validatedRows = await parseCsvFile(file, formData);
-        resetState(form);
         importButton.disabled = false;
+        resetMessages(form);
     } catch (error) {
+        resetMessages(form);
         if (error instanceof ValidationError || error instanceof ParseError) {
-            // Find error row template to show validation errors
-            setValidationFailedState(form);
-            const errorRowTemplate = form.querySelector(".error-row-template");
-
-            // For every error make a new row in the template
-            error.errors.forEach(function (error) {
-                let newRow = errorRowTemplate.content.cloneNode(true);
-                let errorKey = newRow.querySelector(".error_key");
-                let errorRowLabel = newRow.querySelector(".error-row");
-                let errorMessage = newRow.querySelector(".error-message");
-                errorRowLabel.innerHTML = error.row;
-                errorKey.innerHTML = error.key;
-                errorMessage.innerHTML = error.error;
-
-                // Append new row to the table
-                form.querySelector(".validation-errors-message")
-                    .querySelector("tbody")
-                    .appendChild(newRow);
-            });
+            setValidationErrors(form, error.errors);
         } else {
-            // Display parse error
-            setFailedState(form);
+            setError(
+                form,
+                __(
+                    "The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers."
+                )
+            );
         }
     }
 };
@@ -301,13 +299,15 @@ async function importRows(rows, form) {
     const worker = new WebWorker();
     worker.addEventListener("error", () => {
         // @TODO log error ?
-        setFailedState(form);
+        resetMessages(form);
+        setError(form, __("Import failed"));
     });
 
     worker.addEventListener("message", (event) => {
         if (event.type === "error") {
             // @TODO: handle error
-            setFailedState(form);
+            resetMessages(form);
+            setError(form, __("Import failed"));
             return;
         }
 
@@ -331,7 +331,8 @@ async function importRows(rows, form) {
         })
             .then((response) => {
                 if (response.status != 200) {
-                    setServerFailedState(form);
+                    resetMessages(form);
+                    setError(form, __("Import failed"));
                     return;
                 }
                 // Tell the progressbar another chunk has been imported
@@ -340,7 +341,8 @@ async function importRows(rows, form) {
             })
             .catch((error) => {
                 console.error(error);
-                setFailedState(form);
+                resetMessages(form);
+                setError(form, __("Import failed"));
             });
     });
 
@@ -407,7 +409,8 @@ export const importRegisterVaccination = async (event, rows) => {
     const form = event.target;
 
     // Make loading message visible
-    setLoadingState(form);
+    resetMessages(form);
+    setLoading(form, __("Importing in progress"), 0);
 
     // Divide and import the rows async
     chunked(rows, 0, rows.length, form, importRows);
@@ -421,16 +424,17 @@ export const importRegisterVaccination = async (event, rows) => {
         currentImportJobs += 1;
 
         // Set the progress value
-        setLoadingProgress(
+        setLoading(
             form,
+            __("Importing in progress"),
             Math.round((currentImportJobs / importJobs) * 100)
         );
 
         // Check if all jobs have been processed
         if (currentImportJobs === importJobs) {
-            setSuccessState(form);
+            resetMessages(form);
+            setConfirmation(form, __("Import successful"));
             currentImportJobs = 0;
-            setLoadingProgress(form, 0);
         }
     });
 };

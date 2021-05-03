@@ -1,44 +1,52 @@
-<nav class="bg-ro-geel px-4 sm:flex justify-center items-center no-print" style="min-height: 70px">
-    <div class="w-full max-w-6xl sm:flex">
-        <div class="flex mx-auto">
-            <div class="sm:block md:flex w-full md:w-auto text-left text-bold mt-5 md:mt-0 border-t-2 md:border-none">
-            @auth
-                @if(Auth::user()->password_updated_at !== null)
+@if(Auth::check() && Auth::user()->password_updated_at !== null)
+    <section>
+        <div>
+            <nav
+                data-open-label="{{ __('Menu') }}"
+                data-close-label="{{ __('Close menu') }}"
+                data-media="(min-width: 68rem)">
+                <ul>
                     @if(config('app.mode') == 'ZKVI')
-                    <x-nav-link href="{{ route(config('routes.dossier').'.create') }}" :active="request()->routeIs(config('routes.dossier').'.*')" class="mr-4 block md:inline-block">
-                        {{ __('Dossier') }}
-                    </x-nav-link>
+                        <x-nav-item href="{{ route(config('routes.dossier').'.create') }}" :active="request()->routeIs(config('routes.dossier').'.*')">
+                            {{ __('Dossier') }}
+                        </x-nav-item>
                     @endif
-                    <x-nav-link href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'.*')" class="mr-4 block md:inline-block">
+                    <x-nav-item href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'.*')">
                         {{ __('Vaccinations') }}
-                    </x-nav-link>
+                    </x-nav-item>
                     @if(Auth::user()->is_admin)
-                    <x-nav-link href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')"  class="mr-4 block md:inline-block">
-                        {{ __('Users') }}
-                    </x-nav-link>
-                    <x-nav-link href="{{ route('uzi-whitelist.create') }}" :active="request()->routeIs('uzi-whitelist.*')"  class="mr-4 block md:inline-block">
-                        {{ __('UZI Whitelist') }}
-                    </x-nav-link>
+                        <x-nav-item href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
+                            {{ __('Users') }}
+                        </x-nav-item>
+                        <x-nav-item href="{{ route('uzi-whitelist.create') }}" :active="request()->routeIs('uzi-whitelist.*')">
+                            {{ __('UZI Whitelist') }}
+                        </x-nav-item>
                     @endif
-                    <x-nav-link href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')"  class="mr-4 block md:inline-block">
+                    <x-nav-item href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')">
                         {{ __('Additional documentation') }}
-                    </x-nav-link>
+                    </x-nav-item>
                     @if(Auth::user()->password_updated_at !== null && Auth::user()->two_factor_secret !== null)
-                    <x-nav-link href="{{ route('profile.show') }}" :active="request()->routeIs('profile.*')" class="mr-4 block md:inline-block">
-                        {{ __('Profile') }}
-                    </x-nav-link>
+                        <x-nav-item href="{{ route('profile.show') }}" :active="request()->routeIs('profile.*')">
+                            {{ __('Profile') }}
+                        </x-nav-item>
                     @endif
-                    <button {{ cypress("logout_btn") }} class="ro-nav-link" :active="false" id="logout">
-                        {{ __('Logout') }}
-                    </button>
-                @endif
-            @else
-                <x-nav-link href="{{ route('login') }}" :active="0" class="mr-4">
-                    {{ __('Login') }}
-                </x-nav-link>
-            @endauth
+                </ul>
+            </nav>
+            <div class="flex-grow-0">
+                <button {{ cypress("logout_btn") }} id="logout">
+                    {{ __('Logout') }}
+                </button>
             </div>
-            <div class="flex-1"></div>
         </div>
-    </div>
-</nav>
+    </section>
+@else
+    <nav class="no-print">
+        <div>
+            <ul>
+                <x-nav-item href="{{ route('login') }}" :active="false">
+                    {{ __('Login') }}
+                </x-nav-item>
+            </ul>
+        </div>
+    </nav>
+@endif

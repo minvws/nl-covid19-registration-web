@@ -2,6 +2,8 @@
 
 namespace Tests\Unit\Services;
 
+use App\Models\User;
+use App\Models\UziWhitelist;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use App\Services\UziService;
@@ -229,6 +231,47 @@ class UziServiceTest extends TestCase
         $user = $service->getUserFromUzi($request);
         $this->assertEquals("11111111@uzi.pas", $user->email);
         $this->assertTrue($user->is_admin);
+    }
+
+    public function testCheckWhitelist(): void
+    {
+        $service = $this->getService(true);
+
+        $user = User::create([
+            'name' => 'john',
+            'email' => 'john@example.org',
+            'password' => '121',
+            'is_admin' => false,
+        ]);
+        UziWhitelist::create([
+            'uzi_number' => '12345678',
+            'name' => 'John doe',
+            'created_by' => $user->id,
+        ]);
+        UziWhitelist::create([
+            'uzi_number' => '12345678',
+            'name' => 'John doe',
+            'created_by' => $user->id,
+        ]);
+
+        // based on uzi number
+        $request = new Request();
+        $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
+        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-013-whitelist.cert'));
+
+        $user = $service->getUserFromUzi($request);
+        $this->assertEquals("12345678@uzi.pas", $user->email);
+        $this->assertFalse($user->is_admin);
+
+        // based on subscriber number
+        $request = new Request();
+        $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
+        $content = file_get_contents(__DIR__ . '/certs/mock-014-whitelist-subscriber.cert');
+        $request->server->set('SSL_CLIENT_CERT', $content);
+
+        $user = $service->getUserFromUzi($request);
+        $this->assertEquals("11223344@uzi.pas", $user->email);
+        $this->assertFalse($user->is_admin);
     }
 
     private function getService(bool $strict_ca_check): UziService

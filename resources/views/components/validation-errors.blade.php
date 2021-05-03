@@ -1,7 +1,7 @@
 @if ($errors->any())
-    <div {{ $attributes->merge(['class' => 'ro-feedback-panel ro-error-panel']) }}>
-        <div>{{ __('Whoops! Something went wrong.') }}</div>
-        <ul class="mt-2 list-square list-inside">
+    <div {{ $attributes->merge(['class' => 'error']) }}>
+        <p>{{ __('Whoops! Something went wrong.') }}</p>
+        <ul>
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach

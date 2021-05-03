@@ -484,3 +484,17 @@ export const validateRecords = (records) => {
     if (agbIncrementalError) errors.push(agbIncrementalError);
     return errors;
 };
+
+/**
+ * Check whether a field is required for the given registration `type`. Returns
+ * `undefined` when no rules exist for the field and registration `type`.
+ *
+ * @param field
+ * @param type
+ * @return boolean|undefined
+ */
+export const isRequiredField = (field, type) => {
+    const typeRules = rulesByType[type];
+    const fieldRules = typeRules && typeRules[field];
+    return fieldRules && fieldRules.indexOf("required") !== -1;
+};

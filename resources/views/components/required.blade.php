@@ -1,1 +1,3 @@
-<span aria-label="{{ __('required') }}" {{ $attributes }}>*</span>
+<span {{ $attributes->merge(['class' => 'form-element-message']) }}>
+    {{ __('This is a required field') }}
+</span>

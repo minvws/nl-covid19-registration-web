@@ -1,309 +1,64 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
 @import "tailwindcss/utilities";
+@import "manon-yellow.min.css";
 
-@layer base {
-    h1 {
-        @apply font-bold text-2xl mb-4;
-    }
-    h2 {
-        @apply font-bold text-xl mb-4;
-    }
-    @screen md {
-        body {
-            @apply text-lg;
-        }
-        h1 {
-            @apply text-3xl;
-        }
-    }
-    .outline-dotted {
-        outline-color: #000;
-        outline-style: dotted;
-        outline-offset: 0px;
-        outline-width: 2px;
-    }
-    a:focus,
-    button:focus,
-    input:focus,
-    select:focus,
-    textarea:focus {
-        @apply outline-dotted;
-    }
-    a {
-        @apply underline text-ro-donkerblauw;
-        &:hover {
-            @apply no-underline;
-        }
-        &:visited {
-            @apply text-ro-paars;
-        }
-    }
-    body.hidden-6000 .hide-6000 {
-        display:none;
-    }
-    form .validation-errors-message,
-    form .failed-message,
-    form .validation-loading-message,
-    form .parse-error-message,
-    form .loading-message,
-    form .successfull-message {
-        display: none;
+/* Hiding form fields that are specific to a state on the form */
+form .no-opt-in-field,
+form .bescas-field,
+form .bsn-field,
+form .coa-number-field,
+form .sedula-field {
+    display: none;
+}
+
+form.no-opt-in .no-opt-in-field,
+form.bescas .bescas-field,
+form.bsn .bsn-field,
+form.zorgnummer .coa-number-field,
+form.sedula .sedula-field {
+    display: flex;
+}
+
+#id_card_preview dl {
+    @apply flex flex-col;
+}
+
+#id_card_preview dd {
+    @apply text-sm text-ro-hemelblauw;
+}
+
+#result_dossiers {
+    overflow-y: auto;
+    max-height: 22rem;
+}
+
+.result_dossier_entry {
+    @apply p-2 flex flex-col;
+
+    & span {
+        @apply text-zwart;
     }
 
-    form.validation-failed .validation-errors-message,
-    form.failed .parse-error-message,
-    form.validation-loading .validation-loading-message,
-    form.failed-server .failed-message,
-    form.success .successfull-message,
-    form.loading .loading-message {
-        display: block;
+    &:nth-child(odd) {
+        @apply bg-wit;
     }
 
-    form.bsn span.no-opt-in-field {
-        display: initial;
-    }
-
-    form .sedula-field,
-    form .bescas-field,
-    form.bsn .no-bsn-field,
-    form label[for="sedula"],
-    form input[name="sedula"],
-    form label[for="first_name"],
-    form input[name="first_name"],
-    form.no-opt-in .no-opt-in-field,
-    form.no-opt-in label[for="bsn"],
-    form.no-opt-in input[name="bsn"],
-    form.no-opt-in label[for="zorgnummer"],
-    form.no-opt-in input[name="zorgnummer"],
-    form.zorgnummer label[for="bsn"],
-    form.zorgnummer input[name="bsn"],
-    form.bsn label[for="zorgnummer"],
-    form.bsn input[name="zorgnummer"],
-    form.bescas label[for="zorgnummer"],
-    form.bescas input[name="zorgnummer"],
-    form.sedula label[for="bsn"],
-    form.sedula input[name="bsn"],
-    form.sedula label[for="zorgnummer"],
-    form.sedula input[name="zorgnummer"],
-    form label[for="prefix_surname"],
-    form input[name="prefix_surname"],
-    form.sedula .no-sedula-field,
-    form.sedula .no-sedula-field,
-    form.bescas .no-bescas-field,
-    form.bescas .bsn-required {
-        display: none;
-    }
-
-    form.sedula .sedula-field,
-    form.sedula label[for="sedula"],
-    form.sedula input[name="sedula"],
-    form.sedula label[for="first_name"],
-    form.sedula input[name="first_name"],
-    form.sedula label[for="prefix_surname"],
-    form.sedula input[name="prefix_surname"],
-    form.bsn label[for="bsn"],
-    form.bsn input[name="bsn"],
-    form.bsn input.no-opt-in-field,
-    form.bescas .bescas-field,
-    form.zorgnummer label[for="zorgnummer"],
-    form.zorgnummer input[name="zorgnummer"] {
-        display: flex;
-    }
-
-    .idPreviewLabel {
-        color: #0035ec;
-    }
-
-    .multi-buttons form {
-        margin-right: 8px;
-    }
-
-    .multi-buttons form button {
-        min-height: 100%;
-    }
-
-    form.invalid input:invalid {
-        border: border 2px solid red;
-    }
-
-    .fadeout-shrink {
-        -webkit-animation: fadeoutShrink 1s; /* Safari, Chrome and Opera > 12.1 */
-        -moz-animation: fadeoutShrink 1s; /* Firefox < 16 */
-        -o-animation: fadeoutShrink 1s; /* Opera < 12.1 */
-        animation: fadeoutShrink 1s;
-        animation-fill-mode: forwards;
-        animation-delay: 8s;
-    }
-
-    @keyframes fadeoutShrink {
-    from { opacity: 1; height: 64px; }
-    to   { opacity: 0; height: 0px; padding:0; }
-    }
-
-    /* Firefox < 16 */
-    @-moz-keyframes fadeoutShrink {
-        from { opacity: 1; height: 64px; }
-        to   { opacity: 0; height: 0px; padding:0; }
-    }
-
-    /* Safari, Chrome and Opera > 12.1 */
-    @-webkit-keyframes fadeoutShrink {
-        from { opacity: 1; height: 64px; }
-        to   { opacity: 0; height: 0px; padding:0; }
-    }
-
-    .fadeout {
-        -webkit-animation: fadeout 1s; /* Safari, Chrome and Opera > 12.1 */
-        -moz-animation: fadeout 1s; /* Firefox < 16 */
-        -o-animation: fadeout 1s; /* Opera < 12.1 */
-        animation: fadeout 1s;
-        animation-fill-mode: forwards;
-        animation-delay: 8s;
-    }
-
-    @keyframes fadeout {
-    from { opacity: 1; }
-    to   { opacity: 0; }
-    }
-
-    /* Firefox < 16 */
-    @-moz-keyframes fadeout {
-        from { opacity: 1; }
-        to   { opacity: 0; }
-    }
-
-    /* Safari, Chrome and Opera > 12.1 */
-    @-webkit-keyframes fadeout {
-        from { opacity: 1; }
-        to   { opacity: 0; }
+    &:nth-child(even) {
+        @apply bg-ro-grijs-2;
     }
 }
 
-@layer components {
-    .ro-logo {
-        transform: translateX(50%);
-        margin-left: -50px;
-    }
-    .ro-form-field {
-        @apply flex flex-wrap items-center;
-    }
-    .ro-label {
-        @apply block w-full pb-1;
-    }
-    @screen sm {
-        .ro-label {
-            @apply w-1/3 pb-0 pr-4 mb-2;
-        }
-    }
-    .ro-input {
-        @apply box-border flex-grow px-3 border border-ro-grijs-7;
-        min-height: 44px;
-    }
-    .to-textarea {
-        @apply box-border flex-grow p-3 border border-ro-grijs-7;
-        min-height: 44px;
-    }
-    .ro-button {
-        @apply relative inline-flex items-center px-4 py-3 bg-ro-geel text-zwart transition;
+/* Action buttons within forms */
+form button.action-button {
+    background: transparent;
+    border: 0;
 
-        &:hover,
-        &:active {
-            &::after {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: #000;
-                opacity: 0.3;
-            }
-            & > * {
-                z-index: 1;
-            }
-        }
-        &:disabled {
-            @apply opacity-20;
-        }
+    &:before {
+        color: #696969;
+        font-size: 0.9rem;
     }
-    @screen md {
-        .ro-button {
-            @apply text-xl;
-        }
-    }
-    .ro-select {
-        @apply relative flex-grow bg-wit;
-    }
-    .ro-select::after {
-        @apply absolute top-0 right-0 flex justify-center items-center text-ro-grijs-7 font-icon;
-        content: "";
-        width: 44px;
-        height: 44px;
-        pointer-events: none;
-    }
-    .ro-select > select {
-        @apply w-full appearance-none px-3 border border-ro-grijs-7 bg-transparent;
-        height: 44px;
-        margin-right: 44px;
-        z-index: 2;
-    }
-    .ro-content-panel {
-        @apply bg-ro-grijs-1 px-4 pt-4;
-    }
-    @screen sm {
-        .ro-content-panel {
-            @apply px-8 pt-8;
-        }
-    }
-    .ro-feedback-panel, .ro-success-panel {
-        @apply relative bg-ro-grijs-1 py-4 pl-10 pr-4;
-    }
-    .ro-error-panel {
-        @apply bg-ro-rood-tint2;
-    }
-    .ro-error-input {
-        border: border 2px solid red;
-    }
-    .ro-error-panel .icon {
-        background: no-repeat url(/img/error.svg);
-        background-size: contain;
-        display: block;
-        min-width: 32px;
-        width: 32px;
-        height: 32px;
-        content: "";
-    }
-    .ro-feedback-panel .icon {
-        background: no-repeat url(/img/feedback.svg);
-        background-size: contain;
-        display: block;
-        min-width: 32px;
-        width: 32px;
-        height: 32px;
-        content: "";
-    }
-    .ro-success-panel .icon {
-        background-image: url(/img/success.svg);
-        background-size: contain;
-        display: block;
-        min-width: 32px;
-        width: 32px;
-        height: 32px;
-        content: "";
-    }
-    .ro-nav-link {
-        @apply text-zwart text-2xl p-2 -ml-2 no-underline;
-        /* bring total nav height to 70px */
-        margin-top: 7px;
-        margin-bottom: 7px;
 
-        &:hover {
-            @apply underline;
-        }
-        &:visited {
-            @apply text-zwart;
-        }
+     &:hover:before {
+        color: #000;
     }
 }
 

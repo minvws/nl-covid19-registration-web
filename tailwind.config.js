@@ -97,6 +97,9 @@ module.exports = {
             listStyleType: {
                 square: "square",
             },
+            screens: {
+                print: { raw: "print" },
+            },
         },
     },
 

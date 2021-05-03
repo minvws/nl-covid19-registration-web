@@ -6,15 +6,15 @@
     @endisset
 
     @isset($description)
-    <p class="mb-4">{{ $description }}</p>
+    <p>{{ $description }}</p>
     @endisset
 
     <form wire:submit.prevent="{{ $submit }}">
-        <div class="ro-content-panel">
+        <div>
             {{ $form }}
 
             @isset($actions)
-            <div class="flex items-center justify-end mt-4">
+            <div>
                 {{ $actions }}
             </div>
             @endisset

@@ -31,6 +31,9 @@ class SimilarityTest extends TestCase
             [ 'johnie' ],
             [ 'johniedoe' ],
             [ 'john doe' ],
+            [ 'j0hn@example.org' ],
+            [ 'j0hn@example.com' ],
+            [ 'j0hn@3xample.org' ],
         ];
     }
 
@@ -67,5 +70,14 @@ class SimilarityTest extends TestCase
         $validator = Mockery::mock(Validator::class);
         $validator->shouldReceive('errors->add');
         $this->assertFalse($rule->check('password', $value, null, $validator));
+    }
+
+    public function testNoUser()
+    {
+        $rule = new Similarity();
+        Auth::shouldReceive('user')->andReturnNull();
+
+        $validator = Mockery::mock(Validator::class);
+        $this->assertTrue($rule->check('password', 'foobar', null, $validator));
     }
 }

@@ -1,13 +1,13 @@
 import { importRegisterVaccination, onCsvUpload, validatedRows } from "./csv";
 import { logout } from "./logout";
 import { getFormData } from "./util";
-import { validateBackend, validateRecord } from "./validate";
-import { sanitizeRecord } from "./sanitize";
+import { isRequiredField, validateBackend, validateRecord } from "./validate";
 import { normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
 import { submitDossier, requestNameData, parseQrCode } from "./dossier";
-import trans from "./translate";
+import { sanitizeRecord } from "./sanitize";
+import __ from "./translate";
 
 // Fields to remember and pre-fill
 const remember = [
@@ -53,18 +53,13 @@ function setOldInputs() {
  */
 function clearFormValidation(form) {
     form.classList.remove("failed");
-    form.querySelectorAll(".ro-form-field > span").forEach((span) => {
-        span.classList.add("hidden");
-        span.classList.remove("fadeout-shrink", "fadein");
-    });
-
-    form.querySelectorAll(".ro-error-input").forEach((element) => {
-        element.classList.remove("ro-error-input");
+    form.querySelectorAll(".error").forEach((errorElement) => {
+        errorElement.classList.add("hidden");
     });
 
     const submitErrorBox = document.getElementById("submitError");
     if (submitErrorBox) {
-        submitErrorBox.classList.add("fadeout", "hidden");
+        submitErrorBox.classList.add("hidden");
     }
 }
 
@@ -77,22 +72,20 @@ function setValidationMessage(field, message, setValidity = true) {
         field.setCustomValidity(message);
         field.reportValidity();
     }
-    let span = field.nextElementSibling;
-    if (!span) span = field.parentNode.nextElementSibling;
-    if (span) {
-        const spanText = span.querySelector(".text");
-        if (!spanText) return;
-        spanText.innerHTML = message;
-        span.classList.remove("hidden");
-        span.classList.add("fadein", "fadeout-shrink");
+    const errorElement = field.parentNode.querySelector(".error");
+    if (errorElement) {
+        errorElement.innerText = message;
+        errorElement.classList.remove("hidden");
     }
 }
 
-function resetValidity(form) {
-    Array.from(form.elements).forEach((input) => {
-        input.setCustomValidity("");
-        input.reportValidity();
-    });
+function resetFormValidity(form) {
+    for (const element of form.elements) resetFieldValidity(element);
+}
+
+function resetFieldValidity(field) {
+    field.setCustomValidity("");
+    field.reportValidity();
 }
 
 /**
@@ -191,15 +184,21 @@ async function submitRegisterVaccination(event) {
     // Sanitize and Encrypt the form data
     const zkviMode = formData["type"] == "dossier";
     formData = sanitizeRecord(formData);
-    const pubkey = parsePubkey(formData.pubkey);
+    const encryptedFormData = Object.assign({}, formData);
+    const pubkey = parsePubkey(encryptedFormData.pubkey);
     const promises = encryptedFields.map(async (field) => {
-        if (formData[field] === undefined) formData[field] = "";
-        formData[field] = await encryptValue(formData[field], pubkey);
+        if (encryptedFormData[field] === undefined) {
+            encryptedFormData[field] = "";
+        }
+        encryptedFormData[field] = await encryptValue(
+            encryptedFormData[field],
+            pubkey
+        );
     });
 
     Promise.all(promises)
         .then(() => {
-            formData["js_detected"] = "1";
+            encryptedFormData["js_detected"] = "1";
 
             // Create duplicate form to set all encrypted values
             let newForm = document.createElement("form");
@@ -210,14 +209,14 @@ async function submitRegisterVaccination(event) {
             document.body.appendChild(newForm);
 
             // Get encrypted data
-            Object.keys(formData).forEach((key) => {
+            Object.keys(encryptedFormData).forEach((key) => {
                 if (
                     key != "vaccineProductNames" &&
                     key != "vaccinationBatches"
                 ) {
                     const field = document.createElement("input");
                     field.name = key;
-                    field.value = formData[key];
+                    field.value = encryptedFormData[key];
 
                     // Add new field to the duplicated form
                     newForm.appendChild(field);
@@ -226,7 +225,9 @@ async function submitRegisterVaccination(event) {
 
             // Do the actual submit
             if (zkviMode) {
-                submitDossier(newForm, formData, form);
+                delete encryptedFormData["vaccineProductNames"];
+                delete encryptedFormData["vaccinationBatches"];
+                submitDossier(newForm, encryptedFormData, formData);
             } else {
                 newForm.submit();
             }
@@ -235,6 +236,35 @@ async function submitRegisterVaccination(event) {
             console.error(error);
         });
 }
+
+/**
+ * @param {HTMLElement} field
+ * @param {boolean | undefined} required
+ */
+const setFieldRequired = (field, required) => {
+    const message = field.parentNode.querySelector(".form-element-message");
+    if (required) {
+        field.setAttribute("required", "");
+        message && message.classList.remove("hidden");
+    } else {
+        field.removeAttribute("required");
+        message && message.classList.add("hidden");
+    }
+};
+
+/**
+ * Update required states based on selected registration `type`.
+ * @param {HTMLFormElement} form
+ */
+const updateFormFieldRequiredStates = (form) => {
+    const type = form.elements.type.value;
+    for (const field of form.elements) {
+        if (field.hidden) continue;
+        const required = isRequiredField(field.name, type);
+        if (typeof required === "undefined") continue;
+        setFieldRequired(field, required);
+    }
+};
 
 /**
  * Initialize all forms
@@ -252,6 +282,9 @@ export const initForms = async () => {
     // Add submit handler for register vaccination form
     let registerVaccinationForm = document.forms["register-vaccination"];
     if (registerVaccinationForm) {
+        // Update field required states
+        updateFormFieldRequiredStates(registerVaccinationForm);
+
         // Add event handlers for the type switch
         const typeElement = registerVaccinationForm.querySelector(
             "#type-switcher"
@@ -259,19 +292,23 @@ export const initForms = async () => {
 
         typeElement.addEventListener("input", function (event) {
             const selectedType = event.target.value;
+            // TODO: only remove "type" classes
             registerVaccinationForm.classList = [];
             registerVaccinationForm.classList.add(selectedType);
 
             // Reset values from other 'hidden/switchable' fields after
             // changing the type, prevent validation from getting stuck
-            switchableFields.forEach((field) => {
+            for (const field of switchableFields) {
                 if (registerVaccinationForm[field] && selectedType !== field) {
                     registerVaccinationForm[field].value = "";
                 }
-            });
+            }
 
             // Clear existing customValidation after switching types
-            resetValidity(registerVaccinationForm);
+            resetFormValidity(registerVaccinationForm);
+
+            // Update field required states
+            updateFormFieldRequiredStates(registerVaccinationForm);
         });
 
         // Submit handler
@@ -280,8 +317,8 @@ export const initForms = async () => {
             submitRegisterVaccination
         );
 
-        registerVaccinationForm.addEventListener("input", function () {
-            resetValidity(registerVaccinationForm);
+        registerVaccinationForm.addEventListener("input", function (event) {
+            resetFieldValidity(event.target);
         });
     }
 
@@ -318,9 +355,7 @@ export const initForms = async () => {
             "submit",
             function handleSubmit(event) {
                 importRegisterVaccination(event, validatedRows);
-                importVaccinationForm.querySelector(
-                    ".import-button"
-                ).disabled = true;
+                importVaccinationForm.querySelector("button").disabled = true;
             }
         );
     }
@@ -340,19 +375,25 @@ export const initForms = async () => {
             if (!bsn) {
                 setValidationMessage(
                     dossierForm["bsn"],
-                    trans("Field is required")
+                    __("This is a required field")
                 );
             }
 
             if (!date_of_birth) {
                 setValidationMessage(
                     dossierForm["date_of_birth"],
-                    trans("Field is required")
+                    __("This is a required field")
                 );
             }
 
             if (date_of_birth && bsn) {
-                requestNameData(dossierForm, bsn, date_of_birth, zkviPubkey);
+                // TODO handle error
+                requestNameData(
+                    dossierForm,
+                    bsn,
+                    date_of_birth,
+                    zkviPubkey
+                ).catch(console.error);
             }
         });
 
@@ -361,8 +402,8 @@ export const initForms = async () => {
             window.print();
         });
 
-        dossierForm.addEventListener("input", function () {
-            resetValidity(dossierForm);
+        dossierForm.addEventListener("input", function (event) {
+            resetFieldValidity(event.target);
         });
     }
 
@@ -379,9 +420,12 @@ export const initForms = async () => {
         const qrCodeField = document.querySelector("#qr_code");
         qrCodeField.addEventListener("input", parseQrCode);
 
-        dossierImportVaccinationForm.addEventListener("input", function () {
-            resetValidity(dossierImportVaccinationForm);
-        });
+        dossierImportVaccinationForm.addEventListener(
+            "input",
+            function (event) {
+                resetFieldValidity(event.target);
+            }
+        );
     }
 
     const logoutLink = document.querySelector("#logout");

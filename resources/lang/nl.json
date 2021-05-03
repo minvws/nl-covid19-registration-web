@@ -1,13 +1,11 @@
 {
     "Email": "E-mail",
     "Password": "Wachtwoord",
-    "Remember me": "Onthoud mijn gegevens",
     "Login": "Inloggen",
     "Login to application": "Inloggen op",
     "Please confirm access to your account by entering the authentication code provided by your authenticator application.":
         "Bevestig toegang tot uw account door de authenticatiecode in te voeren die door uw authenticator-toepassing is verstrekt.",
     "Code": "Authenticatiecode",
-    "Manage Account": "Accountbeheer",
     "Profile": "Profiel",
     "Logout": "Uitloggen",
     "Vaccinations": "Vaccinaties",
@@ -28,28 +26,11 @@
     "Notifications loading": "De notificaties worden geladen, even geduld",
     "Register user": "Registreer gebruiker",
     "Users": "Gebruikers",
-    "User details": "Gebruiker details",
-    "This is where basic user information is registered":
-        "Hier wordt basale accountinformatie opgeslagen",
     "Name": "Volledige naam",
-    "Browser Sessions": "Browser sessies",
-    "Manage and logout your active sessions on other browsers and devices.":
-        "Beheer uw actieve sessies op andere browsers en apparaten en log deze desgewenst uit.",
-    "Delete Account": "Verwijder account",
-    "Permanently delete your account.":
-        "Permanent verwijderen van uw account.",
-    "This device": "Dit apparaat",
-    "Logout Other Browser Sessions": "Andere browsersessies afmelden",
-    "If necessary, you may logout of all of your other browser sessions across all of your devices. Some of your recent sessions are listed below; however, this list may not be exhaustive. If you feel your account has been compromised, you should also update your password.":
-        "Indien nodig kunt u op al uw apparaten uitloggen bij al uw andere browsersessies. Enkele van uw recente sessies staan hieronder vermeld; deze lijst is echter mogelijk niet volledig. Als u denkt dat uw account is gehackt, dient u ook contact op te nemen met uw functionaris gegevensbescherming.",
-    "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.":
-        "Zodra uw account is verwijderd, worden al zijn bronnen en gegevens permanent verwijderd. Download alle gegevens of informatie die u wilt bewaren voordat u uw account verwijdert.",
     "Whoops! Something went wrong.": "Er is een fout opgetreden.",
     "The provided two factor authentication code was invalid.":
         "De opgegeven tweefactorauthenticatiecode was ongeldig.",
     "Notifications": "Notificaties",
-    "Please make sure this issue is resolved":
-        "Zorg er voor dat dit probleem opgelost is",
     "Correct the records from the notifications and re-enter them":
         "Corrigeer de waardes uit de notificaties en voer ze opnieuw in",
     "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.":
@@ -58,15 +39,6 @@
     "Mark selected as resolved": "Markeer selectie als afgehandeld",
     "The issues related to this registration have been solved":
         "Deze registratiegegevens zijn gecorrigeerd en opnieuw ingevoerd",
-    "No data provided":
-        "Geen informatie opgegeven, selecteer de gecorrigeerde waarden in het bovenstaande formulier",
-    "Are all issues relating to this registration resolved?":
-        "Zijn alle problemen met betrekking tot deze registratie opgelost?",
-    "Nevermind": "Annuleren",
-    "Please enter your password to confirm you would like to logout of your other browser sessions across all of your devices.":
-        "Voer uw wachtwoord in om te bevestigen dat u zich wilt afmelden bij uw andere browsersessies op al uw apparaten.",
-    "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.":
-        "Weet u zeker dat u uw account wilt verwijderen? Zodra uw account is verwijderd, worden al zijn bronnen en gegevens permanent verwijderd. Voer uw wachtwoord in om te bevestigen dat u uw account permanent wilt verwijderen.",
     "Finish onboarding user":
         "Verder gaan met het onboarden van de gebruiker",
     "Regenerate password": "Genereer nieuw wachtwoord",
@@ -88,8 +60,8 @@
     "Applicator": "Toediener",
     "Applicator function": "Functie toediener",
     "Selection criterion": "Selectiecriterium",
-    "Javascript not detected": "Javascript is niet gedetecteerd, schakel deze in of vraag uw systeembeheerder om hulp.",
-    "Browser to old": "Uw browser is helaas te oud voor deze omgeving. Download een moderne browser om door te gaan of vraag uw systeembeheerder om hulp.",
+    "Javascript not detected": "JavaScript is vereist voor deze applicatie. Schakel het in of vraag uw systeembeheerder om hulp.",
+    "Browser too old": "Uw browser is helaas te oud voor deze omgeving. Download een moderne browser om door te gaan of vraag uw systeembeheerder om hulp.",
     "Skip to content": "Ga direct naar inhoud",
     "Registration": "Registratietype",
     "Update Password": "Wachtwoord aanpassen",
@@ -156,7 +128,7 @@
     "Vaccination registered.": "Vaccinatie geregistreerd.",
     "Manage existing user": "Beheer bestaande gebruiker",
     "User onboarded.": "Gebruiker is toegevoegd en geactiveerd",
-    "Saved": "Opgeslagen",
+    "Saved.": "Opgeslagen.",
     "Session deleted": "Sessie gesloten, gebruiker is uitgelogd",
     "The provided password does not match your current password.":
         "Het gegeven wachtwoord komt niet overeen met huidige wachtwoord.",
@@ -166,14 +138,12 @@
         "8 of 9 cijferig BSN zonder punten of spaties.",
     "Year of Birth, between 1900 and current year. YYYY format.":
         "Geboortejaar, tussen 1900 en huidig jaar. JJJJ formaat.",
-    "Date in YYYY-MM-DD format.": "Datum in JJJJ-MM-DD formaat.",
     "Please have the user read the authentication code provided by their authenticator application to you.":
         "Laat de gebruiker a.u.b. de door hun authenticator-toepassing verstrekte authenticatiecode voorlezen.",
     "Invalid base64 encoding. Please re-enter data.":
         "Ongeldige base64 encodering. Graag data opnieuw invullen.",
     "Get back to work": "Ga terug naar het beginscherm.",
     "Error": "Foutcode",
-    "Not found": "Niet gevonden",
     "Unauthorized": "Niet geautoriseerd",
     "Forbidden": "Niet toegestaan",
     "Precondition Failed": "De informatie is niet compleet",
@@ -181,9 +151,7 @@
     "Too Many Requests": "Uw maximum is bereikt",
     "Server Error": "Server fout",
     "Service Unavailable": "Service niet beschikbaar",
-    "No valid UZI data found": "UZI data niet gevonden",
     "Please wait a while": "Wacht even voor u het weer probeert",
-    "Not Found": "Pagina niet gevonden",
     "Time of error": "Tijdstip van foutmelding",
     "Logged in successfully": "Succesvol ingelogd",
     "COA healtcare number": "COA zorgnummer",
@@ -200,7 +168,6 @@
     "Additional documentation": "Documentatie",
     "UZI Whitelist": "UZI-pas gebruikers",
     "Disabled UZI users": "Inactieve UZI-pas gebruikers",
-    "The date of the vaccination date is before the entry date of this vaccine": "De datum van de vaccinatie ligt voor de begindatum van deze batch",
     "Active UZI users": "Actieve UZI-pas gebruikers",
     "Please enter the full name and UZI-number of a new registrator.":
         "Vul hier de volledige naam en het UZI Abonneenummer van een nieuwe registrant in.",
@@ -210,6 +177,7 @@
     "User set to active": "Gebruiker op actief gezet",
     "User set to inactive": "Gebruiker op inactief gezet",
     "Login with UZI card": "Inloggen met UZI-pas",
+    "Follow the instructions to login with your UZI card": "Volg de onderstaande stappen om in te loggen met uw UZI-pas.",
     "Are you seeing the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”?": "Krijgt u de melding “Certificaat niet gevonden” of “Cannot establish a secure connection to server”?",
       "Place your UZI card in the card reader and wait until the green light is lit.": "Plaats uw UZI-pas in de kaartlezer en wacht tot het groene lampje brandt.",
     "Click on the 'Login with UZI card' button.": "Klik op de 'Inloggen met UZI-pas' knop.",
@@ -217,11 +185,9 @@
     "Enter the PIN code for the selected certificate and press OK.": "Voer de pincode van het geselecteerde certificaat in en druk op OK.",
       "Please use a valid BSN": "Voer een geldig BSN in",
     "This is a required field": "Dit is een verplicht veld",
-    "The vaccination date is before the entry date of this vaccine": "De vaccinatiedatum is voor de begindatum van het lotnummer",
     "Enter a numeric value": "Voer een numerieke waarde in",
     "Enter at least [PARAM] character": "Voer minimaal [PARAM] tekens in",
     "Enter at most [PARAM] characters": "Voer maximaal [PARAM] tekens in",
-    "Vaccination number is not 1 or 2": "Vaccinatienummer is niet 1 of 2",
     "Select one of the provided values":
         "Kies één van de voorgeschreven waarden",
     "Enter a valid date in YYYY-MM-DD format":
@@ -238,30 +204,10 @@
     "Enter a valid G-standard vaccination name":
         "Voer een geldige G-Standaard vaccin-naam in",
     "Enter a valid lot number": "Voer een geldig batchnummer in",
-    "Are you seeing the message \"Certificate not found\" or \"Cannot establish a secure connection to server\"?":
-        "Krijgt u de melding “Certificaat niet gevonden” of “Cannot establish a secure connection to server”?",
-    "Check if you use the correct software for your UZI card":
-        "Controleer dan of u de juiste software gebruikt voor uw UZI pas.",
-    "Download the <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">official software</a> for your UZI card.":
-        "Download de <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">officiële software</a> voor uw UZI pas.",
-    "BSN: Received insufficient data to validate against.":
-        "Er zijn onvoldoende gegevens om het BSN mee te valideren.",
-    "BSN: Failed to retrieve persoon data from BSN.":
-        "Het is niet gelukt om de persoonsgegevens uit het BRP register op te halen.",
-    "BSN: Failed because year of birth not identical.":
-        "Het geboortejaar komt niet overeen met dat in het BRP register.",
-    "BSN: Failed because name is not identical or fuzzy matching.":
-        "De naam komt niet overeen met die in het BRP register.",
-    "Postal Code: could not extract digits from postal code.":
-        "De vier cijfers uit de postcode werden niet herkend.",
-    "Year of Birth: Could not extract year from birthdate":
-        "Het geboortejaar werd niet herkend.",
+    "If you see the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”, check you are using the correct <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" rel=\"external\" target=\"_blank\">card reader and software</a> for your UZI card":
+        "Krijgt u de melding “Certificaat niet gevonden” of “Cannot establish a secure connection to server”? Controleer dan of u de juiste <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" rel=\"external\" target=\"_blank\">kaartlezer en software</a> gebruikt voor uw UZI-pas.",
     "The registration of the vaccination failed, please check the information in the form":
         "Het registreren van de vaccinatie is mislukt, controleer de opgegeven informatie in het bovenstaande formulier.",
-    "message": "Melding",
-    "note": "Notitie",
-    "year_of_birth": "Geboortejaar",
-    "surname": "Achternaam / Geboortenaam",
     "This lot number does not exist for this vaccine":
         "Dit batchnummer bestaat niet voor dit vaccin",
     "Not all records could be processed from the vaccination registration":
@@ -272,9 +218,6 @@
     "Submitted at": "Verzonden op",
     "Row number": "Rij nummer",
     "Reason": "Reden voor afwijziging",
-    "Resolved": "Afgehandeld",
-    "This is NOT a test BSN": "Dit is GEEN test-BSN",
-    "This is a test BSN": "Dit is een test-BSN",
     "Logged in as": "Ingelogd als",
     "The provided location is not valid, allowed values are: AR, BO, CU, SA, SE, SM": "De ingevoerde locatie is niet correct, toegestaande waardes zijn: AR, BO, CU, SA, SE, SM",
     "Yes, I have checked above data": "Ik heb bovenstaande gegevens gecontroleerd",
@@ -282,17 +225,14 @@
     "doctor opt-in": "Geeft toestemming om informatie te delen met de huisarts",
     "Health declaration": "Gezondheidsverklaring",
     "Health declaration check": "Gezondheidsverklaring goedgekeurd",
-    "Create dossier": "Maak dossier",
     "Health declaration notes": "Extra notities",
     "Personal data": "Persoonsgegevens",
-    "The registration of the medical dossier failed, please check above fields and try again": "Het aanmaken van het medisch dossier is mislukt, corrigeer bovenstaande velden en probeer het opnieuw",
     "Medical dossier": "Medisch dossier",
     "Request name data": "Naamgegevens ophalen",
     "Or manual entry": "Of handmatige invoer",
     "Failed to read Qr code": "Het lezen van de Qr code is mislukt, probeer het nog eens",
     "Dossier id has been used before": "Dossier id is al gebruikt",
     "Dossier id is invalid": "Dossier id is niet geldig",
-    "Zkvi registration": "Zkvi registratie",
     "Your password must adhere to the following rules:": "Uw wachtwoord moet voldoen aan de volgende regels:",
     "It must be at least 14 characters long.": "Het dient minimaal 14 karakters lang te zijn.",
     "Cannot be similar to your name or email address.": "Het mag niet lijken op uw naam of e-mailadres.",
@@ -304,10 +244,36 @@
     "Unknown or invalid column": "Onbekende of ongeldige kolom",
     "The file could not be read": "Het bestand kon niet gelezen worden",
     "Request name details failed": "Het ophalen van naamgegevens is mislukt, probeer het opnieuw",
-    "This is field is required": "Dit veld is verplicht",
     "Dutch ID name label": "naam / surname",
     "Dutch id first name label": "voornamen / given names",
+    "Dutch ID location label": "woonplaats",
     "Yes": "Ja",
-    "Day of birth": "Geboortedag",
-    "Month of birth": "Geboortemaand"
+    "Password cannot be similar to your email address.": "Wachtwoord mag niet lijken op het email adres",
+    "Password cannot be similar to your name.": "Wachtwoord mag niet lijken op de gebruikersnaam",
+    "Password cannot be a common password.": "Wachtwoord mag niet een veel voorkomende term zijn",
+    "Password cannot be all numerical.": "Wachtwoord mag niet alleen numerieke waardes bevatten",
+    "The password confirmation does not match the password.": "Wachtwoord bevestiging is niet gelijk aan het wachtwoord",
+    "Invalid data received!": "Incorrecte data ontvangen!",
+    "Forgot your password?": "Wachtwoord vergeten?",
+    "Agb code": "AGB code",
+    "User already onboarded!": "Gebruiker reeds geregistreerd.",
+    "Inspection request filed.": "Inspectie rapport ingevuld",
+    "Dossier ID": "Dossier ID",
+    "QR scan": "QR scan",
+    "First vaccination date": "Eerste vaccinatiedatum",
+    "Second vaccination date": "Tweede vaccinatiedatum",
+    "Previous Dossiers": "Vorige dossiers",
+    "No data provided": "Geen informatie opgegeven",
+    "Field is required": "Veld is verplicht",
+    "Not Found": "Niet gevonden",
+    "The date of the vaccination date is before the entry date of this vaccine": "De datum van de vaccinatie is voor de begindatum van dit vaccin.",
+    "message": "Melding",
+    "note": "Notitie",
+    "year_of_birth": "Geboortejaar",
+    "surname": "Achternaam / Geboortenaam",
+    "ID/passport check": "ID-/paspoort-controle",
+    "QR code": "QR-code",
+    "This QR code contains personal information! Do not share or photograph this document.": "Deze QR-code bevat persoonlijke gegevens! Dit document niet delen of fotograferen.",
+    "Menu": "Menu",
+    "Close menu": "Sluit menu"
 }

@@ -1,159 +1,173 @@
 <x-app-layout>
-    <div class="flex-grow flex flex-col items-center px-4 pb-4 sm:pb-8">
-        <div class="w-full sm:max-w-2xl">
-            <h1 class="mb-4">
-                {{ __('Register user') }}
-            </h1>
+    <section class="form-view">
+        <div>
+            <h1>{{ __('Register user') }}</h1>
+
+            <p>
+                {{ __('Please enter the full name and email address of a new registrator.')}}
+            </p>
+            <p>
+                {{ __('A registrator can register vaccinations.')}}
+                {{ __('Please ensure this person is standing next to you and has installed the authenticator app to scan the QR code.')}}
+                {{ __('You will not be able to use your own email address again here.')}}
+                {{ __('If you want to read the instruction manual first, please click here')}} <a href="{{ config('app.documentation_link') }}" target="_blank" rel="noreferrer">{{ config('app.documentation_link') }}</a>
+            </p>
 
             <form method="POST" action="{{ route(config('routes.users').'.store') }}" autocomplete="off">
                 @csrf
 
-                <p class="mb-4">
-                    {{ __('Please enter the full name and email address of a new registrator.')}}
-                </p>
-                <p class="mb-4 text-sm">
-                    {{ __('A registrator can register vaccinations.')}}
-                    {{ __('Please ensure this person is standing next to you and has installed the authenticator app to scan the QR code.')}}
-                    {{ __('You will not be able to use your own email address again here.')}}
-                    {{ __('If you want to read the instruction manual first, please click here')}} <a href="{{ config('app.documentation_link') }}" target="_blank" rel="noreferrer">{{ config('app.documentation_link') }}</a>
-                </p>
+                @error('email')
+                <p class="error">{{ $message }}</p>
+                @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->exists())
+                <a class="underline block mt-2" href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">{{__('Finish onboarding user') }}</a>
+                @endif
+                @enderror
 
-                <div class="ro-content-panel">
-                    <div class="ro-form-field">
-                        <x-label for="name">
-                            {{  __('Name') }}
-                        </x-label>
-                        <x-input id="name" name="name" type="text" :value="old('name')"
-                            required autofocus autocomplete="off" />
-                        @error('lot_number') <span class="text-red-500 hidden-6000">{{ $message }}</span>@enderror
-                        <span class="text-red-500 block mt-2 inline hidden"></span>
-                    </div>
-
-                    <div class="ro-form-field mt-4">
-                        <x-label for="email">
-                            {{ __('Email') }}
-                        </x-label>
-                        <x-input id="email" name="email" type="email" :value="old('email')"
-                            required autocomplete="off" />
-                        @error('email')
-                            <span class="flex flex-grow w-full ro-error-panel inline p-4 hidden-6000">
-                                <span class="flex-2 icon mr-4"></span>
-                                <p class="flex-grow text">{{ $message }}</p>
-                            </span>
-                            @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->exists())
-                                <a class="underline block mt-2" href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">{{__('Finish onboarding user') }}</a>
-                            @endif
-                        @enderror
-                    </div>
-
-                    <div class="flex items-center justify-end mt-4">
-                        <x-button cypress-tag="register_btn" class="ml-4">
-                            {{ __('Register') }}
-                        </x-button>
+                <div>
+                    <label for="name">{{  __('Name') }}</label>
+                    <div>
+                    <input id="name" name="name" type="text" :value="old('name')"
+                        required autofocus autocomplete="off" />
+                        @error('name') <p class="error">{{ $message }}</p>@enderror
+                        <p class="error hidden"></p>
                     </div>
                 </div>
+
+                <div>
+                    <label for="email">{{ __('Email') }}</label>
+                    <div>
+                        <input id="email" name="email" type="email" :value="old('email')"
+                            required autocomplete="off" />
+                        <p class="error hidden"></p>
+                    </div>
+                </div>
+
+                <x-button cypress-tag="register_btn">{{ __('Register') }}</x-button>
             </form>
 
-
             @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->exists())
-            <h2 class="mt-4">
-                {{ __('Manage existing user') }}
-            </h2>
+            <h2>{{ __('Manage existing user') }}</h2>
             {{-- TODO fix actual regenerate action --}}
             <form method="POST" action="{{ route(config('routes.users').'.regenerate', App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->first()) }}">
                 @csrf
-                <div class="ro-content-panel">
-                    <div class="ro-form-field">
-                        <x-label for="email">
-                            {{ __('Email') }}
-                        </x-label>
-                        <x-input disabled id="email" name="email" type="email"
+                <div>
+                    <label for="email">{{ __('Email') }}</label>
+                    <div>
+                        <input disabled id="email" name="email" type="email"
                             value="{{ old('email') }}" required autocomplete="off" />
-                    </div>
-                    <div class="flex items-center justify-end mt-4">
-                        <x-button class="ml-4">
-                            {{ __('Regenerate password') }}
-                        </x-button>
+                        <p class="error hidden"></p>
                     </div>
                 </div>
+                <button>{{ __('Regenerate password') }}</button>
             </form>
             @endif
-
-            <h1 class="mt-4">
-                {{ __('Active users') }}
-            </h1>
-
-            <div class="ro-content-panel">
-                @forelse($activeUsers as $user)
-                <div class="mb-8">
-                    <strong>{{ $user->email }}</strong>
-                    <div class="flex mt-2 multi-buttons">
-                        <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
-                            @csrf
-                            <x-button>
-                                {{ __('Deactivate') }}
-                            </x-button>
-                        </form>
-                        <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
-                            @csrf
-                            <x-button>
-                                {{ __('Reset 2FA') }}
-                            </x-button>
-                        </form>
-                        <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
-                            @csrf
-                            <x-button>
-                                {{ __('Reset password') }}
-                            </x-button>
-                        </form>
-                        <form method="POST" action="{{ route(config('routes.users').'.delete-session', $user->id) }}">
-                            @csrf
-                            <x-button>
-                                {{ __('Delete session') }}
-                            </x-button>
-                        </form>
-                    </div>
-                </div>
-                @empty
-                    <strong>{{ __('No active users found') }}</strong>
-                @endforelse
-            </div>
-
-            <h1 class="mt-4">
-                {{ __('Inactive users') }}
-            </h1>
-
-            <div class="ro-content-panel">
-                @forelse($inactiveUsers as $user)
-                <div class="mb-8">
-                    <strong>{{ $user->email }}</strong>
-                    <div class="flex mt-2 multi-buttons">
-                        <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
-                            @csrf
-                            <x-button>
-                                {{ __('Activate') }}
-                            </x-button>
-                        </form>
-                        <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
-                            @csrf
-                            <x-button>
-                                {{ __('Reset 2FA') }}
-                            </x-button>
-                        </form>
-                        <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
-                            @csrf
-                            <x-button>
-                                {{ __('Reset password') }}
-                            </x-button>
-                        </form>
-                    </div>
-                </div>
-                @empty
-                    <strong>{{ __('No inactive users found') }}</strong>
-                @endforelse
-            </div>
-
         </div>
-    </div>
+    </section>
 
+    <section class="form-view">
+        <div>
+            <h1>{{ __('Active users') }}</h1>
+            @if(count($activeUsers))
+            <div class="horizontal-scroll">
+                <table>
+                    <caption>{{ __('Active users') }}:</caption>
+                    <thead>
+                        <tr>
+                            <th>{{ __('Email') }}</th>
+                            <th>{{ __('Deactivate') }}</th>
+                            <th>{{ __('Reset 2FA') }}</th>
+                            <th>{{ __('Reset password') }}</th>
+                            <th>{{ __('Delete session') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($activeUsers as $user)
+                        <tr>
+                            <td>{{ $user->email }}</td>
+                            <td>
+                                <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
+                                    @csrf
+                                    <x-button class="ro-icon ro-icon-on-off action-button">{{ __('Deactivate') }}</x-button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
+                                    @csrf
+                                    <x-button class="ro-icon ro-icon-smartphone action-button">{{ __('Reset 2FA') }}</x-button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
+                                    @csrf
+                                    <x-button class="ro-icon ro-icon-lock-closed action-button">{{ __('Reset password') }}</x-button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="POST" action="{{ route(config('routes.users').'.delete-session', $user->id) }}">
+                                    @csrf
+                                    <x-button class="ro-icon ro-icon-close action-button">{{ __('Delete session') }}</x-button>
+                                </form>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @else
+            <div class="bg-color-offset p-8 my-8">
+                <p>{{ __('No active users found') }}</p>
+            </div>
+            @endif
+        </div>
+    </section>
+
+    <section class="form-view">
+        <div>
+            <h1>{{ __('Inactive users') }}</h1>
+            @if(count($inactiveUsers))
+            <div class="horizontal-scroll">
+                <table>
+                    <caption>{{ __('Inactive users') }}:</caption>
+                    <thead>
+                        <tr>
+                            <th>{{ __('Email') }}</th>
+                            <th>{{ __('Activate') }}</th>
+                            <th>{{ __('Reset 2FA') }}</th>
+                            <th>{{ __('Reset password') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($inactiveUsers as $user)
+                        <tr>
+                            <td>{{ $user->email }}</td>
+                            <td>
+                                <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
+                                    @csrf
+                                    <x-button class="ro-icon ro-icon-on-off action-button">{{ __('Activate') }}</x-button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
+                                    @csrf
+                                    <x-button class="ro-icon ro-icon-smartphone action-button">{{ __('Reset 2FA') }}</x-button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
+                                    @csrf
+                                    <x-button class="ro-icon ro-icon-lock-closed action-button">{{ __('Reset password') }}</x-button>
+                                </form>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @else
+            <div class="bg-color-offset p-8 my-8">
+                <p>{{ __('No inactive users found') }}</p>
+            </div>
+            @endif
+        </div>
+    </section>
 </x-app-layout>

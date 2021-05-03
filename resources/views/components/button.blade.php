@@ -5,8 +5,7 @@
           unset($attributes['cypress-tag']);
         @endphp
     @endif
-    {{ $attributes->merge(['class' => 'ro-button']) }}>
-    <span>
-        {{ $slot }}
-    </span>
+    {{ $attributes }}
+>
+    {{ $slot }}
 </button>

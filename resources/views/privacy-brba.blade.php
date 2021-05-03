@@ -9,79 +9,15 @@
         <link rel="preload" href="/fonts/RO-SansWebText-Regular.woff2" as="font">
         <link rel="preload" href="/fonts/RO-SansWebText-Bold.woff2" as="font">
         <link rel="stylesheet" href="{{ url('css/app.css') }}">
-        <style type="text/css">
-          main.privacystatement{
-            max-width: 1200px;
-            margin:0 auto;
-          }
-          .privacystatement article.content{
-            max-width: 66.66667%;
-            padding-right: 16px;
-            padding-left: 16px;
-            margin:0 auto;
-          }
-          .privacystatement h2{
-            font-size: 1.80203rem;
-            line-height: 1.38732;
-          }
-          .privacystatement ol,
-          .privacystatement ul{
-            list-style-type: none;
-            margin-bottom: 1em;
-          }
-          .privacystatement li{
-            position: relative;
-            padding-left: calc(7px + 0.75rem)
-          }
-          .privacystatement li:before{
-            position: absolute;
-            left: 0;
-            content: "";
-            background: #000;
-            display: block;
-            text-indent: -0.1em;
-            width: 7px;
-            height: 7px;
-            top: 9.5px;
-          }
-          .privacystatement p{
-            margin-bottom:1.25rem;
-          }
-          .privacystatement a{
-            color: #01689b;
-          }
-          .privacystatement a:hover{
-            color: #01496d
-          }
-          a.external {
-            position: relative;
-            padding-left: 1rem;
-          }
-          a.external::before {
-	          content: "";
-	          font-family: "RO Icons";
-	          font-size: .7rem;
-	          font-weight: normal;
-	          line-height: inherit;
-	          -webkit-font-smoothing: antialiased;
-	          -moz-osx-font-smoothing: grayscale;
-	          position: absolute;
-	          top: 3px;
-	          left: 2px;
-          }
-        </style>
     </head>
-    <body class="bg-wit text-zwart font-sans antialiased min-h-screen flex flex-col">
-      <x-header />
-      <x-skip-to-content />
-      <x-language />
-      <x-navigation />
+    <body>
+      <x-header>
+        <x-navigation />
+      </x-header>
 
-      <main class="privacystatement">
-        <article class="content">
-          <header class="mt-8">
-            <h1>Privacyverklaring BRBA.</h1>
-          </header>
+      <article>
+        <div>
+          <h1>Privacyverklaring BRBA</h1>
 
           <p>In deze privacyverklaring vindt u alle informatie over hoe BRBA omgaat met
             persoonsgegevens. Ook is in deze verklaring te lezen hoe en waarvoor
@@ -250,7 +186,7 @@
 
             <p>U hebt altijd het recht een klacht over de verwerking van uw
             persoonsgegevens in te dienen bij de
-            <a href="https://autoriteitpersoonsgegevens.nl/nl/contact-met-de-autoriteit-persoonsgegevens/informatie-en-meldpunt-privacy" target="_top" rel="noreferrer" class="external" aria-label="autoriteitpersoonsgegevens.nl (opent externe website)">Autoriteit Persoonsgegevens</a> of bij de rechter.</p>
+            <a href="https://autoriteitpersoonsgegevens.nl/nl/contact-met-de-autoriteit-persoonsgegevens/informatie-en-meldpunt-privacy" target="_top" rel="external noreferrer" aria-label="autoriteitpersoonsgegevens.nl (opent externe website)">Autoriteit Persoonsgegevens</a> of bij de rechter.</p>
           </address>
 
           <h2>9. Beveiliging van uw persoonsgegevens</h2>
@@ -267,8 +203,8 @@
               gewijzigde privacyverklaring op onze website publiceren, waarna deze
               privacyverklaring direct van kracht is. Laatste update van deze
               privacy verklaring is: <time datetime="2021-01-04">4 januari 2021</time>.</p>
-        </article>
-      </main>
+        </div>
+      </article>
       <x-footer />
     </body>
 </html>

@@ -1,6 +1,5 @@
-import { getFormData, getXSRFToken } from "./util";
 import QRious from "qrious";
-import { normalizeRecord } from "./normalize";
+import { getXSRFToken } from "./util";
 import trans from "./translate";
 import {
     encryptValue,
@@ -9,10 +8,9 @@ import {
     toHex,
 } from "./encryption";
 
-function setFailedRequestMessage(nameStatusElement, message) {
-    const spanText = nameStatusElement.querySelector(".text");
-    spanText.innerHTML = message;
-    nameStatusElement.classList.remove("hidden");
+function setFailedRequestMessage(element, message) {
+    element.innerText = message;
+    element.classList.remove("hidden");
 }
 
 export const parseQrCode = (event) => {
@@ -23,11 +21,11 @@ export const parseQrCode = (event) => {
     try {
         parsedQrData = JSON.parse(qrCodeData);
     } catch (error) {
-        setFailedRequestMessage(failedPreview, trans("Failed to read Qr code"));
+        setFailedRequestMessage(failedPreview, trans("Failed to read QR code"));
         return;
     }
     if (!parsedQrData.dossier_id || !parsedQrData.label) {
-        setFailedRequestMessage(failedPreview, trans("Failed to read Qr code"));
+        setFailedRequestMessage(failedPreview, trans("Failed to read QR code"));
         return;
     } else if (parsedQrData) {
         failedPreview.classList.add("hidden");
@@ -51,13 +49,48 @@ export const parseQrCode = (event) => {
     }
 };
 
+function generateDossierResults(dossiers) {
+    const dossiersResults = document.getElementById("result_dossiers");
+    dossiersResults.innerHTML = "";
+    dossiers.forEach((dossier) => {
+        const dossierTemplate = document.getElementById(
+            "result_dossiers_template"
+        );
+        let newDossier = dossierTemplate.content.cloneNode(true);
+        const first_vaccination_date = newDossier.querySelector(
+            ".first_vaccination_text"
+        );
+        const second_vaccination_date = newDossier.querySelector(
+            ".second_vaccination_text"
+        );
+        const lot_number_text = newDossier.querySelector(".lot_number_text");
+        const vaccine_name_text = newDossier.querySelector(
+            ".vaccine_name_text"
+        );
+        const notes_text = newDossier.querySelector(".notes_text");
+        first_vaccination_date.innerHTML = dossier.first_vaccination;
+        second_vaccination_date.innerHTML = dossier.second_vaccination;
+        lot_number_text.innerHTML = dossier.lot_number;
+        vaccine_name_text.innerHTML = dossier.vaccine_name;
+        notes_text.innerHTML = dossier.note;
+
+        dossiersResults.appendChild(newDossier);
+    });
+}
+
 export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
+    const idCardPreview = document.getElementById("id_card_preview");
+    const previousDossiers = document.getElementById("previous_dossiers");
+
+    idCardPreview.classList.add("hidden");
+    previousDossiers.classList.add("hidden");
+
     bsn = await encryptValue(bsn, pubkey);
     date_of_birth = await encryptValue(date_of_birth, pubkey);
     const pair = await generateKeyPair();
 
     const token = getXSRFToken();
-    return await fetch(form.action + "/lookup", {
+    const response = await fetch(form.action + "/lookup", {
         credentials: "same-origin",
         headers: token
             ? {
@@ -75,57 +108,75 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
             date_of_birth: date_of_birth,
             pubkey: toHex(pair.publicKey),
         }),
-    }).then(async (response) => {
-        const nameStatusElement = document.getElementById("name_status_text");
-
-        if (response.status != 200) {
-            setFailedRequestMessage(
-                nameStatusElement,
-                trans("Request name details failed")
-            );
-            return;
-        }
-
-        const content = await response.json();
-        if (content.errors) {
-            setFailedRequestMessage(
-                nameStatusElement,
-                trans("Request name details failed")
-            );
-            return;
-        }
-
-        nameStatusElement.classList.add("hidden");
-
-        const names = {
-            result_first_name: "firstNames",
-            result_prefix_surname: "prefixSurname",
-            result_surname: "surname",
-            result_location: "location",
-        };
-
-        // Add decrypted names to view
-        Object.keys(names).forEach(async (key) => {
-            let decryptedName = await decryptValue(
-                content[names[key]],
-                pair.publicKey,
-                pair.privateKey
-            );
-            decryptedName = String.fromCharCode(...decryptedName);
-            document.getElementById(key).innerHTML = decryptedName;
-            if (key == "result_location") {
-                document.getElementById("location").value = decryptedName;
-            }
-        });
     });
+    const nameStatusElement = document.getElementById("name_status_text");
+
+    if (response.status != 200) {
+        setFailedRequestMessage(
+            nameStatusElement,
+            trans("Request name details failed")
+        );
+        return;
+    }
+
+    const content = await response.json();
+    if (content.errors) {
+        setFailedRequestMessage(
+            nameStatusElement,
+            trans("Request name details failed")
+        );
+        return;
+    }
+
+    nameStatusElement.classList.add("hidden");
+
+    const names = {
+        result_first_name: "firstNames",
+        result_prefix_surname: "prefixSurname",
+        result_surname: "surname",
+        result_location: "location",
+        result_dossiers: "dossiers",
+    };
+
+    // Unhide ID card preview
+    idCardPreview.classList.remove("hidden");
+
+    // Add decrypted names to view
+    for (const key of Object.keys(names)) {
+        let decryptedName = await decryptValue(
+            content[names[key]],
+            pair.publicKey,
+            pair.privateKey
+        );
+        decryptedName = String.fromCharCode(...decryptedName);
+        const item = document.getElementById(key);
+        if (key == "result_dossiers") {
+            const dossiers = JSON.parse(decryptedName);
+            if (dossiers && dossiers.length) {
+                previousDossiers.classList.remove("hidden");
+                generateDossierResults(dossiers);
+            }
+        } else {
+            item.innerHTML = decryptedName;
+        }
+
+        // Also update the form with the location and surname
+        if (key == "result_location") {
+            document.getElementById("location").value = decryptedName;
+        }
+        if (key == "result_surname") {
+            document.getElementById("surname").value = decryptedName;
+        }
+    }
 };
 
-export const submitDossier = async (form, formData, otherForm) => {
-    delete formData["vaccineProductNames"];
-    delete formData["vaccinationBatches"];
-
+export const submitDossier = async (
+    form,
+    encryptedFormData,
+    originalFormData
+) => {
     const token = getXSRFToken();
-    await fetch(form.action, {
+    const response = await fetch(form.action, {
         credentials: "same-origin",
         headers: token
             ? {
@@ -138,44 +189,44 @@ export const submitDossier = async (form, formData, otherForm) => {
                   "X-Requested-With": "XMLHttpRequest",
               },
         method: "POST",
-        body: JSON.stringify(formData),
-    }).then(async (response) => {
-        if (response.status != 200) {
-            // TODO handle server failure
-            return;
-        }
+        body: JSON.stringify(encryptedFormData),
+    });
 
-        const previousFormData = normalizeRecord(getFormData(otherForm));
-        ["first_name", "prefix_surname", "surname"].forEach((key) => {
-            previousFormData[key] = document.getElementById(
-                "result_" + key
-            ).innerHTML;
-        });
+    if (response.status != 200) {
+        console.error("Request failed");
+        // TODO handle server failure
+        return;
+    }
 
-        document.getElementById("create").hidden = true;
-        document.getElementById("print").classList = [];
+    ["first_name", "prefix_surname", "surname"].forEach((key) => {
+        originalFormData[key] = document.getElementById(
+            "result_" + key
+        ).innerHTML;
+    });
 
-        const data = await response.json();
-        previousFormData["dossier_id"] = data.dossierId;
-        Object.keys(previousFormData).forEach((key) => {
-            const element = document.getElementById(`confirm_${key}`);
-            if (element) {
-                let previousValue = previousFormData[key];
-                if (previousValue == "on") {
-                    previousValue = trans("Yes");
-                }
-                element.innerHTML = previousValue;
+    document.getElementById("create").classList.add("hidden");
+    document.getElementById("print").classList.remove("hidden");
+
+    const data = await response.json();
+    originalFormData["dossier_id"] = data.dossierId;
+    Object.keys(originalFormData).forEach((key) => {
+        const element = document.getElementById(`confirm_${key}`);
+        if (element) {
+            let previousValue = originalFormData[key];
+            if (previousValue == "on") {
+                previousValue = trans("Yes");
             }
-        });
+            element.innerHTML = previousValue;
+        }
+    });
 
-        new QRious({
-            element: document.getElementById("qr"),
-            size: 200,
-            value: JSON.stringify({
-                dossier_id: data.dossierId,
-                date_of_vaccination: previousFormData["date_of_vaccination"],
-                label: `${previousFormData["first_name"]} ${previousFormData["prefix_surname"]} ${previousFormData["surname"]}`,
-            }),
-        });
+    new QRious({
+        element: document.getElementById("qr"),
+        size: 200,
+        value: JSON.stringify({
+            dossier_id: data.dossierId,
+            date_of_vaccination: originalFormData["date_of_vaccination"],
+            label: `${originalFormData["first_name"]} ${originalFormData["prefix_surname"]} ${originalFormData["surname"]}`,
+        }),
     });
 };

@@ -1,13 +1,11 @@
 {
     "Email": "E-mail",
     "Password": "Password",
-    "Remember me": "Remember me",
     "Login": "Login",
     "Login to application": "Login to",
     "Please confirm access to your account by entering the authentication code provided by your authenticator application.":
         "Please enter the authentication code provided by your authenticator application.",
     "Code": "Authentication code",
-    "Manage Account": "Manage Account",
     "Profile": "Profile",
     "Logout": "Logout",
     "Vaccinations": "Vaccinations",
@@ -27,42 +25,17 @@
     "Notifications loading": "Loading notification data, please wait",
     "Register user": "Register user",
     "Users": "Users",
-    "User details": "User details",
-    "This is where basic user information is registered":
-        "Here bacis user information is registered",
     "Name": "Name",
-    "Browser Sessions": "Browser sessions",
-    "Manage and logout your active sessions on other browsers and devices.":
-        "Manage your active sessions on other browsers and devices.",
-    "Delete Account": "Delete Account",
-    "Permanently delete your account.": "Permanently delete your account.",
-    "This device": "This device",
-    "Logout Other Browser Sessions": "Logout other browser sessions",
-    "If necessary, you may logout of all of your other browser sessions across all of your devices. Some of your recent sessions are listed below; however, this list may not be exhaustive. If you feel your account has been compromised, you should also update your password.":
-        "If necessary, you may logout of all of your other browser sessions across all of your devices. Some of your recent sessions are listed below; however, this list may not be exhaustive. If you feel your account has been compromised, you should also update your password.",
-    "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.":
-        "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.",
     "Whoops! Something went wrong.": "Whoops! Something went wrong.",
     "The provided two factor authentication code was invalid.":
         "The provided two factor authentication code was invalid.",
     "Notifications": "Notifications",
-    "Please make sure this issue is resolved":
-        "Please make sure this issue is resolved",
     "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.":
         "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.",
     "Mark as resolved": "Mark as resolved",
     "Mark selected as resolved": "Mark selected as resolved",
     "The issues related to this registration have been solved":
         "The registrationinformation have been corrected and re-entered",
-    "No data provided, please provide data":
-        "No data provided, please provide data in the above form",
-    "Are all issues relating to this registration resolved?":
-        "Have all issues relating to this registration been resolved?",
-    "Nevermind": "Cancel",
-    "Please enter your password to confirm you would like to logout of your other browser sessions across all of your devices.":
-        "Please enter your password to confirm logout.",
-    "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.":
-        "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
     "Finish onboarding user": "Finish onboarding user",
     "Regenerate password": "Regenerate password",
     "Password regenerated": "Password regenerated",
@@ -82,8 +55,8 @@
     "Applicator": "Applicator",
     "Applicator function": "Applicator function",
     "Selection criterion": "Selection criterion",
-    "Javascript not detected": "Javascript is not detected, please enable it now.",
-    "Browser to old": "Your browser is too old for this application, please download a modern browser or ask your system administrator for assistance.",
+    "Javascript not detected": "JavaScript is required for this application. Please enable it now or ask your system administrator for assistance.",
+    "Browser too old": "Your browser is too old for this application, please download a modern browser or ask your system administrator for assistance.",
     "Skip to content": "Skip to content",
     "Registration": "Registration type",
     "Update Password": "Update Password",
@@ -150,7 +123,7 @@
     "Vaccination registered.": "Vaccination registered.",
     "Manage existing user": "Manage existing user",
     "User onboarded.": "User onboarded.",
-    "Saved": "Saved",
+    "Saved.": "Saved.",
     "Session deleted": "Session deleted",
     "The provided password does not match your current password.":
         "The provided password does not match your current password.",
@@ -160,7 +133,6 @@
         "Numeric BSN, 8 or 9 digits, no spaces or dots.",
     "Year of Birth, between 1900 and current year. YYYY format.":
         "Year of Birth, between 1900 and current year. YYYY format.",
-    "Date in YYYY-MM-DD format.": "Date in YYYY-MM-DD format.",
     "Please have the user read the authentication code provided by their authenticator application to you.":
         "Please have the user read the authentication code provided by their authenticator application to you.",
     "Invalid base64 encoding. Please re-enter data.":
@@ -173,7 +145,6 @@
     "UZI role not Doctor, Assistant, Nurse or Pharmacist":
         "UZI role not Doctor, Assistant, Nurse or Pharmacist.",
     "Error": "Error",
-    "Not found": "Not found",
     "Unauthorized": "Unauthorized",
     "Forbidden": "Forbidden",
     "Precondition Failed": "Incomplete information",
@@ -181,7 +152,6 @@
     "Too Many Requests": "Too Many Requests",
     "Server Error": "Server Error",
     "Service Unavailable": "Service Unavailable",
-    "No valid UZI data found": "No valid UZI data found",
     "Please let us know": "Please let us know at helpdesk@brba.nl",
     "Please wait a while": "Please wait a while",
     "Not Found": "Not Found",
@@ -192,7 +162,6 @@
     "Sedula": "Sédula ID number",
     "Sedula field": "Sédula number",
     "This date cannot be in the future": "This date cannot be in the future and has to be a valid date dd-mm-yyyy",
-    "The vaccination date is before the entry date of this vaccine": "The vaccination date is before the entry date of this vaccine",
     "Enter a known island code": "Enter a known island code",
     "Numeric sedula 9 digits": "Numeric Sedula 9 digits",
     "Streetname": "Street name",
@@ -208,7 +177,8 @@
         "Please enter the full name and UZI membership number of a new registrator.",
     "UZI-number": "UZI membership number",
     "Are you seeing the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”?": "Did you get the error “Certificate not found” or “Cannot establish a secure connection to server”?",
-    "Download the <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">official software</a> for your UZI card.": "Download the <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" target=\"_blank\">official software</a> for your UZI card.",
+    "If you see the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”, check you are using the correct <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" rel=\"external\" target=\"_blank\">card reader and software</a> for your UZI card":
+        "If you see the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”, check you are using the correct <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" rel=\"external\" target=\"_blank\">card reader and software</a> for your UZI card",
     "No 2FA options available for user":
         "No 2FA options available for user",
     "Please use a valid BSN": "Please use a valid BSN",
@@ -216,7 +186,6 @@
     "Enter a numeric value": "Enter a numeric value",
     "Enter at least [PARAM] character": "Enter at least [PARAM] character",
     "Enter at most [PARAM] characters": "Enter at most [PARAM] characters",
-    "Vaccination number is not 1 or 2": "Vaccination number is not 1 or 2",
     "Select one of the provided values":
         "Select one of the provided values",
     "Enter a valid date in YYYY-MM-DD format":
@@ -241,24 +210,8 @@
         "Select your certificate and press OK.",
     "Enter the PIN code for the selected certificate and press OK.":
         "Enter the PIN code for the selected certificate and press OK.",
-    "BSN: Received insufficient data to validate against.":
-        "Insufficient data to validate the BSN.",
-    "BSN: Failed to retrieve persoon data from BSN.":
-        "The system was unable to retrieve the personal information from the BRP register.",
-    "BSN: Failed because year of birth not identical.":
-        "Year of birth does not match the data in the BRP register.",
-    "BSN: Failed because name is not identical or fuzzy matching.":
-        "Surname does not match the data in the BRP register.",
-    "Postal Code: could not extract digits from postal code.":
-        "The digits of the postcode could not be recognized.",
-    "Year of Birth: Could not extract year from birthdate":
-        "The year of birth could not be recognized.",
     "The registration of the vaccination failed, please check the information in the form":
         "The registration of the vaccination failed, please check the information in the form.",
-    "message": "Message",
-    "note": "Note",
-    "year_of_birth": "Year of birth",
-    "surname": "Surname",
     "This lot number does not exist for this vaccine":
         "This lot number does not exist for this vaccine",
     "Not all records could be processed from the vaccination registration":
@@ -269,31 +222,67 @@
     "Submitted at": "Submitted at",
     "Row number": "Row number",
     "Reason": "Reason for rejection",
-    "Resolved": "Resolved",
-    "This is NOT a test BSN": "This is NOT a test BSN",
-    "This is a test BSN": "This is a test BSN",
     "The provided location is not valid, allowed values are: AR, BO, CU, SA, SE, SM": "The provided island is not valid, allowed values are: AR, BO, CU, SA, SE, SM",
     "Yes, I have checked above data": "I have checked above data",
     "RIVM opt-in": "Opt-in for sharing data with RIVM",
     "doctor opt-in": "Opt-in for sharing data with doctors",
     "Health declaration": "Health declaration",
     "Health declaration check": "Health declaration approved",
-    "Create dossier": "Maak dossier",
     "Health declaration notes": "Extra notes",
     "Personal data": "Personal data",
-    "The registration of the medical dossier failed, please check above fields and try again": "The registration of the medical dossier failed, please check above fields and try again",
     "Medical dossier": "Medical dossier",
     "Request name data": "Request name",
     "Or manual entry": "Or manual entry",
-    "Failed to read Qr code": "Failed to read Qr code",
+    "Failed to read QR code": "Failed to read QR code",
     "Dossier id has been used before": "Dossier id has been used before",
     "Dossier id is invalid": "Dossier id is invalid",
-    "Zkvi registration": "Zkvi registration",
     "Request name details failed": "Requesting of name details failed, try again",
-    "This is field is required": "This field is required",
     "Dutch ID name label": "naam / surname",
     "Dutch id first name label": "voornamen / given names",
+    "Dutch ID location label": "woonplaats",
     "Yes": "Yes",
     "Day of birth": "Day of birth",
-    "Month of birth": "Month of birth"
+    "Month of birth": "Month of birth",
+    "First vaccination date": "First vaccination date",
+    "Previous Dossiers": "Previous dossiers",
+    "No data provided": "No data provided",
+    "Field is required": "Field is required",
+    "User set to active": "User set to active",
+    "User set to inactive": "User set to inactive",
+    "Dossier ID": "Dossier ID",
+    "QR scan": "QR scan",
+    "Agb code": "AGB code",
+    "Forgot your password?": "Forgot your password?",
+    "Invalid data received!": "Invalid data received!",
+    "Logged in as": "Logged in as",
+    "Missing column": "Missing column",
+    "Password cannot be similar to your email address.": "Password cannot be similar to your email address.",
+    "Password cannot be similar to your name.": "Password cannot be similar to your name.",
+    "Password cannot be a common password.": "Password cannot be a common password.",
+    "Password cannot be all numerical.": "Password cannot be all numerical.",
+    "The password confirmation does not match the password.": "The password confirmation does not match the password.",
+    "Inspection request filed.": "Inspection request filed.",
+    "The file could not be read": "The file could not be read",
+    "User already onboarded!": "User already onboarded!",
+    "Number of columns does not match column headers": "Number of columns does not match column headers",
+    "Column headers missing or incorrectly delimited": "Column headers missing or incorrectly delimited",
+    "It must be at least 14 characters long.": "It must be at least 14 characters long.",
+    "Unknown or invalid column": "Unknown or invalid column",
+    "Is not a \"common\" password.": "Is not a \"common\" password.",
+    "Cannot contain only numerics.": "Cannot contain only numerics.",
+    "Cannot be similar to your name or email address.": "Cannot be similar to your name or email address.",
+    "Your password must adhere to the following rules:": "Your password must adhere to the following rules:",
+    "Login with UZI card": "Login with UZI card",
+    "Check if you use the correct software for your UZI card": "Check if you use the correct software for your UZI card",
+    "The selected file contains one or more errors:": "The selected file contains one or more errors:",
+    "Correct the records from the notifications and re-enter them": "Correct the records from the notifications and re-enter them",
+    "message": "Message",
+    "note": "Note",
+    "year_of_birth": "Year of birth",
+    "surname": "Surname",
+    "ID/passport check": "ID/passport check",
+    "QR code": "QR code",
+    "This QR code contains personal information! Do not share or photograph this document.": "This QR code contains personal information! Do not share or photograph this document.",
+    "Menu": "Menu",
+    "Close menu": "Close menu"
 }

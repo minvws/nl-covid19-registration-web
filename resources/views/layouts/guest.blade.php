@@ -12,14 +12,14 @@
         <link rel="preload" href="/fonts/RO-SansWebText-Bold.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="{{ url('css/app.css') }}">
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon"/>
-        <script src="./js/guest-app.js" defer></script>
+        <script defer src="/js/navigation.min.js"></script>
+        <script defer src="/js/guest-app.js"></script>
     </head>
-    <body class="bg-wit text-zwart font-sans antialiased min-h-screen flex flex-col">
+    <body>
         <x-old-browser-error />
-        <x-header />
         <x-language />
-        <x-skip-to-content />
-        <main id="main" class="flex-grow flex flex-col">
+        <x-header />
+        <main id="main">
             {{ $slot }}
         </main>
         <x-footer />

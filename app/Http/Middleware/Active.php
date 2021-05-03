@@ -40,6 +40,7 @@ class Active
             'user_id' => $user === null ? null : $user->id,
             'ip_address' => request()->ip()
         ]);
+
         abort(403, 'Access denied');
     }
 }

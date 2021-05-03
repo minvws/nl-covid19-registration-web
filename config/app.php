@@ -238,6 +238,7 @@ return [
         App\Providers\NotificationServiceProvider::class,
         App\Providers\VaccinationServiceProvider::class,
         App\Providers\DossierServiceProvider::class,
+        App\Providers\InspectionRequestProvider::class,
     ],
 
     /*

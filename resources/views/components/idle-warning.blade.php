@@ -1,18 +1,16 @@
-<div
+<section
     id="idleWarning"
     role="alert"
     aria-live="polite"
-    class="hidden ro-feedback-panel flex justify-center px-4 bg-ro-donkergeel-tint2"
+    class="hidden warning no-print"
 >
-    <div class="flex flex-grow w-full max-w-4xl space-x-4 items-center">
-        <p class="flex-grow">
+    <div>
+        <p>
             {{ __('You will be logged out automatically in :seconds seconds.', ['seconds' => config('frontend.idle_countdown')]) }}
         </p>
-        <div class="flex flex-col space-y-2 items-center">
-            <button class="ro-tekst-button">
-                {{ __('Cancel logout') }}
-            </button>
+        <div>
+            <button>{{ __('Cancel logout') }}</button>
             <progress value="0" max="{{ config('frontend.idle_countdown') }}" id="progressBar" class="h-4"></progress>
         </div>
     </div>
-</div>
+</section>
