@@ -21,7 +21,6 @@ use App\Models\Traits\HasUuid;
  * App\Models\InspectionRequest
  *
  * @author Pauline Vos <info@pauline-vos.nl>
- *
  * @property string $id
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -35,6 +34,13 @@ use App\Models\Traits\HasUuid;
  * @method static Builder|Vaccination query()
  * @method static Builder|Vaccination whereId($value)
  * @mixin Eloquent
+ * @method static Builder|InspectionRequest whereCreatedAt($value)
+ * @method static Builder|InspectionRequest whereKeyidClient($value)
+ * @method static Builder|InspectionRequest whereKeyidServer($value)
+ * @method static Builder|InspectionRequest whereRequest($value)
+ * @method static Builder|InspectionRequest whereRequester($value)
+ * @method static Builder|InspectionRequest whereResponse($value)
+ * @method static Builder|InspectionRequest whereUpdatedAt($value)
  */
 final class InspectionRequest extends Model
 {

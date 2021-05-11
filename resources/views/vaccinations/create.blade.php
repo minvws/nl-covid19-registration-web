@@ -10,13 +10,13 @@
 
             @if(config('app.mode') == 'ZKVI')
             <form
-                class="dossier"
+                class="dossier horizontal-view"
                 id="import-dossier-vaccination"
                 name="import-dossier-vaccination"
-                method="POST" action="{{ route(config('routes.vaccinations').'.dossier.store') }}"
+                method="POST"
+                action="{{ route(config('routes.vaccinations').'.dossier.store') }}"
                 autocomplete="off"
             >
-                @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="validate_agb_code_route" value="{{ route(config('routes.vaccinations').'.validate') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
@@ -26,9 +26,9 @@
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
                 <input type="hidden" name="type" value="dossier_vaccination">
-                @error('pubkey') <p class="error">{{ $message }}</span>@enderror
+                @error('pubkey') <p class="error">{{ $message }}</p>@enderror
 
-                <p class="error hidden" id="submitError">
+                <p class="error hidden" id="submitError" role="alert">
                     {{ __('The registration of the vaccination failed, please check the information in the form') }}
                 </p>
 
@@ -38,11 +38,8 @@
                     <div>
                         <label for="qr_code">{{ __('QR scan') }}</label>
                         <div>
-                            <textarea id="qr_code" name="qr_code"></textarea>
-                            @error('qr_code')
-                                <p class="error">{{ $message }}</p>
-                            @enderror
-                            <p class="error hidden"></p>
+                            <textarea id="qr_code" name="qr_code" aria-describedby="qr_code_error"></textarea>
+                            <x-input-error for="qr_code" id="qr_code_error" />
                         </div>
                     </div>
 
@@ -61,11 +58,8 @@
                     <div>
                         <label for="dossier_id">{{ __('Dossier ID') }}</label>
                         <div>
-                            <input id="dossier_id" name="dossier_id"></input>
-                            @error('dossier_id')
-                                <p class="error">{{ $message }}</p>
-                            @enderror
-                            <p class="error hidden"></p>
+                            <input id="dossier_id" name="dossier_id" aria-describedby="dossier_id_error" />
+                            <x-input-error for="dossier_id" id="dossier_id_error" />
                         </div>
                     </div>
 
@@ -73,16 +67,13 @@
                         <label for="vaccine_name">{{  __('Vaccine name') }}</label>
                         <div>
                             <x-required />
-                            <select id="vaccine_name" name="vaccine_name" required>
+                            <select id="vaccine_name" name="vaccine_name" required aria-describedby="vaccine_name_error">
                                 @foreach ($vaccineProductNames as $vaccin)
                                     <option value="{{ $vaccin }}">{{ $vaccin }}</option>
                                     {{ $vaccin }}
                                 @endforeach
                             </select>
-                            @error('vaccine_name')
-                                <p class="error">{{ $message }}</p>
-                            @enderror
-                            <p class="error hidden"></p>
+                            <x-input-error for="vaccine_name" id="vaccine_name_error" />
                         </div>
                     </div>
 
@@ -90,11 +81,14 @@
                         <label for="lot_number">{{  __('Lot number') }}</label>
                         <div>
                             <x-required />
-                            <input id="lot_number" name="lot_number" type="text" required />
-                            @error('lot_number')
-                                <p class="error">{{ $message }}</p>
-                            @enderror
-                            <p class="error hidden"></p>
+                            <input
+                                id="lot_number"
+                                name="lot_number"
+                                type="text"
+                                required
+                                aria-describedby="lot_number_error"
+                            />
+                            <x-input-error for="lot_number" id="lot_number_error" />
                         </div>
                     </div>
 
@@ -109,11 +103,9 @@
                                 type="date"
                                 pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
                                 required
+                                aria-describedby="date_of_vaccination_error"
                             />
-                            @error('date_of_vaccination')
-                                <p class="error">{{ $message }}</p>
-                            @enderror
-                            <p class="error hidden"></p>
+                            <x-input-error for="date_of_vaccination" id="date_of_vaccination_error" />
                         </div>
                     </div>
                 </fieldset>
@@ -122,14 +114,13 @@
             </form>
             @else
             <form
-                class="bsn"
+                class="bsn horizontal-view"
                 id="register-vaccination"
                 name="register-vaccination"
                 method="POST"
                 action="{{ route(config('routes.vaccinations').'.store') }}"
                 autocomplete="off"
             >
-                @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="validate_agb_code_route" value="{{ route(config('routes.vaccinations').'.validate') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
@@ -184,17 +175,14 @@
 
                     <div>
                         <input type="hidden" id="type"/>
-                        @error('type')
-                        <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="type" id="type_error" />
                     </div>
                 </fieldset>
 
                 <div class="sedula-field" id="sedula-field">
                     <label for="sedula">{{ __('Sedula field') }}</label>
                     <div>
-                        <x-required />
+                        <x-required />{{-- Hidden by JS when not applicable --}}
                         <input
                             id="sedula"
                             name="sedula"
@@ -205,18 +193,16 @@
                             pattern="[0-9]{8,9}"
                             title="{{ __('Numeric sedula 9 digits') }}"
                             autofocus
+                            aria-describedby="sedula_error"
                         />
-                        @error('bsn')
-                            <p class="error">{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="sedula" id="sedula_error" />
                     </div>
                 </div>
 
                 <div class="bescas-field bsn-field" id="bsn-field">
                     <label for="bsn">{{ __('BSN') }}</label>
                     <div>
-                        <x-required />
+                        <x-required />{{-- Hidden by JS when not applicable --}}
                         <input
                             id="bsn"
                             name="bsn"
@@ -227,101 +213,103 @@
                             pattern="[0-9]{8,9}"
                             title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
                             autofocus
+                            aria-describedby="bsn_error"
                         />
-                        @error('bsn')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="bsn" id="bsn_error" />
                     </div>
                 </div>
 
                 <div class="coa-number-field sedula-field" id="zorgnummer-field">
                     <label for="zorgnummer">{{ __('COA healtcare number') }}</label>
                     <div>
-                        <x-required />
-                        <input id="zorgnummer" name="zorgnummer" type="text" />
-                        @error('zorgnummer')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-required />{{-- Hidden by JS when not applicable --}}
+                        <input
+                            id="zorgnummer"
+                            name="zorgnummer"
+                            type="text"
+                            aria-describedby="zorgnummer_error"
+                        />
+                        <x-input-error for="zorgnummer" id="zorgnummer_error" />
                     </div>
                 </div>
 
                 <div class="sedula-field">
                     <label for="date_of_birth_sedula" >{{ __('Date of birth') }}</label>
                     <div>
-                        <x-required />
+                        <x-required />{{-- Hidden by JS when not applicable --}}
                         <input
                             id="date_of_birth_sedula"
                             name="date_of_birth_sedula"
                             type="date"
                             pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
+                            aria-describedby="date_of_birth_sedula_error"
                         />
-                        @error('date_of_birth')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="date_of_birth_sedula" id="date_of_birth_sedula_error" />
                     </div>
                 </div>
 
                 <div class="no-opt-in-field bescas-field bsn-field coa-number-field">
                     <label for="date_of_birth">{{ __('Year of birth') }}</label>
                     <div>
-                        <x-required />
+                        <x-required />{{-- Hidden by JS when not applicable --}}
                         <input
                             id="date_of_birth"
                             name="date_of_birth"
                             pattern="^(19|20)[0-9]{2}$"
                             title="{{ __('Year of Birth, between 1900 and current year. YYYY format.') }}"
+                            aria-describedby="date_of_birth_error"
                         />
-                        @error('date_of_birth')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="date_of_birth" id="date_of_birth_error" />
                     </div>
                 </div>
 
                 <div class="sedula-field">
                     <label for="first_name">{{ __('First name') }}</label>
                     <div>
-                        <x-required />
-                        <input id="first_name" name="first_name" type="text" />
-                        @error('first_name')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-required />{{-- Hidden by JS when not applicable --}}
+                        <input
+                            id="first_name"
+                            name="first_name"
+                            type="text"
+                            aria-describedby="first_name_error"
+                        />
+                        <x-input-error for="first_name" id="first_name_error" />
                     </div>
                 </div>
 
                 <div class="sedula-field">
                     <label for="prefix_surname">{{ __('Prefix surname') }}</label>
                     <div>
-                        <x-required />
-                        <input id="prefix_surname" name="prefix_surname" type="text"/>
-                        @error('prefix_surname')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-required />{{-- Hidden by JS when not applicable --}}
+                        <input
+                            id="prefix_surname"
+                            name="prefix_surname"
+                            type="text"
+                            aria-describedby="prefix_surname_error"
+                        />
+                        <x-input-error for="prefix_surname" id="prefix_surname_error" />
                     </div>
                 </div>
 
                 <div>
                     <label for="surname">{{ __('Surname') }}</label>
                     <div>
-                        <x-required />
-                        <input id="surname" name="surname" type="text" />
-                        @error('surname')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-required />{{-- Hidden by JS when not applicable --}}
+                        <input
+                            id="surname"
+                            name="surname"
+                            type="text"
+                            aria-describedby="surname_error"
+                        />
+                        <x-input-error for="surname" id="surname_error" />
                     </div>
                 </div>
 
                 <div class="sedula-field">
                     <label for="island_code">{{  __('Island code') }}</label>
                     <div>
-                        <x-required />
-                        <select name="island_code">
+                        <x-required />{{-- Hidden by JS when not applicable --}}
+                        <select name="island_code" aria-describedby="island_code_error">
                             <option value=""></option>
                             <option value="3001">Aruba</option>
                             <option value="3002">Bonaire</option>
@@ -331,30 +319,29 @@
                             <option value="3006">St. Maarten</option>
                             <option value="0000">Onbekend</option>
                         </select>
-                        @error('island_code')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="island_code" id="island_code_error" />
                     </div>
                 </div>
 
                 <div class="no-opt-in-field bsn-field coa-number-field">
                     <label for="location">{{  __('Location') }}</label>
                     <div>
-                        <x-required />
-                        <input id="location" name="location" type="text" />
-                        @error('location')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-required />{{-- Hidden by JS when not applicable --}}
+                        <input
+                            id="location"
+                            name="location"
+                            type="text"
+                            aria-describedby="location_error"
+                        />
+                        <x-input-error for="location" id="location_error" />
                     </div>
                 </div>
 
                 <div class="bescas-field">
                     <label for="location_bescas">{{  __('Location') }}</label>
                     <div>
-                        <x-required />
-                        <select name="location_bescas">
+                        <x-required />{{-- Hidden by JS when not applicable --}}
+                        <select name="location_bescas" aria-describedby="location_bescas_error">
                             <option value=""></option>
                             <option value="AR">Aruba</option>
                             <option value="BO">Bonaire</option>
@@ -363,83 +350,79 @@
                             <option value="SE">St. Eustatius</option>
                             <option value="SM">St. Maarten</option>
                         </select>
-                        @error('location')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="location_bescas" id="location_bescas_error" />
                     </div>
                 </div>
 
                 <div class="sedula-field">
                     <label for="location">{{  __('Streetname') }}</label>
                     <div>
-                        <x-required />
-                        <input id="street_name" name="street_name" type="text" />
-                        @error('street_name')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-required />{{-- Hidden by JS when not applicable --}}
+                        <input
+                            id="street_name"
+                            name="street_name"
+                            type="text"
+                            aria-describedby="street_name_error"
+                        />
+                        <x-input-error for="street_name" id="street_name_error" />
                     </div>
                 </div>
 
                 <div>
                     <label for="date_of_vaccination" >{{ __('Date of injection') }}</label>
                     <div>
-                        <x-required />
+                        <x-required />{{-- Hidden by JS when not applicable --}}
                         <input
                             id="date_of_vaccination"
                             name="date_of_vaccination"
-                            type="date" autocomplete="off"
+                            type="date"
                             pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
+                            aria-describedby="date_of_vaccination_error"
                         />
-                        @error('date_of_vaccination')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="date_of_vaccination" id="date_of_vaccination_error" />
                     </div>
                 </div>
 
                 <div>
                     <label for="vaccine_name">{{  __('Vaccine name') }}</label>
                     <div>
-                        <select id="vaccine_name" name="vaccine_name">
+                        <select id="vaccine_name" name="vaccine_name" aria-describedby="vaccine_name_error">
                             @foreach ($vaccineProductNames as $vaccin)
                                 <option value="{{ $vaccin }}">{{ $vaccin }}</option>
                                 {{ $vaccin }}
                             @endforeach
                         </select>
-                        @error('vaccine_name')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="vaccine_name" id="vaccine_name_error" />
                     </div>
                 </div>
 
                 <div>
                     <label for="lot_number">{{  __('Lot number') }}</label>
                     <div>
-                        <x-required />
-                        <input id="lot_number" name="lot_number" type="text" />
-                        @error('lot_number')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-required />{{-- Hidden by JS when not applicable --}}
+                        <input
+                            id="lot_number"
+                            name="lot_number"
+                            type="text"
+                            aria-describedby="lot_number_error"
+                        />
+                        <x-input-error for="lot_number" id="lot_number_error" />
                     </div>
                 </div>
 
                 <div>
                     <label for="vaccination_number">{{ __('Vaccination') }}</label>
                     <div>
-                        <x-required />
-                        <select id="vaccination_number" name="vaccination_number">
+                        <x-required />{{-- Hidden by JS when not applicable --}}
+                        <select
+                            id="vaccination_number"
+                            name="vaccination_number"
+                            aria-describedby="vaccination_number_error"
+                        >
                             <option value="1" selected>{{ __('First') }}</option>
                             <option value="2">{{ __('Second') }}</option>
                         </select>
-
-                        @error('vaccination_number')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="vaccination_number" id="vaccination_number_error" />
                     </div>
                 </div>
 
@@ -452,11 +435,9 @@
                             maxlength="8"
                             type="number"
                             min="0"
+                            aria-describedby="agb_code_error"
                         />
-                        @error('agb_code')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="agb_code" id="agb_code_error" />
                     </div>
                 </div>
 
@@ -468,49 +449,51 @@
                 <div>
                     <label for="applicator">{{ __('Applicator') }}</label>
                     <div>
-                        <input id="applicator" name="applicator" type="text" />
-                        @error('applicator')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <input
+                            id="applicator"
+                            name="applicator"
+                            type="text"
+                            aria-describedby="applicator_error"
+                        />
+                        <x-input-error for="applicator" id="applicator_error" />
                     </div>
                 </div>
 
                 <div>
                     <label for="applicator_function">{{ __('Applicator function') }}</label>
                     <div>
-                        <input id="applicator_function" name="applicator_function" type="text" />
-                        @error('applicator_function')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <input
+                            id="applicator_function"
+                            name="applicator_function"
+                            type="text"
+                            aria-describedby="applicator_function_error"
+                        />
+                        <x-input-error for="applicator_function" id="applicator_function_error" />
                     </div>
                 </div>
 
                 <div>
                     <label for="selection_criterion">{{ __('Selection criterion') }}</label>
                     <div>
-                        <select id="selection_criterion" name="selection_criterion">
+                        <select
+                            id="selection_criterion"
+                            name="selection_criterion"
+                            aria-describedby="selection_criterion_error"
+                        >
                             <option value=""></option>
                             <option value="1">{{ __('Medisch') }}</option>
                             <option value="2">{{ __('Beroeps') }}</option>
                             <option value="3">{{ __('Leeftijd') }}</option>
                         </select>
-                        @error('selection_criterion')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="selection_criterion" id="selection_criterion_error" />
                     </div>
                 </div>
 
                 <div>
                     <label for="note">{{ __('Note') }}</label>
                     <div>
-                        <textarea id="note" name="note"></textarea>
-                        @error('note')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <textarea id="note" name="note" aria-describedby="note_error"></textarea>
+                        <x-input-error for="note" id="note_error" />
                     </div>
                 </div>
 

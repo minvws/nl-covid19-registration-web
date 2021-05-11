@@ -1,27 +1,76 @@
 <x-app-layout>
     <article>
         <div>
-            <h1 class="flex-auto">{{ __('Additional documentation') }}</h1>
+            <h1>{{ __('Additional documentation') }}</h1>
+            <p>{{ __('Additional information, frequently asked questions and an overview of the documentation.')}}</p>
 
-            <p>
-                {{ __('If you want to read the instruction manual first, please click here')}} 
+            <p class="explanation">
+                {{ __('If you want to read the instruction manual first, please click here')}}
                 <a href="{{ config('app.documentation_link') }}" target="_blank" rel="noreferrer">{{ config('app.documentation_link') }}</a>
             </p>
 
-            <h2>Uitnodigingssets 90+</h2>
+            <p>{{ __('Available topics:') }}</p>
+            <div class="column-2">
+                <nav>
+                    <h1>{{ __('Application') }}</h1>
+                    <ul>
+                        <li><a href="#manual">{{ __('Manuals') }}</a></li>
+                        <li><a href="#csv-import">{{ __('CSV Import') }} </a></li>
+                    </ul>
+                </nav>
 
-            <p>Iedere huisartspraktijk in Nederland ontvang 20 “uitnodigingssets 90+” op zaterdag 23 jan (of op dinsdag 26 januari) 2021.</p>
+                <nav>
+                    <h1>{{ __('Other subjects') }}</h1>
+                    <ul>
+                        <li><a href="#invitation-kits-90+">{{ __('Invitation kits 90+') }}</a></li>
+                    </ul>
+                </nav>
+            </div>
 
-            <p>Als u meer mobiele ouderen wilt uitnodigen om naar de GGD vaccinatielocatie te reizen voor een Covid-19 vaccinatie, dan kunt u deze PDF uitprinten.</p>
+            <p>{{ __('Unanswered question? You can contact the helpdesk directly:') }} <a href="mailto:{{ config('app.support_email') }}">{{ config('app.support_email') }}</a></p>
+
+        </div>
+    </article>
+    <article id="manual">
+        <div>
+            <h1>{{ __('Manuals') }}</h1>
+            <p>{{ __('An overview of available manuals') }}</p>
+            <p>{{ __('See the full overview of available manuals on:') }} <a href="{{ config('app.documentation_link') }}" target="_blank" rel="noreferrer">{{ config('app.documentation_link') }}</a>.</p>
+        </div>
+    </article>
+
+    <article id="csv-import">
+        <div>
+            <h1>{{ __('CSV Import') }}</h1>
+            <p>{{ __('If you register vaccinations in your own system, you can enter them in a single operation with the CSV upload option. Your file must conform to the specifications in the user guide.') }}</p>
+
+            <p>{{ __('For additional informaton you can refer to the manual or the example csv file:') }}</p>
+            <nav>
+                <ul>
+                    <li><a href="{{config('app.documentation_link')}}" target="_blank" rel="noreferrer">{{ __('Read manual (page 6: Import csv') }}</a></li>
+                    <li><a href="/examples/voorbeeld.csv">{{ __('Download the example csv file') }}</a></li>
+                </ul>
+            </nav>
+        </div>
+    </article>
+
+    <article id="invitation-kits-90+">
+        <div>
+            <h1>{{ __('Invitation kits 90+') }}</h1>
+            <p>{{ __('Additional information for general practices on the invitation process of the 90+') }}</p>
 
             <ul>
+                <li>{{ __('Every general practice within The Netherlands revieces 20 invitation kits 90+ on saturday the 23rd of January (or tuesday the 26th of January) 2021.') }}</li>
+
+                <li>{{ __('If you like to invite additional elderly with good mobility to come to a GGD vaccination location for a covid-19 vaccination you can print this pdf:') }}</li>
                 @auth
                     @foreach(\App\Http\Controllers\AssetController::$PDF as $pdf)
                         <li><a href="{{ route('pdf', $pdf) }}" target="_blank">{{ $pdf }}</a></li>
                     @endforeach
                 @endauth
             </ul>
-            <p>Deze uitnodiging is niet voor niet-mobiele ouderen die thuis gevaccineerd moeten worden. En ook niet voor mensen die in instellingen wonen.</p>
+
+            <p class="warning">{{ __('This invitation is not for elderly with mobility issues who need to be vaccinated at home. Neither is it for people who live in health care institutions.') }}</p>
         </div>
     </article>
 </x-app-layout>

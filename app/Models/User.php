@@ -74,6 +74,8 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @method static Builder|User whereLastLoginAt($value)
  * @method static Builder|User whereSynchronised($value)
  * @method static Builder|User whereSynchronisedAt($value)
+ * @property int|null $organisation_id
+ * @method static Builder|User whereOrganisationId($value)
  */
 class User extends Authenticatable
 {
@@ -142,6 +144,7 @@ class User extends Authenticatable
                     return;
                 }
                 $user->created_by = $loggedInUser->id;
+                $user->organisation_id = $loggedInUser->organisation_id;
             }
         );
     }

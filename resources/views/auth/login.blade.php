@@ -3,23 +3,26 @@
         <div>
             <h1>{{ __('Login to application') }} {{ config('app.mode') }}</h1>
 
-            <form method="POST" action="{{ route('login') }}" autocomplete="off">
+            <form
+                class="horizontal-view"
+                method="POST"
+                action="{{ route('login') }}"
+                autocomplete="off"
+            >
                 <x-validation-errors />
 
                 @if (session('status'))
                     <div>{{ session('status') }}</div>
                 @endif
 
-                @csrf
-
                 <div>
                     <label for="email">{{ __('Email') }}</label>
-                    <input id="email" type="email" name="email" :value="old('email')" required autocomplete="email" autofocus>
+                    <input id="email" type="email" name="email" :value="old('email')" required @if(config('app.mode') == 'ZKVI') autocomplete="off" @else autocomplete="email" @endif autofocus>
                 </div>
 
                 <div>
                     <label for="password">{{ __('Password') }}</label>
-                    <input id="password" type="password" name="password" required autocomplete="current-password">
+                    <input id="password" type="password" name="password" required @if(config('app.mode') == 'ZKVI') autocomplete="off" @else autocomplete="current-password" @endif>
                 </div>
 
                 @if (Route::has('password.request'))

@@ -14,6 +14,7 @@ class CypressServiceProvider extends ServiceProvider
     public function register()
     {
         require_once base_path() . '/app/Functions/Cypress.php';
+        require_once base_path() . '/app/Functions/DegradedMode.php';
     }
 
     /**

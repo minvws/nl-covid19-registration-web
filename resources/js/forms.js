@@ -1,7 +1,12 @@
 import { importRegisterVaccination, onCsvUpload, validatedRows } from "./csv";
 import { logout } from "./logout";
 import { getFormData } from "./util";
-import { isRequiredField, validateBackend, validateRecord } from "./validate";
+import {
+    isRequiredField,
+    validateBackend,
+    validateRecord,
+    validTypes,
+} from "./validate";
 import { normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
@@ -52,10 +57,9 @@ function setOldInputs() {
  * Clear all form validation error messages in the form
  */
 function clearFormValidation(form) {
-    form.classList.remove("failed");
-    form.querySelectorAll(".error").forEach((errorElement) => {
-        errorElement.classList.add("hidden");
-    });
+    for (const element of form.elements) {
+        setFieldValidation(element, "");
+    }
 
     const submitErrorBox = document.getElementById("submitError");
     if (submitErrorBox) {
@@ -64,28 +68,21 @@ function clearFormValidation(form) {
 }
 
 /**
- * Add validation messages in the form
+ * Set or clear validation message on a form field
  */
-function setValidationMessage(field, message, setValidity = true) {
-    if (!field) return;
-    if (setValidity) {
-        field.setCustomValidity(message);
-        field.reportValidity();
-    }
-    const errorElement = field.parentNode.querySelector(".error");
-    if (errorElement) {
-        errorElement.innerText = message;
+function setFieldValidation(field, message) {
+    if (!field || field.type === "hidden" || field.type === "submit") return;
+    field.setCustomValidity(message || "");
+    const errorElement = field.parentNode.querySelector(
+        ".error :not(#submitError)"
+    );
+    if (!errorElement) return;
+    errorElement.innerText = message;
+    if (message) {
         errorElement.classList.remove("hidden");
+    } else {
+        errorElement.classList.add("hidden");
     }
-}
-
-function resetFormValidity(form) {
-    for (const element of form.elements) resetFieldValidity(element);
-}
-
-function resetFieldValidity(field) {
-    field.setCustomValidity("");
-    field.reportValidity();
 }
 
 /**
@@ -158,13 +155,15 @@ async function submitRegisterVaccination(event) {
             if (key === "date_of_birth" && formData["type"] === "sedula") {
                 key = "date_of_birth_sedula";
             }
-            setValidationMessage(form[key], error);
+            setFieldValidation(form[key], error);
         });
         // Display extra error information about the submission
         const submitErrorBox = document.getElementById("submitError");
         if (submitErrorBox) {
             submitErrorBox.classList.remove("hidden");
+            submitErrorBox.scrollIntoView();
         }
+        form.reportValidity();
         return;
     }
 
@@ -250,6 +249,7 @@ const setFieldRequired = (field, required) => {
         field.removeAttribute("required");
         message && message.classList.add("hidden");
     }
+    field.setCustomValidity("");
 };
 
 /**
@@ -259,10 +259,7 @@ const setFieldRequired = (field, required) => {
 const updateFormFieldRequiredStates = (form) => {
     const type = form.elements.type.value;
     for (const field of form.elements) {
-        if (field.hidden) continue;
-        const required = isRequiredField(field.name, type);
-        if (typeof required === "undefined") continue;
-        setFieldRequired(field, required);
+        setFieldRequired(field, isRequiredField(field.name, type));
     }
 };
 
@@ -286,14 +283,15 @@ export const initForms = async () => {
         updateFormFieldRequiredStates(registerVaccinationForm);
 
         // Add event handlers for the type switch
-        const typeElement = registerVaccinationForm.querySelector(
-            "#type-switcher"
-        );
+        const typeElement =
+            registerVaccinationForm.querySelector("#type-switcher");
 
         typeElement.addEventListener("input", function (event) {
             const selectedType = event.target.value;
-            // TODO: only remove "type" classes
-            registerVaccinationForm.classList = [];
+            registerVaccinationForm.classList.remove.apply(
+                registerVaccinationForm.classList,
+                validTypes
+            );
             registerVaccinationForm.classList.add(selectedType);
 
             // Reset values from other 'hidden/switchable' fields after
@@ -305,7 +303,7 @@ export const initForms = async () => {
             }
 
             // Clear existing customValidation after switching types
-            resetFormValidity(registerVaccinationForm);
+            clearFormValidation(registerVaccinationForm);
 
             // Update field required states
             updateFormFieldRequiredStates(registerVaccinationForm);
@@ -317,8 +315,9 @@ export const initForms = async () => {
             submitRegisterVaccination
         );
 
+        // Clear validation message on field when user changes it
         registerVaccinationForm.addEventListener("input", function (event) {
-            resetFieldValidity(event.target);
+            setFieldValidation(event.target, "");
         });
     }
 
@@ -373,14 +372,14 @@ export const initForms = async () => {
             const bsn = formData["bsn"];
             const date_of_birth = formData["date_of_birth"];
             if (!bsn) {
-                setValidationMessage(
+                setFieldValidation(
                     dossierForm["bsn"],
                     __("This is a required field")
                 );
             }
 
             if (!date_of_birth) {
-                setValidationMessage(
+                setFieldValidation(
                     dossierForm["date_of_birth"],
                     __("This is a required field")
                 );
@@ -403,7 +402,7 @@ export const initForms = async () => {
         });
 
         dossierForm.addEventListener("input", function (event) {
-            resetFieldValidity(event.target);
+            setFieldValidation(event.target, "");
         });
     }
 
@@ -423,7 +422,7 @@ export const initForms = async () => {
         dossierImportVaccinationForm.addEventListener(
             "input",
             function (event) {
-                resetFieldValidity(event.target);
+                setFieldValidation(event.target, "");
             }
         );
     }

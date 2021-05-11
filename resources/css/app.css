@@ -1,49 +1,100 @@
-@import "tailwindcss/utilities";
-@import "manon-yellow.min.css";
+@import "manon-yellow.css";
 
-/* Hiding form fields that are specific to a state on the form */
-form .no-opt-in-field,
-form .bescas-field,
-form .bsn-field,
-form .coa-number-field,
-form .sedula-field {
+/* TODO: remove when specificity for .form-element-message is fixed in Manon */
+.hidden {
     display: none;
 }
 
-form.no-opt-in .no-opt-in-field,
-form.bescas .bescas-field,
-form.bsn .bsn-field,
-form.zorgnummer .coa-number-field,
-form.sedula .sedula-field {
+/* TODO: remove when added to Manon */
+@media print {
+    .no-print {
+        display: none;
+    }
+}
+
+/* Workaround for layout issue when nav is collapsed */
+section > div > .logout {
+    flex-grow: 0;
+}
+
+/* For "no results" panels" */
+div.padded-panel {
+    padding: 2rem;
+    margin: 2rem 0;
+}
+
+/* Hiding form fields that are specific to a state on the form */
+form.horizontal-view > .no-opt-in-field,
+form.horizontal-view > .bescas-field,
+form.horizontal-view > .bsn-field,
+form.horizontal-view > .coa-number-field,
+form.horizontal-view > .sedula-field {
+    display: none;
+}
+
+form.horizontal-view.no-opt-in > .no-opt-in-field,
+form.horizontal-view.bescas > .bescas-field,
+form.horizontal-view.bsn > .bsn-field,
+form.horizontal-view.zorgnummer > .coa-number-field,
+form.horizontal-view.sedula > .sedula-field {
     display: flex;
 }
 
+/* ID preview on dossier/create */
 #id_card_preview dl {
-    @apply flex flex-col;
+    display: flex;
+    flex-direction: column;
 }
 
 #id_card_preview dd {
-    @apply text-sm text-ro-hemelblauw;
+    font-size: 0.875rem;
+    color: rgba(0, 123, 199, 1); /* hemelblauw */
+    margin-left: 0;
 }
 
+/* "Previous dossiers" summary on dossier/create */
 #result_dossiers {
     overflow-y: auto;
     max-height: 22rem;
 }
 
 .result_dossier_entry {
-    @apply p-2 flex flex-col;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
 
     & span {
-        @apply text-zwart;
+        color: #000;
     }
 
     &:nth-child(odd) {
-        @apply bg-wit;
+        background-color: #fff;
     }
 
     &:nth-child(even) {
-        @apply bg-ro-grijs-2;
+        background-color: hsla(0, 0%, 58%, 0.1); /* grijs-2 */
+    }
+}
+
+/* Dossier result on dossier/create */
+article#print div.dossier-header {
+    display: flex;
+    align-items: center;
+
+    & h1 strong {
+        color: rgba(213, 43, 30, 1); /* rood */
+    }
+}
+@media print {
+    article#print > div {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+
+        & a.button,
+        & button {
+            display: none;
+        }
     }
 }
 
@@ -57,8 +108,42 @@ form button.action-button {
         font-size: 0.9rem;
     }
 
-     &:hover:before {
+    &:hover:before {
         color: #000;
+    }
+}
+
+/* ZKVI logo */
+.zkvi-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    margin-top: 0.25rem;
+    margin-bottom: 0.625rem;
+}
+.zkvi-logo img {
+    height: 3.5rem;
+    width: calc(3.5rem * 75 / 97);
+}
+
+@media (min-width: 20rem) {
+    .zkvi-logo {
+        margin-top: 1rem;
+        margin-bottom: 1.44rem;
+    }
+
+    .zkvi-logo img {
+        height: 5.125rem;
+        width: calc(5.125rem * 75 / 97);
+    }
+}
+@media (min-width: 48rem) {
+    .zkvi-logo {
+        margin-bottom: 1.56rem;
+    }
+    .zkvi-logo img {
+        height: 5.75rem;
+        width: calc(5.75rem * 75 / 97);
     }
 }
 

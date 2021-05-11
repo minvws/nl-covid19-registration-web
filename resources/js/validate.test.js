@@ -123,8 +123,7 @@ describe("validateMulti", () => {
 
         expect(validateMulti(values, rules, [], [])).toStrictEqual([
             {
-                error:
-                    "De ingevoerde locatie is niet correct, toegestaande waardes zijn: AR, BO, CU, SA, SE, SM",
+                error: "De ingevoerde locatie is niet correct, toegestaande waardes zijn: AR, BO, CU, SA, SE, SM",
                 key: "location",
             },
         ]);
@@ -339,8 +338,7 @@ describe("validateRecord", () => {
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
             {
                 key: "date_of_vaccination",
-                error:
-                    "De toedieningsdatum kan niet in de toekomst plaatsvinden",
+                error: "De toedieningsdatum kan niet in de toekomst plaatsvinden",
             },
             {
                 key: "vaccine_name",
@@ -414,8 +412,8 @@ describe("validateRecord", () => {
 });
 
 describe("isRequiredField", () => {
-    it("should return undefined if no rule for field", () => {
-        expect(isRequiredField("unknown_field", "bsn")).toBe(undefined);
+    it("should return false if no rule for field", () => {
+        expect(isRequiredField("unknown_field", "bsn")).toBe(false);
     });
 
     it('should return true if field rules include "required"', () => {

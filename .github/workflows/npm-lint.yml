@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [10.x, 12.x, 14.x]
+        node-version: [12.x, 14.x]
 
     steps:
       - uses: actions/checkout@v2
@@ -26,7 +26,6 @@ jobs:
       - run: yarn test:badges output branie
       - run: yarn check-browser-compat
       - run: yarn audit
-      - run: yarn validate
       - run: sed "s/Coverage/coverage/g" badges/coverage.svg > branie_node_code_coverage.svg
       - name: Copy code coverage to reporting server
       # This uploads _two_ files because it looks like this software doesn't understand one and is not tested for it.

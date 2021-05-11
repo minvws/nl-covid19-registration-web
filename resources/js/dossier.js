@@ -64,9 +64,8 @@ function generateDossierResults(dossiers) {
             ".second_vaccination_text"
         );
         const lot_number_text = newDossier.querySelector(".lot_number_text");
-        const vaccine_name_text = newDossier.querySelector(
-            ".vaccine_name_text"
-        );
+        const vaccine_name_text =
+            newDossier.querySelector(".vaccine_name_text");
         const notes_text = newDossier.querySelector(".notes_text");
         first_vaccination_date.innerHTML = dossier.first_vaccination;
         second_vaccination_date.innerHTML = dossier.second_vaccination;

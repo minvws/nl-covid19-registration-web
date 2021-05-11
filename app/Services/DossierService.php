@@ -156,6 +156,15 @@ class DossierService
 
         /** @var User $user */
         $user = Auth::user();
+        $adminEmail = $user->email;
+        $adminName = $user->name;
+
+        /** @var User|null $admin */
+        $admin = $user->created_by;
+        if (!is_null($admin)) {
+            $adminEmail = $admin->email;
+            $adminName = $admin->name;
+        }
 
         $response = Http::withOptions([
             'cert' => $cert,
@@ -166,7 +175,12 @@ class DossierService
             'date_of_birth' => $request->date_of_birth,
             'access_token' => $token,
             'public_key' => $request->pubkey,
-            'user_email' => $user->email
+            'user_email' => $user->email,
+            "user_name" => $user->name,
+            "user_role" => $user->is_admin ? "admin" : "registrant",
+            "organisation" => config("app.name"),
+            "admin_email" => $adminEmail,
+            "admin_name" => $adminName
         ]);
 
         if ($response->status() == 500) {

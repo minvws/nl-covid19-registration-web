@@ -1,7 +1,7 @@
 <x-app-layout>
     <article>
         <div>
-            <h1 class="flex-auto">Current inspection requests</h1>
+            <h1>Current inspection requests</h1>
 
             <div class="horizontal-scroll">
                 <table>

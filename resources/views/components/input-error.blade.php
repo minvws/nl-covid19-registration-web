@@ -1,5 +1,9 @@
 @props(['for'])
 
-@error($for)
-    <p {{ $attributes->merge(['class' => 'error']) }}>{{ $message }}</p>
-@enderror
+@if ($errors->has($for))
+    <p {{ $attributes->merge(['class' => 'error']) }}>
+        {{ $errors->first($for) }}
+    </p>
+@else
+    <p {{ $attributes->merge(['class' => 'error hidden']) }}></p>
+@endif

@@ -4,8 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Privacyverklaring. {{ config('app.name', 'BRBA') }}</title>
-        <link rel="preload" media="screen and (max-width: 767px)" href="/img/ro-logo-mobile.svg" as="image">
-        <link rel="preload" media="screen and (min-width: 768px)" href="/img/ro-logo.svg" as="image">
+        <link rel="preload" href="/img/ro-logo.svg" as="image">
         <link rel="preload" href="/fonts/RO-SansWebText-Regular.woff2" as="font">
         <link rel="preload" href="/fonts/RO-SansWebText-Bold.woff2" as="font">
         <link rel="stylesheet" href="{{ url('css/app.css') }}">

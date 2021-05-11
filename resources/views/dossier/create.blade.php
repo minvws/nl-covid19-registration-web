@@ -4,13 +4,13 @@
             <h1>{{ __('Create medical dossier') }}</h1>
 
             <form
+                class="horizontal-view"
                 id="import-dossier"
                 name="import-dossier"
                 class="dossier"
                 method="POST"
                 action="{{ route(config('routes.dossier').'.store') }}"
                 autocomplete="off">
-                @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="zkviPubKey" id="zkviPubkey" value="{{ config('crypto.zkvi_pubkey_client') }}">
                 <input type="hidden" name="type" id="type" value="dossier">
@@ -21,11 +21,9 @@
                 <input type="hidden" name="filename" id="filename" value="">
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
-                @error('pubkey')
-                    <p class="error">{{ $message }}</p>
-                @enderror
+                @error('pubkey')<p class="error">{{ $message }}</p>@enderror
 
-                <p id="submitError" class="error hidden">
+                <p id="submitError" class="error hidden" role="alert">
                     {{ __('The registration of the vaccination failed, please check the information in the form') }}
                 </p>
 
@@ -48,11 +46,9 @@
                                 title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
                                 autofocus
                                 required
+                                aria-describedby="bsn_error"
                             />
-                            @error('bsn')
-                                <p class="error">{{ $message }}</p>
-                            @enderror
-                            <p class="error hidden"></p>
+                            <x-input-error for="bsn" id="bsn_error" />
                         </div>
                     </div>
 
@@ -66,11 +62,9 @@
                                 type="date"
                                 pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
                                 required
+                                aria-describedby="date_of_birth_error"
                             />
-                            @error('date_of_birth')
-                                <p class="error">{{ $message }}</p>
-                            @enderror
-                            <p class="error hidden"></p>
+                            <x-input-error for="date_of_birth" id="date_of_birth_error" />
                         </div>
                     </div>
 
@@ -81,8 +75,10 @@
                     {{-- Content provided via JavaScript --}}
                     <p class="error hidden" id="name_status_text"></p>
 
-                    <div id="id_card_preview" class="hidden">
-                        <label>{{ __('ID/passport check') }}</label>
+                    <div id="id_card_preview" class="hidden" aria-live="polite" aria-describedby="id_card_preview_label">
+                        <label id="id_card_preview_label">
+                            {{ __('Identification check') }}
+                        </label>
                         <dl>
                             <dd>{{  __('Dutch ID name label') }}</dd>
                             <dt>
@@ -101,7 +97,7 @@
                         </dl>
                     </div>
 
-                    <div id="previous_dossiers" class="hidden">
+                    <div id="previous_dossiers" class="hidden" aria-live="polite">
                         <label>{{  __('Previous Dossiers') }}</label>
                         <div id="result_dossiers"></div>
                         <template id="result_dossiers_template">
@@ -117,12 +113,14 @@
 
                     <div>
                         <x-required />
-                        <input type="checkbox" id="checked_bsn" name="checked_bsn">
+                        <input
+                            type="checkbox"
+                            id="checked_bsn"
+                            name="checked_bsn"
+                            aria-describedby="checked_bsn_error"
+                        >
                         <label for="checked_bsn">{{ __('Yes, I have checked above data') }}</label>
-                        @error('checked_bsn')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="checked_bsn" id="checked_bsn_error" />
                     </div>
 
                 </fieldset>
@@ -132,12 +130,14 @@
 
                     <div>
                         <x-required />
-                        <input type="checkbox" id="health_declaration" name="health_declaration">
+                        <input
+                            type="checkbox"
+                            id="health_declaration"
+                            name="health_declaration"
+                            aria-describedby="health_declaration_error"
+                        >
                         <label for="health_declaration">{{ __('Health declaration check') }}</label>
-                        @error('health_declaration')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="health_declaration" id="health_declaration_error" />
                     </div>
 
                     <div>
@@ -146,28 +146,19 @@
                             id="health_declaration_notes"
                             name="health_declaration_notes"
                         ></textarea>
-                        @error('health_declaration_notes')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="health_declaration_notes" />
                     </div>
 
                     <div>
-                        <input type="checkbox" id="rivm_opt_in" name="rivm_opt_in">
+                        <input type="checkbox" id="rivm_opt_in" name="rivm_opt_in" aria-describedby="rivm_opt_in_error">
                         <label for="rivm_opt_in">{{ __('RIVM opt-in') }}</label>
-                        @error('rivm_opt_in')
-                        <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="rivm_opt_in" id="rivm_opt_in_error" />
                     </div>
 
                     <div>
-                        <input type="checkbox" id="doctor_opt_in" name="doctor_opt_in">
+                        <input type="checkbox" id="doctor_opt_in" name="doctor_opt_in" aria-describedby="doctor_opt_in_error">
                         <label for="doctor_opt_in">{{ __('doctor opt-in') }}</label>
-                        @error('doctor_opt_in')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="doctor_opt_in" id="doctor_opt_in_error" />
                     </div>
                 </fieldset>
 
@@ -183,11 +174,9 @@
                                 name="date_of_vaccination"
                                 type="date"
                                 pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
+                                aria-describedby="date_of_vaccination_error"
                             />
-                            @error('date_of_vaccination')
-                                <p class="error">{{ $message }}</p>
-                            @enderror
-                            <p class="error hidden"></p>
+                            <x-input-error for="date_of_vaccination" id="date_of_vaccination_error" />
                         </div>
                     </div>
 
@@ -199,27 +188,27 @@
                             maxlength="8"
                             type="number"
                             min="0"
+                            aria-describedby="agb_code_error"
                         />
-                        @error('agb_code')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                        <p class="error hidden"></p>
+                        <x-input-error for="agb_code" id="agb_code_error" />
                     </div>
 
                     <div>
                         <label for="selection_criterion">{{ __('Selection criterion') }}</label>
                         <div>
                             <x-required />
-                            <select id="selection_criterion" name="selection_criterion" required>
+                            <select
+                                id="selection_criterion"
+                                name="selection_criterion"
+                                required
+                                aria-describedby="selection_criterion_error"
+                            >
                                 <option value=""></option>
                                 <option value="1">{{ __('Medisch') }}</option>
                                 <option value="2">{{ __('Beroeps') }}</option>
                                 <option value="3" selected="selected">{{ __('Leeftijd') }}</option>
                             </select>
-                            @error('selection_criterion')
-                                <p class="error">{{ $message }}</p>
-                            @enderror
-                            <p class="error hidden"></p>
+                            <x-input-error for="selection_criterion" id="selection_criterion_error" />
                         </div>
                     </div>
 
@@ -231,10 +220,7 @@
                                 <option value="1" selected>{{ __('First') }}</option>
                                 <option value="2">{{ __('Second') }}</option>
                             </select>
-                            @error('vaccination_number')
-                                <p class="error">{{ $message }}</p>
-                            @enderror
-                            <p class="error hidden"></p>
+                            <x-input-error for="vaccination_number" />
                         </div>
                     </div>
 
@@ -250,23 +236,18 @@
     </section>
 
     <article id="print" class="hidden print">
-        <div class="print:pt-0 print:pb-0">
-            <div class="flex items-center">
+        <div>
+            <div class="dossier-header">
                 <div>
                     <h1>
                         {{ __('Medical dossier') }}
-                        <strong id="confirm_dossier_id" class="text-ro-rood"></strong>
+                        <strong id="confirm_dossier_id"></strong>
                     </h1>
-                    <p class="warning my-4">
+                    <p class="warning">
                         {{ __('This QR code contains personal information! Do not share or photograph this document.') }}
                     </p>
                 </div>
-                <canvas
-                    id="qr"
-                    role="img"
-                    aria-label="{{ __('QR code') }}"
-                    class="">
-                </canvas>
+                <canvas id="qr" role="img" aria-label="{{ __('QR code') }}"></canvas>
             </div>
 
             <div class="horizontal-scroll">
@@ -343,10 +324,12 @@
                     </tbody>
                 </table>
             </div>
-
-            <x-button id="executePrint" class="mt-4 no-print">
+            <x-button id="executePrint" class="secondary">
                 {{ __('Print') }}
             </x-button>
+            <a href="{{ route(config('routes.dossier').'.create') }}" class="button">
+                {{ __('Next dossier') }}
+            </a>
         </div>
     </article>
 </x-app-layout>

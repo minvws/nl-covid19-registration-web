@@ -21,9 +21,14 @@
             </span>
             @endif
 
-            <form method="POST" data-k6="update-form" action="{{ route(config('routes.users').'.update', $user) }}" autocomplete="off">
+            <form
+                class="horizontal-view"
+                method="POST"
+                data-k6="update-form"
+                action="{{ route(config('routes.users').'.update', $user) }}"
+                autocomplete="off"
+            >
                 @method('put')
-                @csrf
 
                 @if(Session::has('fresh2fa'))
                 <p class="explanation">
@@ -45,8 +50,17 @@
                 <div>
                     <label for="code" value="{{ __('Code') }}">{{ __('Code') }}</label>
                     <div>
-                        <input id="code" type="text" inputmode="numeric" pattern="[0-9]*" name="code" required autofocus autocomplete="off" />
-                        @error('code') <p class="error">{{ $message }}</p>@enderror
+                        <input
+                            id="code"
+                            name="code"
+                            type="text"
+                            inputmode="numeric"
+                            pattern="[0-9]*"
+                            required
+                            autofocus
+                            aria-describedby="code_error"
+                        />
+                        <x-input-error for="code" id="code_error" />
                     </div>
                 </div>
 

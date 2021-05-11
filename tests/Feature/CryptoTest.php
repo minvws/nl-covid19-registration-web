@@ -117,7 +117,15 @@ class CryptoTest extends TestCase
         $island_code = base64_encode("3001");
         $street_name = base64_encode($this->faker->city);
         $filename = base64_encode('foo.csv');
-        $user = $this->setupUser();
+        $adminUser = $this->setupUser();
+        $user = $this->setupUser([
+            "created_by" => $adminUser->id
+        ]);
+
+        /** @var User|null $admin */
+        $admin = $user->createdby;
+        $adminEmail = $admin->email;
+        $adminName = $admin->name;
 
         // Freeze time for testing
         Carbon::setTestNow('2020-01-01 12:34:56');
@@ -169,6 +177,7 @@ class CryptoTest extends TestCase
         $this->assertEmpty($error);
         $this->assertEquals(0, proc_close($process));
         $this->assertJson($plain);
+
         $this->assertJsonStringEqualsJsonString(json_encode([
             "source" => $source,
             "type" => $type,
@@ -197,6 +206,12 @@ class CryptoTest extends TestCase
             "datetime" => $time->toIso8601String(),
             "row_number" => $row_number,
             "filename" => $filename,
+            "organisation" => config("app.name"),
+            "registrant_name" => $user->name,
+            "registrant" => $user->email,
+            "user_role" => "registrant",
+            "admin_email" => $adminEmail,
+            "admin_name" => $adminName
         ]), $plain);
     }
 
@@ -229,7 +244,15 @@ class CryptoTest extends TestCase
         $island_code = base64_encode("3001");
         $street_name = base64_encode($this->faker->city);
         $filename = base64_encode('foo.csv');
-        $user = $this->setupUser();
+        $adminUser = $this->setupUser();
+        $user = $this->setupUser([
+            "created_by" => $adminUser->id
+        ]);
+
+        /** @var User|null $admin */
+        $admin = $user->createdby;
+        $adminEmail = $admin->email;
+        $adminName = $admin->name;
 
         // Freeze time for testing
         Carbon::setTestNow('2020-01-01 12:34:56');
@@ -307,6 +330,12 @@ class CryptoTest extends TestCase
             "datetime" => $time->toIso8601String(),
             "row_number" => $row_number,
             "filename" => $filename,
+            "organisation" => config("app.name"),
+            "registrant_name" => $user->name,
+            "registrant" => $user->email,
+            "user_role" => "registrant",
+            "admin_email" => $adminEmail,
+            "admin_name" => $adminName
         ]), $plain);
     }
 }

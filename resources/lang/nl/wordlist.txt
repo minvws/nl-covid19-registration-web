@@ -3426,7 +3426,6 @@ heftigheid
 hei
 heide
 heidevelden
-heil
 heimelijk
 hekel
 helaas

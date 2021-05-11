@@ -4,6 +4,7 @@ use App\Http\Controllers\AssetController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DossierController;
 use App\Http\Controllers\InspectionRequestController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UziController;
@@ -29,12 +30,7 @@ Route::get('/privacyverklaring', function () {
 })->name('privacy');
 
 // Change the language of the page
-Route::get('ChangeLanguage/{locale}', function ($locale) {
-    if (in_array($locale, \Config::get('app.locales'))) {
-        session(['locale' => $locale]);
-    }
-    return redirect()->back();
-})->name('changelang');
+Route::get('ChangeLanguage/{locale}', [LanguageController::class, 'changeLanguage'])->name('changelang');
 
 Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function () {
     Route::get('/js/{file}', [AssetController::class, 'js'])->name('js');

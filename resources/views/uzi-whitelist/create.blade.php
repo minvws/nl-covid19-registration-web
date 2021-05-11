@@ -5,23 +5,41 @@
             <p>{{ __('Please enter the full name and UZI-number of a new registrator.')}}</p>
             <p>{{ __('A registrator can register vaccinations.')}}</p>
 
-            <form method="POST" action="{{ route('uzi-whitelist.store') }}" autocomplete="off">
-                @csrf
+            <form
+                class="horizontal-view"
+                method="POST"
+                action="{{ route('uzi-whitelist.store') }}"
+                autocomplete="off"
+            >
                 <div>
                     <label for="name">{{  __('Name') }}</label>
-                    <input id="name" name="name" type="text" :value="old('name')"
-                             required autofocus autocomplete="off" />
-                    @error('lot_number') <p class="error">{{ $message }}</p>@enderror
-                    <p class="error hidden"></p>
+                    <div>
+                        <x-required />
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            required
+                            autofocus
+                            aria-describedby="name_error"
+                        />
+                        <x-input-error for="name" id="name_error" />
+                    </div>
                 </div>
 
                 <div>
-                    <label for="email">{{ __('UZI-number') }}</label>
-                    <input id="uzi_number" name="uzi_number" type="text" :value="old('uzi_number')"
-                             required autocomplete="off" />
-                    @error('uzi_number')
-                        <p class="error">{{ $message }}</p>
-                    @enderror
+                    <label for="uzi_number">{{ __('UZI-number') }}</label>
+                    <div>
+                        <x-required />
+                        <input
+                            id="uzi_number"
+                            name="uzi_number"
+                            type="text"
+                            required
+                            aria-describedby="uzi_number_error"
+                        />
+                        <x-input-error for="uzi_number" id="uzi_number_error" />
+                    </div>
                 </div>
 
                 <x-button>{{ __('Register') }}</x-button>
@@ -42,7 +60,6 @@
                                 <td>{{ $uziWhitelist->name }}</td>
                                 <td>
                                     <form method="POST" action="{{ route('uzi-whitelist.toggle-active', $uziWhitelist->id) }}">
-                                        @csrf
                                         <x-button>{{ __('Deactivate') }}</x-button>
                                     </form>
                                 </td>
@@ -52,7 +69,7 @@
                 </div>
 
                 @else
-                    <div class="bg-color-offset p-8 my-8">
+                    <div class="bg-color-offset padded-panel">
                         <p>{{ __('No active users found') }}</p>
                     </div>
                 @endif
@@ -73,7 +90,6 @@
                                     <td>{{ $uziWhitelist->name }}</td>
                                     <td>
                                         <form method="POST" action="{{ route('uzi-whitelist.toggle-active', $uziWhitelist->id) }}">
-                                            @csrf
                                             <x-button>{{ __('Activate') }}</x-button>
                                         </form>
                                     </td>
@@ -82,7 +98,7 @@
                         </table>
                     </div>
                 @else
-                    <div class="bg-color-offset p-8 my-8">
+                    <div class="bg-color-offset padded-panel">
                         <p>{{ __('No inactive users found') }}</p>
                     </div>
                 @endif

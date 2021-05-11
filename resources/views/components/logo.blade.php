@@ -1,22 +1,15 @@
-@if (config('app.env') == "staging")
-    <a href="?logo={{ Session::get('logo') ? 0 : 1 }}">
-@endif
-
-@if (Session::get('logo') and config('app.env') == "staging")
-    <img src="/img/0705b77c-72d5-4c51-9f11-ef329863e2c2.svg" alt="Staging logo" class="ro-logo md:hidden" width="120" height="70" />
-    <img src="/img/0705b77c-72d5-4c51-9f11-ef329863e2c2.svg" alt="Staging logo" class="ro-logo hidden md:inline-block" width="314" height="125" />
+@if(config('app.mode') == 'ZKVI')
+    <a href="" class="zkvi-logo">
+        <img src="/img/zkvi-logo.svg" alt="ZKVI" />
+    </a>
+@elseif(config('app.env') == "staging" and !Session::get('logo') )
+    <a href="?logo=1" class="ro-logo">
+        <img src="/img/staging-logo.svg" alt="{{ __('Staging environment') }} logo" />
+        {{ __('Staging environment') }}
+    </a>
 @else
-        @if(config('app.mode') == 'ZKVI')
-        <img src="/img/zkvi_logo.svg" alt="ZKVI" class="md:hidden" width="52" height="70" />
-        <img src="/img/zkvi_logo.svg" alt="ZKVI" class="hidden md:inline-block" width="93" height="125" />
-        @else
-        <a href="" class="ro-logo">
-            <img src="/img/ro-logo.svg" alt="Rijksoverheid logo" />
-            Rijksoverheid
-        </a>
-        @endif
-@endif
-
-@if (config('app.env') == "staging")
+    <a href="{{ config('app.env') == "staging" ? "?logo=0" : "" }}" class="ro-logo">
+        <img src="/img/ro-logo.svg" alt="Rijksoverheid logo" />
+        Rijksoverheid
     </a>
 @endif

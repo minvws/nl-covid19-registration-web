@@ -8,10 +8,13 @@
             </p>
 
 
-            <form method="POST" action="/two-factor-challenge"  autocomplete="off">
+            <form
+                class="horizontal-view"
+                method="POST"
+                action="/two-factor-challenge"
+                autocomplete="off"
+            >
                 <x-validation-errors />
-
-                @csrf
 
                 <div>
                     <label for="code">{{ __('Code') }}</label>

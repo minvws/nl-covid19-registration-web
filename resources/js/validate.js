@@ -26,6 +26,16 @@ Iodine.addRule("bsn", (value) => {
     );
 });
 
+export const validTypes = Object.freeze([
+    "bsn",
+    "zorgnummer",
+    "bescas",
+    "no-opt-in",
+    "sedula",
+    "dossier",
+    "dossier_vaccination",
+]);
+
 const yobPattern = /^(19|20)[0-9]{2}$/;
 const isYOB = (value) =>
     yobPattern.test(value) && parseInt(value, 10) <= new Date().getFullYear();
@@ -360,10 +370,7 @@ function validateAgbIncremental(records) {
 
 // Form validation rules
 const baseRules = {
-    type: [
-        "required",
-        "in:bsn,zorgnummer,bescas,no-opt-in,sedula,dossier,dossier_vaccination",
-    ],
+    type: ["required", "in:" + validTypes.join(",")],
     date_of_vaccination: ["required", "date_string"],
     lot_number: ["required"],
     location: ["required", "string", "minimum:1", "maximum:128"],
@@ -486,15 +493,14 @@ export const validateRecords = (records) => {
 };
 
 /**
- * Check whether a field is required for the given registration `type`. Returns
- * `undefined` when no rules exist for the field and registration `type`.
+ * Check whether a field is required for the given registration `type`.
  *
  * @param field
  * @param type
- * @return boolean|undefined
+ * @return boolean
  */
 export const isRequiredField = (field, type) => {
     const typeRules = rulesByType[type];
     const fieldRules = typeRules && typeRules[field];
-    return fieldRules && fieldRules.indexOf("required") !== -1;
+    return !!fieldRules && fieldRules.indexOf("required") !== -1;
 };

@@ -20,7 +20,6 @@
 
     <template id="notification">
         <form method="POST" action="{{ route(config('routes.notifications') .'.markResolved') }}">
-            @csrf
 
             {{-- Content provided via JavaScript --}}
             <h2 class="registered_at"></h2>
@@ -63,7 +62,6 @@
 
     <template id="notificationCsv">
         <form method="POST" action="{{ route(config('routes.notifications') .'.markResolved') }}">
-            @csrf
 
             {{-- Content provided via JavaScript --}}
             <h2 class="registered_at"></h2>
@@ -74,7 +72,7 @@
             {{-- Content provided via JavaScript --}}
             <p>{{ __('Submitted at') }}: <strong class="source_submitted_at"></strong></p>
 
-            <p class="mt-4">
+            <p>
                 {{ __('Not all records could be processed from the csv file') }}:
                 <a href="{{ route(config('routes.vaccinations').'.import') }}" target="_blank">
                     {{ __('Import CSV') }}
@@ -85,9 +83,9 @@
                 <table>
                     <thead>
                         <tr>
-                            <th class="text-left"> <input type="checkbox" name="resolveAll" /></th>
-                            <th class="text-left"> {{ __('Row number') }}</th>
-                            <th class="text-left"> {{ __('Reason') }}</th>
+                            <th> <input type="checkbox" name="resolveAll" /></th>
+                            <th> {{ __('Row number') }}</th>
+                            <th> {{ __('Reason') }}</th>
                         </tr>
                     </thead>
                     {{-- Content provided via JavaScript --}}

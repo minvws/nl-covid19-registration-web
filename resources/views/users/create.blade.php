@@ -13,49 +13,66 @@
                 {{ __('If you want to read the instruction manual first, please click here')}} <a href="{{ config('app.documentation_link') }}" target="_blank" rel="noreferrer">{{ config('app.documentation_link') }}</a>
             </p>
 
-            <form method="POST" action="{{ route(config('routes.users').'.store') }}" autocomplete="off">
-                @csrf
-
+            <form
+                class="horizontal-view"
+                method="POST"
+                action="{{ route(config('routes.users').'.store') }}"
+                autocomplete="off"
+            >
                 @error('email')
-                <p class="error">{{ $message }}</p>
-                @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->exists())
-                <a class="underline block mt-2" href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">{{__('Finish onboarding user') }}</a>
-                @endif
+                    <p class="error" id="email_error">{{ $message }}</p>
+                    @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->exists())
+                        <a href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">
+                            {{__('Finish onboarding user') }}
+                        </a>
+                    @endif
                 @enderror
 
                 <div>
                     <label for="name">{{  __('Name') }}</label>
                     <div>
-                    <input id="name" name="name" type="text" :value="old('name')"
-                        required autofocus autocomplete="off" />
-                        @error('name') <p class="error">{{ $message }}</p>@enderror
-                        <p class="error hidden"></p>
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            required
+                            autofocus
+                            aria-describedby="name_error"
+                        />
+                        <x-input-error for="name" id="name_error" />
                     </div>
                 </div>
 
                 <div>
                     <label for="email">{{ __('Email') }}</label>
                     <div>
-                        <input id="email" name="email" type="email" :value="old('email')"
-                            required autocomplete="off" />
-                        <p class="error hidden"></p>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            required
+                            aria-describedby="email_error"
+                        />
+                        {{-- Error is displayed above --}}
                     </div>
                 </div>
 
                 <x-button cypress-tag="register_btn">{{ __('Register') }}</x-button>
             </form>
 
-            @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->exists())
+            @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->exists() && old('email') != Auth::User()->email)
             <h2>{{ __('Manage existing user') }}</h2>
             {{-- TODO fix actual regenerate action --}}
-            <form method="POST" action="{{ route(config('routes.users').'.regenerate', App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->first()) }}">
-                @csrf
+            <form
+                class="horizontal-view"
+                method="POST"
+                action="{{ route(config('routes.users').'.regenerate', App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->first()) }}"
+            >
                 <div>
                     <label for="email">{{ __('Email') }}</label>
                     <div>
                         <input disabled id="email" name="email" type="email"
                             value="{{ old('email') }}" required autocomplete="off" />
-                        <p class="error hidden"></p>
                     </div>
                 </div>
                 <button>{{ __('Regenerate password') }}</button>
@@ -86,25 +103,21 @@
                             <td>{{ $user->email }}</td>
                             <td>
                                 <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
-                                    @csrf
                                     <x-button class="ro-icon ro-icon-on-off action-button">{{ __('Deactivate') }}</x-button>
                                 </form>
                             </td>
                             <td>
                                 <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
-                                    @csrf
                                     <x-button class="ro-icon ro-icon-smartphone action-button">{{ __('Reset 2FA') }}</x-button>
                                 </form>
                             </td>
                             <td>
                                 <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
-                                    @csrf
                                     <x-button class="ro-icon ro-icon-lock-closed action-button">{{ __('Reset password') }}</x-button>
                                 </form>
                             </td>
                             <td>
                                 <form method="POST" action="{{ route(config('routes.users').'.delete-session', $user->id) }}">
-                                    @csrf
                                     <x-button class="ro-icon ro-icon-close action-button">{{ __('Delete session') }}</x-button>
                                 </form>
                             </td>
@@ -114,7 +127,7 @@
                 </table>
             </div>
             @else
-            <div class="bg-color-offset p-8 my-8">
+            <div class="bg-color-offset padded-panel">
                 <p>{{ __('No active users found') }}</p>
             </div>
             @endif
@@ -142,19 +155,16 @@
                             <td>{{ $user->email }}</td>
                             <td>
                                 <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
-                                    @csrf
                                     <x-button class="ro-icon ro-icon-on-off action-button">{{ __('Activate') }}</x-button>
                                 </form>
                             </td>
                             <td>
                                 <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
-                                    @csrf
                                     <x-button class="ro-icon ro-icon-smartphone action-button">{{ __('Reset 2FA') }}</x-button>
                                 </form>
                             </td>
                             <td>
                                 <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
-                                    @csrf
                                     <x-button class="ro-icon ro-icon-lock-closed action-button">{{ __('Reset password') }}</x-button>
                                 </form>
                             </td>
@@ -164,7 +174,7 @@
                 </table>
             </div>
             @else
-            <div class="bg-color-offset p-8 my-8">
+            <div class="bg-color-offset padded-panel">
                 <p>{{ __('No inactive users found') }}</p>
             </div>
             @endif

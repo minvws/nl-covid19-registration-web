@@ -10,7 +10,7 @@
         </p>
         <div>
             <button>{{ __('Cancel logout') }}</button>
-            <progress value="0" max="{{ config('frontend.idle_countdown') }}" id="progressBar" class="h-4"></progress>
+            <progress value="0" max="{{ config('frontend.idle_countdown') }}" id="progressBar"></progress>
         </div>
     </div>
 </section>

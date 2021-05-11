@@ -32,7 +32,7 @@
                     @endif
                 </ul>
             </nav>
-            <div class="flex-grow-0">
+            <div class="logout">
                 <button {{ cypress("logout_btn") }} id="logout">
                     {{ __('Logout') }}
                 </button>

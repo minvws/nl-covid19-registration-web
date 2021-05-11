@@ -23,32 +23,58 @@
                 <li>{{ __('Cannot contain only numerics.') }}</li>
             </ul>
 
-            <form method="post" action="{{ route(config('routes.users').'.change-password') }}">
-                @csrf
+            <form
+                class="horizontal-view"
+                method="post"
+                action="{{ route(config('routes.users').'.change-password') }}"
+            >
                 <div>
                     <label for="current_password">{{ __('Current Password') }}</label>
                     <div>
-                        <input id="current_password" type="password" name="current_password" autocomplete="current_password">
-                        @error('current_password')<p class="error">{{ $message }}</p>@enderror
+                        <x-required />
+                        <input
+                            id="current_password"
+                            name="current_password"
+                            type="password"
+                            required
+                            autocomplete="current_password"
+                            aria-describedby="current_password_error"
+                        >
+                        <x-input-error for="current_password" id="current_password_error" />
                     </div>
                 </div>
 
                 <div>
                     <label for="password">{{ __('New Password') }}</label>
                     <div>
-                        <input id="password" type="password" name="password" autocomplete="password">
-                        @error('password')<p class="error">{{ $message }}</p>@enderror
+                        <x-required />
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            required
+                            autocomplete="password"
+                            aria-describedby="password_error"
+                        >
+                        <x-input-error for="password" id="password_error" />
                     </div>
                 </div>
 
                 <div>
                      <label for="password_confirmation">{{ __('Confirm Password') }}</label>
                      <div>
-                         <input id="password_confirmation" type="password" name="password_confirmation" autocomplete="password_confirmation">
-                        @error('password_confirmation')<p class="error">{{ $message }}</p>@enderror
+                         <x-required />
+                         <input
+                             id="password_confirmation"
+                             name="password_confirmation"
+                             type="password"
+                             required
+                             autocomplete="password_confirmation"
+                             aria-describedby="password_confirmation_error"
+                         >
+                        <x-input-error for="password_confirmation" id="password_confirmation_error" />
                     </div>
                 </div>
-
                 <button {{ cypress('save_btn') }}>{{ __('Save') }}</button>
             </form>
         </div>

@@ -1,0 +1,4281 @@
+@charset "UTF-8";
+/*---------------------------------------------------------------*/
+/*-------------------------- app.scss ---------------------------*/
+/*---------------------------------------------------------------*/
+/* File import, general */
+/*----------------------------------------------------------------------------------*/
+/*-------------------------------- variables.scss ----------------------------------*/
+/*----------------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------------*/
+/*------------------------------- _functions.scss ----------------------------------*/
+/*----------------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------------*/
+/*------------------------------ ro-branding.scss ----------------------------------*/
+/*----------------------------------------------------------------------------------*/
+/*-------------------------------------------------------------------------------*/
+/*--- Warning: Do not change this file unless the branding has been updated. ----*/
+/*-------------------------------------------------------------------------------*/
+/* Colors */
+/* See https://www.rijkshuisstijl.nl/basiselementen/basiselementen-online/online-kleuren for
+a visual overview of the colors within the branding with */
+/* Background colors */
+/* Notification colors */
+/* Notification colors - darker tint */
+/* Notifiation intense color variant */
+/* Text color */
+/*$text-blue: #01689b;*/
+/* Adjusted to also comply with the contrast ratio for the WCAG AAA */
+/* Adjusted to also comply with the contrast ratio for the WCAG AAA on a $grey-1 background-color */
+/* Fonts */
+/* Font size */
+/* E.g: Heading size for page headers */
+/* E.g: Default heading size for headers of elements and sections */
+/* E.g: Default header size for sub-headers within a section */
+/* E.g: Headers within a summary of items like articles, where there are multiple headers near each other */
+/* E.g: introduction paragraphs */
+/* Slightly increased font size for readability. E.g: menu items */
+/* Default text size */
+/* E.g footnotes, meta data */
+/* Font size combined with line-height and margins based on the fontsize.   */
+/* Calculations used are from w3c suggestions. 								*/
+/*   - Line-height at least 1.5 times the font size.						*/
+/*   - Spacing underneath paragraph at least 2 times the font size. 		*/
+/* Source:																	*/
+/* https://www.w3.org/WAI/GL/low-vision-a11y-tf/wiki/Adapting_Text#:~:text=line%20height%20(line%20spacing)%20to,0.16%20times%20the%20font%20size */
+/* Full set of colors */
+/* The list of defined colors and variables specific for Rijksoverheid branding */
+/* How to:
+- Set the variables in this file to the colors/fonts of your choosing. 
+- Choose one of the available variables or options from the list below.
+	- Colors
+		- purple
+		- violet
+		- ruby-red
+		- pink
+		- red
+		- orange
+		- dark-yellow
+		- yellow
+		- dark-brown
+		- brown
+		- dark-green
+		- green
+		- moss-green
+		- mint-green
+		- dark-blue
+		- sky-blue
+		- light-blue
+	- Background colors
+		- $white
+		- $grey-1
+		- $grey-2
+		- $grey-3
+		- $grey-4
+		- $grey-5
+		- $grey-6
+		- $grey-7
+	- Text colors
+		- $text-dark
+		- $text-light 
+	- Fonts
+		- $aplication-web-font
+		- $application-online-magazin-font
+	- Text size
+		- $font-heading-size-large: 2.88651rem; E.g: Heading size for page headers
+		- $font-heading-size-default: 2.02729rem; E.g: Default heading size for headers of elements and sections
+		- $font-heading-size-medium: 1.80203rem; E.g: Default header size for sub-headers within a section
+		- $font-heading-size-small: 1.60181rem; E.g: Headers within a summary of items like articles, where there are multiple headers near each other
+		- $font-size-text-emphasized: 1.60181rem; E.g: introduction paragraphs 
+		- $font-size-text-larger: 1.26562rem; Slightly increased font size for readability. E.g: menu items
+		- $font-size-text: 1.125rem; Default text size
+		- $font-size-text-de-emphazised: 0.88889rem; E.g footnotes, meta data
+*/
+/*-------------------------------------------------------------------------------*/
+/*------------------------- Application settings --------------------------------*/
+/*-------------------------------------------------------------------------------*/
+/* Application color scheme */
+/* Set the main color of the application here */
+/* Application color default tint */
+/* Application color tint 1 */
+/* Application color tint 2 */
+/* Background colors */
+/* Messaging colors intense */
+/* Message colors intense, darker tint */
+.tint-1,
+.col {
+  background-color: #fdf6bb;
+}
+
+.tint-2 {
+  background-color: #fefbdd;
+}
+
+/* svg icon urls */
+/* Icon styling within text */
+/* Column break avoid browser compatability */
+/*----------------------------------------------------------------------------------*/
+/*-------------------------------- ro-icons.scss -----------------------------------*/
+/*----------------------------------------------------------------------------------*/
+:root {
+  --ro-icon-ascending: "";
+  --ro-icon-descending: "";
+  --ro-icon-sort: "";
+  --ro-icon-check: "";
+  --ro-icon-home: "";
+  --ro-icon-pinterest: "";
+  --ro-icon-twitter: "";
+  --ro-icon-twitter-inverse: "";
+  --ro-icon-flickr: "";
+  --ro-icon-youtube: "";
+  --ro-icon-instagram: "";
+  --ro-icon-facebook: "";
+  --ro-icon-chevron-light-right: "";
+  --ro-icon-chevron-light-left: "";
+  --ro-icon-chevron-light-top: "";
+  --ro-icon-chevron-light-bottom: "";
+  --ro-icon-chevron-left: "";
+  --ro-icon-hamburger: "";
+  --ro-icon-chevron-right: "";
+  --ro-icon-questionmark: "";
+  --ro-icon-speech: "";
+  --ro-icon-arrow-down: "";
+  --ro-icon-arrow-up: "";
+  --ro-icon-arrow-right: "";
+  --ro-icon-arrow-left: "";
+  --ro-icon-map: "";
+  --ro-icon-outgoing: "";
+  --ro-icon-pause: "";
+  --ro-icon-trash: "";
+  --ro-icon-user: "";
+  --ro-icon-chevron-up: "";
+  --ro-icon-chevron-down: "";
+  --ro-icon-plus: "";
+  --ro-icon-calendar: "";
+  --ro-icon-download: "";
+  --ro-icon-heart: "";
+  --ro-icon-letter: "";
+  --ro-icon-reset: "";
+  --ro-icon-play: "";
+  --ro-icon-search: "";
+  --ro-icon-clock: "";
+  --ro-icon-close: "";
+  --ro-icon-line: "";
+  --ro-icon-smartphone: "";
+  --ro-icon-lock-closed: "";
+  --ro-icon-on-off: "";
+}
+
+.ro-icon:before {
+  font-family: "RO Icons";
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.125rem;
+  position: static;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Firefox */
+  font-smoothing: antialiased;
+  margin-right: 0.25rem;
+  color: inherit;
+}
+.ro-icon.ro-icon-ascending:before {
+  content: "";
+}
+.ro-icon.ro-icon-descending:before {
+  content: "";
+}
+.ro-icon.ro-icon-sort:before {
+  content: "";
+}
+.ro-icon.ro-icon-check:before {
+  content: "";
+}
+.ro-icon.ro-icon-home:before {
+  content: "";
+}
+.ro-icon.ro-icon-pinterest:before {
+  content: "";
+}
+.ro-icon.ro-icon-twitter:before {
+  content: "";
+}
+.ro-icon.ro-icon-twitter-inverse:before {
+  content: "";
+}
+.ro-icon.ro-icon-flickr:before {
+  content: "";
+}
+.ro-icon.ro-icon-youtube:before {
+  content: "";
+}
+.ro-icon.ro-icon-instagram:before {
+  content: "";
+}
+.ro-icon.ro-icon-facebook:before {
+  content: "";
+}
+.ro-icon.ro-icon-chevron-light-right:before {
+  content: "";
+}
+.ro-icon.ro-icon-chevron-light-left:before {
+  content: "";
+}
+.ro-icon.ro-icon-chevron-light-top:before {
+  content: "";
+}
+.ro-icon.ro-icon-chevron-light-bottom:before {
+  content: "";
+}
+.ro-icon.ro-icon-chevron-left:before {
+  content: "";
+}
+.ro-icon.ro-icon-hamburger:before {
+  content: "";
+}
+.ro-icon.ro-icon-chevron-right:before {
+  content: "";
+}
+.ro-icon.ro-icon-questionmark:before {
+  content: "";
+}
+.ro-icon.ro-icon-speech:before {
+  content: "";
+}
+.ro-icon.ro-icon-arrow-down:before {
+  content: "";
+}
+.ro-icon.ro-icon-arrow-up:before {
+  content: "";
+}
+.ro-icon.ro-icon-arrow-right:before {
+  content: "";
+}
+.ro-icon.ro-icon-arrow-left:before {
+  content: "";
+}
+.ro-icon.ro-icon-map:before {
+  content: "";
+}
+.ro-icon.ro-icon-outgoing:before {
+  content: "";
+}
+.ro-icon.ro-icon-pause:before {
+  content: "";
+}
+.ro-icon.ro-icon-trash:before {
+  content: "";
+}
+.ro-icon.ro-icon-user:before {
+  content: "";
+}
+.ro-icon.ro-icon-chevron-up:before {
+  content: "";
+}
+.ro-icon.ro-icon-chevron-down:before {
+  content: "";
+}
+.ro-icon.ro-icon-plus:before {
+  content: "";
+}
+.ro-icon.ro-icon-calendar:before {
+  content: "";
+}
+.ro-icon.ro-icon-download:before {
+  content: "";
+}
+.ro-icon.ro-icon-heart:before {
+  content: "";
+}
+.ro-icon.ro-icon-letter:before {
+  content: "";
+}
+.ro-icon.ro-icon-reset:before {
+  content: "";
+}
+.ro-icon.ro-icon-play:before {
+  content: "";
+}
+.ro-icon.ro-icon-search:before {
+  content: "";
+}
+.ro-icon.ro-icon-clock:before {
+  content: "";
+}
+.ro-icon.ro-icon-close:before {
+  content: "";
+}
+.ro-icon.ro-icon-line:before {
+  content: "";
+}
+.ro-icon.ro-icon-smartphone:before {
+  content: "";
+}
+.ro-icon.ro-icon-lock-closed:before {
+  content: "";
+}
+.ro-icon.ro-icon-on-off:before {
+  content: "";
+}
+
+/* The list of defined icons within Rijksoverheid branding */
+/*---------------------------------------------------------------*/
+/*--------------------- animation.scss --------------------------*/
+/*---------------------------------------------------------------*/
+.fadeout-shrink {
+  -webkit-animation: fadeoutShrink 1s;
+  /* Safari, Chrome and Opera > 12.1 */
+  -moz-animation: fadeoutShrink 1s;
+  /* Firefox < 16 */
+  -o-animation: fadeoutShrink 1s;
+  /* Opera < 12.1 */
+  animation: fadeoutShrink 1s;
+  animation-fill-mode: forwards;
+  animation-delay: 8s;
+}
+
+@keyframes fadeoutShrink {
+  from {
+    opacity: 1;
+    height: 64px;
+  }
+  to {
+    opacity: 0;
+    height: 0px;
+    padding: 0;
+  }
+}
+/* Firefox < 16 */
+@-moz-keyframes fadeoutShrink {
+  from {
+    opacity: 1;
+    height: 64px;
+  }
+  to {
+    opacity: 0;
+    height: 0px;
+    padding: 0;
+  }
+}
+/* Safari, Chrome and Opera > 12.1 */
+@-webkit-keyframes fadeoutShrink {
+  from {
+    opacity: 1;
+    height: 64px;
+  }
+  to {
+    opacity: 0;
+    height: 0px;
+    padding: 0;
+  }
+}
+.fadeout {
+  -webkit-animation: fadeout 1s;
+  /* Safari, Chrome and Opera > 12.1 */
+  -moz-animation: fadeout 1s;
+  /* Firefox < 16 */
+  -o-animation: fadeout 1s;
+  /* Opera < 12.1 */
+  animation: fadeout 1s;
+  animation-fill-mode: forwards;
+  animation-delay: 8s;
+}
+
+@keyframes fadeout {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* Firefox < 16 */
+@-moz-keyframes fadeout {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* Safari, Chrome and Opera > 12.1 */
+@-webkit-keyframes fadeout {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/*---------------------------------------------------------------*/
+/*------------------------- base.scss ---------------------------*/
+/*---------------------------------------------------------------*/
+body {
+  margin: 0;
+  font-family: "RO Sans", Calibri, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  /* Set to a white because some browsers (e.g: firefox on linux) do not use white as a default color but the branding requires it.*/
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+body > main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Headings */
+h1,
+h1 > a {
+  font-size: 2.02729rem;
+}
+
+> header h1,
+.header h1 {
+  font-size: 2.88651rem;
+}
+> header h1 > a,
+.header h1 > a {
+  @header-h1-style;
+}
+
+h2,
+h2 > a {
+  font-size: 1.80203rem;
+}
+
+h3,
+h3 > a {
+  font-size: 1.60181rem;
+}
+
+h4,
+h5,
+h6 {
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+h4 > a,
+h5 > a,
+h6 > a {
+  @smaller-heading-style;
+}
+
+h5,
+h5 > a {
+  color: #535353;
+}
+
+h6,
+h6 > a {
+  color: #999999;
+}
+
+/* Default text size */
+p,
+a,
+span,
+li,
+input {
+  margin: 2.5rem 0;
+  max-width: 50rem;
+  /* For readability, lines of text should never be too long. */
+}
+
+li,
+input {
+  margin: unset;
+}
+
+input {
+  padding: 0 1rem;
+  border-radius: 0;
+  border: 0;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+a {
+  color: #005e8c;
+  cursor: pointer;
+  position: relative;
+  min-height: 22px;
+  /* Set for accecibility, according to the WCAG guidelines */
+  /*min-width: 44px;*/
+  /* Set for accecibility, according to the WCAG guidelines */
+  /*text-align: center;*/
+  /* Aligning small links within the min-width */
+  display: inline-block;
+  margin: 0 0.25rem;
+}
+a:hover, a.hover {
+  color: #004161;
+}
+a:active, a.active {
+  outline: 2px dotted #cccccc;
+  outline-offset: 0.25rem;
+  /* Adding some spacing between the content and the outline */
+  z-index: 1;
+  /* Laying the focussed area on top of any follow up messages */
+}
+a[rel~=external] {
+  padding-left: 1.5rem;
+  margin-left: 0.5rem;
+}
+a[rel~=external]:before {
+  content: "";
+  font-family: "RO Icons";
+  font-size: 0.7rem;
+  color: #01689b;
+  position: absolute;
+  left: 0;
+  top: calc(50% - 0.8rem);
+  width: 1rem;
+  height: 1.31rem;
+  padding: 0 0.25rem;
+}
+a:visited, a.visited,
+a:visited > h1,
+a:visited > h2,
+a:visited > h3,
+a:visited > h4,
+a:visited > h5,
+a:visited > h6,
+a.visited > h1,
+a.visited > h2,
+a.visited > h3,
+a.visited > h4,
+a.visited > h5,
+a.visited > h6 {
+  color: #814081;
+}
+a:visited:hover, a:visited.hover, a.visited:hover, a.visited.hover,
+a:visited > h1:hover,
+a:visited > h2:hover,
+a:visited > h3:hover,
+a:visited > h4:hover,
+a:visited > h5:hover,
+a:visited > h6:hover,
+a.visited > h1:hover,
+a.visited > h2:hover,
+a.visited > h3:hover,
+a.visited > h4:hover,
+a.visited > h5:hover,
+a.visited > h6:hover,
+a:visited > h1.hover,
+a:visited > h2.hover,
+a:visited > h3.hover,
+a:visited > h4.hover,
+a:visited > h5.hover,
+a:visited > h6.hover,
+a.visited > h1.hover,
+a.visited > h2.hover,
+a.visited > h3.hover,
+a.visited > h4.hover,
+a.visited > h5.hover,
+a.visited > h6.hover {
+  color: #653165;
+}
+a:visited:before, a.visited:before,
+a:visited > h1:before,
+a:visited > h2:before,
+a:visited > h3:before,
+a:visited > h4:before,
+a:visited > h5:before,
+a:visited > h6:before,
+a.visited > h1:before,
+a.visited > h2:before,
+a.visited > h3:before,
+a.visited > h4:before,
+a.visited > h5:before,
+a.visited > h6:before {
+  color: #814081;
+}
+a > h1,
+a > h2,
+a > h3,
+a > h4,
+a > h5,
+a > h6 {
+  color: #005e8c;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Lists */
+ul li,
+ol li {
+  padding: 0.5rem;
+}
+
+ul {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+ul li {
+  list-style: square;
+}
+ul li h1 {
+  font-size: 1.60181rem;
+}
+ul li h2 {
+  font-size: 1.125rem;
+}
+ul li + li {
+  margin-top: 0;
+}
+ul li:last-of-type {
+  margin-bottom: 0;
+}
+
+ol > li {
+  list-style: decimal;
+  display: list-item;
+}
+
+nav ul,
+nav ol {
+  padding-left: 1rem;
+}
+nav ul li,
+nav ol li {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+nav ul li > a,
+nav ol li > a {
+  margin: 0;
+  text-decoration: none;
+  /* No underline needed when the link has a ">" */
+  position: relative;
+  line-height: 1.5rem;
+  text-align: left;
+}
+nav ul li > a:before,
+nav ol li > a:before {
+  content: "";
+  font-family: "RO Icons";
+  font-size: 0.7rem;
+  color: #01689b;
+  position: absolute;
+  left: -1.5rem;
+  top: 0;
+  width: 1rem;
+  height: 1.31rem;
+  padding: 0 0.25rem;
+}
+
+nav ul li {
+  list-style: none;
+}
+
+nav ol li {
+  list-style: decimal;
+  display: list-item;
+  margin-left: 0.5rem;
+  /* Reserving extra space for the numbering of the items */
+}
+nav ol li > a {
+  margin-left: 1.5rem;
+}
+nav ol li:before {
+  left: -2.5rem;
+  /* Reserving extra space for the numbering of the items */
+}
+
+/*  Section background color to add structure to the page */
+.bg-color-offset {
+  background-color: #f3f3f3;
+}
+.bg-color-offset form {
+  background-color: #e6e6e6;
+}
+
+/* Changing the color to match the text color and contrast the background-color. */
+body > header .outline-dotted,
+body > header a:focus,
+body > header button:focus,
+body > header input:focus,
+body > header select:focus,
+body > header textarea:focus,
+body > footer .outline-dotted,
+body > footer a:focus,
+body > footer button:focus,
+body > footer input:focus,
+body > footer select:focus,
+body > footer textarea:focus,
+.test-cases article > footer .outline-dotted,
+.test-cases article > header .outline-dotted,
+.test-cases article > footer a:focus,
+.test-cases article > header a:focus,
+.test-cases article > footer button:focus,
+.test-cases article > header button:focus,
+.test-cases article > footer input:focus,
+.test-cases article > header input:focus,
+.test-cases article > footer select:focus,
+.test-cases article > header select:focus,
+.test-cases article > footer textarea:focus,
+.test-cases article > header textarea:focus {
+  outline-color: #000;
+}
+
+/* Keeping the outline within the header nav elements. */
+header nav .outline-dotted,
+header nav a:focus,
+header nav a.button:focus,
+header nav input[type=button]:focus,
+header nav span.button:focus,
+header nav input[type=submit]:focus,
+header nav input[type=reset]:focus,
+header nav button:focus,
+header nav input:focus,
+header nav select:focus,
+header nav textarea:focus {
+  outline-offset: -2px;
+}
+
+/* Description list */
+dl > div {
+  display: flex;
+  margin-bottom: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+}
+dl > div:nth-child(odd) {
+  background-color: #f3f3f3;
+}
+
+/* Exception classes */
+.horizontal-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/*---------------------------------------------------------------*/
+/*------------------------- fonts.scss --------------------------*/
+/*---------------------------------------------------------------*/
+/* Ro Sans */
+@font-face {
+  font-family: "RO Sans";
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/RO-SansWebText-Regular.woff2") format("woff2"), url("../fonts/RO-SansWebText-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "RO Sans";
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/RO-SansWebText-Italic.woff2") format("woff2"), url("../fonts/RO-SansWebText-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "RO Sans";
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/RO-SansWebText-Bold.woff2") format("woff2"), url("../fonts/RO-SansWebText-Bold.woff") format("woff");
+}
+/* Ro Serif */
+@font-face {
+  font-family: "RO Serif";
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/RO-SerifWeb-Regular.woff2") format("woff2"), url("../fonts/RO-SerifWeb-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "RO Serif";
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/RO-SerifWeb-Italic.woff2") format("woff2"), url("../fonts/RO-SerifWeb-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "RO Serif";
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/RO-SerifWeb-Bold.woff2") format("woff2"), url("../fonts/RO-SerifWeb-Bold.woff") format("woff");
+}
+/* Ro Icons */
+@font-face {
+  font-family: "RO Icons";
+  font-weight: normal;
+  font-style: normal;
+  src: url("../fonts/ro-icons-3.2.eot");
+  src: url("../fonts/ro-icons-3.2.woff") format("woff"), url("../fonts/ro-icons-3.2.ttf") format("truetype"), url("../fonts/ro-icons-3.2.svg#ro-icons-31") format("svg");
+}
+/*---------------------------------------------------------------*/
+/*-------------------------- layout.scss ------------------------*/
+/*---------------------------------------------------------------*/
+/* Layout */
+section > div,
+article > div,
+.hero > div,
+footer > div,
+header nav > div {
+  max-width: 82rem;
+  padding: 3rem 3%;
+  margin: 0 3%;
+  width: 94%;
+  box-sizing: border-box;
+  flex-grow: 1;
+  /* Columms */
+}
+section > div > h1,
+article > div > h1,
+.hero > div > h1,
+footer > div > h1,
+header nav > div > h1 {
+  font-size: 1.80203rem;
+}
+section > div > h1:first-child,
+article > div > h1:first-child,
+.hero > div > h1:first-child,
+footer > div > h1:first-child,
+header nav > div > h1:first-child {
+  font-size: 2.02729rem;
+}
+section > div > p:first-of-type,
+article > div > p:first-of-type,
+.hero > div > p:first-of-type,
+footer > div > p:first-of-type,
+header nav > div > p:first-of-type {
+  font-size: 1.60181rem;
+  line-height: 2.5rem;
+  margin: 3.2rem 0;
+}
+section > div > p:first-of-type a,
+section > div > p:first-of-type span,
+article > div > p:first-of-type a,
+article > div > p:first-of-type span,
+.hero > div > p:first-of-type a,
+.hero > div > p:first-of-type span,
+footer > div > p:first-of-type a,
+footer > div > p:first-of-type span,
+header nav > div > p:first-of-type a,
+header nav > div > p:first-of-type span {
+  font-size: 1.60181rem;
+  line-height: 2.5rem;
+  margin: 3.2rem 0;
+}
+section > div > p:first-of-type a,
+article > div > p:first-of-type a,
+.hero > div > p:first-of-type a,
+footer > div > p:first-of-type a,
+header nav > div > p:first-of-type a {
+  margin: 0;
+}
+section > div.column,
+article > div.column,
+.hero > div.column,
+footer > div.column,
+header nav > div.column {
+  flex-direction: row;
+}
+section > div.column > div,
+article > div.column > div,
+.hero > div.column > div,
+footer > div.column > div,
+header nav > div.column > div {
+  flex-grow: 1;
+}
+section > div > div,
+article > div > div,
+.hero > div > div,
+footer > div > div,
+header nav > div > div {
+  max-width: 100%;
+}
+section > div .column-2,
+section > div .column-3,
+section > div .column-4,
+article > div .column-2,
+article > div .column-3,
+article > div .column-4,
+.hero > div .column-2,
+.hero > div .column-3,
+.hero > div .column-4,
+footer > div .column-2,
+footer > div .column-3,
+footer > div .column-4,
+header nav > div .column-2,
+header nav > div .column-3,
+header nav > div .column-4 {
+  /* Negative margin until flex gap becomes supported cross browser. (e.g Safari) */
+  min-width: 104%;
+  margin: 0 -2%;
+}
+section > div .column-2 > *,
+section > div .column-3 > *,
+section > div .column-4 > *, section > div.column-2 > *, section > div.column-3 > *, section > div.column-4 > *,
+article > div .column-2 > *,
+article > div .column-3 > *,
+article > div .column-4 > *,
+article > div.column-2 > *,
+article > div.column-3 > *,
+article > div.column-4 > *,
+.hero > div .column-2 > *,
+.hero > div .column-3 > *,
+.hero > div .column-4 > *,
+.hero > div.column-2 > *,
+.hero > div.column-3 > *,
+.hero > div.column-4 > *,
+footer > div .column-2 > *,
+footer > div .column-3 > *,
+footer > div .column-4 > *,
+footer > div.column-2 > *,
+footer > div.column-3 > *,
+footer > div.column-4 > *,
+header nav > div .column-2 > *,
+header nav > div .column-3 > *,
+header nav > div .column-4 > *,
+header nav > div.column-2 > *,
+header nav > div.column-3 > *,
+header nav > div.column-4 > * {
+  flex-grow: 1;
+  box-sizing: border-box;
+  margin: 2%;
+}
+@media (min-width: 85rem) {
+  section > div,
+article > div,
+.hero > div,
+footer > div,
+header nav > div {
+    margin: 0 auto;
+    padding: 3rem 0;
+    width: 100%;
+  }
+}
+section.condensed > div,
+article.condensed > div,
+.hero.condensed > div,
+footer.condensed > div,
+header nav.condensed > div {
+  padding: 1rem 3%;
+}
+
+:not(header) > section:not(:first-child) > div:only-child,
+:not(header) > article:not(:first-child) > div:only-child {
+  border-top: 1px solid #e6e6e6;
+}
+:not(header) > section:not(:first-child).bg-color-offset > div:only-child, :not(header) > section:not(:first-child).bg-color-offset + section > div:only-child,
+:not(header) > article:not(:first-child).bg-color-offset > div:only-child,
+:not(header) > article:not(:first-child).bg-color-offset + section > div:only-child {
+  border-top: 0;
+}
+
+section.error + article > div:only-child, section.error + section > div:only-child, section.warning + article > div:only-child, section.warning + section > div:only-child, section.confirmation + article > div:only-child, section.confirmation + section > div:only-child, section.explanation + article > div:only-child, section.explanation + section > div:only-child, section.primary + article > div:only-child, section.primary + section > div:only-child,
+div.error + article > div:only-child,
+div.error + section > div:only-child,
+div.warning + article > div:only-child,
+div.warning + section > div:only-child,
+div.confirmation + article > div:only-child,
+div.confirmation + section > div:only-child,
+div.explanation + article > div:only-child,
+div.explanation + section > div:only-child,
+div.primary + article > div:only-child,
+div.primary + section > div:only-child {
+  border-top: 0;
+}
+
+/* Smaller width for content */
+article {
+  align-items: center;
+}
+article > div {
+  max-width: 50rem;
+  padding: 3rem 3%;
+}
+@media (min-width: 55rem) {
+  article > div {
+    margin: 0 auto;
+    padding: 3rem 0;
+    width: 100%;
+    padding: 3rem 0;
+  }
+}
+article > .showcase {
+  padding: 1rem;
+}
+
+/* Columns */
+.column-2,
+.column-3,
+.column-4 {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column-2 h1,
+.column-3 h1,
+.column-4 h1 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+.column-2 p:first-of-type,
+.column-3 p:first-of-type,
+.column-4 p:first-of-type {
+  margin-top: 0;
+}
+.column-2 p:last-of-type,
+.column-3 p:last-of-type,
+.column-4 p:last-of-type {
+  margin-bottom: 0;
+}
+.column-2 img,
+.column-3 img,
+.column-4 img {
+  min-height: 15rem;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.column-4 img {
+  min-height: 10rem;
+}
+
+@media (min-width: 42rem) {
+  .column-2 > *,
+.column-3 > *,
+.column-4 > * {
+    max-width: 46%;
+  }
+}
+@media (min-width: 50rem) {
+  .column-3 > *,
+.column-4 > * {
+    max-width: 29.33%;
+  }
+}
+@media (min-width: 60rem) {
+  .column-4 > * {
+    max-width: 21%;
+  }
+}
+.showcase > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+@media (min-width: 55rem) {
+  .showcase > div {
+    flex-wrap: nowrap;
+  }
+  .showcase > div > div {
+    flex-grow: 1;
+  }
+  .showcase > div > div:first-of-type {
+    max-width: 30.33%;
+  }
+}
+/* Authentication */
+.auth > div,
+.form-view > div {
+  margin: 0 auto;
+  width: 100%;
+  padding: 3rem 3%;
+}
+
+.auth {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+}
+.auth > div {
+  max-width: 42rem;
+}
+@media (min-width: 42rem) {
+  .auth > div {
+    padding: 3rem 0;
+  }
+}
+
+.form-view {
+  align-items: center;
+}
+.form-view > div {
+  max-width: 55rem;
+}
+@media (min-width: 55rem) {
+  .form-view > div {
+    padding: 3rem 0;
+  }
+}
+
+/*  Section background color to add structure to the page */
+.bg-color-offset {
+  background-color: #f3f3f3;
+}
+.bg-color-offset form {
+  background-color: #e6e6e6;
+}
+
+/*---------------------------------------------------------------*/
+/*---------------------- transition.scss ------------------------*/
+/*---------------------------------------------------------------*/
+/* Components */
+/*---------------------------------------------------------------*/
+/*--------------- components/aside-sidebar.scss -----------------*/
+/*---------------------------------------------------------------*/
+/*---------------------------------------------------------------*/
+/*------------------ components/button.scss ---------------------*/
+/*---------------------------------------------------------------*/
+button,
+a.button,
+input[type=button],
+span.button,
+input[type=submit],
+input[type=reset] {
+  margin: 0;
+  background-color: #f9e11e;
+  color: #000;
+  border: 2px solid #f9e11e;
+  font-size: 1.125rem;
+  min-height: 44px;
+  /* A min height for buttons is required for usability. See https://www.rijkshuisstijl.nl/basiselementen/basiselementen-online/online-componenten/buttons for more information */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  /* No underline needed when a link is styled like a button */
+  box-sizing: border-box;
+  line-height: 1.2rem;
+  /* In some cases an img within a button is needed. For example uzi card img */
+}
+button:visited,
+a.button:visited,
+input[type=button]:visited,
+span.button:visited,
+input[type=submit]:visited,
+input[type=reset]:visited {
+  color: #000;
+}
+button:hover, button.hover,
+a.button:hover,
+a.button.hover,
+input[type=button]:hover,
+input[type=button].hover,
+span.button:hover,
+span.button.hover,
+input[type=submit]:hover,
+input[type=submit].hover,
+input[type=reset]:hover,
+input[type=reset].hover {
+  background-color: #ae9e15;
+  border-color: #ae9e15;
+  -webkit-transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease;
+}
+button:active, button.active,
+a.button:active,
+a.button.active,
+input[type=button]:active,
+input[type=button].active,
+span.button:active,
+span.button.active,
+input[type=submit]:active,
+input[type=submit].active,
+input[type=reset]:active,
+input[type=reset].active {
+  outline: 2px dotted #000;
+  background-color: #ae9e15;
+  border-color: #ae9e15;
+  -webkit-transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease;
+}
+button:focus, button.focus,
+a.button:focus,
+a.button.focus,
+input[type=button]:focus,
+input[type=button].focus,
+span.button:focus,
+span.button.focus,
+input[type=submit]:focus,
+input[type=submit].focus,
+input[type=reset]:focus,
+input[type=reset].focus {
+  outline-offset: 0;
+}
+button.selected,
+a.button.selected,
+input[type=button].selected,
+span.button.selected,
+input[type=submit].selected,
+input[type=reset].selected {
+  background-color: #ae9e15;
+  border-color: #ae9e15;
+  -webkit-transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease;
+}
+button.secondary,
+a.button.secondary,
+input[type=button].secondary,
+span.button.secondary,
+input[type=submit].secondary,
+input[type=reset].secondary {
+  border: 2px solid #f9e11e;
+  background-color: #fff;
+  color: #000;
+}
+button.secondary:hover, button.secondary.hover,
+a.button.secondary:hover,
+a.button.secondary.hover,
+input[type=button].secondary:hover,
+input[type=button].secondary.hover,
+span.button.secondary:hover,
+span.button.secondary.hover,
+input[type=submit].secondary:hover,
+input[type=submit].secondary.hover,
+input[type=reset].secondary:hover,
+input[type=reset].secondary.hover {
+  background-color: #f9e11e;
+  color: #000;
+  -webkit-transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease;
+}
+button.secondary:active, button.secondary.active,
+a.button.secondary:active,
+a.button.secondary.active,
+input[type=button].secondary:active,
+input[type=button].secondary.active,
+span.button.secondary:active,
+span.button.secondary.active,
+input[type=submit].secondary:active,
+input[type=submit].secondary.active,
+input[type=reset].secondary:active,
+input[type=reset].secondary.active {
+  background-color: #f9e11e;
+  color: #000;
+  -webkit-transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease;
+}
+button.secondary.selected,
+a.button.secondary.selected,
+input[type=button].secondary.selected,
+span.button.secondary.selected,
+input[type=submit].secondary.selected,
+input[type=reset].secondary.selected {
+  background-color: #f9e11e;
+  color: #000;
+  -webkit-transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease;
+}
+button.ro-icon,
+a.button.ro-icon,
+input[type=button].ro-icon,
+span.button.ro-icon,
+input[type=submit].ro-icon,
+input[type=reset].ro-icon {
+  font-size: 0;
+}
+button.ro-icon:before,
+a.button.ro-icon:before,
+input[type=button].ro-icon:before,
+span.button.ro-icon:before,
+input[type=submit].ro-icon:before,
+input[type=reset].ro-icon:before {
+  margin-right: 0;
+  font-size: 0.75rem;
+  margin-right: 0;
+  text-align: center;
+}
+@media (min-width: 40rem) {
+  button.ro-icon:before,
+a.button.ro-icon:before,
+input[type=button].ro-icon:before,
+span.button.ro-icon:before,
+input[type=submit].ro-icon:before,
+input[type=reset].ro-icon:before {
+    width: 1rem;
+    font-size: 1rem;
+  }
+}
+button > img,
+a.button > img,
+input[type=button] > img,
+span.button > img,
+input[type=submit] > img,
+input[type=reset] > img {
+  margin-right: 1rem;
+  max-width: 30%;
+  /* Limiting the use of images within buttons for readability. */
+}
+
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.button-container > button,
+.button-container > a.button,
+.button-container > input[type=button],
+.button-container > span.button,
+.button-container > input[type=submit],
+.button-container > input[type=reset] {
+  margin: 0.25rem;
+}
+
+/*---------------------------------------------------------------*/
+/*---------------- components/code-snippet.scss -----------------*/
+/*---------------------------------------------------------------*/
+/* Code */
+code {
+  background-color: #f3f3f3;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+
+pre,
+div.code-block {
+  display: flex;
+  padding: 1rem;
+  margin: 2.5rem 0;
+  background-color: #f3f3f3;
+  border: 1px solid #e6e6e6;
+  overflow: auto;
+  background-color: #f3f3f3;
+}
+pre > code,
+div.code-block > code {
+  white-space: unset;
+}
+
+div.code-block {
+  font-family: monospace;
+  white-space: pre;
+  margin: 1em 0px;
+}
+
+.bg-color-offset pre,
+.bg-color-offset div.code-block,
+.bg-color-offset code {
+  background-color: #fff;
+}
+
+/*---------------------------------------------------------------*/
+/*----------------- components/focus-only.scss ------------------*/
+/*---------------------------------------------------------------*/
+*.focus-only,
+*.button.focus-only {
+  position: absolute;
+}
+*.focus-only:not(:focus),
+*.button.focus-only:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/*---------------------------------------------------------------*/
+/*------------------- components/footer.scss --------------------*/
+/*---------------------------------------------------------------*/
+/* Footer */
+body > footer,
+.test-cases article > footer {
+  background-color: #f9e11e;
+  color: #000;
+  padding: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 4rem;
+}
+body > footer > p,
+.test-cases article > footer > p {
+  font-size: 0.88889rem;
+}
+body > footer > div,
+.test-cases article > footer > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+body > footer > div > *,
+.test-cases article > footer > div > * {
+  margin: 1rem;
+}
+body > footer > div > h1,
+.test-cases article > footer > div > h1 {
+  font-family: "RO Serif", serif;
+  font-weight: 400;
+  font-size: 1.80203rem;
+  font-style: italic;
+  -webkit-font-smoothing: antialiased;
+  min-width: 20rem;
+  margin-right: 2rem;
+}
+body > footer > div > div,
+.test-cases article > footer > div > div {
+  display: flex;
+  flex-grow: 1;
+  flex-wrap: wrap;
+}
+body > footer > div > div > *,
+.test-cases article > footer > div > div > * {
+  margin: 1rem;
+}
+@media (min-width: 45rem) {
+  body > footer > div > div,
+.test-cases article > footer > div > div {
+    justify-content: flex-end;
+  }
+}
+body > footer > div > div.meta,
+.test-cases article > footer > div > div.meta {
+  width: 100%;
+  margin: 0;
+  margin-bottom: -3rem;
+  margin-top: 3rem;
+  border-top: 1px solid #000;
+}
+body > footer > div > div a,
+body > footer > div > div a:visited,
+body > footer > div > nav a,
+body > footer > div > nav a:visited,
+.test-cases article > footer > div > div a,
+.test-cases article > footer > div > nav a {
+  color: #000;
+}
+body > footer > div > div a:before,
+body > footer > div > div a:visited:before,
+body > footer > div > nav a:before,
+body > footer > div > nav a:visited:before,
+.test-cases article > footer > div > div a:before,
+.test-cases article > footer > div > nav a:before {
+  color: #000;
+}
+body > footer > div > div h1,
+body > footer > div > nav h1,
+.test-cases article > footer > div > div h1,
+.test-cases article > footer > div > nav h1 {
+  color: #000;
+  margin-top: 0;
+  font-size: 1.60181rem;
+  font-weight: normal;
+}
+
+/*---------------------------------------------------------------*/
+/*-------------------- components/form.scss ---------------------*/
+/*---------------------------------------------------------------*/
+/* Form variables */
+/* Importing form components */
+/*---------------------------------------------------------------*/
+/*--------------- components/form-button.scss -------------------*/
+/*---------------------------------------------------------------*/
+form {
+  /* Grouped buttons */
+}
+form button,
+form a.button,
+form input[type=button],
+form span.button,
+form input[type=submit],
+form input[type=reset] {
+  align-self: flex-start;
+  width: auto;
+}
+form button:last-child,
+form a.button:last-child,
+form input[type=button]:last-child,
+form span.button:last-child,
+form input[type=submit]:last-child,
+form input[type=reset]:last-child {
+  display: block;
+  margin-bottom: -2rem;
+  margin-top: 2rem;
+}
+form fieldset > .button-container,
+form > .button-container {
+  margin-left: calc(33.33% - 0.25rem);
+  max-width: 66.66%;
+}
+form fieldset > .button-container:last-child,
+form > .button-container:last-child {
+  align-items: flex-end;
+  margin-bottom: -2rem;
+}
+form fieldset > .button-container:last-child > button,
+form fieldset > .button-container:last-child > a.button,
+form fieldset > .button-container:last-child > input[type=button],
+form fieldset > .button-container:last-child > span.button,
+form fieldset > .button-container:last-child > input[type=submit],
+form fieldset > .button-container:last-child > input[type=reset],
+form > .button-container:last-child > button,
+form > .button-container:last-child > a.button,
+form > .button-container:last-child > input[type=button],
+form > .button-container:last-child > span.button,
+form > .button-container:last-child > input[type=submit],
+form > .button-container:last-child > input[type=reset] {
+  margin-bottom: 0;
+}
+
+/*---------------------------------------------------------------*/
+/*---------------- components/form-color-input.scss -------------*/
+/*---------------------------------------------------------------*/
+/* color input */
+form input[type=color] {
+  flex-direction: column;
+  align-items: stretch;
+  border: none;
+  cursor: pointer;
+}
+
+/*---------------------------------------------------------------*/
+/*-------- components/form-element-messsage.scss ----------------*/
+/*---------------------------------------------------------------*/
+/* de-emphasized messages like "this field is required" within the flow */
+.form-element-message {
+  display: inline-block;
+  font-size: 0.88889rem;
+  color: #404040;
+  margin: 1rem 0 -1rem 0;
+  /* Overwriting te default margin on form elements to visually connect the messag to the corrosponding element */
+}
+
+form {
+  /* Aligning message that are ungrouped. e.g checkbox without a label */
+  /* When a message is placed in a group with an element it uses the aligment of that group */
+}
+form div > .form-element-message {
+  width: 100%;
+}
+form.layout-horizontal > div > .form-element-message {
+  margin-left: calc(33.33%);
+}
+form fieldset > div > div > .form-element-message,
+form > div > div > .form-element-message {
+  margin: 0;
+}
+
+/*---------------------------------------------------------------*/
+/*-------------- components/form-fieldset.scss ------------------*/
+/*---------------------------------------------------------------*/
+form fieldset {
+  border: 0;
+  /* Aligning button with the inputfields if there are grouped input fields */
+}
+form fieldset legend {
+  padding-left: 0;
+  /* Overwriting default browser padding because it's not needed when the fieldset doesn't have border */
+  font-weight: bold;
+  font-size: 1.26562rem;
+}
+form fieldset + button[type=submit], form fieldset + input[type=submit] {
+  margin-left: 33.33%;
+}
+form fieldset button {
+  width: auto;
+}
+
+/*---------------------------------------------------------------*/
+/*--------------- components/form-help.scss ---------------------*/
+/*---------------------------------------------------------------*/
+form.help {
+  position: relative;
+  padding-right: 4rem;
+}
+form.help button.ro-icon {
+  right: 0;
+  border: 0;
+  position: absolute;
+}
+form.help button.ro-icon + .explanation {
+  display: none;
+}
+form.help .help-opened {
+  max-width: 100%;
+}
+form.help .help-opened button:not([type=submit], [tpe=reset]):after {
+  content: "";
+}
+form.help .help-opened button:not([type=submit], [tpe=reset]) + .explanation {
+  display: block;
+}
+
+/*---------------------------------------------------------------*/
+/*---------------- components/form-input.scss -------------------*/
+/*---------------------------------------------------------------*/
+/* Input behaviour */
+form input {
+  box-sizing: border-box;
+  padding: 0 0.75rem;
+  font-size: inherit;
+  font-family: inherit;
+  flex-grow: 1;
+  min-height: 44px;
+  border: 1px solid #005580;
+  /* A border is needed to comply with the WCAG SC 1.4.11 rules concerning the contrast between the field and the surrounding color*/
+}
+form input:not([multiple], [type=date], [type=datetime-local], [type=file], [type=time], [type=month], [type=week]):not(:placeholder-shown):invalid {
+  outline-offset: 0;
+  outline: #d52b1e dotted 2px;
+}
+form input:active, form input.active {
+  outline: 2px dotted #000;
+}
+form input[type=color] {
+  padding: 0;
+  flex-grow: unset;
+  width: auto;
+  min-width: 44px;
+}
+form input[type=file] {
+  padding: 1rem;
+  background-color: #fff;
+}
+form input[type=range] {
+  -webkit-appearance: none;
+  height: 2px;
+  min-height: 0;
+  border-radius: 5px;
+  background: #005e8c;
+  outline: none;
+  padding: 0;
+}
+form input[type=range] ~ output {
+  margin-left: 1rem;
+}
+form input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: #005e8c;
+  cursor: pointer;
+}
+form input[type=range]::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #005e8c;
+  cursor: pointer;
+}
+form input[type=range]:disabled {
+  background: #cccccc;
+}
+form input[type=range]:disabled::-moz-range-thumb {
+  background: #cccccc;
+}
+form input[type=range]:disabled::-webkit-slider-thumb {
+  background: #cccccc;
+}
+
+/*---------------------------------------------------------------*/
+/*---------------- components/form-label.scss -------------------*/
+/*---------------------------------------------------------------*/
+form {
+  /* grouped input styling if the form doesn't use columns, but contains a group with a input field and help buttons or messages */
+}
+form label {
+  width: 100%;
+  margin-top: 2rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+  word-break: break-word;
+}
+form label:first-child {
+  margin-top: 0;
+}
+form > label + div + button {
+  margin-left: 0;
+}
+form > label + div {
+  margin-top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+/*---------------------------------------------------------------*/
+/*---------------- components/form-layout.scss ------------------*/
+/*---------------------------------------------------------------*/
+form.horizontal-view {
+  /* Grouped form elements */
+  /* Checkbox alignment when grouped */
+  /* Aligning button with the inputfields if there are grouped input fields */
+}
+form.horizontal-view fieldset > div,
+form.horizontal-view > div {
+  /* Group behaviour */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 2rem;
+  width: 100%;
+  position: relative;
+  /* Grouped elements within the grouped form elements */
+}
+form.horizontal-view fieldset > div:first-child,
+form.horizontal-view > div:first-child {
+  margin-top: 0;
+}
+form.horizontal-view fieldset > div:last-of-type + button,
+form.horizontal-view > div:last-of-type + button {
+  margin-top: 1.5rem;
+}
+form.horizontal-view fieldset > div a,
+form.horizontal-view fieldset > div p,
+form.horizontal-view fieldset > div span,
+form.horizontal-view > div a,
+form.horizontal-view > div p,
+form.horizontal-view > div span {
+  text-align: left;
+  margin-left: 33.33%;
+}
+@media (min-width: 40rem) {
+  form.horizontal-view fieldset > div,
+form.horizontal-view > div {
+    /* Aligning button with the inputfields if there are grouped input fields */
+  }
+  form.horizontal-view fieldset > div label,
+form.horizontal-view > div label {
+    width: 33.33%;
+  }
+  form.horizontal-view fieldset > div + button, form.horizontal-view fieldset > div + a.button, form.horizontal-view fieldset > div + input[type=button], form.horizontal-view fieldset > div + span.button, form.horizontal-view fieldset > div + input[type=submit], form.horizontal-view fieldset > div + input[type=reset],
+form.horizontal-view > div + button,
+form.horizontal-view > div + a.button,
+form.horizontal-view > div + input[type=button],
+form.horizontal-view > div + span.button,
+form.horizontal-view > div + input[type=submit],
+form.horizontal-view > div + input[type=reset] {
+    margin-left: 33.33%;
+  }
+}
+form.horizontal-view fieldset > div > div,
+form.horizontal-view > div > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-width: 66.66%;
+  /* Grouped checkboxes with a label */
+}
+form.horizontal-view fieldset > div > div .checkbox,
+form.horizontal-view > div > div .checkbox {
+  padding-left: 0;
+  flex-direction: column;
+}
+form.horizontal-view fieldset > div > div .checkbox label,
+form.horizontal-view > div > div .checkbox label {
+  width: 100%;
+}
+form.horizontal-view fieldset > div > div > div,
+form.horizontal-view > div > div > div {
+  display: flex;
+}
+form.horizontal-view fieldset > div > div a,
+form.horizontal-view fieldset > div > div p,
+form.horizontal-view fieldset > div > div span,
+form.horizontal-view fieldset > div > div button,
+form.horizontal-view > div > div a,
+form.horizontal-view > div > div p,
+form.horizontal-view > div > div span,
+form.horizontal-view > div > div button {
+  text-align: left;
+  margin-left: 0;
+}
+form.horizontal-view fieldset > div > input[type=checkbox],
+form.horizontal-view fieldset > div > input[type=radio],
+form.horizontal-view > div > input[type=checkbox],
+form.horizontal-view > div > input[type=radio] {
+  margin-left: calc(33.33%);
+}
+form.horizontal-view fieldset > div > input[type=checkbox] + label,
+form.horizontal-view fieldset > div > input[type=radio] + label,
+form.horizontal-view > div > input[type=checkbox] + label,
+form.horizontal-view > div > input[type=radio] + label {
+  padding-top: 0;
+  max-width: calc(66.66% - 2.2rem);
+}
+form.horizontal-view fieldset > div > input[type=checkbox] ~ p,
+form.horizontal-view fieldset > div > input[type=radio] ~ p,
+form.horizontal-view > div > input[type=checkbox] ~ p,
+form.horizontal-view > div > input[type=radio] ~ p {
+  margin-left: calc(33.33%);
+}
+form.horizontal-view fieldset > div + a, form.horizontal-view fieldset > div + p, form.horizontal-view fieldset > div + span,
+form.horizontal-view > div + a,
+form.horizontal-view > div + p,
+form.horizontal-view > div + span {
+  margin-left: 33%;
+  text-align: left;
+}
+form.horizontal-view > button,
+form.horizontal-view > input[type=button],
+form.horizontal-view > input[type=submit],
+form.horizontal-view > input[type=reset],
+form.horizontal-view > a,
+form.horizontal-view > p,
+form.horizontal-view > span {
+  margin-left: 33.33%;
+}
+form.horizontal-view.help button.ro-icon {
+  right: -4rem;
+}
+
+/*---------------------------------------------------------------*/
+/*------------- components/form-messages.scss -------------------*/
+/*---------------------------------------------------------------*/
+/* Default message styling within forms*/
+form {
+  /* Styling for messages placed directly within the form */
+}
+form > div.error, form > div.warning, form > div.confirmation, form > div.explanation {
+  margin: 1rem 0 0 0;
+}
+form div.error, form div.warning, form div.confirmation, form div.explanation,
+form p.error,
+form p.warning,
+form p.confirmation,
+form p.explanation {
+  padding: 1rem 1rem 1rem 2rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-left: 0;
+}
+@media (min-width: 40rem) {
+  form div.error, form div.warning, form div.confirmation, form div.explanation,
+form p.error,
+form p.warning,
+form p.confirmation,
+form p.explanation {
+    padding: 1rem 1rem 1rem 4rem;
+  }
+}
+@media (min-width: 40rem) {
+  form div.error,
+form p.error {
+    margin-bottom: 0;
+  }
+}
+
+/*---------------------------------------------------------------*/
+/*------- components/form-radio-button-and-checkbox.scss --------*/
+/*---------------------------------------------------------------*/
+form label.radio {
+  width: initial;
+  min-height: 1.125rem;
+  position: relative;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+form label.radio:hover input ~ span {
+  background-color: #e6e6e6;
+}
+form label.radio input:disabled ~ span {
+  background-color: #e6e6e6;
+  border-color: #b4b4b4;
+}
+form label.radio input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+form label.radio input ~ span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1.5rem;
+  width: 1.5rem;
+  background-color: #fff;
+  margin: 0;
+  border: 2px solid #535353;
+  box-sizing: border-box;
+}
+form label.radio input ~ span:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+form label.radio input[type=radio] ~ span {
+  border-radius: 50%;
+}
+form label.radio input[type=radio] ~ span:after {
+  top: 0.4rem;
+  left: 0.4rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #005e8c;
+}
+form label.radio input[type=radio]:checked ~ span {
+  background-color: #fff;
+}
+form label.radio input[type=radio]:checked ~ span:after {
+  display: block;
+}
+form input[type=radio],
+form input[type=checkbox] {
+  margin-right: 0.5rem;
+  margin-top: 1rem;
+  padding: 0;
+  align-self: flex-start;
+}
+form input[type=radio] + label,
+form input[type=checkbox] + label {
+  width: auto;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+form input[type=radio] + label + .error, form input[type=radio] + label + .warning, form input[type=radio] + label + .confirmation, form input[type=radio] + label + .explanation, form input[type=radio] + label + .primary,
+form input[type=checkbox] + label + .error,
+form input[type=checkbox] + label + .warning,
+form input[type=checkbox] + label + .confirmation,
+form input[type=checkbox] + label + .explanation,
+form input[type=checkbox] + label + .primary {
+  margin-top: 0.5rem;
+}
+form input[type=radio]:required,
+form input[type=checkbox]:required {
+  order: inherit;
+}
+@supports (appearance: none) or (-webkit-appearance: none) or (-moz-appearance: none) {
+  form input[type=radio],
+form input[type=checkbox] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 0.125rem solid black;
+    cursor: pointer;
+    background-color: white;
+    min-height: auto;
+    flex-grow: 0;
+  }
+  form input[type=radio]:disabled,
+form input[type=checkbox]:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+  }
+  form input[type=radio] {
+    border-radius: 100%;
+    width: 1.4375rem;
+    /* 23px by rem size 16px*/
+    height: 1.4375rem;
+    min-width: 1.4375rem;
+    /* Specified to prevent radio buttons to become ovals on long labels */
+  }
+  form input[type=checkbox]:checked {
+    border-color: #005e8c;
+    background: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiB2aWV3Qm94PSIwIDAgMTAyNCAxMDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8Zz4KICA8cGF0aAogICAgIGQ9Ik0gOTEyLjM1MTQ1LDI5Mi43MzA2IDM4OS4yMjU1NCw4MTkuMTQxNDIgMTExLjY0ODU1LDU0MC43NDMxOSAxOTkuNTIwNTUsNDUyLjg3MTE4IDM4Ny41ODMwOCw2NDAuOTMzNyA4MjIuODM2OTYsMjA0Ljg1ODU5IFoiCiAgICAgZmlsbD0iI2ZmZiIvPgo8L2c+Cjwvc3ZnPgo="), linear-gradient(#005e8c, #005e8c);
+    background-size: contain;
+  }
+  form input[type=radio]:checked {
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj4KPGNpcmNsZSByPSI1NSIgY3k9IjEwMCIgY3g9IjEwMCIgZmlsbD0iIzAxNjg5YiIgLz4KPC9zdmc+"), linear-gradient(#fff, #fff);
+  }
+}
+form > label + div input[type=checkbox] {
+  margin-left: 0;
+}
+
+/*---------------------------------------------------------------*/
+/*------------------- components/select.scss --------------------*/
+/*---------------------------------------------------------------*/
+form select {
+  cursor: pointer;
+  flex-grow: 1;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/*---------------------------------------------------------------*/
+/*----------------- components/textarea.scss --------------------*/
+/*---------------------------------------------------------------*/
+form textarea {
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  font-size: inherit;
+  font-family: inherit;
+  flex-grow: 1;
+  min-height: 44px;
+  border-color: #005580;
+  /* A border is needed to comply with the WCAG SC 1.4.11 rules concerning the contrast between the field and the surrounding color*/
+}
+
+/* Form styling */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1.125rem;
+  font-family: inherit;
+  padding: 2rem;
+  background-color: #f3f3f3;
+  margin: 2rem 0;
+  flex-direction: column;
+  /* state exceptions */
+}
+form *:focus,
+form *:focus + label:before {
+  outline-offset: 0;
+}
+form > *,
+form fieldset > * {
+  margin-top: 1rem;
+}
+form > *:first-child,
+form fieldset > *:first-child {
+  margin-top: 0;
+}
+form p {
+  margin: 0;
+}
+form > p {
+  margin: 1rem 0 0 0;
+}
+
+/* General form styling for forms within other elements */
+header form,
+table form,
+.hero form {
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  flex-direction: row;
+}
+header form button:last-child,
+header form a.button:last-child,
+header form input[type=button]:last-child,
+header form span.button:last-child,
+header form input[type=submit]:last-child,
+header form input[type=reset]:last-child,
+table form button:last-child,
+table form a.button:last-child,
+table form input[type=button]:last-child,
+table form span.button:last-child,
+table form input[type=submit]:last-child,
+table form input[type=reset]:last-child,
+.hero form button:last-child,
+.hero form a.button:last-child,
+.hero form input[type=button]:last-child,
+.hero form span.button:last-child,
+.hero form input[type=submit]:last-child,
+.hero form input[type=reset]:last-child {
+  /* witin a table the button doesn't need to be aligned with the bottom of the form. 
+  Therefor the default styling can be overwritten when inside a table. */
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+/*---------------------------------------------------------------*/
+/*------------------- components/header.scss --------------------*/
+/*---------------------------------------------------------------*/
+body > header,
+.test-cases article > header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+body > header .ro-logo,
+.test-cases article > header .ro-logo {
+  width: 2.5rem;
+}
+@media (min-width: 42rem) {
+  body > header .ro-logo,
+.test-cases article > header .ro-logo {
+    max-width: unset;
+    max-height: 7rem;
+  }
+}
+body > header > section > div,
+.test-cases article > header > section > div {
+  border-top: 0;
+}
+
+/*---------------------------------------------------------------*/
+/*--------------------- components/hero.scss --------------------*/
+/*---------------------------------------------------------------*/
+.hero {
+  /* Default hero styling, without a photo */
+  position: relative;
+  background-color: #ca005d;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  min-height: 12rem;
+  /* Adding a cover photo through css instead of html is possible by using the css below */
+  /* background-image: url('../img/loremipsum.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;*/
+  /* Only show styling when an coverphoto is available */
+}
+.hero img {
+  min-height: 12rem;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero img:only-child {
+  position: absolute;
+}
+.hero > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  z-index: 1;
+  background-color: #fff;
+  border-top: 0 !important;
+  /* Overwriting the default top level border between sections and articles */
+  padding: 1rem 3%;
+  margin: 0 auto;
+  width: 100%;
+}
+.hero > div > h1 {
+  color: #fff;
+}
+.hero > div:only-child {
+  background-color: transparent;
+}
+.hero > div:only-child button.secondary,
+.hero > div:only-child a.button.secondary,
+.hero > div:only-child input[type=button].secondary,
+.hero > div:only-child span.button.secondary,
+.hero > div:only-child input[type=submit].secondary,
+.hero > div:only-child input[type=reset].secondary {
+  border: 2px solid #fff;
+  color: #fff;
+}
+@media (min-width: 42rem) {
+  .hero > div {
+    padding: 3rem 3%;
+  }
+}
+.hero form.search {
+  flex-wrap: nowrap;
+}
+.hero form.search button,
+.hero form.search a.button,
+.hero form.search input[type=button],
+.hero form.search span.button,
+.hero form.search input[type=submit],
+.hero form.search input[type=reset] {
+  font-size: 0;
+}
+.hero form.search button:before,
+.hero form.search a.button:before,
+.hero form.search input[type=button]:before,
+.hero form.search span.button:before,
+.hero form.search input[type=submit]:before,
+.hero form.search input[type=reset]:before {
+  margin-right: 0;
+}
+.hero form.search input {
+  margin: 0;
+}
+.hero.inlay > img {
+  position: absolute;
+}
+.hero.inlay > div {
+  background-color: transparent;
+  flex-direction: column;
+}
+.hero.inlay > div > * {
+  width: 100%;
+  box-sizing: border-box;
+}
+.hero.inlay > div > * + * {
+  margin: 0.5rem 0 0 0;
+}
+@media (min-width: 42rem) {
+  .hero.inlay > div > * {
+    width: unset;
+  }
+  .hero.inlay > div > * + * {
+    margin: 0 0 0 0.5rem;
+  }
+}
+.hero.inlay > div > div:first-child {
+  padding: 1rem;
+  background-color: #fff;
+  color: #000;
+}
+.hero.inlay > div > div:first-child h1 {
+  font-size: 1.60181rem;
+  font-weight: normal;
+}
+.hero img + div {
+  justify-content: flex-end;
+}
+.hero img + div > h1 {
+  color: #000;
+}
+@media (min-width: 42rem) {
+  .hero {
+    min-height: 30rem;
+    /* Only show styling when an coverphoto is available */
+  }
+  .hero img + div:before {
+    content: "";
+    top: 0;
+    left: 0;
+    background-color: #000;
+    opacity: 0.1;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+  .hero.inlay > div {
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-direction: row;
+  }
+  .hero.inlay > div:before {
+    content: none;
+  }
+  .hero img {
+    position: absolute;
+  }
+  .hero > div {
+    background-color: transparent;
+    color: #fff;
+  }
+  .hero > div > div:first-child {
+    max-width: 18rem;
+  }
+  .hero > div.inlay {
+    flex-direction: row;
+    justify-content: flex-start;
+    border: 2px solid aqua;
+  }
+  .hero img + div > h1 {
+    color: #fff;
+    font-size: 2.88651rem;
+  }
+}
+
+/*---------------------------------------------------------------*/
+/*-------------------- components/language.scss -----------------*/
+/*---------------------------------------------------------------*/
+.language {
+  display: flex;
+  justify-content: flex-end;
+  background-color: #f3f3f3;
+}
+.language a {
+  margin: 0 1rem 0 0;
+}
+
+/*---------------------------------------------------------------*/
+/*------------------ components/login-meta.scss -----------------*/
+/*---------------------------------------------------------------*/
+.login-meta p {
+  white-space: nowrap;
+  margin: 0;
+}
+
+/*---------------------------------------------------------------*/
+/*------------------ components/ro-logo.scss --------------------*/
+/*---------------------------------------------------------------*/
+/* Size and behaviour set to Rijksoverheid branding specifications:
+https://www.rijkshuisstijl.nl/basiselementen/basiselementen-online/logo */
+.ro-logo {
+  display: flex;
+  align-items: center;
+  font-size: 0;
+  margin-bottom: 0.625rem;
+  text-decoration: none;
+  font-family: "RO Serif", serif;
+  color: #000;
+}
+.ro-logo:visited, .ro-logo:hover, .ro-logo:visited:hover {
+  color: #000;
+}
+@media (min-width: 20rem) {
+  .ro-logo {
+    margin-bottom: 1.44rem;
+    font-size: inherit;
+  }
+}
+@media (min-width: 48rem) {
+  .ro-logo {
+    margin-bottom: 1.56rem;
+  }
+}
+.ro-logo img {
+  min-width: 2.5rem;
+  height: 3.75rem;
+  align-self: flex-end;
+  overflow: hidden;
+  object-fit: cover;
+  object-position: bottom;
+}
+@media (min-width: 20rem) {
+  .ro-logo img {
+    min-width: 2.8125rem;
+    height: 5.625rem;
+    margin-right: 1rem;
+  }
+}
+@media (min-width: 48rem) {
+  .ro-logo img {
+    min-width: 3.125rem;
+    height: 6.25rem;
+  }
+}
+
+/*---------------------------------------------------------------*/
+/*----------------- components/navigation.scss ------------------*/
+/*---------------------------------------------------------------*/
+main nav > h1 {
+  font-size: 1.60181rem;
+  font-weight: normal;
+  color: #01689b;
+}
+
+body > header,
+.test-cases article > header {
+  position: relative;
+  /* Making sure basic html structures are presented properly */
+  /* Breadcrumb menu */
+  /** Tab menu */
+  /* Additional styles */
+  /* Needs some additional styling love on mobile */
+  /*&.condensed {
+  	button,
+  	a.button,
+  	input[type="button"],
+  	span.button,
+  	input[type="submit"],
+  	input[type="reset"] {
+  		font-size: 0;
+  		min-width: 44px;
+
+  		&:before {
+  			font-size: 1rem;
+  			margin-right: 0;
+  		}
+  	}
+  } */
+}
+body > header button:hover,
+body > header a.button:hover,
+body > header input[type=button]:hover,
+body > header span.button:hover,
+body > header input[type=submit]:hover,
+body > header input[type=reset]:hover,
+.test-cases article > header button:hover,
+.test-cases article > header a.button:hover,
+.test-cases article > header input[type=button]:hover,
+.test-cases article > header span.button:hover,
+.test-cases article > header input[type=submit]:hover,
+.test-cases article > header input[type=reset]:hover {
+  background-color: #fdf6bb;
+  color: #000;
+  border-color: #fdf6bb;
+}
+@media (min-width: 42rem) {
+  body > header button,
+body > header a.button,
+body > header input[type=button],
+body > header span.button,
+body > header input[type=submit],
+body > header input[type=reset],
+.test-cases article > header button,
+.test-cases article > header a.button,
+.test-cases article > header input[type=button],
+.test-cases article > header span.button,
+.test-cases article > header input[type=submit],
+.test-cases article > header input[type=reset] {
+    font-size: 1.125rem;
+  }
+  body > header button:before,
+body > header a.button:before,
+body > header input[type=button]:before,
+body > header span.button:before,
+body > header input[type=submit]:before,
+body > header input[type=reset]:before,
+.test-cases article > header button:before,
+.test-cases article > header a.button:before,
+.test-cases article > header input[type=button]:before,
+.test-cases article > header span.button:before,
+.test-cases article > header input[type=submit]:before,
+.test-cases article > header input[type=reset]:before {
+    font-size: 0.9rem;
+    margin-right: 0.5rem;
+  }
+}
+body > header .focus-only,
+.test-cases article > header .focus-only {
+  left: 10%;
+  top: 2.25rem;
+  /* Height of the header - 50% height of the button */
+}
+body > header nav > div,
+body > header section > div,
+.test-cases article > header nav > div,
+.test-cases article > header section > div {
+  padding: 0 3%;
+}
+body > header > section,
+.test-cases article > header > section {
+  background-color: #f9e11e;
+  color: #000;
+  width: 100%;
+}
+body > header > section > div,
+.test-cases article > header > section > div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+@media (min-width: 42rem) {
+  body > header > section > div,
+.test-cases article > header > section > div {
+    flex-direction: row;
+    margin-bottom: 0;
+  }
+}
+body > header > section > div form input,
+.test-cases article > header > section > div form input {
+  margin-bottom: 0;
+}
+body > header > section > div form button,
+body > header > section > div form a.button,
+body > header > section > div form input[type=button],
+body > header > section > div form span.button,
+body > header > section > div form input[type=submit],
+body > header > section > div form input[type=reset],
+.test-cases article > header > section > div form button,
+.test-cases article > header > section > div form a.button,
+.test-cases article > header > section > div form input[type=button],
+.test-cases article > header > section > div form span.button,
+.test-cases article > header > section > div form input[type=submit],
+.test-cases article > header > section > div form input[type=reset] {
+  background-color: #404040;
+}
+body > header > section > div form button:hover,
+body > header > section > div form a.button:hover,
+body > header > section > div form input[type=button]:hover,
+body > header > section > div form span.button:hover,
+body > header > section > div form input[type=submit]:hover,
+body > header > section > div form input[type=reset]:hover,
+.test-cases article > header > section > div form button:hover,
+.test-cases article > header > section > div form a.button:hover,
+.test-cases article > header > section > div form input[type=button]:hover,
+.test-cases article > header > section > div form span.button:hover,
+.test-cases article > header > section > div form input[type=submit]:hover,
+.test-cases article > header > section > div form input[type=reset]:hover {
+  background-color: #000;
+}
+body > header > section > div form button:hover:before,
+body > header > section > div form a.button:hover:before,
+body > header > section > div form input[type=button]:hover:before,
+body > header > section > div form span.button:hover:before,
+body > header > section > div form input[type=submit]:hover:before,
+body > header > section > div form input[type=reset]:hover:before,
+.test-cases article > header > section > div form button:hover:before,
+.test-cases article > header > section > div form a.button:hover:before,
+.test-cases article > header > section > div form input[type=button]:hover:before,
+.test-cases article > header > section > div form span.button:hover:before,
+.test-cases article > header > section > div form input[type=submit]:hover:before,
+.test-cases article > header > section > div form input[type=reset]:hover:before {
+  color: #fff;
+}
+@media (min-width: 42rem) {
+  body > header > section > div form button,
+body > header > section > div form a.button,
+body > header > section > div form input[type=button],
+body > header > section > div form span.button,
+body > header > section > div form input[type=submit],
+body > header > section > div form input[type=reset],
+.test-cases article > header > section > div form button,
+.test-cases article > header > section > div form a.button,
+.test-cases article > header > section > div form input[type=button],
+.test-cases article > header > section > div form span.button,
+.test-cases article > header > section > div form input[type=submit],
+.test-cases article > header > section > div form input[type=reset] {
+    background-color: transparent;
+  }
+  body > header > section > div form button:hover,
+body > header > section > div form a.button:hover,
+body > header > section > div form input[type=button]:hover,
+body > header > section > div form span.button:hover,
+body > header > section > div form input[type=submit]:hover,
+body > header > section > div form input[type=reset]:hover,
+.test-cases article > header > section > div form button:hover,
+.test-cases article > header > section > div form a.button:hover,
+.test-cases article > header > section > div form input[type=button]:hover,
+.test-cases article > header > section > div form span.button:hover,
+.test-cases article > header > section > div form input[type=submit]:hover,
+.test-cases article > header > section > div form input[type=reset]:hover {
+    background-color: #fdf6bb;
+    color: #000;
+  }
+  body > header > section > div form button:hover:before,
+body > header > section > div form a.button:hover:before,
+body > header > section > div form input[type=button]:hover:before,
+body > header > section > div form span.button:hover:before,
+body > header > section > div form input[type=submit]:hover:before,
+body > header > section > div form input[type=reset]:hover:before,
+.test-cases article > header > section > div form button:hover:before,
+.test-cases article > header > section > div form a.button:hover:before,
+.test-cases article > header > section > div form input[type=button]:hover:before,
+.test-cases article > header > section > div form span.button:hover:before,
+.test-cases article > header > section > div form input[type=submit]:hover:before,
+.test-cases article > header > section > div form input[type=reset]:hover:before {
+    color: inherit;
+  }
+}
+body > header > section > div form.search,
+.test-cases article > header > section > div form.search {
+  flex-wrap: nowrap;
+}
+@media (min-width: 42rem) {
+  body > header > section > div form.search button,
+body > header > section > div form.search a.button,
+body > header > section > div form.search input[type=button],
+body > header > section > div form.search span.button,
+body > header > section > div form.search input[type=submit],
+body > header > section > div form.search input[type=reset],
+.test-cases article > header > section > div form.search button,
+.test-cases article > header > section > div form.search a.button,
+.test-cases article > header > section > div form.search input[type=button],
+.test-cases article > header > section > div form.search span.button,
+.test-cases article > header > section > div form.search input[type=submit],
+.test-cases article > header > section > div form.search input[type=reset] {
+    background-color: transparent;
+    height: 100%;
+    display: flex;
+  }
+  body > header > section > div form.search button:hover,
+body > header > section > div form.search a.button:hover,
+body > header > section > div form.search input[type=button]:hover,
+body > header > section > div form.search span.button:hover,
+body > header > section > div form.search input[type=submit]:hover,
+body > header > section > div form.search input[type=reset]:hover,
+.test-cases article > header > section > div form.search button:hover,
+.test-cases article > header > section > div form.search a.button:hover,
+.test-cases article > header > section > div form.search input[type=button]:hover,
+.test-cases article > header > section > div form.search span.button:hover,
+.test-cases article > header > section > div form.search input[type=submit]:hover,
+.test-cases article > header > section > div form.search input[type=reset]:hover {
+    background-color: #fdf6bb;
+    color: #000;
+  }
+  body > header > section > div form.search button:hover:before,
+body > header > section > div form.search a.button:hover:before,
+body > header > section > div form.search input[type=button]:hover:before,
+body > header > section > div form.search span.button:hover:before,
+body > header > section > div form.search input[type=submit]:hover:before,
+body > header > section > div form.search input[type=reset]:hover:before,
+.test-cases article > header > section > div form.search button:hover:before,
+.test-cases article > header > section > div form.search a.button:hover:before,
+.test-cases article > header > section > div form.search input[type=button]:hover:before,
+.test-cases article > header > section > div form.search span.button:hover:before,
+.test-cases article > header > section > div form.search input[type=submit]:hover:before,
+.test-cases article > header > section > div form.search input[type=reset]:hover:before {
+    color: inherit;
+  }
+}
+body > header > section > div form.search input,
+.test-cases article > header > section > div form.search input {
+  margin: 0;
+}
+@media (min-width: 42rem) {
+  body > header > section > div form.search input,
+.test-cases article > header > section > div form.search input {
+    display: none;
+  }
+}
+body > header nav,
+.test-cases article > header nav {
+  background-color: #f9e11e;
+  color: #000;
+  display: flex;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  max-width: 100%;
+  flex-grow: 1;
+  /* Menu base styles */
+}
+body > header nav ul,
+body > header nav ol,
+.test-cases article > header nav ul,
+.test-cases article > header nav ol {
+  padding: 0;
+}
+body > header nav ul li,
+body > header nav ol li,
+.test-cases article > header nav ul li,
+.test-cases article > header nav ol li {
+  padding: 0;
+  margin: 0;
+  justify-content: center;
+  min-height: 1.75rem;
+  max-width: 100%;
+  /* Overwriting the default max width that is used to keep text under a certain width for readability. Menu items are smaller content wise but should visually fill the entire width. */
+}
+body > header nav ul li a,
+body > header nav ol li a,
+.test-cases article > header nav ul li a,
+.test-cases article > header nav ol li a {
+  font-size: 1.26562rem;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body > header nav ul li a:hover,
+body > header nav ol li a:hover,
+.test-cases article > header nav ul li a:hover,
+.test-cases article > header nav ol li a:hover {
+  color: #000;
+  /* Overwriting the default hover color because it's not needed here due to the underline instead of color feedback */
+}
+body > header nav ul li a:visited,
+body > header nav ol li a:visited,
+.test-cases article > header nav ul li a:visited,
+.test-cases article > header nav ol li a:visited {
+  color: inherit;
+}
+body > header nav ul li a:before,
+body > header nav ol li a:before,
+.test-cases article > header nav ul li a:before,
+.test-cases article > header nav ol li a:before {
+  content: none;
+  /* The header links don't need the default link icon */
+}
+body > header nav ul li:first-child a:before,
+body > header nav ol li:first-child a:before,
+.test-cases article > header nav ul li:first-child a:before,
+.test-cases article > header nav ol li:first-child a:before {
+  content: "";
+  font-family: "RO Icons";
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.125rem;
+  position: static;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Firefox */
+  font-smoothing: antialiased;
+  margin-right: 0.25rem;
+  color: inherit;
+  font-size: 0.9rem;
+}
+body > header > nav,
+.test-cases article > header > nav {
+  width: 100%;
+}
+body > header.breadcrumbs nav,
+.test-cases article > header.breadcrumbs nav {
+  margin-right: auto;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+body > header.breadcrumbs nav ul,
+body > header.breadcrumbs nav ol,
+.test-cases article > header.breadcrumbs nav ul,
+.test-cases article > header.breadcrumbs nav ol {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+body > header.breadcrumbs nav ul li,
+body > header.breadcrumbs nav ol li,
+.test-cases article > header.breadcrumbs nav ul li,
+.test-cases article > header.breadcrumbs nav ol li {
+  /* Only showing the home icon on wider screens, as requested within the style guide */
+}
+@media (min-width: 42rem) {
+  body > header.breadcrumbs nav ul li:first-child,
+body > header.breadcrumbs nav ol li:first-child,
+.test-cases article > header.breadcrumbs nav ul li:first-child,
+.test-cases article > header.breadcrumbs nav ol li:first-child {
+    margin-left: 2rem;
+    /* Reserving space for the home icon */
+  }
+  body > header.breadcrumbs nav ul li:first-child a:before,
+body > header.breadcrumbs nav ol li:first-child a:before,
+.test-cases article > header.breadcrumbs nav ul li:first-child a:before,
+.test-cases article > header.breadcrumbs nav ol li:first-child a:before {
+    content: "";
+    position: absolute;
+    /* Removing the button from the flow to prevent an underline on hover */
+    left: -2rem;
+    width: 1rem;
+    height: 1.5rem;
+    top: calc(50% - 0.75rem);
+    /* Set to center */
+  }
+}
+body > header.breadcrumbs nav ul li a,
+body > header.breadcrumbs nav ol li a,
+.test-cases article > header.breadcrumbs nav ul li a,
+.test-cases article > header.breadcrumbs nav ol li a {
+  word-break: break-word;
+  /* Break words that won't fit the available space */
+  position: relative;
+  margin-right: 2rem;
+  padding: 0.625rem 0;
+  /* Padding set for spacing as well as a min height for usability */
+}
+body > header.breadcrumbs nav ul li a:hover,
+body > header.breadcrumbs nav ol li a:hover,
+.test-cases article > header.breadcrumbs nav ul li a:hover,
+.test-cases article > header.breadcrumbs nav ol li a:hover {
+  text-decoration: underline;
+  color: #000;
+}
+body > header.breadcrumbs nav ul li a:after,
+body > header.breadcrumbs nav ol li a:after,
+.test-cases article > header.breadcrumbs nav ul li a:after,
+.test-cases article > header.breadcrumbs nav ol li a:after {
+  content: "";
+  font-family: "RO Icons";
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.125rem;
+  position: static;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Firefox */
+  font-smoothing: antialiased;
+  margin-right: 0.25rem;
+  color: inherit;
+  display: inline;
+  text-align: center;
+  width: 1rem;
+  position: absolute;
+  right: -1.5rem;
+  margin: 0;
+}
+body > header.breadcrumbs nav ul li a:before,
+body > header.breadcrumbs nav ol li a:before,
+.test-cases article > header.breadcrumbs nav ul li a:before,
+.test-cases article > header.breadcrumbs nav ol li a:before {
+  content: none;
+}
+body > header.breadcrumbs nav ul li:last-child a,
+body > header.breadcrumbs nav ol li:last-child a,
+.test-cases article > header.breadcrumbs nav ul li:last-child a,
+.test-cases article > header.breadcrumbs nav ol li:last-child a {
+  font-weight: bold;
+}
+body > header.breadcrumbs nav ul li:last-child a:after,
+body > header.breadcrumbs nav ol li:last-child a:after,
+.test-cases article > header.breadcrumbs nav ul li:last-child a:after,
+.test-cases article > header.breadcrumbs nav ol li:last-child a:after {
+  content: none;
+}
+body > header.breadcrumbs nav + button, body > header.breadcrumbs nav + a.button, body > header.breadcrumbs nav + input[type=button], body > header.breadcrumbs nav + span.button, body > header.breadcrumbs nav + input[type=submit], body > header.breadcrumbs nav + input[type=reset],
+.test-cases article > header.breadcrumbs nav + button,
+.test-cases article > header.breadcrumbs nav + a.button,
+.test-cases article > header.breadcrumbs nav + input[type=button],
+.test-cases article > header.breadcrumbs nav + span.button,
+.test-cases article > header.breadcrumbs nav + input[type=submit],
+.test-cases article > header.breadcrumbs nav + input[type=reset] {
+  display: none;
+}
+body > header:not(.breadcrumbs) nav,
+.test-cases article > header:not(.breadcrumbs) nav {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  /* Mobile first */
+  /* No-JS responsive version */
+  /* JS responsive version */
+  /* JS menu collapsed behaviour */
+  /* JS menu toggle */
+}
+body > header:not(.breadcrumbs) nav ul,
+body > header:not(.breadcrumbs) nav ol,
+.test-cases article > header:not(.breadcrumbs) nav ul,
+.test-cases article > header:not(.breadcrumbs) nav ol {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 0;
+}
+body > header:not(.breadcrumbs) nav ul li,
+body > header:not(.breadcrumbs) nav ol li,
+.test-cases article > header:not(.breadcrumbs) nav ul li,
+.test-cases article > header:not(.breadcrumbs) nav ol li {
+  border-bottom: 1px solid #fff;
+}
+body > header:not(.breadcrumbs) nav ul li:not(:first-child),
+body > header:not(.breadcrumbs) nav ol li:not(:first-child),
+.test-cases article > header:not(.breadcrumbs) nav ul li:not(:first-child),
+.test-cases article > header:not(.breadcrumbs) nav ol li:not(:first-child) {
+  display: flex;
+}
+body > header:not(.breadcrumbs) nav ul li a,
+body > header:not(.breadcrumbs) nav ol li a,
+.test-cases article > header:not(.breadcrumbs) nav ul li a,
+.test-cases article > header:not(.breadcrumbs) nav ol li a {
+  width: 100%;
+  padding: 0.25rem 0;
+}
+body > header:not(.breadcrumbs) nav ul li a:hover,
+body > header:not(.breadcrumbs) nav ol li a:hover,
+.test-cases article > header:not(.breadcrumbs) nav ul li a:hover,
+.test-cases article > header:not(.breadcrumbs) nav ol li a:hover {
+  background-color: #fdf6bb;
+  color: #000;
+}
+@media (min-width: 42rem) {
+  body > header:not(.breadcrumbs) nav ul:first-child,
+body > header:not(.breadcrumbs) nav ol:first-child,
+.test-cases article > header:not(.breadcrumbs) nav ul:first-child,
+.test-cases article > header:not(.breadcrumbs) nav ol:first-child {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  body > header:not(.breadcrumbs) nav ul:first-child li,
+body > header:not(.breadcrumbs) nav ol:first-child li,
+.test-cases article > header:not(.breadcrumbs) nav ul:first-child li,
+.test-cases article > header:not(.breadcrumbs) nav ol:first-child li {
+    align-items: stretch;
+    border: 0;
+  }
+  body > header:not(.breadcrumbs) nav ul:first-child li a,
+body > header:not(.breadcrumbs) nav ol:first-child li a,
+.test-cases article > header:not(.breadcrumbs) nav ul:first-child li a,
+.test-cases article > header:not(.breadcrumbs) nav ol:first-child li a {
+    width: auto;
+    margin: 0;
+    align-items: center;
+    padding: 1rem;
+    white-space: nowrap;
+    display: flex;
+    max-width: 100%;
+    overflow: hidden;
+  }
+}
+body > header:not(.breadcrumbs) nav:not(.collapsible-menu) button.menu_toggle,
+.test-cases article > header:not(.breadcrumbs) nav:not(.collapsible-menu) button.menu_toggle {
+  display: none;
+}
+body > header:not(.breadcrumbs) nav:not(.collapsible-menu) ul,
+body > header:not(.breadcrumbs) nav:not(.collapsible-menu) ol,
+.test-cases article > header:not(.breadcrumbs) nav:not(.collapsible-menu) ul,
+.test-cases article > header:not(.breadcrumbs) nav:not(.collapsible-menu) ol {
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin: 0;
+}
+body > header:not(.breadcrumbs) nav:not(.collapsible-menu) ul li,
+body > header:not(.breadcrumbs) nav:not(.collapsible-menu) ol li,
+.test-cases article > header:not(.breadcrumbs) nav:not(.collapsible-menu) ul li,
+.test-cases article > header:not(.breadcrumbs) nav:not(.collapsible-menu) ol li {
+  align-items: stretch;
+  border: 0;
+}
+body > header:not(.breadcrumbs) nav:not(.collapsible-menu) ul li a,
+body > header:not(.breadcrumbs) nav:not(.collapsible-menu) ol li a,
+.test-cases article > header:not(.breadcrumbs) nav:not(.collapsible-menu) ul li a,
+.test-cases article > header:not(.breadcrumbs) nav:not(.collapsible-menu) ol li a {
+  width: auto;
+  margin: 0;
+  align-items: center;
+  padding: 1rem;
+  white-space: nowrap;
+  display: flex;
+  max-width: 100%;
+  overflow: hidden;
+}
+body > header:not(.breadcrumbs) nav.collapsible-menu button[aria-expanded=false] + ul, body > header:not(.breadcrumbs) nav.collapsible-menu button[aria-expanded=false] + ol,
+.test-cases article > header:not(.breadcrumbs) nav.collapsible-menu button[aria-expanded=false] + ul,
+.test-cases article > header:not(.breadcrumbs) nav.collapsible-menu button[aria-expanded=false] + ol {
+  display: none;
+}
+body > header:not(.breadcrumbs) nav button.menu_toggle,
+.test-cases article > header:not(.breadcrumbs) nav button.menu_toggle {
+  float: right;
+  /* For 'nav > div > button' variant */
+}
+body > header:not(.breadcrumbs) nav button.menu_toggle:after,
+.test-cases article > header:not(.breadcrumbs) nav button.menu_toggle:after {
+  font-family: "RO Icons";
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.125rem;
+  position: static;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Firefox */
+  font-smoothing: antialiased;
+  margin-right: 0.25rem;
+  color: inherit;
+  margin: 0;
+  content: "";
+}
+body > header:not(.breadcrumbs) nav button.menu_toggle[aria-expanded=true]:after,
+.test-cases article > header:not(.breadcrumbs) nav button.menu_toggle[aria-expanded=true]:after {
+  content: "";
+}
+body > header > div,
+body > header > section > div > div,
+body > header > article > div > div,
+.test-cases article > header > div,
+.test-cases article > header > section > div > div,
+.test-cases article > header > article > div > div {
+  display: flex;
+  flex-grow: 1;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+body > header > div > *,
+body > header > section > div > div > *,
+body > header > article > div > div > *,
+.test-cases article > header > div > *,
+.test-cases article > header > section > div > div > *,
+.test-cases article > header > article > div > div > * {
+  margin: 0 0 0.25rem 0;
+}
+@media (min-width: 24rem) {
+  body > header > div,
+body > header > section > div > div,
+body > header > article > div > div,
+.test-cases article > header > div,
+.test-cases article > header > section > div > div,
+.test-cases article > header > article > div > div {
+    flex-wrap: nowrap;
+  }
+  body > header > div > *,
+body > header > section > div > div > *,
+body > header > article > div > div > *,
+.test-cases article > header > div > *,
+.test-cases article > header > section > div > div > *,
+.test-cases article > header > article > div > div > * {
+    margin: 0 0 0 0.25rem;
+  }
+}
+
+/*---------------------------------------------------------------*/
+/*--------------- components/notification.scss ------------------*/
+/*---------------------------------------------------------------*/
+/* message block styling */
+div.error, div.warning, div.confirmation, div.explanation, div.primary, body > p.error > div, body > p.warning > div, body > p.confirmation > div, body > p.explanation > div, body > p.primary > div,
+body > span.error > div,
+body > span.warning > div,
+body > span.confirmation > div,
+body > span.explanation > div,
+body > span.primary > div,
+body > div.error > div,
+body > div.warning > div,
+body > div.confirmation > div,
+body > div.explanation > div,
+body > div.primary > div,
+body > section.error > div,
+body > section.warning > div,
+body > section.confirmation > div,
+body > section.explanation > div,
+body > section.primary > div,
+main > p.error > div,
+main > p.warning > div,
+main > p.confirmation > div,
+main > p.explanation > div,
+main > p.primary > div,
+main > span.error > div,
+main > span.warning > div,
+main > span.confirmation > div,
+main > span.explanation > div,
+main > span.primary > div,
+main > div.error > div,
+main > div.warning > div,
+main > div.confirmation > div,
+main > div.explanation > div,
+main > div.primary > div,
+main > section.error > div,
+main > section.warning > div,
+main > section.confirmation > div,
+main > section.explanation > div,
+main > section.primary > div {
+  margin: 0;
+  padding: 4rem 1.5rem 1.5rem 1.5rem;
+  /* Reserving space for icon */
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 1rem;
+}
+div.error > *, div.warning > *, div.confirmation > *, div.explanation > *, div.primary > *, body > p.error > div > *, body > p.warning > div > *, body > p.confirmation > div > *, body > p.explanation > div > *, body > p.primary > div > *,
+body > span.error > div > *,
+body > span.warning > div > *,
+body > span.confirmation > div > *,
+body > span.explanation > div > *,
+body > span.primary > div > *,
+body > div.error > div > *,
+body > div.warning > div > *,
+body > div.confirmation > div > *,
+body > div.explanation > div > *,
+body > div.primary > div > *,
+body > section.error > div > *,
+body > section.warning > div > *,
+body > section.confirmation > div > *,
+body > section.explanation > div > *,
+body > section.primary > div > *,
+main > p.error > div > *,
+main > p.warning > div > *,
+main > p.confirmation > div > *,
+main > p.explanation > div > *,
+main > p.primary > div > *,
+main > span.error > div > *,
+main > span.warning > div > *,
+main > span.confirmation > div > *,
+main > span.explanation > div > *,
+main > span.primary > div > *,
+main > div.error > div > *,
+main > div.warning > div > *,
+main > div.confirmation > div > *,
+main > div.explanation > div > *,
+main > div.primary > div > *,
+main > section.error > div > *,
+main > section.warning > div > *,
+main > section.confirmation > div > *,
+main > section.explanation > div > *,
+main > section.primary > div > * {
+  margin: 0;
+}
+div.error:before, div.warning:before, div.confirmation:before, div.explanation:before, div.primary:before, body > p.error > div:before, body > p.warning > div:before, body > p.confirmation > div:before, body > p.explanation > div:before, body > p.primary > div:before,
+body > span.error > div:before,
+body > span.warning > div:before,
+body > span.confirmation > div:before,
+body > span.explanation > div:before,
+body > span.primary > div:before,
+body > div.error > div:before,
+body > div.warning > div:before,
+body > div.confirmation > div:before,
+body > div.explanation > div:before,
+body > div.primary > div:before,
+body > section.error > div:before,
+body > section.warning > div:before,
+body > section.confirmation > div:before,
+body > section.explanation > div:before,
+body > section.primary > div:before,
+main > p.error > div:before,
+main > p.warning > div:before,
+main > p.confirmation > div:before,
+main > p.explanation > div:before,
+main > p.primary > div:before,
+main > span.error > div:before,
+main > span.warning > div:before,
+main > span.confirmation > div:before,
+main > span.explanation > div:before,
+main > span.primary > div:before,
+main > div.error > div:before,
+main > div.warning > div:before,
+main > div.confirmation > div:before,
+main > div.explanation > div:before,
+main > div.primary > div:before,
+main > section.error > div:before,
+main > section.warning > div:before,
+main > section.confirmation > div:before,
+main > section.explanation > div:before,
+main > section.primary > div:before {
+  left: auto;
+  top: 1rem;
+}
+@media (min-width: 24rem) {
+  div.error, div.warning, div.confirmation, div.explanation, div.primary, body > p.error > div, body > p.warning > div, body > p.confirmation > div, body > p.explanation > div, body > p.primary > div,
+body > span.error > div,
+body > span.warning > div,
+body > span.confirmation > div,
+body > span.explanation > div,
+body > span.primary > div,
+body > div.error > div,
+body > div.warning > div,
+body > div.confirmation > div,
+body > div.explanation > div,
+body > div.primary > div,
+body > section.error > div,
+body > section.warning > div,
+body > section.confirmation > div,
+body > section.explanation > div,
+body > section.primary > div,
+main > p.error > div,
+main > p.warning > div,
+main > p.confirmation > div,
+main > p.explanation > div,
+main > p.primary > div,
+main > span.error > div,
+main > span.warning > div,
+main > span.confirmation > div,
+main > span.explanation > div,
+main > span.primary > div,
+main > div.error > div,
+main > div.warning > div,
+main > div.confirmation > div,
+main > div.explanation > div,
+main > div.primary > div,
+main > section.error > div,
+main > section.warning > div,
+main > section.confirmation > div,
+main > section.explanation > div,
+main > section.primary > div {
+    padding: 1.5rem 1.5rem 1.5rem 4rem;
+    /* Reserving space for icon */
+    align-items: flex-start;
+  }
+  div.error:before, div.warning:before, div.confirmation:before, div.explanation:before, div.primary:before, body > p.error > div:before, body > p.warning > div:before, body > p.confirmation > div:before, body > p.explanation > div:before, body > p.primary > div:before,
+body > span.error > div:before,
+body > span.warning > div:before,
+body > span.confirmation > div:before,
+body > span.explanation > div:before,
+body > span.primary > div:before,
+body > div.error > div:before,
+body > div.warning > div:before,
+body > div.confirmation > div:before,
+body > div.explanation > div:before,
+body > div.primary > div:before,
+body > section.error > div:before,
+body > section.warning > div:before,
+body > section.confirmation > div:before,
+body > section.explanation > div:before,
+body > section.primary > div:before,
+main > p.error > div:before,
+main > p.warning > div:before,
+main > p.confirmation > div:before,
+main > p.explanation > div:before,
+main > p.primary > div:before,
+main > span.error > div:before,
+main > span.warning > div:before,
+main > span.confirmation > div:before,
+main > span.explanation > div:before,
+main > span.primary > div:before,
+main > div.error > div:before,
+main > div.warning > div:before,
+main > div.confirmation > div:before,
+main > div.explanation > div:before,
+main > div.primary > div:before,
+main > section.error > div:before,
+main > section.warning > div:before,
+main > section.confirmation > div:before,
+main > section.explanation > div:before,
+main > section.primary > div:before {
+    left: 1rem;
+    top: auto;
+  }
+}
+div.error p:first-child, div.warning p:first-child, div.confirmation p:first-child, div.explanation p:first-child, div.primary p:first-child, body > p.error > div p:first-child, body > p.warning > div p:first-child, body > p.confirmation > div p:first-child, body > p.explanation > div p:first-child, body > p.primary > div p:first-child,
+body > span.error > div p:first-child,
+body > span.warning > div p:first-child,
+body > span.confirmation > div p:first-child,
+body > span.explanation > div p:first-child,
+body > span.primary > div p:first-child,
+body > section.error > div p:first-child,
+body > section.warning > div p:first-child,
+body > section.confirmation > div p:first-child,
+body > section.explanation > div p:first-child,
+body > section.primary > div p:first-child,
+main > p.error > div p:first-child,
+main > p.warning > div p:first-child,
+main > p.confirmation > div p:first-child,
+main > p.explanation > div p:first-child,
+main > p.primary > div p:first-child,
+main > span.error > div p:first-child,
+main > span.warning > div p:first-child,
+main > span.confirmation > div p:first-child,
+main > span.explanation > div p:first-child,
+main > span.primary > div p:first-child,
+main > section.error > div p:first-child,
+main > section.warning > div p:first-child,
+main > section.confirmation > div p:first-child,
+main > section.explanation > div p:first-child,
+main > section.primary > div p:first-child {
+  font-size: 1.125rem;
+}
+
+/* Styling for all notifications and messages. E.g: Errors, warnings, confirmations and additional information */
+.error,
+.warning,
+.confirmation,
+.explanation {
+  color: #000;
+}
+.error.hidden,
+.warning.hidden,
+.confirmation.hidden,
+.explanation.hidden {
+  display: none;
+}
+
+/* Message notification color */
+.error {
+  background-color: #f9dfdd;
+}
+
+.warning {
+  background-color: #fff4dc;
+}
+
+.confirmation {
+  background-color: #e1eddb;
+}
+
+.explanation {
+  background-color: #d9ebf7;
+}
+
+.primary {
+  background-color: #f9e11e;
+  color: #000;
+}
+
+/* Messages on high level */
+body > p.error, body > p.warning, body > p.confirmation, body > p.explanation, body > p.primary,
+body > span.error,
+body > span.warning,
+body > span.confirmation,
+body > span.explanation,
+body > span.primary,
+body > div.error,
+body > div.warning,
+body > div.confirmation,
+body > div.explanation,
+body > div.primary,
+body > section.error,
+body > section.warning,
+body > section.confirmation,
+body > section.explanation,
+body > section.primary,
+main > p.error,
+main > p.warning,
+main > p.confirmation,
+main > p.explanation,
+main > p.primary,
+main > span.error,
+main > span.warning,
+main > span.confirmation,
+main > span.explanation,
+main > span.primary,
+main > div.error,
+main > div.warning,
+main > div.confirmation,
+main > div.explanation,
+main > div.primary,
+main > section.error,
+main > section.warning,
+main > section.confirmation,
+main > section.explanation,
+main > section.primary {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  /* Message block on high level */
+}
+body > p.error:before, body > p.warning:before, body > p.confirmation:before, body > p.explanation:before, body > p.primary:before,
+body > span.error:before,
+body > span.warning:before,
+body > span.confirmation:before,
+body > span.explanation:before,
+body > span.primary:before,
+body > div.error:before,
+body > div.warning:before,
+body > div.confirmation:before,
+body > div.explanation:before,
+body > div.primary:before,
+body > section.error:before,
+body > section.warning:before,
+body > section.confirmation:before,
+body > section.explanation:before,
+body > section.primary:before,
+main > p.error:before,
+main > p.warning:before,
+main > p.confirmation:before,
+main > p.explanation:before,
+main > p.primary:before,
+main > span.error:before,
+main > span.warning:before,
+main > span.confirmation:before,
+main > span.explanation:before,
+main > span.primary:before,
+main > div.error:before,
+main > div.warning:before,
+main > div.confirmation:before,
+main > div.explanation:before,
+main > div.primary:before,
+main > section.error:before,
+main > section.warning:before,
+main > section.confirmation:before,
+main > section.explanation:before,
+main > section.primary:before {
+  position: static;
+  display: inline-block;
+  margin-right: 2rem;
+}
+body > p.error > div, body > p.warning > div, body > p.confirmation > div, body > p.explanation > div, body > p.primary > div,
+body > span.error > div,
+body > span.warning > div,
+body > span.confirmation > div,
+body > span.explanation > div,
+body > span.primary > div,
+body > div.error > div,
+body > div.warning > div,
+body > div.confirmation > div,
+body > div.explanation > div,
+body > div.primary > div,
+body > section.error > div,
+body > section.warning > div,
+body > section.confirmation > div,
+body > section.explanation > div,
+body > section.primary > div,
+main > p.error > div,
+main > p.warning > div,
+main > p.confirmation > div,
+main > p.explanation > div,
+main > p.primary > div,
+main > span.error > div,
+main > span.warning > div,
+main > span.confirmation > div,
+main > span.explanation > div,
+main > span.primary > div,
+main > div.error > div,
+main > div.warning > div,
+main > div.confirmation > div,
+main > div.explanation > div,
+main > div.primary > div,
+main > section.error > div,
+main > section.warning > div,
+main > section.confirmation > div,
+main > section.explanation > div,
+main > section.primary > div {
+  max-width: 50rem;
+  margin: 0 auto;
+  position: relative;
+}
+body > p.error > div:before, body > p.warning > div:before, body > p.confirmation > div:before, body > p.explanation > div:before, body > p.primary > div:before,
+body > span.error > div:before,
+body > span.warning > div:before,
+body > span.confirmation > div:before,
+body > span.explanation > div:before,
+body > span.primary > div:before,
+body > div.error > div:before,
+body > div.warning > div:before,
+body > div.confirmation > div:before,
+body > div.explanation > div:before,
+body > div.primary > div:before,
+body > section.error > div:before,
+body > section.warning > div:before,
+body > section.confirmation > div:before,
+body > section.explanation > div:before,
+body > section.primary > div:before,
+main > p.error > div:before,
+main > p.warning > div:before,
+main > p.confirmation > div:before,
+main > p.explanation > div:before,
+main > p.primary > div:before,
+main > span.error > div:before,
+main > span.warning > div:before,
+main > span.confirmation > div:before,
+main > span.explanation > div:before,
+main > span.primary > div:before,
+main > div.error > div:before,
+main > div.warning > div:before,
+main > div.confirmation > div:before,
+main > div.explanation > div:before,
+main > div.primary > div:before,
+main > section.error > div:before,
+main > section.warning > div:before,
+main > section.confirmation > div:before,
+main > section.explanation > div:before,
+main > section.primary > div:before {
+  content: "";
+  background-image: url(../img/notification_icons.svg);
+  background-size: 100%;
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  position: absolute;
+  left: 1rem;
+}
+body > p.error > div > p:first-of-type, body > p.warning > div > p:first-of-type, body > p.confirmation > div > p:first-of-type, body > p.explanation > div > p:first-of-type, body > p.primary > div > p:first-of-type,
+body > span.error > div > p:first-of-type,
+body > span.warning > div > p:first-of-type,
+body > span.confirmation > div > p:first-of-type,
+body > span.explanation > div > p:first-of-type,
+body > span.primary > div > p:first-of-type,
+body > div.error > div > p:first-of-type,
+body > div.warning > div > p:first-of-type,
+body > div.confirmation > div > p:first-of-type,
+body > div.explanation > div > p:first-of-type,
+body > div.primary > div > p:first-of-type,
+body > section.error > div > p:first-of-type,
+body > section.warning > div > p:first-of-type,
+body > section.confirmation > div > p:first-of-type,
+body > section.explanation > div > p:first-of-type,
+body > section.primary > div > p:first-of-type,
+main > p.error > div > p:first-of-type,
+main > p.warning > div > p:first-of-type,
+main > p.confirmation > div > p:first-of-type,
+main > p.explanation > div > p:first-of-type,
+main > p.primary > div > p:first-of-type,
+main > span.error > div > p:first-of-type,
+main > span.warning > div > p:first-of-type,
+main > span.confirmation > div > p:first-of-type,
+main > span.explanation > div > p:first-of-type,
+main > span.primary > div > p:first-of-type,
+main > div.error > div > p:first-of-type,
+main > div.warning > div > p:first-of-type,
+main > div.confirmation > div > p:first-of-type,
+main > div.explanation > div > p:first-of-type,
+main > div.primary > div > p:first-of-type,
+main > section.error > div > p:first-of-type,
+main > section.warning > div > p:first-of-type,
+main > section.confirmation > div > p:first-of-type,
+main > section.explanation > div > p:first-of-type,
+main > section.primary > div > p:first-of-type {
+  margin: 0;
+}
+body > section,
+main > section {
+  /* Error */
+  /* Warning */
+  /* Confirmation */
+  /* Explanation */
+}
+body > section.error > div:before,
+main > section.error > div:before {
+  background-position: 0 4rem;
+}
+body > section.warning > div:before,
+main > section.warning > div:before {
+  background-position: 0 0;
+}
+body > section.confirmation > div:before,
+main > section.confirmation > div:before {
+  background-position: 0 2rem;
+}
+body > section.explanation > div:before,
+main > section.explanation > div:before {
+  background-position: 0 6rem;
+}
+body > section.primary > div,
+main > section.primary > div {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #f9e11e;
+}
+body > p,
+body > span,
+main > p,
+main > span {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Elements with an icon */
+div,
+p {
+  /* Error */
+  /* Warning */
+  /* Confirmation */
+  /* Explanation */
+}
+div.error, div.warning, div.confirmation, div.explanation, div.primary,
+p.error,
+p.warning,
+p.confirmation,
+p.explanation,
+p.primary {
+  padding: 1.5rem 1.5rem 1.5rem 2rem;
+  /* Reserving space for icon */
+  position: relative;
+  flex-grow: 1;
+}
+div.error:before, div.warning:before, div.confirmation:before, div.explanation:before, div.primary:before,
+p.error:before,
+p.warning:before,
+p.confirmation:before,
+p.explanation:before,
+p.primary:before {
+  content: "";
+  background-image: url(../img/notification_icons.svg);
+  background-size: 100%;
+  width: 1rem;
+  min-width: 1rem;
+  height: 1rem;
+  min-height: 1rem;
+  position: absolute;
+  left: 0.5rem;
+  top: 1.5rem;
+}
+@media (min-width: 40rem) {
+  div.error:before, div.warning:before, div.confirmation:before, div.explanation:before, div.primary:before,
+p.error:before,
+p.warning:before,
+p.confirmation:before,
+p.explanation:before,
+p.primary:before {
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    min-height: 2rem;
+    left: 1rem;
+  }
+}
+@media (min-width: 40rem) {
+  div.error, div.warning, div.confirmation, div.explanation, div.primary,
+p.error,
+p.warning,
+p.confirmation,
+p.explanation,
+p.primary {
+    padding: 1.5rem 1.5rem 1.5rem 4rem;
+    /* Reserving space for icon */
+  }
+}
+div.error:before,
+p.error:before {
+  background-position: 0 2rem;
+}
+@media (min-width: 40rem) {
+  div.error:before,
+p.error:before {
+    background-position: 0 4rem;
+  }
+}
+div.warning:before,
+p.warning:before {
+  background-position: 0 0;
+}
+@media (min-width: 40rem) {
+  div.warning:before,
+p.warning:before {
+    background-position: 0 0;
+  }
+}
+div.confirmation:before,
+p.confirmation:before {
+  background-position: 0 1rem;
+}
+@media (min-width: 40rem) {
+  div.confirmation:before,
+p.confirmation:before {
+    background-position: 0 2rem;
+  }
+}
+div.explanation:before,
+p.explanation:before {
+  background-position: 0 3rem;
+}
+@media (min-width: 40rem) {
+  div.explanation:before,
+p.explanation:before {
+    background-position: 0 6rem;
+  }
+}
+div.primary,
+p.primary {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #f9e11e;
+}
+
+/* Element specific styling */
+@media (min-width: 40rem) {
+  p.error:before, p.warning:before, p.confirmation:before, p.explanation:before, p.primary:before {
+    top: calc(50% - 1rem);
+  }
+}
+
+table .error:before,
+table .warning:before,
+table .confirmation:before,
+table .explanation:before,
+table .primary:before {
+  content: none;
+}
+table thead tr.error:nth-child(even),
+table tbody tr.error:nth-child(even),
+table tfoot tr.error:nth-child(even) {
+  background-color: #f4c2be;
+}
+table thead tr.error th,
+table tbody tr.error th,
+table tfoot tr.error th {
+  background-color: #dd473c;
+  border-color: #dd473c;
+  color: #fff;
+}
+table thead tr.warning:nth-child(even),
+table tbody tr.warning:nth-child(even),
+table tfoot tr.warning:nth-child(even) {
+  background-color: #ffe7b3;
+}
+table thead tr.warning th,
+table tbody tr.warning th,
+table tfoot tr.warning th {
+  background-color: #ffb71a;
+  border-color: #ffb71a;
+  color: #000;
+}
+table thead tr.confirmation:nth-child(even),
+table tbody tr.confirmation:nth-child(even),
+table tfoot tr.confirmation:nth-child(even) {
+  background-color: #d5e5cc;
+}
+table thead tr.confirmation th,
+table tbody tr.confirmation th,
+table tfoot tr.confirmation th {
+  background-color: #80b266;
+  border-color: #80b266;
+  color: #fff;
+}
+table thead tr.explanation:nth-child(even),
+table tbody tr.explanation:nth-child(even),
+table tfoot tr.explanation:nth-child(even) {
+  background-color: #c0def2;
+}
+table thead tr.explanation th,
+table tbody tr.explanation th,
+table tfoot tr.explanation th {
+  background-color: #419bd7;
+  border-color: #419bd7;
+  color: #fff;
+}
+table thead th.error,
+table tbody th.error,
+table tfoot th.error {
+  background-color: #dd473c;
+  border-color: #dd473c;
+  color: #fff;
+}
+table thead th.warning,
+table tbody th.warning,
+table tfoot th.warning {
+  background-color: #ffb71a;
+  border-color: #ffb71a;
+  color: #000;
+}
+table thead th.confirmation,
+table tbody th.confirmation,
+table tfoot th.confirmation {
+  background-color: #80b266;
+  border-color: #80b266;
+  color: #fff;
+}
+table thead th.explanation,
+table tbody th.explanation,
+table tfoot th.explanation {
+  background-color: #419bd7;
+  border-color: #419bd7;
+  color: #fff;
+}
+table thead tr.primary,
+table thead td.primary,
+table tbody tr.primary,
+table tbody td.primary,
+table tfoot tr.primary,
+table tfoot td.primary {
+  background-color: #f9e11e;
+  color: #000;
+}
+
+input.error, input.warning, input.confirmation, input.explanation, input.primary {
+  border: 1px solid;
+  background-color: #fff;
+}
+input.error {
+  border-color: #dd473c;
+}
+input.warning {
+  border-color: #ffb71a;
+}
+input.confirmation {
+  border-color: #80b266;
+}
+input.explanation {
+  border-color: #419bd7;
+}
+input.primary {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #f9e11e;
+}
+
+button.error, button.warning, button.confirmation, button.explanation,
+a.button.error,
+a.button.warning,
+a.button.confirmation,
+a.button.explanation,
+input[type=button].error,
+input[type=button].warning,
+input[type=button].confirmation,
+input[type=button].explanation,
+span.button.error,
+span.button.warning,
+span.button.confirmation,
+span.button.explanation,
+input[type=submit].error,
+input[type=submit].warning,
+input[type=submit].confirmation,
+input[type=submit].explanation,
+input[type=reset].error,
+input[type=reset].warning,
+input[type=reset].confirmation,
+input[type=reset].explanation {
+  color: #000;
+}
+button.error,
+a.button.error,
+input[type=button].error,
+span.button.error,
+input[type=submit].error,
+input[type=reset].error {
+  background-color: #dd473c;
+  border-color: #dd473c;
+  color: #fff;
+}
+button.error:hover,
+a.button.error:hover,
+input[type=button].error:hover,
+span.button.error:hover,
+input[type=submit].error:hover,
+input[type=reset].error:hover {
+  background-color: #9b322a;
+  border-color: #9b322a;
+}
+button.warning,
+a.button.warning,
+input[type=button].warning,
+span.button.warning,
+input[type=submit].warning,
+input[type=reset].warning {
+  background-color: #ffb71a;
+  border-color: #ffb71a;
+  color: #000;
+}
+button.warning:hover,
+a.button.warning:hover,
+input[type=button].warning:hover,
+span.button.warning:hover,
+input[type=submit].warning:hover,
+input[type=reset].warning:hover {
+  background-color: #b38012;
+  border-color: #b38012;
+  color: #fff;
+}
+button.confirmation,
+a.button.confirmation,
+input[type=button].confirmation,
+span.button.confirmation,
+input[type=submit].confirmation,
+input[type=reset].confirmation {
+  background-color: #80b266;
+  border-color: #80b266;
+  color: #fff;
+}
+button.confirmation:hover,
+a.button.confirmation:hover,
+input[type=button].confirmation:hover,
+span.button.confirmation:hover,
+input[type=submit].confirmation:hover,
+input[type=reset].confirmation:hover {
+  background-color: #5a7d47;
+  border-color: #5a7d47;
+}
+button.explanation,
+a.button.explanation,
+input[type=button].explanation,
+span.button.explanation,
+input[type=submit].explanation,
+input[type=reset].explanation {
+  background-color: #419bd7;
+  border-color: #419bd7;
+  color: #fff;
+}
+button.explanation:hover,
+a.button.explanation:hover,
+input[type=button].explanation:hover,
+span.button.explanation:hover,
+input[type=submit].explanation:hover,
+input[type=reset].explanation:hover {
+  background-color: #2e6d97;
+  border-color: #2e6d97;
+  border-color: #2e6d97;
+}
+button.primary,
+a.button.primary,
+input[type=button].primary,
+span.button.primary,
+input[type=submit].primary,
+input[type=reset].primary {
+  background-color: #f9e11e;
+  color: #000;
+}
+
+/*---------------------------------------------------------------*/
+/*------------------ components/page-meta.scss ------------------*/
+/*---------------------------------------------------------------*/
+.page-meta {
+  background-color: #f3f3f3;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0.25rem 1rem;
+  box-sizing: border-box;
+}
+
+/*---------------------------------------------------------------*/
+/*------------------ components/search.scss ---------------------*/
+/*---------------------------------------------------------------*/
+.search {
+  flex-grow: 1;
+  display: flex;
+  max-width: 100%;
+  width: unset;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+.search input {
+  flex-grow: 1;
+  display: block;
+  margin-bottom: 0;
+  min-height: 44px;
+}
+.search button,
+.search a.button,
+.search input[type=button],
+.search span.button,
+.search input[type=submit],
+.search input[type=reset] {
+  font-size: 0;
+  background-color: #404040;
+  border: 0;
+  margin-left: 0;
+  color: #fff;
+}
+.search button:hover,
+.search a.button:hover,
+.search input[type=button]:hover,
+.search span.button:hover,
+.search input[type=submit]:hover,
+.search input[type=reset]:hover {
+  background-color: #000;
+}
+.search button:hover:before,
+.search a.button:hover:before,
+.search input[type=button]:hover:before,
+.search span.button:hover:before,
+.search input[type=submit]:hover:before,
+.search input[type=reset]:hover:before {
+  color: inherit;
+}
+.search button:before,
+.search a.button:before,
+.search input[type=button]:before,
+.search span.button:before,
+.search input[type=submit]:before,
+.search input[type=reset]:before {
+  content: "";
+  font-family: "RO Icons";
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.125rem;
+  position: static;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Firefox */
+  font-smoothing: antialiased;
+  margin-right: 0.25rem;
+  color: inherit;
+}
+@media (min-width: 42rem) {
+  .search button,
+.search a.button,
+.search input[type=button],
+.search span.button,
+.search input[type=submit],
+.search input[type=reset] {
+    background-color: #f9e11e;
+    color: #000;
+  }
+  .search button:hover,
+.search a.button:hover,
+.search input[type=button]:hover,
+.search span.button:hover,
+.search input[type=submit]:hover,
+.search input[type=reset]:hover {
+    background-color: #ae9e15;
+  }
+}
+@media (min-width: 42rem) {
+  .search {
+    margin: 0;
+    flex-grow: unset;
+  }
+  .search button,
+.search a.button,
+.search input[type=button],
+.search span.button,
+.search input[type=submit],
+.search input[type=reset] {
+    font-size: 1.125rem;
+  }
+  .search button:before,
+.search a.button:before,
+.search input[type=button]:before,
+.search span.button:before,
+.search input[type=submit]:before,
+.search input[type=reset]:before {
+    margin-right: 0.5rem;
+  }
+}
+
+/*---------------------------------------------------------------*/
+/*-------------- components/screen-reader.scss ------------------*/
+/*---------------------------------------------------------------*/
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.not-sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/*---------------------------------------------------------------*/
+/*-------------- components/skip-to-content.scss ----------------*/
+/*---------------------------------------------------------------*/
+.skip-to-content {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+/*---------------------------------------------------------------*/
+/*-------------------- components/table.scss --------------------*/
+/*---------------------------------------------------------------*/
+/*---------------------------------------------------------------*/
+/*-------------- components/sticky-header.scss ------------------*/
+/*---------------------------------------------------------------*/
+.sticky-header {
+  max-height: 100vh;
+  position: relative;
+}
+.sticky-header th {
+  position: sticky;
+  top: -1px;
+  background-color: #f9e11e;
+  color: #000;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 1.125rem;
+  overflow: auto;
+  background-color: #fff;
+  margin: 1.5rem 0;
+  /* sortable */
+}
+table th,
+table td {
+  padding: 0.5rem 1rem;
+  border: 1px solid #e6e6e6;
+}
+table th > div,
+table td > div {
+  display: inline-flex;
+  align-items: flex-end;
+}
+table th > div > * + *,
+table td > div > * + * {
+  margin: 0 0 0 0.5rem;
+}
+table tr:nth-child(even) {
+  background-color: rgba(148, 148, 148, 0.1);
+}
+table th.sortable > button, table th.ascending > button, table th.descending > button {
+  color: transparent;
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: top;
+  margin: 0;
+  background: transparent;
+  font-size: 0;
+  min-height: 0;
+  padding: 0;
+}
+table th.sortable > button:hover, table th.ascending > button:hover, table th.descending > button:hover {
+  color: transparent;
+}
+table th.sortable > button:before, table th.ascending > button:before, table th.descending > button:before {
+  font-family: "RO Icons";
+  display: inline;
+  color: inherit;
+  font-size: 0.8rem;
+  position: static;
+  -webkit-font-smoothing: antialiased;
+  font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Firefox */
+  color: #000;
+  margin: 0 0.25rem;
+}
+table th.sortable > button:before {
+  content: "";
+  font-size: 1rem;
+}
+table th.ascending > button:before {
+  content: "";
+}
+table th.descending > button:before {
+  content: "";
+}
+table thead {
+  background-color: #f9e11e;
+  color: #000;
+  border: 1px solid #e6e6e6;
+}
+table thead th {
+  border: 1px solid #fdf6bb;
+}
+table thead a,
+table thead a:visited,
+table thead a:hover {
+  color: #000;
+}
+table thead a:before,
+table thead a:visited:before,
+table thead a:hover:before {
+  color: #000;
+}
+table.condensed th,
+table.condensed td {
+  padding: 0.125rem 1rem;
+}
+table .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+table td.number input {
+  text-align: inherit;
+}
+table tfoot {
+  font-weight: bold;
+}
+table tfoot th {
+  background-color: #cccccc;
+}
+table tfoot td {
+  background-color: transparent;
+  border: 1px solid #e6e6e6;
+}
+table form + form {
+  margin-top: 0.5rem;
+}
+table form button:last-child,
+table form a.button:last-child,
+table form input[type=button]:last-child,
+table form span.button:last-child,
+table form input[type=submit]:last-child,
+table form input[type=reset]:last-child {
+  /* A condensed button within tables */
+  padding: 0 0.5rem;
+}
+
+/* Caption */
+caption {
+  padding: 1rem 0 0.5rem 0;
+  text-align: left;
+  font-size: 0.88889rem;
+}
+
+/*---------------------------------------------------------------*/
+/*------------------ components/test-cases.scss -----------------*/
+/*---------------------------------------------------------------*/
+.test-cases article {
+  /* Header */
+  /* Footer */
+}
+.test-cases article > header {
+  /* Test case specific styling */
+}
+.test-cases article > header + header {
+  margin-top: 1rem;
+}
+.test-cases article > header + header:last-of-type {
+  margin-bottom: 1rem;
+}
+.test-cases article > footer {
+  /* Test case specific styling */
+}
+.test-cases article > footer + footer {
+  margin-top: 1rem;
+}
+.test-cases article > footer + footer:last-of-type {
+  margin-bottom: 1rem;
+}
+.test-cases article > header + div p:first-of-type,
+.test-cases article > section + div p:first-of-type,
+.test-cases article > section .column-2 p {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.test-cases article > section .column-2 p {
+  margin: 2%;
+}
+.test-cases article .sticky-header {
+  max-height: 50vh;
+}
+
+/* Additional supporting components */
+/*-------------------------------------------------------------*/
+/*---------------- components/ro-select.scss ------------------*/
+/*-------------------------------------------------------------*/
+/* Rijksoverheid styling for select
+
+Please note that: Overwriting styling on the select element isn't recommended due to
+browser,system and context specific behaviour and styling.
+
+The Rijksoverheid's branding guide does not specify styling for the select element and as such
+overwriting the default styling isn't required. 
+
+On government sites currently in use, the select is overwritten with specific styling. For the usage of
+this library within these websites it is recommened to revert back to default selects (with no additional stylinng added).
+But if additional styling is inevitable and required the styles below offer a work around/ version. However, 
+please be aware that the consistency in different browsers and within different contexts and systems can 
+not be guaranteed and are not fully tested. So proceed with caution and test thoroughly. */
+/* To use the additional styling, add a div around the select with the classname "ro-select". This will
+trigger the styling as shown within this file. */
+.ro-select {
+  position: relative;
+  background-color: #fff;
+}
+.ro-select select {
+  padding-right: 44px;
+  border-radius: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: 0;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 44px 0 1rem;
+  box-sizing: border-box;
+  width: 100%;
+}
+.ro-select select:disabled {
+  opacity: 0.2;
+}
+.ro-select:after {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "RO Icons";
+  content: "";
+  width: 44px;
+  height: 44px;
+  background-color: white;
+  color: #005e8c;
+  z-index: 0;
+  font-size: 1rem;
+}
+@media (min-width: 40rem) {
+  .ro-select {
+    /* Aligning button with the inputfields if there are grouped input fields */
+  }
+  .ro-select + button, .ro-select + a.button, .ro-select + input[type=button], .ro-select + span.button, .ro-select + input[type=submit], .ro-select + input[type=reset] {
+    margin-left: 0;
+  }
+}
+
+/* States */
+/*---------------------------------------------------------------*/
+/*------------------------- states.scss -------------------------*/
+/*---------------------------------------------------------------*/
+/* Focus */
+*:focus,
+*.focus,
+.outline-dotted {
+  outline: 2px dotted #000;
+  outline-offset: 0.25rem;
+  /* Adding some spacing between the content and the outline */
+  z-index: 1;
+  /* Laying the focussed area on top of any follow up messages */
+}
+*:focus + label:before,
+*.focus + label:before,
+.outline-dotted + label:before {
+  outline: 2px dotted #000;
+  z-index: 1;
+  /* Laying the focussed area on top of any follow up messages */
+}
+
+/* Disabled */
+*:disabled,
+*.disabled {
+  cursor: not-allowed !important;
+  /* Overwriting more specific selectors e.g "a.button" */
+  opacity: 0.4;
+}
+*:disabled + label, *:disabled + label:before,
+*.disabled + label,
+*.disabled + label:before {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

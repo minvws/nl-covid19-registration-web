@@ -64,11 +64,27 @@ class VaccinationService
                     continue;
                 }
 
+                $adminEmail = $user->email;
+                $adminName = $user->name;
+
+                /** @var User|null $admin */
+                $admin = $user->createdby;
+                if (!is_null($admin)) {
+                    $adminEmail = $admin->email;
+                    $adminName = $admin->name;
+                }
+
                 Vaccination::create([
                     'registration' => json_encode(array_merge(
                         $data,
                         [
                             'registrant' => $user->email,
+                            'registrant_name' => $user->name,
+                            "user_role" => $user->is_admin ? "admin" : "registrant",
+                            'admin_name' => $adminName,
+                            'admin_email' => $adminEmail,
+                            // TODO: replace this with user->organisation relationship
+                            'organisation' => config("app.name"),
                             'datetime' => now()->toIso8601String(),
                         ]
                     ), JSON_THROW_ON_ERROR),

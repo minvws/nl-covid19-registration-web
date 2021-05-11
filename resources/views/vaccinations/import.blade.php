@@ -6,9 +6,15 @@
             <p>
                 {{ __('Use this tool to register many vaccinations at a time using a CSV file. After you\'ve selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.') }}
             </p>
-            <p>
-                {{ __('For the CSV file specification and examples, consult the manual:') }} <a href="{{config('app.documentation_link')}}" target="_blank" rel="noreferrer">{{config('app.documentation_link')}}</a>.
-            </p>
+
+            <p>{{ __('For additional informaton you can refer to the manual or the example csv file:') }}</p>
+            <nav>
+                <ul>
+                    <li><a href="{{config('app.documentation_link')}}" target="_blank" rel="noreferrer">{{ __('Read manual (page 6: Import csv') }}</a></li>
+                    <li><a href="/examples/voorbeeld.csv">{{ __('Download the example csv file') }}</a></li>
+                </ul>
+            </nav>
+
             <p>
                 {{ __('If you need help, please contact') }} <a href="mailto:{{ config('app.support_email') }}">{{ config('app.support_email') }}</a>.
             </p>
@@ -16,8 +22,7 @@
                 <strong>{{ __('Never send CSV files with special personal details via e-mail.') }}</strong> {{ __('This leads to data leaks which need to be reported to the Data Protection Authority.') }}
             </p>
 
-            <form id="import-vaccination" method="POST" action="{{ route('vaccinations.import') }}">
-                @csrf
+            <form class="horizontal-view" id="import-vaccination" method="POST" action="{{ route('vaccinations.import') }}">
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
@@ -45,16 +50,20 @@
                     <tr></tr>
                 </template>
 
-                <label for="csvfile">Importeer bestand</label>
-                <input
+                <div>
+                    <label for="csvfile">{{ __('Import file') }}</label>
+                    <input
                     id="csvfile"
                     type="file"
                     accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"/>
+                </div>
 
-                <input type="checkbox" id="allow_agb_code" name="allow_agb_code">
-                <label for="allow_agb_code">
-                    {{ __('Yes, enter this AGB code') }} {{ config('app.name') }}
-                </label>
+                <div>
+                    <input type="checkbox" id="allow_agb_code" name="allow_agb_code">
+                    <label for="allow_agb_code">
+                        {{ __('Yes, enter this AGB code') }} {{ config('app.name') }}
+                    </label>
+                </div>
 
                 <x-button disabled>{{ __('Import') }}</x-button>
             </form>

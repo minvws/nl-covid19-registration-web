@@ -34,6 +34,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @method static Builder|Vaccination whereSynchronisedAt($value)
  * @method static Builder|Vaccination whereSynchronised($value)
  * @mixin Eloquent
+ * @property string|null $created_at
+ * @property string|null $updated_at
+ * @property string $dossier_id
+ * @method static Builder|Dossier whereCreatedAt($value)
+ * @method static Builder|Dossier whereDossierId($value)
+ * @method static Builder|Dossier whereUpdatedAt($value)
  */
 class Dossier extends Model
 {

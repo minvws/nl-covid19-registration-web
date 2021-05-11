@@ -1,4 +1,4 @@
-<div class="page-meta">
+<div class="page-meta no-print">
     @auth
         <div class="login-meta">
             <p>{{ __("Logged in as") }}: {{ Auth::user()->name }} &bull;</p>

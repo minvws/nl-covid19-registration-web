@@ -23,9 +23,10 @@
         "laravel/jetstream": "^1.6",
         "laravel/sanctum": "^2.8",
         "laravel/tinker": "^2.5",
+        "minvws/puzi-php": "^0.5",
         "phpseclib/phpseclib": "^3.0",
-        "symfony/process": "^5.2",
-        "minvws/puzi-php": "^0.5"
+        "spatie/laravel-csp": "^2.6",
+        "symfony/process": "^5.2"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.8",
