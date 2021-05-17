@@ -1,15 +1,12 @@
 import commonjs from "@rollup/plugin-commonjs";
-import dotenv from "rollup-plugin-dotenv";
 import json from "@rollup/plugin-json";
 import alias from "@rollup/plugin-alias";
 import resolve from "@rollup/plugin-node-resolve";
-import { minify } from "terser";
-import { obfuscate, getOptionsByPreset } from "javascript-obfuscator";
-import analyze from "rollup-plugin-analyzer";
 import webWorkerLoader from "rollup-plugin-web-worker-loader";
+import analyze from "rollup-plugin-analyzer";
+import { terser } from "rollup-plugin-terser";
 
 const production = process.env.NODE_ENV !== "development";
-const obfuscationEnabled = process.env.OBFUSCATE === "true";
 
 const polyfills = {
     path: "path-browserify",
@@ -23,35 +20,15 @@ export default {
         dir: "dist/js",
         format: "iife",
         name: "app",
-        sourcemap: !production,
+        sourcemap: true,
     },
     plugins: [
-        webWorkerLoader(),
         commonjs(),
-        dotenv(),
         json(),
         alias({ entries: polyfills }),
         resolve({ preferBuiltins: true, browser: true }),
+        webWorkerLoader(),
         analyze({ summaryOnly: true }),
-        production && optimize(),
+        production && terser({ mangle: false }),
     ],
 };
-
-function optimize() {
-    return {
-        name: "obfuscator",
-        async renderChunk(code) {
-            code = (await minify(code)).code;
-            if (obfuscationEnabled) {
-                code = obfuscate(code, obfuscatorConfig()).getObfuscatedCode();
-            }
-            return { code };
-        },
-    };
-}
-
-function obfuscatorConfig() {
-    return Object.assign({}, getOptionsByPreset("default"), {
-        selfDefending: true,
-    });
-}

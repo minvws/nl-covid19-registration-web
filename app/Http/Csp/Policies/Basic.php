@@ -19,7 +19,7 @@ class Basic extends Policy
         $this->addDirective(Directive::DEFAULT, Keyword::SELF)
             ->addDirective(Directive::SCRIPT, Keyword::STRICT_DYNAMIC)
             ->addDirective(Directive::STYLE, Keyword::SELF)
-            ->addDirective(Directive::CONNECT, Keyword::SELF)
+            ->addDirective(Directive::CONNECT, [Keyword::SELF, 'data:'])
             ->addDirective(Directive::BLOCK_ALL_MIXED_CONTENT, false)
             ->addDirective(Directive::FORM_ACTION, Keyword::SELF)
             ->addDirective(Directive::IMG, Scheme::DATA)

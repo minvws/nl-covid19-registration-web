@@ -15,7 +15,7 @@ class AgbCodeToOrganisation extends Migration
     {
         Schema::table('organisations', function (Blueprint $table) {
             //
-            $table->string('agb_code')->nullable();
+            $table->string('agb_code')->nullable()->unique();
         });
     }
 

@@ -10,7 +10,9 @@
                 {{ __('A registrator can register vaccinations.')}}
                 {{ __('Please ensure this person is standing next to you and has installed the authenticator app to scan the QR code.')}}
                 {{ __('You will not be able to use your own email address again here.')}}
+                @if (!empty(config('app.documentation_link')))
                 {{ __('If you want to read the instruction manual first, please click here')}} <a href="{{ config('app.documentation_link') }}" target="_blank" rel="noreferrer">{{ config('app.documentation_link') }}</a>
+                @endif
             </p>
 
             <form

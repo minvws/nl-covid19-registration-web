@@ -1,6 +1,7 @@
 <x-app-layout>
     <article>
         <div>
+            @if (!empty(config('app.documentation_link')))
             <h1>{{ __('Additional documentation') }}</h1>
             <p>{{ __('Additional information, frequently asked questions and an overview of the documentation.')}}</p>
 
@@ -8,13 +9,16 @@
                 {{ __('If you want to read the instruction manual first, please click here')}}
                 <a href="{{ config('app.documentation_link') }}" target="_blank" rel="noreferrer">{{ config('app.documentation_link') }}</a>
             </p>
+            @endif
 
             <p>{{ __('Available topics:') }}</p>
             <div class="column-2">
                 <nav>
                     <h1>{{ __('Application') }}</h1>
                     <ul>
+                        @if (!empty(config('app.documentation_link')))
                         <li><a href="#manual">{{ __('Manuals') }}</a></li>
+                        @endif
                         <li><a href="#csv-import">{{ __('CSV Import') }} </a></li>
                     </ul>
                 </nav>
@@ -31,6 +35,7 @@
 
         </div>
     </article>
+    @if (!empty(config('app.documentation_link')))
     <article id="manual">
         <div>
             <h1>{{ __('Manuals') }}</h1>
@@ -38,16 +43,22 @@
             <p>{{ __('See the full overview of available manuals on:') }} <a href="{{ config('app.documentation_link') }}" target="_blank" rel="noreferrer">{{ config('app.documentation_link') }}</a>.</p>
         </div>
     </article>
+    @endif
 
     <article id="csv-import">
         <div>
             <h1>{{ __('CSV Import') }}</h1>
             <p>{{ __('If you register vaccinations in your own system, you can enter them in a single operation with the CSV upload option. Your file must conform to the specifications in the user guide.') }}</p>
-
-            <p>{{ __('For additional informaton you can refer to the manual or the example csv file:') }}</p>
+            @if (!empty(config('app.documentation_link')))
+            <p>{{ __('For additional information you can refer to the manual or the example csv file:') }}</p>
+            @else
+            <p>{{ __('For additional information you can refer to the example csv file:') }}</p>
+            @endif
             <nav>
                 <ul>
+                    @if (!empty(config('app.documentation_link')))
                     <li><a href="{{config('app.documentation_link')}}" target="_blank" rel="noreferrer">{{ __('Read manual (page 6: Import csv') }}</a></li>
+                    @endif
                     <li><a href="/examples/voorbeeld.csv">{{ __('Download the example csv file') }}</a></li>
                 </ul>
             </nav>

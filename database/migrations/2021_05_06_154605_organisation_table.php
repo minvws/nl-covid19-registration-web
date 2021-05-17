@@ -14,13 +14,13 @@ class OrganisationTable extends Migration
     public function up()
     {
         Schema::create('organisations', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
+            $table->uuid('id')->primary();
+            $table->string('label');
             $table->timestamps();
         });
 
         Schema::table('users', function (Blueprint $table) {
-            $table->foreignId('organisation_id')->nullable()->constrained('organisations');
+            $table->foreignUuid('organisation_id')->nullable()->constrained('organisations');
         });
     }
 

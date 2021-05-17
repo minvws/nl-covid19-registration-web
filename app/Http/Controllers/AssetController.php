@@ -19,6 +19,7 @@ class AssetController extends BaseController
      */
     protected static $JS = [
         'app.js',
+        'app.js.map',
     ];
 
     /**

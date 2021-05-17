@@ -7,10 +7,16 @@
                 {{ __('Use this tool to register many vaccinations at a time using a CSV file. After you\'ve selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.') }}
             </p>
 
-            <p>{{ __('For additional informaton you can refer to the manual or the example csv file:') }}</p>
+            @if (!empty(config('app.documentation_link')))
+            <p>{{ __('For additional information you can refer to the manual or the example csv file:') }}</p>
+            @else
+            <p>{{ __('For additional information you can refer to the example csv file:') }}</p>
+            @endif
             <nav>
                 <ul>
+                    @if (!empty(config('app.documentation_link')))
                     <li><a href="{{config('app.documentation_link')}}" target="_blank" rel="noreferrer">{{ __('Read manual (page 6: Import csv') }}</a></li>
+                    @endif
                     <li><a href="/examples/voorbeeld.csv">{{ __('Download the example csv file') }}</a></li>
                 </ul>
             </nav>

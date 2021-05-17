@@ -413,15 +413,25 @@
                 <div>
                     <label for="vaccination_number">{{ __('Vaccination') }}</label>
                     <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <select
-                            id="vaccination_number"
-                            name="vaccination_number"
-                            aria-describedby="vaccination_number_error"
-                        >
-                            <option value="1" selected>{{ __('First') }}</option>
-                            <option value="2">{{ __('Second') }}</option>
-                        </select>
+                        <div>
+                            <input 
+                                type="radio"
+                                id="vaccination_number_1"
+                                name="vaccination_number"
+                                aria-describedby="vaccination_number_error"
+                                value="1"
+                                checked>
+                            <label for="vaccination_number_1">{{ __('First') }}</label>
+                        </div>
+                        <div>
+                            <input 
+                                type="radio"
+                                id="vaccination_number_2"
+                                name="vaccination_number"
+                                aria-describedby="vaccination_number_error"
+                                value="2">
+                            <label for="vaccination_number_2">{{ __('Second') }}</label>
+                        </div>
                         <x-input-error for="vaccination_number" id="vaccination_number_error" />
                     </div>
                 </div>
@@ -443,7 +453,7 @@
 
                 <div>
                     <input type="checkbox" id="allow_agb_code" name="allow_agb_code">
-                    <label>{{ __('Yes, enter this AGB code') }} {{ config('app.name') }}</label>
+                    <label for="allow_agb_code">{{ __('Yes, enter this AGB code') }} {{ config('app.name') }}</label>
                 </div>
 
                 <div>
@@ -475,16 +485,44 @@
                 <div>
                     <label for="selection_criterion">{{ __('Selection criterion') }}</label>
                     <div>
-                        <select
-                            id="selection_criterion"
-                            name="selection_criterion"
-                            aria-describedby="selection_criterion_error"
-                        >
-                            <option value=""></option>
-                            <option value="1">{{ __('Medisch') }}</option>
-                            <option value="2">{{ __('Beroeps') }}</option>
-                            <option value="3">{{ __('Leeftijd') }}</option>
-                        </select>
+                    <div>
+                            <input 
+                                type="radio"
+                                id="selection_criterion_0"
+                                name="selection_criterion"
+                                aria-describedby="selection_criterion_error"
+                                value=""
+                                checked>
+                            <label for="selection_criterion_0">{{ __('Geen') }}</label>
+                        </div>
+
+                        <div>
+                            <input 
+                                type="radio"
+                                id="selection_criterion_1"
+                                name="selection_criterion"
+                                aria-describedby="selection_criterion_error"
+                                value="1">
+                            <label for="selection_criterion_1">{{ __('Medisch') }}</label>
+                        </div>
+                        <div>
+                            <input 
+                                type="radio"
+                                id="selection_criterion_2"
+                                name="selection_criterion"
+                                aria-describedby="selection_criterion_error"
+                                value="2">
+                            <label for="selection_criterion_2">{{ __('Beroeps') }}</label>
+                        </div>
+                        <div>
+                            <input 
+                                type="radio"
+                                id="selection_criterion_3"
+                                name="selection_criterion"
+                                aria-describedby="selection_criterion_error"
+                                value="3">
+                            <label for="selection_criterion_3">{{ __('Leeftijd') }}</label>
+                        </div>
                         <x-input-error for="selection_criterion" id="selection_criterion_error" />
                     </div>
                 </div>
