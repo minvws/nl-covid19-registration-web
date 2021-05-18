@@ -8,7 +8,7 @@
                 @if(App::isProduction())
                 onload='window.print()'
                 @endif
-                >{{ Session::get('password') }}</body>" style="display: none"></iframe>
+                >{{ Session::get('password') }}</body>" class="hidden"></iframe>
 
             <div class="explanation">
                 <p>{{ __('Printing failed?')}}</p>
