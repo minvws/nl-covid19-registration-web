@@ -15,7 +15,7 @@ class OrganisationTable extends Migration
     {
         Schema::create('organisations', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->string('label');
+            $table->text('label');
             $table->timestamps();
         });
 

@@ -241,7 +241,7 @@ async function submitRegisterVaccination(event) {
  * @param {boolean | undefined} required
  */
 const setFieldRequired = (field, required) => {
-    const message = field.parentNode.querySelector(".form-element-message");
+    const message = field.parentNode.querySelector(".nota-bene");
     if (required) {
         field.setAttribute("required", "");
         message && message.classList.remove("hidden");

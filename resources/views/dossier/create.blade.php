@@ -7,7 +7,6 @@
                 class="horizontal-view"
                 id="import-dossier"
                 name="import-dossier"
-                class="dossier"
                 method="POST"
                 action="{{ route(config('routes.dossier').'.store') }}"
                 autocomplete="off">
@@ -26,7 +25,6 @@
                 <p id="submitError" class="error hidden" role="alert">
                     {{ __('The registration of the vaccination failed, please check the information in the form') }}
                 </p>
-
 
                 <fieldset>
                     <legend>{{ __('Personal data') }}</legend>
@@ -180,34 +178,49 @@
                         </div>
                     </div>
 
-                    <div>
-                        <label for="agb_code">{{ __('AGB') }}</label>
-                        <input
-                            id="agb_code"
-                            name="agb_code"
-                            maxlength="8"
-                            type="number"
-                            min="0"
-                            aria-describedby="agb_code_error"
-                        />
-                        <x-input-error for="agb_code" id="agb_code_error" />
-                    </div>
+                    <input type="hidden" id="agb_code" name="agb_code">
 
                     <div>
                         <label for="selection_criterion">{{ __('Selection criterion') }}</label>
                         <div>
-                            <x-required />
-                            <select
-                                id="selection_criterion"
-                                name="selection_criterion"
-                                required
-                                aria-describedby="selection_criterion_error"
-                            >
-                                <option value=""></option>
-                                <option value="1">{{ __('Medisch') }}</option>
-                                <option value="2">{{ __('Beroeps') }}</option>
-                                <option value="3" selected="selected">{{ __('Leeftijd') }}</option>
-                            </select>
+                            <div>
+                                <input 
+                                    type="radio"
+                                    id="selection_criterion_0"
+                                    name="selection_criterion"
+                                    aria-describedby="selection_criterion_error"
+                                    value=""
+                                    checked>
+                                <label for="selection_criterion_0">{{ __('Geen') }}</label>
+                            </div>
+
+                            <div>
+                                <input 
+                                    type="radio"
+                                    id="selection_criterion_1"
+                                    name="selection_criterion"
+                                    aria-describedby="selection_criterion_error"
+                                    value="1">
+                                <label for="selection_criterion_1">{{ __('Medisch') }}</label>
+                            </div>
+                            <div>
+                                <input 
+                                    type="radio"
+                                    id="selection_criterion_2"
+                                    name="selection_criterion"
+                                    aria-describedby="selection_criterion_error"
+                                    value="2">
+                                <label for="selection_criterion_2">{{ __('Beroeps') }}</label>
+                            </div>
+                            <div>
+                                <input 
+                                    type="radio"
+                                    id="selection_criterion_3"
+                                    name="selection_criterion"
+                                    aria-describedby="selection_criterion_error"
+                                    value="3">
+                                <label for="selection_criterion_3">{{ __('Leeftijd') }}</label>
+                            </div>
                             <x-input-error for="selection_criterion" id="selection_criterion_error" />
                         </div>
                     </div>
@@ -216,18 +229,30 @@
                         <label for="vaccination_number">{{ __('Vaccination') }}</label>
                         <div>
                             <x-required />
-                            <select id="vaccination_number" name="vaccination_number" required>
-                                <option value="1" selected>{{ __('First') }}</option>
-                                <option value="2">{{ __('Second') }}</option>
-                            </select>
-                            <x-input-error for="vaccination_number" />
+                            <div>
+                                <input 
+                                    type="radio"
+                                    id="vaccination_number_1"
+                                    name="vaccination_number"
+                                    aria-describedby="vaccination_number_error"
+                                    value="1"
+                                    checked>
+                                <label for="vaccination_number_1">{{ __('First') }}</label>
+                            </div>
+                            <div>
+                                <input 
+                                    type="radio"
+                                    id="vaccination_number_2"
+                                    name="vaccination_number"
+                                    aria-describedby="vaccination_number_error"
+                                    value="2">
+                                <label for="vaccination_number_2">{{ __('Second') }}</label>
+                            </div>
+                            <x-input-error for="vaccination_number" id="vaccination_number_error" />
                         </div>
                     </div>
 
-                    <div>
-                        <input type="checkbox" id="allow_agb_code" name="allow_agb_code">
-                        <label for="allow_agb_code">{{ __('Yes, enter this AGB code') }} {{ config('app.name') }}</label>
-                    </div>
+                    <input type="hidden" id="allow_agb_code" name="allow_agb_code">
                 </fieldset>
 
                 <x-button type="submit">{{ __('Register') }}</x-button>

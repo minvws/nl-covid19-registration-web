@@ -19,6 +19,8 @@
 /* See https://www.rijkshuisstijl.nl/basiselementen/basiselementen-online/online-kleuren for
 a visual overview of the colors within the branding with */
 /* Background colors */
+/* Defautl size text with grey-6 or higher passed to WCAG compliance contrast requirements AA. */
+/* Defautl size text with grey-7 or higher passed to WCAG compliance contrast requirements AAA. */
 /* Notification colors */
 /* Notification colors - darker tint */
 /* Notifiation intense color variant */
@@ -429,6 +431,32 @@ body > main {
 
 /* Headings */
 h1,
+h2,
+h3 {
+  margin: 2rem 0 1rem 0;
+}
+@media (min-width: 24rem) {
+  h1,
+h2,
+h3 {
+    margin: 4rem 0 2rem 0;
+  }
+}
+
+h4,
+h5,
+h6 {
+  margin: 1rem 0 0.75rem 0;
+}
+@media (min-width: 24rem) {
+  h4,
+h5,
+h6 {
+    margin: 2rem 0 1rem 0;
+  }
+}
+
+h1,
 h1 > a {
   font-size: 2.02729rem;
 }
@@ -453,12 +481,15 @@ h3 > a {
 }
 
 h4,
+h4 > a {
+  font-size: 1.26562rem;
+}
+
 h5,
 h6 {
   font-size: 1.125rem;
   font-weight: bold;
 }
-h4 > a,
 h5 > a,
 h6 > a {
   @smaller-heading-style;
@@ -466,12 +497,12 @@ h6 > a {
 
 h5,
 h5 > a {
-  color: #535353;
+  color: #1d1d1d;
 }
 
 h6,
 h6 > a {
-  color: #999999;
+  color: #535353;
 }
 
 /* Default text size */
@@ -640,6 +671,15 @@ ol > li {
   display: list-item;
 }
 
+nav {
+  margin: 1.5rem 0;
+}
+@media (min-width: 24rem) {
+  nav {
+    margin: 2.5rem 0;
+  }
+}
+
 nav ul,
 nav ol {
   padding-left: 1rem;
@@ -700,12 +740,12 @@ nav ol li:before {
 }
 
 /* Changing the color to match the text color and contrast the background-color. */
-body > header .outline-dotted,
-body > header a:focus,
-body > header button:focus,
-body > header input:focus,
-body > header select:focus,
-body > header textarea:focus,
+body > header > nav .outline-dotted,
+body > header > nav a:focus,
+body > header > nav button:focus,
+body > header > nav input:focus,
+body > header > nav select:focus,
+body > header > nav textarea:focus,
 body > footer .outline-dotted,
 body > footer a:focus,
 body > footer button:focus,
@@ -946,7 +986,7 @@ header nav > div.column-3 > *,
 header nav > div.column-4 > * {
   flex-grow: 1;
   box-sizing: border-box;
-  margin: 2%;
+  margin: 1rem 2%;
 }
 @media (min-width: 85rem) {
   section > div,
@@ -1128,6 +1168,59 @@ article > .showcase {
 /*---------------------------------------------------------------*/
 /* Components */
 /*---------------------------------------------------------------*/
+/*--------------- components/action-button.scss -----------------*/
+/*---------------------------------------------------------------*/
+table.action-buttons button,
+table.action-buttons a.button,
+table.action-buttons input[type=button],
+table.action-buttons input[type=submit],
+table.action-buttons input[type=reset], button.action-button,
+a.button.action-button,
+input[type=button].action-button,
+input[type=submit].action-button,
+input[type=reset].action-button {
+  background: transparent;
+  border: 0;
+}
+table.action-buttons button:before,
+table.action-buttons a.button:before,
+table.action-buttons input[type=button]:before,
+table.action-buttons input[type=submit]:before,
+table.action-buttons input[type=reset]:before, button.action-button:before,
+a.button.action-button:before,
+input[type=button].action-button:before,
+input[type=submit].action-button:before,
+input[type=reset].action-button:before {
+  color: #535353;
+  font-size: 0.9rem;
+}
+table.action-buttons button:hover,
+table.action-buttons a.button:hover,
+table.action-buttons input[type=button]:hover,
+table.action-buttons input[type=submit]:hover,
+table.action-buttons input[type=reset]:hover, button.action-button:hover,
+a.button.action-button:hover,
+input[type=button].action-button:hover,
+input[type=submit].action-button:hover,
+input[type=reset].action-button:hover {
+  background: transparent;
+  border: 0;
+}
+table.action-buttons button:hover:before,
+table.action-buttons a.button:hover:before,
+table.action-buttons input[type=button]:hover:before,
+table.action-buttons input[type=submit]:hover:before,
+table.action-buttons input[type=reset]:hover:before, button.action-button:hover:before,
+a.button.action-button:hover:before,
+input[type=button].action-button:hover:before,
+input[type=submit].action-button:hover:before,
+input[type=reset].action-button:hover:before {
+  color: #000;
+}
+
+/* Style specific buttons within a table */
+/* Style all buttons within a tabel */
+/*---------------------------------------------------------------*/
 /*--------------- components/aside-sidebar.scss -----------------*/
 /*---------------------------------------------------------------*/
 /*---------------------------------------------------------------*/
@@ -1136,10 +1229,9 @@ article > .showcase {
 button,
 a.button,
 input[type=button],
-span.button,
 input[type=submit],
 input[type=reset] {
-  margin: 0;
+  margin: 1rem 0;
   background-color: #f9e11e;
   color: #000;
   border: 2px solid #f9e11e;
@@ -1154,13 +1246,11 @@ input[type=reset] {
   text-decoration: none;
   /* No underline needed when a link is styled like a button */
   box-sizing: border-box;
-  line-height: 1.2rem;
   /* In some cases an img within a button is needed. For example uzi card img */
 }
 button:visited,
 a.button:visited,
 input[type=button]:visited,
-span.button:visited,
 input[type=submit]:visited,
 input[type=reset]:visited {
   color: #000;
@@ -1170,8 +1260,6 @@ a.button:hover,
 a.button.hover,
 input[type=button]:hover,
 input[type=button].hover,
-span.button:hover,
-span.button.hover,
 input[type=submit]:hover,
 input[type=submit].hover,
 input[type=reset]:hover,
@@ -1186,8 +1274,6 @@ a.button:active,
 a.button.active,
 input[type=button]:active,
 input[type=button].active,
-span.button:active,
-span.button.active,
 input[type=submit]:active,
 input[type=submit].active,
 input[type=reset]:active,
@@ -1203,8 +1289,6 @@ a.button:focus,
 a.button.focus,
 input[type=button]:focus,
 input[type=button].focus,
-span.button:focus,
-span.button.focus,
 input[type=submit]:focus,
 input[type=submit].focus,
 input[type=reset]:focus,
@@ -1214,7 +1298,6 @@ input[type=reset].focus {
 button.selected,
 a.button.selected,
 input[type=button].selected,
-span.button.selected,
 input[type=submit].selected,
 input[type=reset].selected {
   background-color: #ae9e15;
@@ -1225,7 +1308,6 @@ input[type=reset].selected {
 button.secondary,
 a.button.secondary,
 input[type=button].secondary,
-span.button.secondary,
 input[type=submit].secondary,
 input[type=reset].secondary {
   border: 2px solid #f9e11e;
@@ -1237,8 +1319,6 @@ a.button.secondary:hover,
 a.button.secondary.hover,
 input[type=button].secondary:hover,
 input[type=button].secondary.hover,
-span.button.secondary:hover,
-span.button.secondary.hover,
 input[type=submit].secondary:hover,
 input[type=submit].secondary.hover,
 input[type=reset].secondary:hover,
@@ -1253,8 +1333,6 @@ a.button.secondary:active,
 a.button.secondary.active,
 input[type=button].secondary:active,
 input[type=button].secondary.active,
-span.button.secondary:active,
-span.button.secondary.active,
 input[type=submit].secondary:active,
 input[type=submit].secondary.active,
 input[type=reset].secondary:active,
@@ -1267,7 +1345,6 @@ input[type=reset].secondary.active {
 button.secondary.selected,
 a.button.secondary.selected,
 input[type=button].secondary.selected,
-span.button.secondary.selected,
 input[type=submit].secondary.selected,
 input[type=reset].secondary.selected {
   background-color: #f9e11e;
@@ -1278,7 +1355,6 @@ input[type=reset].secondary.selected {
 button.ro-icon,
 a.button.ro-icon,
 input[type=button].ro-icon,
-span.button.ro-icon,
 input[type=submit].ro-icon,
 input[type=reset].ro-icon {
   font-size: 0;
@@ -1286,19 +1362,18 @@ input[type=reset].ro-icon {
 button.ro-icon:before,
 a.button.ro-icon:before,
 input[type=button].ro-icon:before,
-span.button.ro-icon:before,
 input[type=submit].ro-icon:before,
 input[type=reset].ro-icon:before {
   margin-right: 0;
   font-size: 0.75rem;
   margin-right: 0;
   text-align: center;
+  color: inherit;
 }
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   button.ro-icon:before,
 a.button.ro-icon:before,
 input[type=button].ro-icon:before,
-span.button.ro-icon:before,
 input[type=submit].ro-icon:before,
 input[type=reset].ro-icon:before {
     width: 1rem;
@@ -1308,7 +1383,6 @@ input[type=reset].ro-icon:before {
 button > img,
 a.button > img,
 input[type=button] > img,
-span.button > img,
 input[type=submit] > img,
 input[type=reset] > img {
   margin-right: 1rem;
@@ -1320,11 +1394,11 @@ input[type=reset] > img {
   display: flex;
   flex-wrap: wrap;
   width: 100%;
+  margin: 1rem 0;
 }
 .button-container > button,
 .button-container > a.button,
 .button-container > input[type=button],
-.button-container > span.button,
 .button-container > input[type=submit],
 .button-container > input[type=reset] {
   margin: 0.25rem;
@@ -1421,8 +1495,13 @@ body > footer > div > h1,
   font-size: 1.80203rem;
   font-style: italic;
   -webkit-font-smoothing: antialiased;
-  min-width: 20rem;
   margin-right: 2rem;
+}
+@media (min-width: 24rem) {
+  body > footer > div > h1,
+.test-cases article > footer > div > h1 {
+    min-width: 20rem;
+  }
 }
 body > footer > div > div,
 .test-cases article > footer > div > div {
@@ -1488,7 +1567,6 @@ form {
 form button,
 form a.button,
 form input[type=button],
-form span.button,
 form input[type=submit],
 form input[type=reset] {
   align-self: flex-start;
@@ -1497,17 +1575,17 @@ form input[type=reset] {
 form button:last-child,
 form a.button:last-child,
 form input[type=button]:last-child,
-form span.button:last-child,
 form input[type=submit]:last-child,
 form input[type=reset]:last-child {
-  display: block;
   margin-bottom: -2rem;
   margin-top: 2rem;
 }
-form fieldset > .button-container,
+@media (min-width: 50rem) {
+  form fieldset > .button-container,
 form > .button-container {
-  margin-left: calc(33.33% - 0.25rem);
-  max-width: 66.66%;
+    margin-left: calc(33.33% - 0.25rem);
+    max-width: 66.66%;
+  }
 }
 form fieldset > .button-container:last-child,
 form > .button-container:last-child {
@@ -1517,13 +1595,11 @@ form > .button-container:last-child {
 form fieldset > .button-container:last-child > button,
 form fieldset > .button-container:last-child > a.button,
 form fieldset > .button-container:last-child > input[type=button],
-form fieldset > .button-container:last-child > span.button,
 form fieldset > .button-container:last-child > input[type=submit],
 form fieldset > .button-container:last-child > input[type=reset],
 form > .button-container:last-child > button,
 form > .button-container:last-child > a.button,
 form > .button-container:last-child > input[type=button],
-form > .button-container:last-child > span.button,
 form > .button-container:last-child > input[type=submit],
 form > .button-container:last-child > input[type=reset] {
   margin-bottom: 0;
@@ -1543,36 +1619,48 @@ form input[type=color] {
 /*---------------------------------------------------------------*/
 /*-------- components/form-element-messsage.scss ----------------*/
 /*---------------------------------------------------------------*/
-/* de-emphasized messages like "this field is required" within the flow */
-.form-element-message {
-  display: inline-block;
-  font-size: 0.88889rem;
-  color: #404040;
-  margin: 1rem 0 -1rem 0;
-  /* Overwriting te default margin on form elements to visually connect the messag to the corrosponding element */
-}
-
 form {
   /* Aligning message that are ungrouped. e.g checkbox without a label */
   /* When a message is placed in a group with an element it uses the aligment of that group */
 }
-form div > .form-element-message {
+form div > .nota-bene {
   width: 100%;
 }
-form.layout-horizontal > div > .form-element-message {
-  margin-left: calc(33.33%);
+form.horizontal-view > div > .nota-bene {
+  margin-left: 33.33%;
 }
-form fieldset > div > div > .form-element-message,
-form > div > div > .form-element-message {
+form .nota-bene {
+  margin: 1rem 0 -1rem 0;
+  /* Overwriting te default margin on form elements to visually connect the messag to the corrosponding element */
+  display: inline-block;
+}
+form fieldset > div > div > .nota-bene,
+form > div > div > .nota-bene {
   margin: 0;
 }
 
 /*---------------------------------------------------------------*/
 /*-------------- components/form-fieldset.scss ------------------*/
 /*---------------------------------------------------------------*/
+/* Fieldset styling is a bit different compared to the default form styling.
+This is because of a couple of styling restrictions and issues concerning fieldsets and it's children.
+- Fieldsets can't use flexbox 
+- When elements within the fieldset use flexbox, unwanted white-space appears at the bottom of the fieldset.
+The amount of whitespace depends on the length of the fieldset before flex positioning took place. And will not be removed after. 
+
+The usage of fieldsets is recommended because it is the semantically correct element to use for form grouping.
+As well as it improves the experience for users who are using a screenreader to navigate the form. 
+
+To prevent these issues to cause unexpected behaviour the fieldset and it's children within this set do no use flexbox for their positioning.
+But the alternative styling as you can see below.
+
+For more information on the bug see: https://github.com/philipwalton/flexbugs#9-some-html-elements-cant-be-flex-containers
+and: https://bugs.chromium.org/p/chromium/issues/detail?id=262679 */
 form fieldset {
+  padding: 0;
   border: 0;
-  /* Aligning button with the inputfields if there are grouped input fields */
+  margin-top: 2rem;
+  display: inline-block;
 }
 form fieldset legend {
   padding-left: 0;
@@ -1580,11 +1668,170 @@ form fieldset legend {
   font-weight: bold;
   font-size: 1.26562rem;
 }
-form fieldset + button[type=submit], form fieldset + input[type=submit] {
-  margin-left: 33.33%;
+form fieldset > * {
+  margin-top: 1.5rem;
 }
-form fieldset button {
+form fieldset > *:first-child {
+  margin-top: 0;
+}
+form fieldset label,
+form fieldset input,
+form fieldset textarea,
+form fieldset select {
+  width: 100%;
+}
+form fieldset label {
+  display: inline-block;
+}
+form fieldset label:first-of-type {
+  margin-top: 0;
+}
+form fieldset button,
+form fieldset a.button {
   width: auto;
+}
+form fieldset input[type=radio],
+form fieldset input[type=checkbox] {
+  vertical-align: top;
+}
+form fieldset input[type=radio] + label,
+form fieldset input[type=checkbox] + label {
+  max-width: calc( 					100% - 2.2rem 				);
+  /* Full width minus the space that the checkbox/radio select uses */
+}
+form fieldset > fieldset {
+  width: 100%;
+}
+form.horizontal-view fieldset > div {
+  margin-top: 2rem;
+  float: left;
+  /* used to re-render the div so long labels won't run out of the div */
+  width: 100%;
+}
+form.horizontal-view fieldset > div label,
+form.horizontal-view fieldset > div input,
+form.horizontal-view fieldset > div textarea,
+form.horizontal-view fieldset > div select {
+  width: 100%;
+}
+form.horizontal-view fieldset > div input[type=radio],
+form.horizontal-view fieldset > div input[type=checkbox] {
+  width: 1.25rem;
+}
+form.horizontal-view fieldset > div input[type=radio] + label,
+form.horizontal-view fieldset > div input[type=checkbox] + label {
+  float: none;
+}
+form.horizontal-view fieldset > div input[type=color] {
+  width: 44px;
+}
+form.horizontal-view fieldset > div span {
+  max-width: 100%;
+}
+@media (min-width: 50rem) {
+  form.horizontal-view fieldset > div label {
+    width: 33.33%;
+    min-width: 33.33%;
+    float: left;
+    display: inline-block;
+  }
+  form.horizontal-view fieldset > div > input,
+form.horizontal-view fieldset > div > textarea,
+form.horizontal-view fieldset > div > div,
+form.horizontal-view fieldset > div select {
+    width: 66.66%;
+  }
+  form.horizontal-view fieldset > div input[type=radio],
+form.horizontal-view fieldset > div input[type=checkbox] {
+    margin-left: 33.33%;
+  }
+  form.horizontal-view fieldset > div input[type=radio] + label,
+form.horizontal-view fieldset > div input[type=checkbox] + label {
+    width: calc(66.66% - 2.2rem);
+  }
+  form.horizontal-view fieldset > div span {
+    max-width: 66.66%;
+    float: right;
+  }
+  form.horizontal-view fieldset > div > div {
+    float: left;
+    max-width: 66.66%;
+  }
+  form.horizontal-view fieldset > div > div a,
+form.horizontal-view fieldset > div > div p,
+form.horizontal-view fieldset > div > div span,
+form.horizontal-view fieldset > div > div button {
+    max-width: 100%;
+    float: none;
+    margin-left: 0;
+  }
+  form.horizontal-view fieldset > div > div input,
+form.horizontal-view fieldset > div > div textarea,
+form.horizontal-view fieldset > div > div select {
+    width: 100%;
+  }
+  form.horizontal-view fieldset > div > div input[type=radio],
+form.horizontal-view fieldset > div > div input[type=checkbox] {
+    margin-left: 0;
+  }
+}
+form.horizontal-view fieldset fieldset {
+  display: inline-block;
+}
+form.horizontal-view fieldset fieldset legend {
+  font-size: 1.125rem;
+}
+form.horizontal-view fieldset fieldset > label,
+form.horizontal-view fieldset fieldset > div {
+  width: 100%;
+}
+@media (min-width: 50rem) {
+  form.horizontal-view fieldset {
+    /* Exception for a list of checkbox/radio button options */
+  }
+  form.horizontal-view fieldset > button,
+form.horizontal-view fieldset > a {
+    margin-left: 33.33%;
+  }
+  form.horizontal-view fieldset > a,
+form.horizontal-view fieldset > p,
+form.horizontal-view fieldset > button,
+form.horizontal-view fieldset input[type=checkbox] ~ p,
+form.horizontal-view fieldset input[type=radio] ~ p {
+    max-width: 66.66%;
+    float: left;
+    margin-left: 33.33%;
+  }
+  form.horizontal-view fieldset > div > div > input[type=checkbox] ~ p,
+form.horizontal-view fieldset > div > div > input[type=radio] ~ p {
+    max-width: 100%;
+    margin-left: 0;
+  }
+  form.horizontal-view fieldset fieldset legend {
+    font-size: 1.25rem;
+  }
+  form.horizontal-view fieldset fieldset > label,
+form.horizontal-view fieldset fieldset > div {
+    float: left;
+    margin-top: 1rem;
+  }
+  form.horizontal-view fieldset fieldset > label {
+    width: 33.33%;
+  }
+  form.horizontal-view fieldset fieldset > div {
+    max-width: 66.66%;
+  }
+  form.horizontal-view fieldset fieldset > div > div {
+    max-width: 100%;
+    width: 100%;
+  }
+  form.horizontal-view fieldset fieldset > div > div input[type=radio] + label,
+form.horizontal-view fieldset fieldset > div > div input[type=checkbox] + label {
+    width: calc(100% - 2.2rem);
+  }
+}
+form.help fieldset > div {
+  position: relative;
 }
 
 /*---------------------------------------------------------------*/
@@ -1592,15 +1839,25 @@ form fieldset button {
 /*---------------------------------------------------------------*/
 form.help {
   position: relative;
-  padding-right: 4rem;
+  padding-right: 3.5rem;
+}
+form.help > div {
+  position: relative;
 }
 form.help button.ro-icon {
-  right: 0;
+  top: 0;
+  right: -4rem;
   border: 0;
   position: absolute;
+  margin: 0;
 }
 form.help button.ro-icon + .explanation {
   display: none;
+}
+@media (min-width: 50rem) {
+  form.help {
+    padding-right: 4rem;
+  }
 }
 form.help .help-opened {
   max-width: 100%;
@@ -1625,6 +1882,7 @@ form input {
   min-height: 44px;
   border: 1px solid #005580;
   /* A border is needed to comply with the WCAG SC 1.4.11 rules concerning the contrast between the field and the surrounding color*/
+  width: 100%;
 }
 form input:not([multiple], [type=date], [type=datetime-local], [type=file], [type=time], [type=month], [type=week]):not(:placeholder-shown):invalid {
   outline-offset: 0;
@@ -1693,6 +1951,7 @@ form label {
   padding-right: 1rem;
   box-sizing: border-box;
   word-break: break-word;
+  display: inline-block;
 }
 form label:first-child {
   margin-top: 0;
@@ -1700,22 +1959,13 @@ form label:first-child {
 form > label + div + button {
   margin-left: 0;
 }
-form > label + div {
-  margin-top: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-}
 
 /*---------------------------------------------------------------*/
 /*---------------- components/form-layout.scss ------------------*/
 /*---------------------------------------------------------------*/
 form.horizontal-view {
   /* Grouped form elements */
-  /* Checkbox alignment when grouped */
-  /* Aligning button with the inputfields if there are grouped input fields */
 }
-form.horizontal-view fieldset > div,
 form.horizontal-view > div {
   /* Group behaviour */
   display: flex;
@@ -1726,67 +1976,54 @@ form.horizontal-view > div {
   position: relative;
   /* Grouped elements within the grouped form elements */
 }
-form.horizontal-view fieldset > div:first-child,
 form.horizontal-view > div:first-child {
   margin-top: 0;
 }
-form.horizontal-view fieldset > div:last-of-type + button,
 form.horizontal-view > div:last-of-type + button {
   margin-top: 1.5rem;
 }
-form.horizontal-view fieldset > div a,
-form.horizontal-view fieldset > div p,
-form.horizontal-view fieldset > div span,
-form.horizontal-view > div a,
-form.horizontal-view > div p,
-form.horizontal-view > div span {
-  text-align: left;
-  margin-left: 33.33%;
-}
-@media (min-width: 40rem) {
-  form.horizontal-view fieldset > div,
-form.horizontal-view > div {
+@media (min-width: 50rem) {
+  form.horizontal-view > div {
     /* Aligning button with the inputfields if there are grouped input fields */
   }
-  form.horizontal-view fieldset > div label,
-form.horizontal-view > div label {
+  form.horizontal-view > div input {
+    width: auto;
+  }
+  form.horizontal-view > div label {
     width: 33.33%;
   }
-  form.horizontal-view fieldset > div + button, form.horizontal-view fieldset > div + a.button, form.horizontal-view fieldset > div + input[type=button], form.horizontal-view fieldset > div + span.button, form.horizontal-view fieldset > div + input[type=submit], form.horizontal-view fieldset > div + input[type=reset],
-form.horizontal-view > div + button,
-form.horizontal-view > div + a.button,
-form.horizontal-view > div + input[type=button],
-form.horizontal-view > div + span.button,
-form.horizontal-view > div + input[type=submit],
-form.horizontal-view > div + input[type=reset] {
+  form.horizontal-view > div a,
+form.horizontal-view > div p,
+form.horizontal-view > div span {
+    text-align: left;
+    margin-left: 33.33%;
+  }
+  form.horizontal-view > div + button, form.horizontal-view > div + a.button, form.horizontal-view > div + input[type=button], form.horizontal-view > div + input[type=submit], form.horizontal-view > div + input[type=reset] {
     margin-left: 33.33%;
   }
 }
-form.horizontal-view fieldset > div > div,
 form.horizontal-view > div > div {
   display: flex;
   flex-direction: column;
   flex: 1;
-  max-width: 66.66%;
   /* Grouped checkboxes with a label */
 }
-form.horizontal-view fieldset > div > div .checkbox,
+@media (min-width: 50rem) {
+  form.horizontal-view > div > div {
+    max-width: 66.66%;
+  }
+}
 form.horizontal-view > div > div .checkbox {
   padding-left: 0;
   flex-direction: column;
 }
-form.horizontal-view fieldset > div > div .checkbox label,
 form.horizontal-view > div > div .checkbox label {
   width: 100%;
 }
-form.horizontal-view fieldset > div > div > div,
 form.horizontal-view > div > div > div {
   display: flex;
+  flex-wrap: wrap;
 }
-form.horizontal-view fieldset > div > div a,
-form.horizontal-view fieldset > div > div p,
-form.horizontal-view fieldset > div > div span,
-form.horizontal-view fieldset > div > div button,
 form.horizontal-view > div > div a,
 form.horizontal-view > div > div p,
 form.horizontal-view > div > div span,
@@ -1794,43 +2031,74 @@ form.horizontal-view > div > div button {
   text-align: left;
   margin-left: 0;
 }
-form.horizontal-view fieldset > div > input[type=checkbox],
-form.horizontal-view fieldset > div > input[type=radio],
-form.horizontal-view > div > input[type=checkbox],
+@media (min-width: 50rem) {
+  form.horizontal-view {
+    /* Checkbox alignment when grouped */
+    /* Aligning button with the inputfields if there are grouped input fields */
+  }
+  form.horizontal-view > div > input[type=checkbox],
 form.horizontal-view > div > input[type=radio] {
-  margin-left: calc(33.33%);
-}
-form.horizontal-view fieldset > div > input[type=checkbox] + label,
-form.horizontal-view fieldset > div > input[type=radio] + label,
-form.horizontal-view > div > input[type=checkbox] + label,
+    margin-left: 33.33%;
+  }
+  form.horizontal-view > div > input[type=checkbox] + label,
 form.horizontal-view > div > input[type=radio] + label {
-  padding-top: 0;
-  max-width: calc(66.66% - 2.2rem);
-}
-form.horizontal-view fieldset > div > input[type=checkbox] ~ p,
-form.horizontal-view fieldset > div > input[type=radio] ~ p,
-form.horizontal-view > div > input[type=checkbox] ~ p,
+    padding-top: 0;
+    max-width: calc(66.66% - 2rem);
+  }
+  form.horizontal-view > div > input[type=checkbox] ~ p,
 form.horizontal-view > div > input[type=radio] ~ p {
-  margin-left: calc(33.33%);
+    margin-left: 33.33%;
+  }
+  form.horizontal-view > div + a, form.horizontal-view > div + p, form.horizontal-view > div + span {
+    margin-left: 33%;
+    text-align: left;
+  }
 }
-form.horizontal-view fieldset > div + a, form.horizontal-view fieldset > div + p, form.horizontal-view fieldset > div + span,
-form.horizontal-view > div + a,
-form.horizontal-view > div + p,
-form.horizontal-view > div + span {
-  margin-left: 33%;
-  text-align: left;
-}
-form.horizontal-view > button,
+@media (min-width: 50rem) and (min-width: 50rem) {
+  form.horizontal-view > button,
 form.horizontal-view > input[type=button],
 form.horizontal-view > input[type=submit],
 form.horizontal-view > input[type=reset],
 form.horizontal-view > a,
 form.horizontal-view > p,
 form.horizontal-view > span {
-  margin-left: 33.33%;
+    margin-left: 33.33%;
+  }
+}
+form.horizontal-view > fieldset legend {
+  font-size: 1.125rem;
+}
+form.horizontal-view > fieldset > label,
+form.horizontal-view > fieldset > div {
+  float: left;
+  margin-top: 1rem;
+  width: 100%;
+}
+@media (min-width: 50rem) {
+  form.horizontal-view > fieldset > label {
+    width: 33.33%;
+  }
+  form.horizontal-view > fieldset > label + div {
+    max-width: 66.66%;
+  }
+  form.horizontal-view > fieldset > label + div > div {
+    max-width: 100%;
+    width: 100%;
+  }
+  form.horizontal-view > fieldset > label + div > div input[type=radio] + label,
+form.horizontal-view > fieldset > label + div > div input[type=checkbox] + label {
+    width: calc(100% - 2.2rem);
+  }
 }
 form.horizontal-view.help button.ro-icon {
-  right: -4rem;
+  right: -3.5rem;
+  min-width: 44px;
+  justify-content: center;
+}
+@media (min-width: 50rem) {
+  form.horizontal-view.help button.ro-icon {
+    right: -4rem;
+  }
 }
 
 /*---------------------------------------------------------------*/
@@ -1853,7 +2121,7 @@ form p.explanation {
   box-sizing: border-box;
   margin-left: 0;
 }
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   form div.error, form div.warning, form div.confirmation, form div.explanation,
 form p.error,
 form p.warning,
@@ -1862,11 +2130,25 @@ form p.explanation {
     padding: 1rem 1rem 1rem 4rem;
   }
 }
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   form div.error,
 form p.error {
     margin-bottom: 0;
   }
+}
+form.horizontal-view > div.error, form.horizontal-view > div.warning, form.horizontal-view > div.confirmation, form.horizontal-view > div.explanation {
+  align-items: flex-start;
+}
+form.horizontal-view > div.error > a,
+form.horizontal-view > div.error > p,
+form.horizontal-view > div.error > span, form.horizontal-view > div.warning > a,
+form.horizontal-view > div.warning > p,
+form.horizontal-view > div.warning > span, form.horizontal-view > div.confirmation > a,
+form.horizontal-view > div.confirmation > p,
+form.horizontal-view > div.confirmation > span, form.horizontal-view > div.explanation > a,
+form.horizontal-view > div.explanation > p,
+form.horizontal-view > div.explanation > span {
+  margin-left: 0;
 }
 
 /*---------------------------------------------------------------*/
@@ -1938,12 +2220,15 @@ form input[type=checkbox] {
   margin-top: 1rem;
   padding: 0;
   align-self: flex-start;
+  vertical-align: top;
 }
 form input[type=radio] + label,
 form input[type=checkbox] + label {
   width: auto;
   cursor: pointer;
   margin-top: 1rem;
+  max-width: calc(100% - 2.2rem);
+  padding-right: 0;
 }
 form input[type=radio] + label + .error, form input[type=radio] + label + .warning, form input[type=radio] + label + .confirmation, form input[type=radio] + label + .explanation, form input[type=radio] + label + .primary,
 form input[type=checkbox] + label + .error,
@@ -1966,6 +2251,7 @@ form input[type=checkbox] {
     box-sizing: border-box;
     width: 1.25rem;
     height: 1.25rem;
+    min-width: 1.25rem;
     border: 0.125rem solid black;
     cursor: pointer;
     background-color: white;
@@ -2039,19 +2325,24 @@ form *:focus,
 form *:focus + label:before {
   outline-offset: 0;
 }
-form > *,
-form fieldset > * {
-  margin-top: 1rem;
+form > * {
+  margin-top: 1.5rem;
+  max-width: 100%;
 }
-form > *:first-child,
-form fieldset > *:first-child {
+form > *:first-child {
   margin-top: 0;
+}
+form > label + div {
+  margin-top: 0.5rem;
 }
 form p {
   margin: 0;
 }
 form > p {
   margin: 1rem 0 0 0;
+}
+form > div {
+  line-height: 1.5rem;
 }
 
 /* General form styling for forms within other elements */
@@ -2063,22 +2354,24 @@ table form,
   background-color: transparent;
   flex-direction: row;
 }
+header form input,
+table form input,
+.hero form input {
+  border: 0;
+}
 header form button:last-child,
 header form a.button:last-child,
 header form input[type=button]:last-child,
-header form span.button:last-child,
 header form input[type=submit]:last-child,
 header form input[type=reset]:last-child,
 table form button:last-child,
 table form a.button:last-child,
 table form input[type=button]:last-child,
-table form span.button:last-child,
 table form input[type=submit]:last-child,
 table form input[type=reset]:last-child,
 .hero form button:last-child,
 .hero form a.button:last-child,
 .hero form input[type=button]:last-child,
-.hero form span.button:last-child,
 .hero form input[type=submit]:last-child,
 .hero form input[type=reset]:last-child {
   /* witin a table the button doesn't need to be aligned with the bottom of the form. 
@@ -2097,17 +2390,6 @@ body > header,
   justify-content: center;
   flex-direction: column;
   align-items: center;
-}
-body > header .ro-logo,
-.test-cases article > header .ro-logo {
-  width: 2.5rem;
-}
-@media (min-width: 42rem) {
-  body > header .ro-logo,
-.test-cases article > header .ro-logo {
-    max-width: unset;
-    max-height: 7rem;
-  }
 }
 body > header > section > div,
 .test-cases article > header > section > div {
@@ -2182,7 +2464,6 @@ body > header > section > div,
 .hero form.search button,
 .hero form.search a.button,
 .hero form.search input[type=button],
-.hero form.search span.button,
 .hero form.search input[type=submit],
 .hero form.search input[type=reset] {
   font-size: 0;
@@ -2190,7 +2471,6 @@ body > header > section > div,
 .hero form.search button:before,
 .hero form.search a.button:before,
 .hero form.search input[type=button]:before,
-.hero form.search span.button:before,
 .hero form.search input[type=submit]:before,
 .hero form.search input[type=reset]:before {
   margin-right: 0;
@@ -2226,6 +2506,7 @@ body > header > section > div,
   color: #000;
 }
 .hero.inlay > div > div:first-child h1 {
+  margin-top: 1rem;
   font-size: 1.60181rem;
   font-weight: normal;
 }
@@ -2371,7 +2652,6 @@ body > header,
   	button,
   	a.button,
   	input[type="button"],
-  	span.button,
   	input[type="submit"],
   	input[type="reset"] {
   		font-size: 0;
@@ -2387,13 +2667,11 @@ body > header,
 body > header button:hover,
 body > header a.button:hover,
 body > header input[type=button]:hover,
-body > header span.button:hover,
 body > header input[type=submit]:hover,
 body > header input[type=reset]:hover,
 .test-cases article > header button:hover,
 .test-cases article > header a.button:hover,
 .test-cases article > header input[type=button]:hover,
-.test-cases article > header span.button:hover,
 .test-cases article > header input[type=submit]:hover,
 .test-cases article > header input[type=reset]:hover {
   background-color: #fdf6bb;
@@ -2404,13 +2682,11 @@ body > header input[type=reset]:hover,
   body > header button,
 body > header a.button,
 body > header input[type=button],
-body > header span.button,
 body > header input[type=submit],
 body > header input[type=reset],
 .test-cases article > header button,
 .test-cases article > header a.button,
 .test-cases article > header input[type=button],
-.test-cases article > header span.button,
 .test-cases article > header input[type=submit],
 .test-cases article > header input[type=reset] {
     font-size: 1.125rem;
@@ -2418,13 +2694,11 @@ body > header input[type=reset],
   body > header button:before,
 body > header a.button:before,
 body > header input[type=button]:before,
-body > header span.button:before,
 body > header input[type=submit]:before,
 body > header input[type=reset]:before,
 .test-cases article > header button:before,
 .test-cases article > header a.button:before,
 .test-cases article > header input[type=button]:before,
-.test-cases article > header span.button:before,
 .test-cases article > header input[type=submit]:before,
 .test-cases article > header input[type=reset]:before {
     font-size: 0.9rem;
@@ -2469,13 +2743,11 @@ body > header > section > div form input,
 body > header > section > div form button,
 body > header > section > div form a.button,
 body > header > section > div form input[type=button],
-body > header > section > div form span.button,
 body > header > section > div form input[type=submit],
 body > header > section > div form input[type=reset],
 .test-cases article > header > section > div form button,
 .test-cases article > header > section > div form a.button,
 .test-cases article > header > section > div form input[type=button],
-.test-cases article > header > section > div form span.button,
 .test-cases article > header > section > div form input[type=submit],
 .test-cases article > header > section > div form input[type=reset] {
   background-color: #404040;
@@ -2483,13 +2755,11 @@ body > header > section > div form input[type=reset],
 body > header > section > div form button:hover,
 body > header > section > div form a.button:hover,
 body > header > section > div form input[type=button]:hover,
-body > header > section > div form span.button:hover,
 body > header > section > div form input[type=submit]:hover,
 body > header > section > div form input[type=reset]:hover,
 .test-cases article > header > section > div form button:hover,
 .test-cases article > header > section > div form a.button:hover,
 .test-cases article > header > section > div form input[type=button]:hover,
-.test-cases article > header > section > div form span.button:hover,
 .test-cases article > header > section > div form input[type=submit]:hover,
 .test-cases article > header > section > div form input[type=reset]:hover {
   background-color: #000;
@@ -2497,13 +2767,11 @@ body > header > section > div form input[type=reset]:hover,
 body > header > section > div form button:hover:before,
 body > header > section > div form a.button:hover:before,
 body > header > section > div form input[type=button]:hover:before,
-body > header > section > div form span.button:hover:before,
 body > header > section > div form input[type=submit]:hover:before,
 body > header > section > div form input[type=reset]:hover:before,
 .test-cases article > header > section > div form button:hover:before,
 .test-cases article > header > section > div form a.button:hover:before,
 .test-cases article > header > section > div form input[type=button]:hover:before,
-.test-cases article > header > section > div form span.button:hover:before,
 .test-cases article > header > section > div form input[type=submit]:hover:before,
 .test-cases article > header > section > div form input[type=reset]:hover:before {
   color: #fff;
@@ -2512,13 +2780,11 @@ body > header > section > div form input[type=reset]:hover:before,
   body > header > section > div form button,
 body > header > section > div form a.button,
 body > header > section > div form input[type=button],
-body > header > section > div form span.button,
 body > header > section > div form input[type=submit],
 body > header > section > div form input[type=reset],
 .test-cases article > header > section > div form button,
 .test-cases article > header > section > div form a.button,
 .test-cases article > header > section > div form input[type=button],
-.test-cases article > header > section > div form span.button,
 .test-cases article > header > section > div form input[type=submit],
 .test-cases article > header > section > div form input[type=reset] {
     background-color: transparent;
@@ -2526,13 +2792,11 @@ body > header > section > div form input[type=reset],
   body > header > section > div form button:hover,
 body > header > section > div form a.button:hover,
 body > header > section > div form input[type=button]:hover,
-body > header > section > div form span.button:hover,
 body > header > section > div form input[type=submit]:hover,
 body > header > section > div form input[type=reset]:hover,
 .test-cases article > header > section > div form button:hover,
 .test-cases article > header > section > div form a.button:hover,
 .test-cases article > header > section > div form input[type=button]:hover,
-.test-cases article > header > section > div form span.button:hover,
 .test-cases article > header > section > div form input[type=submit]:hover,
 .test-cases article > header > section > div form input[type=reset]:hover {
     background-color: #fdf6bb;
@@ -2541,13 +2805,11 @@ body > header > section > div form input[type=reset]:hover,
   body > header > section > div form button:hover:before,
 body > header > section > div form a.button:hover:before,
 body > header > section > div form input[type=button]:hover:before,
-body > header > section > div form span.button:hover:before,
 body > header > section > div form input[type=submit]:hover:before,
 body > header > section > div form input[type=reset]:hover:before,
 .test-cases article > header > section > div form button:hover:before,
 .test-cases article > header > section > div form a.button:hover:before,
 .test-cases article > header > section > div form input[type=button]:hover:before,
-.test-cases article > header > section > div form span.button:hover:before,
 .test-cases article > header > section > div form input[type=submit]:hover:before,
 .test-cases article > header > section > div form input[type=reset]:hover:before {
     color: inherit;
@@ -2561,13 +2823,11 @@ body > header > section > div form.search,
   body > header > section > div form.search button,
 body > header > section > div form.search a.button,
 body > header > section > div form.search input[type=button],
-body > header > section > div form.search span.button,
 body > header > section > div form.search input[type=submit],
 body > header > section > div form.search input[type=reset],
 .test-cases article > header > section > div form.search button,
 .test-cases article > header > section > div form.search a.button,
 .test-cases article > header > section > div form.search input[type=button],
-.test-cases article > header > section > div form.search span.button,
 .test-cases article > header > section > div form.search input[type=submit],
 .test-cases article > header > section > div form.search input[type=reset] {
     background-color: transparent;
@@ -2577,13 +2837,11 @@ body > header > section > div form.search input[type=reset],
   body > header > section > div form.search button:hover,
 body > header > section > div form.search a.button:hover,
 body > header > section > div form.search input[type=button]:hover,
-body > header > section > div form.search span.button:hover,
 body > header > section > div form.search input[type=submit]:hover,
 body > header > section > div form.search input[type=reset]:hover,
 .test-cases article > header > section > div form.search button:hover,
 .test-cases article > header > section > div form.search a.button:hover,
 .test-cases article > header > section > div form.search input[type=button]:hover,
-.test-cases article > header > section > div form.search span.button:hover,
 .test-cases article > header > section > div form.search input[type=submit]:hover,
 .test-cases article > header > section > div form.search input[type=reset]:hover {
     background-color: #fdf6bb;
@@ -2592,13 +2850,11 @@ body > header > section > div form.search input[type=reset]:hover,
   body > header > section > div form.search button:hover:before,
 body > header > section > div form.search a.button:hover:before,
 body > header > section > div form.search input[type=button]:hover:before,
-body > header > section > div form.search span.button:hover:before,
 body > header > section > div form.search input[type=submit]:hover:before,
 body > header > section > div form.search input[type=reset]:hover:before,
 .test-cases article > header > section > div form.search button:hover:before,
 .test-cases article > header > section > div form.search a.button:hover:before,
 .test-cases article > header > section > div form.search input[type=button]:hover:before,
-.test-cases article > header > section > div form.search span.button:hover:before,
 .test-cases article > header > section > div form.search input[type=submit]:hover:before,
 .test-cases article > header > section > div form.search input[type=reset]:hover:before {
     color: inherit;
@@ -2623,6 +2879,7 @@ body > header nav,
   min-height: 2.75rem;
   max-width: 100%;
   flex-grow: 1;
+  margin: 0;
   /* Menu base styles */
 }
 body > header nav ul,
@@ -2798,11 +3055,10 @@ body > header.breadcrumbs nav ol li:last-child a:after,
 .test-cases article > header.breadcrumbs nav ol li:last-child a:after {
   content: none;
 }
-body > header.breadcrumbs nav + button, body > header.breadcrumbs nav + a.button, body > header.breadcrumbs nav + input[type=button], body > header.breadcrumbs nav + span.button, body > header.breadcrumbs nav + input[type=submit], body > header.breadcrumbs nav + input[type=reset],
+body > header.breadcrumbs nav + button, body > header.breadcrumbs nav + a.button, body > header.breadcrumbs nav + input[type=button], body > header.breadcrumbs nav + input[type=submit], body > header.breadcrumbs nav + input[type=reset],
 .test-cases article > header.breadcrumbs nav + button,
 .test-cases article > header.breadcrumbs nav + a.button,
 .test-cases article > header.breadcrumbs nav + input[type=button],
-.test-cases article > header.breadcrumbs nav + span.button,
 .test-cases article > header.breadcrumbs nav + input[type=submit],
 .test-cases article > header.breadcrumbs nav + input[type=reset] {
   display: none;
@@ -2985,6 +3241,15 @@ body > header > article > div > div > *,
 }
 
 /*---------------------------------------------------------------*/
+/*--------------- components/nota-bene.scss ---------------------*/
+/*---------------------------------------------------------------*/
+/* de-emphasized messages within the flow */
+.nota-bene {
+  font-size: 0.88889rem;
+  color: #404040;
+}
+
+/*---------------------------------------------------------------*/
 /*--------------- components/notification.scss ------------------*/
 /*---------------------------------------------------------------*/
 /* message block styling */
@@ -3024,7 +3289,7 @@ main > section.warning > div,
 main > section.confirmation > div,
 main > section.explanation > div,
 main > section.primary > div {
-  margin: 0;
+  margin: 1.5rem 0;
   padding: 4rem 1.5rem 1.5rem 1.5rem;
   /* Reserving space for icon */
   display: flex;
@@ -3109,6 +3374,44 @@ main > section.primary > div:before {
   left: auto;
   top: 1rem;
 }
+div.error h1, div.warning h1, div.confirmation h1, div.explanation h1, div.primary h1, body > p.error > div h1, body > p.warning > div h1, body > p.confirmation > div h1, body > p.explanation > div h1, body > p.primary > div h1,
+body > span.error > div h1,
+body > span.warning > div h1,
+body > span.confirmation > div h1,
+body > span.explanation > div h1,
+body > span.primary > div h1,
+body > div.error > div h1,
+body > div.warning > div h1,
+body > div.confirmation > div h1,
+body > div.explanation > div h1,
+body > div.primary > div h1,
+body > section.error > div h1,
+body > section.warning > div h1,
+body > section.confirmation > div h1,
+body > section.explanation > div h1,
+body > section.primary > div h1,
+main > p.error > div h1,
+main > p.warning > div h1,
+main > p.confirmation > div h1,
+main > p.explanation > div h1,
+main > p.primary > div h1,
+main > span.error > div h1,
+main > span.warning > div h1,
+main > span.confirmation > div h1,
+main > span.explanation > div h1,
+main > span.primary > div h1,
+main > div.error > div h1,
+main > div.warning > div h1,
+main > div.confirmation > div h1,
+main > div.explanation > div h1,
+main > div.primary > div h1,
+main > section.error > div h1,
+main > section.warning > div h1,
+main > section.confirmation > div h1,
+main > section.explanation > div h1,
+main > section.primary > div h1 {
+  font-size: 1.60181rem;
+}
 @media (min-width: 24rem) {
   div.error, div.warning, div.confirmation, div.explanation, div.primary, body > p.error > div, body > p.warning > div, body > p.confirmation > div, body > p.explanation > div, body > p.primary > div,
 body > span.error > div,
@@ -3146,6 +3449,7 @@ main > section.warning > div,
 main > section.confirmation > div,
 main > section.explanation > div,
 main > section.primary > div {
+    margin: 2.5rem 0;
     padding: 1.5rem 1.5rem 1.5rem 4rem;
     /* Reserving space for icon */
     align-items: flex-start;
@@ -3537,7 +3841,7 @@ p.primary:before {
   left: 0.5rem;
   top: 1.5rem;
 }
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   div.error:before, div.warning:before, div.confirmation:before, div.explanation:before, div.primary:before,
 p.error:before,
 p.warning:before,
@@ -3551,7 +3855,7 @@ p.primary:before {
     left: 1rem;
   }
 }
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   div.error, div.warning, div.confirmation, div.explanation, div.primary,
 p.error,
 p.warning,
@@ -3566,7 +3870,7 @@ div.error:before,
 p.error:before {
   background-position: 0 2rem;
 }
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   div.error:before,
 p.error:before {
     background-position: 0 4rem;
@@ -3576,7 +3880,7 @@ div.warning:before,
 p.warning:before {
   background-position: 0 0;
 }
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   div.warning:before,
 p.warning:before {
     background-position: 0 0;
@@ -3586,7 +3890,7 @@ div.confirmation:before,
 p.confirmation:before {
   background-position: 0 1rem;
 }
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   div.confirmation:before,
 p.confirmation:before {
     background-position: 0 2rem;
@@ -3596,7 +3900,7 @@ div.explanation:before,
 p.explanation:before {
   background-position: 0 3rem;
 }
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   div.explanation:before,
 p.explanation:before {
     background-position: 0 6rem;
@@ -3610,7 +3914,7 @@ p.primary {
 }
 
 /* Element specific styling */
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   p.error:before, p.warning:before, p.confirmation:before, p.explanation:before, p.primary:before {
     top: calc(50% - 1rem);
   }
@@ -3740,10 +4044,6 @@ input[type=button].error,
 input[type=button].warning,
 input[type=button].confirmation,
 input[type=button].explanation,
-span.button.error,
-span.button.warning,
-span.button.confirmation,
-span.button.explanation,
 input[type=submit].error,
 input[type=submit].warning,
 input[type=submit].confirmation,
@@ -3757,7 +4057,6 @@ input[type=reset].explanation {
 button.error,
 a.button.error,
 input[type=button].error,
-span.button.error,
 input[type=submit].error,
 input[type=reset].error {
   background-color: #dd473c;
@@ -3767,7 +4066,6 @@ input[type=reset].error {
 button.error:hover,
 a.button.error:hover,
 input[type=button].error:hover,
-span.button.error:hover,
 input[type=submit].error:hover,
 input[type=reset].error:hover {
   background-color: #9b322a;
@@ -3776,7 +4074,6 @@ input[type=reset].error:hover {
 button.warning,
 a.button.warning,
 input[type=button].warning,
-span.button.warning,
 input[type=submit].warning,
 input[type=reset].warning {
   background-color: #ffb71a;
@@ -3786,7 +4083,6 @@ input[type=reset].warning {
 button.warning:hover,
 a.button.warning:hover,
 input[type=button].warning:hover,
-span.button.warning:hover,
 input[type=submit].warning:hover,
 input[type=reset].warning:hover {
   background-color: #b38012;
@@ -3796,7 +4092,6 @@ input[type=reset].warning:hover {
 button.confirmation,
 a.button.confirmation,
 input[type=button].confirmation,
-span.button.confirmation,
 input[type=submit].confirmation,
 input[type=reset].confirmation {
   background-color: #80b266;
@@ -3806,7 +4101,6 @@ input[type=reset].confirmation {
 button.confirmation:hover,
 a.button.confirmation:hover,
 input[type=button].confirmation:hover,
-span.button.confirmation:hover,
 input[type=submit].confirmation:hover,
 input[type=reset].confirmation:hover {
   background-color: #5a7d47;
@@ -3815,7 +4109,6 @@ input[type=reset].confirmation:hover {
 button.explanation,
 a.button.explanation,
 input[type=button].explanation,
-span.button.explanation,
 input[type=submit].explanation,
 input[type=reset].explanation {
   background-color: #419bd7;
@@ -3825,7 +4118,6 @@ input[type=reset].explanation {
 button.explanation:hover,
 a.button.explanation:hover,
 input[type=button].explanation:hover,
-span.button.explanation:hover,
 input[type=submit].explanation:hover,
 input[type=reset].explanation:hover {
   background-color: #2e6d97;
@@ -3835,7 +4127,6 @@ input[type=reset].explanation:hover {
 button.primary,
 a.button.primary,
 input[type=button].primary,
-span.button.primary,
 input[type=submit].primary,
 input[type=reset].primary {
   background-color: #f9e11e;
@@ -3875,7 +4166,6 @@ input[type=reset].primary {
 .search button,
 .search a.button,
 .search input[type=button],
-.search span.button,
 .search input[type=submit],
 .search input[type=reset] {
   font-size: 0;
@@ -3887,7 +4177,6 @@ input[type=reset].primary {
 .search button:hover,
 .search a.button:hover,
 .search input[type=button]:hover,
-.search span.button:hover,
 .search input[type=submit]:hover,
 .search input[type=reset]:hover {
   background-color: #000;
@@ -3895,7 +4184,6 @@ input[type=reset].primary {
 .search button:hover:before,
 .search a.button:hover:before,
 .search input[type=button]:hover:before,
-.search span.button:hover:before,
 .search input[type=submit]:hover:before,
 .search input[type=reset]:hover:before {
   color: inherit;
@@ -3903,7 +4191,6 @@ input[type=reset].primary {
 .search button:before,
 .search a.button:before,
 .search input[type=button]:before,
-.search span.button:before,
 .search input[type=submit]:before,
 .search input[type=reset]:before {
   content: "";
@@ -3924,7 +4211,6 @@ input[type=reset].primary {
   .search button,
 .search a.button,
 .search input[type=button],
-.search span.button,
 .search input[type=submit],
 .search input[type=reset] {
     background-color: #f9e11e;
@@ -3933,7 +4219,6 @@ input[type=reset].primary {
   .search button:hover,
 .search a.button:hover,
 .search input[type=button]:hover,
-.search span.button:hover,
 .search input[type=submit]:hover,
 .search input[type=reset]:hover {
     background-color: #ae9e15;
@@ -3947,7 +4232,6 @@ input[type=reset].primary {
   .search button,
 .search a.button,
 .search input[type=button],
-.search span.button,
 .search input[type=submit],
 .search input[type=reset] {
     font-size: 1.125rem;
@@ -3955,7 +4239,6 @@ input[type=reset].primary {
   .search button:before,
 .search a.button:before,
 .search input[type=button]:before,
-.search span.button:before,
 .search input[type=submit]:before,
 .search input[type=reset]:before {
     margin-right: 0.5rem;
@@ -4127,7 +4410,6 @@ table form + form {
 table form button:last-child,
 table form a.button:last-child,
 table form input[type=button]:last-child,
-table form span.button:last-child,
 table form input[type=submit]:last-child,
 table form input[type=reset]:last-child {
   /* A condensed button within tables */
@@ -4201,6 +4483,8 @@ trigger the styling as shown within this file. */
 .ro-select {
   position: relative;
   background-color: #fff;
+  border: 1px solid #005580;
+  /* A border is needed to comply with the WCAG SC 1.4.11 rules concerning the contrast between the field and the surrounding color*/
 }
 .ro-select select {
   padding-right: 44px;
@@ -4235,11 +4519,11 @@ trigger the styling as shown within this file. */
   z-index: 0;
   font-size: 1rem;
 }
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
   .ro-select {
     /* Aligning button with the inputfields if there are grouped input fields */
   }
-  .ro-select + button, .ro-select + a.button, .ro-select + input[type=button], .ro-select + span.button, .ro-select + input[type=submit], .ro-select + input[type=reset] {
+  .ro-select + button, .ro-select + a.button, .ro-select + input[type=button], .ro-select + input[type=submit], .ro-select + input[type=reset] {
     margin-left: 0;
   }
 }

@@ -57,6 +57,8 @@ describe("encryptedFields", () => {
             "island_code",
             "street_name",
             "sedula",
+            "health_declaration",
+            "health_declaration_notes",
         ]);
     });
 });
