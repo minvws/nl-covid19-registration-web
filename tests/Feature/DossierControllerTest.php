@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Dossier;
+use App\Models\Organisation;
 use Config;
 use Tests\TestCase;
 use App\Models\User;
@@ -38,7 +39,9 @@ class DossierControllerTest extends TestCase
     // TODO: improve these tests
     public function testCreateDossier(): void
     {
-        $user = $this->setupUser();
+        $user = $this->setupUser([
+            'organisation_id' => Organisation::factory(),
+        ]);
         $response = $this->actingAs($user)->get("/dossier/create");
         $response->assertStatus(200);
     }

@@ -14,7 +14,7 @@ class AddSynchronisedToUser extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->boolean('synchronised')->default('false');
+            $table->boolean('synchronised')->default(false);
             $table->dateTime('synchronised_at')->nullable();
         });
     }

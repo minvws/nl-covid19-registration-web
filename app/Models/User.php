@@ -76,6 +76,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @method static Builder|User whereSynchronisedAt($value)
  * @property int|null $organisation_id
  * @method static Builder|User whereOrganisationId($value)
+ * @property-read \App\Models\Organisation|null $organisation
  */
 class User extends Authenticatable
 {
@@ -223,5 +224,13 @@ class User extends Authenticatable
         $sha = hash_hmac('sha256', $this->email, env('PROFILE_PASSPHRASE'));
 
         return substr($sha, 0, 8);
+    }
+
+    /**
+     * @return BelongsTo
+     */
+    public function organisation(): BelongsTo
+    {
+        return $this->belongsTo(Organisation::class);
     }
 }

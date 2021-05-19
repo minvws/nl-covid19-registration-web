@@ -20,7 +20,7 @@ class CreateDossiersTable extends Migration
             $table->string('keyid_server');
             $table->string('dossier_id');
             $table->text('registration');
-            $table->boolean('synchronised')->default('false');
+            $table->boolean('synchronised')->default(false);
             $table->dateTime('synchronised_at')->nullable();
         });
     }

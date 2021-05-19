@@ -21,7 +21,8 @@
         "cypress:report": "yarn cypress:report:merge && yarn cypress:report:create",
         "cypress:report:merge": "mochawesome-merge cypress/results/*.json > report-totals.json",
         "cypress:report:create": "marge --reportDir cypress/reports --charts true --code true --reportTitle 'brba.nl -- end-to-end testsuite' --reportPageTitle='brba E2E' report-totals.json -f index.html",
-        "cypress:report:clean": "rm cypress/results/*.json ; rm report-totals.json ; exit 0"
+        "cypress:report:clean": "rm cypress/results/*.json ; rm report-totals.json ; exit 0",
+        "changelog": "conventional-changelog"
     },
     "dependencies": {
         "@kingshott/iodine": "^3.1.0",
@@ -46,6 +47,7 @@
         "autoprefixer": "^10.1.0",
         "babel-jest": "^26.6.3",
         "concurrently": "^6.0.2",
+        "conventional-changelog-cli": "^2.1.1",
         "coverage-badges": "^1.0.4",
         "cross-env": "^7.0",
         "cssnano": "^5.0.2",

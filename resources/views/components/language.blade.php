@@ -1,7 +1,8 @@
 <div class="page-meta no-print">
     @auth
+        
         <div class="login-meta">
-            <p>{{ __("Logged in as") }}: {{ Auth::user()->name }} &bull;</p>
+            <p>{{ __("Logged in as") }}: {{ Auth::user()->name }} &bull; @if (Auth::user()->organisation) ({{ Auth::user()->organisation->label }} {{ Auth::user()->organisation->agb_code }}) &bull; @endif </p>
         </div>
     @endauth
     <div class="language">

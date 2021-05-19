@@ -32,7 +32,8 @@ class DossierController extends BaseController
     {
         return view('dossier.create', [
             'vaccineProductNames' => VaccineBatch::distinct()->pluck('product_name'),
-            'vaccinationBatches' => VaccineBatch::all()
+            'vaccinationBatches' => VaccineBatch::all(),
+            'user' => Auth::user(),
         ]);
     }
 
@@ -43,7 +44,7 @@ class DossierController extends BaseController
      *
      * @return JsonResponse
      */
-    public function store(DossierStoreRequest $request)
+    public function store(DossierStoreRequest $request): JsonResponse
     {
         /** @var User $user */
         $user = Auth::user();
@@ -71,7 +72,7 @@ class DossierController extends BaseController
      * @param  LookupBsnRequest $request
      * @return JsonResponse
      */
-    public function lookup(LookupBsnRequest $request)
+    public function lookup(LookupBsnRequest $request): JsonResponse
     {
         /** @var mixed $result */
         $result = Dossiers::getNameFromRequest($request);

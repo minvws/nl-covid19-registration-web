@@ -51,6 +51,7 @@ class DossierService
      * @param array $data
      * @param User $user
      * @return Dossier|false
+     * @throws Exception
      */
     public function import(array $data, User $user)
     {
@@ -82,6 +83,7 @@ class DossierService
      * Uses Crockford's Base32
      *
      * @return string
+     * @throws Exception
      */
     public function generateCode()
     {
@@ -109,8 +111,9 @@ class DossierService
 
     /**
      * @return string
+     * @throws Exception
      */
-    public function generateUniqueCode()
+    public function generateUniqueCode(): string
     {
         $code = $this->generateCode();
         while (Dossier::where('dossier_id', $code)->exists()) {
@@ -124,8 +127,9 @@ class DossierService
      *
      * Uses external API to request name from the bsn
      *
-     * @param  LookupBsnRequest $request
+     * @param LookupBsnRequest $request
      * @return mixed|false
+     * @throws Exception
      */
     public function getNameFromRequest(LookupBsnRequest $request)
     {
@@ -178,7 +182,7 @@ class DossierService
             'user_email' => $user->email,
             "user_name" => $user->name,
             "user_role" => $user->is_admin ? "admin" : "registrant",
-            "organisation" => config("app.name"),
+            "organisation" => $user->organisation ? $user->organisation->agb_code : 'Onbekend',
             "admin_email" => $adminEmail,
             "admin_name" => $adminName
         ]);

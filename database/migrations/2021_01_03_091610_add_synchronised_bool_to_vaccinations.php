@@ -14,7 +14,7 @@ class AddSynchronisedBoolToVaccinations extends Migration
     public function up()
     {
         Schema::table('vaccinations', function (Blueprint $table) {
-            $table->boolean('synchronised')->default('false')->after('synchronised_at');
+            $table->boolean('synchronised')->default(false)->after('synchronised_at');
         });
     }
 
