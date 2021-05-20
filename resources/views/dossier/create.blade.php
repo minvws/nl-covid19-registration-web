@@ -281,6 +281,11 @@
                         </div>
                     </div>
 
+                    <div>
+                        <input type="checkbox" id="vaccination_complete" name="vaccination_complete">
+                        <label for="vaccination_complete">{{ __('Vaccination cycle complete') }}</label>
+                    </div>
+
                     @if($user->organisation && $user->organisation->agb_code)
                         <input type="hidden" id="allow_agb_code" name="allow_agb_code" value="on">
                     @else
@@ -386,6 +391,11 @@
                         <tr>
                             <td>{{ __('Vaccination') }}</td>
                             <td id="confirm_vaccination_number"></td>
+                        </tr>
+
+                        <tr>
+                            <td>{{ __('Vaccination cycle complete') }}</td>
+                            <td id="confirm_vaccination_complete"></td>
                         </tr>
                     </tbody>
                 </table>

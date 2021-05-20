@@ -23,7 +23,7 @@ KEY_TEST=               # RSA private key (file)
 
 ## Gebruiker types
 
-Er staat momenteel een boolean veld op `User` genaamd `is_admin`.
+Er staat momenteel een boolean veld op `User` genaamd `is_admin`, daarnaast is er een aparte `is_auditor` veld beschikbaar voor gebruikeres met een auditor rol.
 Voor de toekomst kan aan gebruik van `Roles` en `Teams` gedacht worden, voor fijnmazigere ACL.
 
 ### Gebruiker type registrant

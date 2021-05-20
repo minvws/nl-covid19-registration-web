@@ -31,6 +31,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string $password
  * @property string|null $remember_token
  * @property bool $is_admin
+ * @property bool $is_auditor
  * @property bool $active
  * @property bool $onboarded
  * @property Carbon|null $created_at
@@ -95,6 +96,7 @@ class User extends Authenticatable
         'email',
         'password',
         'is_admin',
+        'is_auditor',
         'created_by',
     ];
 
