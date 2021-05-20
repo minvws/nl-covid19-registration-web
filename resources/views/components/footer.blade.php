@@ -1,11 +1,8 @@
 <footer class="no-print">
 	<div>
         @if(config('app.mode') === 'ZKVI')
-            <h1>
-                {{ rand(0, 1) ? 'Ziekenhuizen' : 'Zwoele' }}
-                {{ rand(0, 1) ? 'Kunnen' : 'Katten' }}
-                {{ rand(0, 1) ? 'Vaccinaties' : 'Voor' }}
-                {{ rand(0, 1) ? 'Invoeren' : 'Injecties' }}
+	    <h1>
+		Ziekenhuizen Kunnen Vaccinaties Invoeren
             </h1>
         @else
             <h1>Voor de registratie van uw vaccinatie</h1>

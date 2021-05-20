@@ -31,21 +31,6 @@
                 @enderror
 
                 <div>
-                    <label for="name">{{  __('Name') }}</label>
-                    <div>
-                        <input
-                            id="name"
-                            name="name"
-                            type="text"
-                            required
-                            autofocus
-                            aria-describedby="name_error"
-                        />
-                        <x-input-error for="name" id="name_error" />
-                    </div>
-                </div>
-
-                <div>
                     <label for="email">{{ __('Email') }}</label>
                     <div>
                         <input
@@ -53,9 +38,24 @@
                             name="email"
                             type="email"
                             required
+                            autofocus
                             aria-describedby="email_error"
                         />
                         {{-- Error is displayed above --}}
+                    </div>
+                </div>
+
+                <div>
+                    <label for="name">{{  __('Name') }}</label>
+                    <div>
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            required
+                            aria-describedby="name_error"
+                        />
+                        <x-input-error for="name" id="name_error" />
                     </div>
                 </div>
 
