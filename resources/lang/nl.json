@@ -54,9 +54,9 @@
     "Vaccination": "Vaccinatie",
     "Field": "Veld",
     "AGB": "AGB-code verantwoordelijke praktijk",
-    "Agb code does not exists": "Deze AGB-Code is niet bekend bij de applicatie.",
-    "Yes, enter this AGB code": "Ik wil een geldige AGB code invoeren die niet bekend is bij ",
-    "Agb code is incremental": "De agb codes zijn incrementeel ingevoerd, controleer of het CSV bestand correct is.",
+    "Agb code does not exists": "Deze AGB-code is niet bekend bij de applicatie.",
+    "Yes, enter this AGB code": "Ik wil een geldige AGB-code invoeren die niet bekend is bij ",
+    "Agb code is incremental": "De AGB-codes zijn incrementeel ingevoerd, controleer of het CSV bestand correct is.",
     "Applicator": "Toediener",
     "Applicator function": "Functie toediener",
     "Selection criterion": "Selectiecriterium",
@@ -298,5 +298,6 @@
     "Import file" : "Importeer bestand",
     "Next dossier": "Nieuw dossier aanmaken",
     "Degraded state: not all systems are currently available.": "Gedegradeerde staat: niet alle systemen zijn op het moment operationeel.",
-    "Staging environment": "Stagingomgeving"
+    "Staging environment": "Stagingomgeving",
+    "AGB code responsible physician": "AGB-code verantwoordelijk arts"
 }

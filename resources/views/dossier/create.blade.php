@@ -178,7 +178,36 @@
                         </div>
                     </div>
 
-                    <input type="hidden" id="agb_code" name="agb_code" value="{{ $user->organisation->agb_code }}">
+                    @if($user->organisation && $user->organisation->agb_code)
+                        <input type="hidden" id="agb_code" name="agb_code" value="{{ $user->organisation->agb_code }}">
+                        <x-input-error for="agb_code" id="agb_code_error" />
+                    @else
+                        <div>
+                            <label for="agb_code">{{ __('AGB') }}</label>
+                            <input
+                                id="agb_code"
+                                name="agb_code"
+                                maxlength="8"
+                                type="number"
+                                min="0"
+                                aria-describedby="agb_code_error"
+                                />
+                            <x-input-error for="agb_code" id="agb_code_error" />
+                        </div>
+                    @endif
+
+                    <div>
+                        <label for="responsible_physician">{{ __('AGB code responsible physician') }}</label>
+                        <input
+                            id="responsible_physician"
+                            name="responsible_physician"
+                            maxlength="8"
+                            type="number"
+                            min="0"
+                            aria-describedby="responsible_physician_error"
+                            />
+                        <x-input-error for="responsible_physician" id="responsible_physician_error" />
+                    </div>
 
                     <div>
                         <label for="selection_criterion">{{ __('Selection criterion') }}</label>
@@ -252,7 +281,14 @@
                         </div>
                     </div>
 
-                    <input type="hidden" id="allow_agb_code" name="allow_agb_code">
+                    @if($user->organisation && $user->organisation->agb_code)
+                        <input type="hidden" id="allow_agb_code" name="allow_agb_code" value="on">
+                    @else
+                        <div>
+                            <input type="checkbox" id="allow_agb_code" name="allow_agb_code">
+                            <label for="allow_agb_code">{{ __('Yes, enter this AGB code') }} {{ config('app.name') }}</label>
+                        </div>
+                    @endif
                 </fieldset>
 
                 <x-button type="submit">{{ __('Register') }}</x-button>
@@ -333,8 +369,13 @@
                         </tr>
 
                         <tr>
-                            <td>{{ __('Agb code') }}</td>
+                            <td>{{ __('AGB') }}</td>
                             <td id="confirm_agb_code"></td>
+                        </tr>
+
+                        <tr>
+                            <td>{{ __('AGB code responsible physician') }}</td>
+                            <td id="confirm_responsible_physician"></td>
                         </tr>
 
                         <tr>

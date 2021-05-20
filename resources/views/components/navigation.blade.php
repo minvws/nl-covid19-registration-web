@@ -7,28 +7,30 @@
                 data-media="(min-width: 68rem)">
                 <ul>
                     @if(config('app.mode') == 'ZKVI')
-                        <x-nav-item href="{{ route(config('routes.dossier').'.create') }}" :active="request()->routeIs(config('routes.dossier').'.*')">
-                            {{ __('Dossier') }}
-                        </x-nav-item>
+                    <x-nav-item href="{{ route(config('routes.dossier').'.create') }}" :active="request()->routeIs(config('routes.dossier').'.*')">
+                        {{ __('Dossier') }}
+                    </x-nav-item>
                     @endif
                     <x-nav-item href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'.*')">
                         {{ __('Vaccinations') }}
                     </x-nav-item>
                     @if(Auth::user()->is_admin)
-                        <x-nav-item href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
-                            {{ __('Users') }}
-                        </x-nav-item>
-                        <x-nav-item href="{{ route('uzi-whitelist.create') }}" :active="request()->routeIs('uzi-whitelist.*')">
-                            {{ __('UZI Whitelist') }}
-                        </x-nav-item>
+                    <x-nav-item href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
+                        {{ __('Users') }}
+                    </x-nav-item>
+                    <x-nav-item href="{{ route('uzi-whitelist.create') }}" :active="request()->routeIs('uzi-whitelist.*')">
+                        {{ __('UZI Whitelist') }}
+                    </x-nav-item>
                     @endif
+                    @if(config('app.mode') !== 'ZKVI')
                     <x-nav-item href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')">
                         {{ __('Additional documentation') }}
                     </x-nav-item>
+                    @endif
                     @if(Auth::user()->password_updated_at !== null && Auth::user()->two_factor_secret !== null)
-                        <x-nav-item href="{{ route('profile.show') }}" :active="request()->routeIs('profile.*')">
-                            {{ __('Profile') }}
-                        </x-nav-item>
+                    <x-nav-item href="{{ route('profile.show') }}" :active="request()->routeIs('profile.*')">
+                        {{ __('Profile') }}
+                    </x-nav-item>
                     @endif
                 </ul>
             </nav>

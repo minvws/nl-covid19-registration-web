@@ -28,6 +28,7 @@ export const encryptedFields = [
     "sedula",
     "health_declaration",
     "health_declaration_notes",
+    "responsible_physician",
 ];
 
 export const parsePubkey = (base64) => {

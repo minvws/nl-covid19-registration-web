@@ -276,6 +276,10 @@ describe("validateRecord", () => {
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            {
+                key: "responsible_physician",
+                error: "Dit is een verplicht veld",
+            },
         ]);
     });
 

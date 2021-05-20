@@ -31,7 +31,9 @@
                     </a>
                 @endif
 
+                @if(config('app.mode') !== 'ZKVI')
                 <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
+                @endif
 
                 <x-button cypress-tag="login_btn">{{ __('Login') }}</x-button>
             </form>

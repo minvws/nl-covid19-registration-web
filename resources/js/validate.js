@@ -423,6 +423,7 @@ const rulesByType = {
             vaccination_number: ["required", "in:1,2"],
             selection_criterion: ["optional", "in:1,2,3"],
             agb_code: ["optional", "minimum:8", "maximum:8"],
+            responsible_physician: ["required", "minimum:8", "maximum:8"],
         }
     ),
     sedula: Object.assign({}, baseRules, {

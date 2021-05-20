@@ -31,6 +31,8 @@ describe("encryptValue", () => {
     });
 });
 
+// TODO: refactor to test by encrypting a record and checking whether the field
+// was encrypted or left untouched
 describe("encryptedFields", () => {
     it("fields are correct", () => {
         expect(encryptedFields).toStrictEqual([
@@ -59,6 +61,7 @@ describe("encryptedFields", () => {
             "sedula",
             "health_declaration",
             "health_declaration_notes",
+            "responsible_physician",
         ]);
     });
 });

@@ -25,6 +25,7 @@ const remember = [
     "applicator_function",
     "selection_criterion",
     "allow_agb_code",
+    "responsible_physician",
 ];
 
 const switchableFields = ["bsn", "zorgnummer"];
