@@ -10,7 +10,11 @@
         <link rel="preload" href="/fonts/ro-icons-2.1.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="{{ url('css/app.css') }}">
         <link rel="stylesheet" type="text/css" media="print" href="{{ url('css/print.css') }}">
+        @if(config('app.mode') == 'ZKVI')
+        <link rel="shortcut icon" href="/img/favicon-zkvi.ico" type="image/x-icon"/>
+        @else
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon"/>
+        @endif
         <script defer src="/js/navigation.min.js" nonce="{{ csp_nonce() }}"></script>
         <script defer src="{{ url('js/app.js') }}" nonce="{{ csp_nonce() }}"></script>
     </head>

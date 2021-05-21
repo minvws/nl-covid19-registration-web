@@ -10,6 +10,8 @@ use Config;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Class DossierService
@@ -192,11 +194,14 @@ class DossierService
         }
 
         if ($response->status() == 400) {
-            throw new Exception("Invalid request sent to BSN endpoint");
+            throw new BadRequestHttpException("BSN doesn't match with date of birth");
+        }
+
+        if ($response->status() == 404) {
+            throw new NotFoundHttpException("BSN was not found");
         }
 
         $result = $response->json();
-
         if ($result['errors']) {
             return false;
         }
