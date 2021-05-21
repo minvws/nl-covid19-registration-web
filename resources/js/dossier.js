@@ -110,7 +110,8 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
     });
     const nameStatusElement = document.getElementById("name_status_text");
 
-    if (response.status != 200) {
+    const content = await response.json();
+    if (content.errors) {
         setFailedRequestMessage(
             nameStatusElement,
             trans("Request name details failed")
@@ -118,11 +119,10 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
         return;
     }
 
-    const content = await response.json();
-    if (content.errors) {
+    if (response.status !== 200) {
         setFailedRequestMessage(
             nameStatusElement,
-            trans("Request name details failed")
+            trans(content.message ? content.message : "Something bad")
         );
         return;
     }
