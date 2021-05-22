@@ -236,7 +236,6 @@
     "Failed to read QR code": "Failed to read QR code",
     "Dossier id has been used before": "Dossier id has been used before",
     "Dossier id is invalid": "Dossier id is invalid",
-    "Request name details failed": "Requesting of name details failed, try again",
     "Dutch ID name label": "naam / surname",
     "Dutch id first name label": "voornamen / given names",
     "Dutch ID location label": "woonplaats",

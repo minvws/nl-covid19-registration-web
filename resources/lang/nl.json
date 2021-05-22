@@ -303,5 +303,8 @@
     "Degraded state: not all systems are currently available.": "Gedegradeerde staat: niet alle systemen zijn op het moment operationeel.",
     "Staging environment": "Stagingomgeving",
     "AGB code responsible physician": "AGB-code verantwoordelijk arts",
-    "Vaccination cycle complete": "Vaccinatiecyclus afgerond"
+    "Vaccination cycle complete": "Vaccinatiecyclus afgerond",
+    "This BSN could not be found": "Dit BSN kon niet gevonden worden",
+    "We failed to retrieve name details due to a technical error. Please try again or provide the details manually.": "Het ophalen van naamgegevens is mislukt door een technische fout. Probeer het a.u.b. opnieuw of vul the gegevens handmatig in.",
+    "The date of birth does not match the one on record. Please check it and try again. If the problem persists, please provide the details manually.": "De geboortedatum komt niet overeen met die in het register. Controleer deze a.u.b. en probeer het opnieuw. Indien het probleem aanhoudt, vul dan de gegevens handmatig in."
 }

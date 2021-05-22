@@ -71,7 +71,40 @@
                     </x-button>
 
                     {{-- Content provided via JavaScript --}}
-                    <p class="error hidden" id="name_status_text"></p>
+                    <p class="error hidden" id="bsn_lookup_status_text"></p>
+
+                    {{-- Content provided via JavaScript --}}
+                    <p class="warning hidden" id="manual_input_required_text"></p>
+
+                    <div class="hidden manual-input">
+                        <label for="surname">{{ __('Surname') }}</label>
+                        <div>
+                            <x-required />
+                            <input
+                                id="surname"
+                                name="surname"
+                                type="text"
+                                required
+                                aria-describedby="surname_error"
+                            />
+                            <x-input-error for="surname" id="surname_error" />
+                        </div>
+                    </div>
+
+                    <div class="hidden manual-input">
+                        <label for="manual-location">{{  __('Location') }}</label>
+                        <div>
+                            <x-required />
+                            <input
+                                id="location"
+                                name="location"
+                                type="text"
+                                required
+                                aria-describedby="location_error"
+                            />
+                            <x-input-error for="location" id="location_error" />
+                        </div>
+                    </div>
 
                     <div id="id_card_preview" class="hidden" aria-live="polite" aria-describedby="id_card_preview_label">
                         <label id="id_card_preview_label">
@@ -83,7 +116,6 @@
                                 {{-- Content provided via JavaScript --}}
                                 <strong id="result_prefix_surname"></strong>
                                 <strong id="result_surname"></strong>
-                                <input name="surname" id="surname" type="hidden" />
                             </dt>
                             <dd>{{  __('Dutch id first name label') }}</dd>
                             {{-- Content provided via JavaScript --}}
@@ -91,7 +123,6 @@
                             <dd>{{  __('Dutch ID location label') }}</dd>
                             {{-- Content provided via JavaScript --}}
                             <dt id="result_location"></dt>
-                            <input name="location" id="location" type="hidden" />
                         </dl>
                     </div>
 

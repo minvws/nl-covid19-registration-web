@@ -1,18 +1,18 @@
 import { importRegisterVaccination, onCsvUpload, validatedRows } from "./csv";
 import { logout } from "./logout";
 import { getFormData } from "./util";
-import {
-    isRequiredField,
-    validateBackend,
-    validateRecord,
-    validTypes,
-} from "./validate";
+import { validateBackend, validateRecord, validTypes } from "./validate";
 import { normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
 import { submitDossier, requestNameData, parseQrCode } from "./dossier";
 import { sanitizeRecord } from "./sanitize";
 import __ from "./translate";
+import {
+    setFieldValidation,
+    clearFormValidation,
+    updateFormFieldRequiredStates,
+} from "./forms-util";
 
 // Fields to remember and pre-fill
 const remember = [
@@ -51,38 +51,6 @@ function setOldInputs() {
         if (input.type == "checkbox") {
             input.checked = data == "on" ? true : false;
         }
-    }
-}
-
-/**
- * Clear all form validation error messages in the form
- */
-function clearFormValidation(form) {
-    for (const element of form.elements) {
-        setFieldValidation(element, "");
-    }
-
-    const submitErrorBox = document.getElementById("submitError");
-    if (submitErrorBox) {
-        submitErrorBox.classList.add("hidden");
-    }
-}
-
-/**
- * Set or clear validation message on a form field
- */
-function setFieldValidation(field, message) {
-    if (!field || field.type === "hidden" || field.type === "submit") return;
-    field.setCustomValidity(message || "");
-    const errorElement = field.parentNode.querySelector(
-        ".error:not(#submitError)"
-    );
-    if (!errorElement) return;
-    errorElement.innerText = message;
-    if (message) {
-        errorElement.classList.remove("hidden");
-    } else {
-        errorElement.classList.add("hidden");
     }
 }
 
@@ -236,33 +204,6 @@ async function submitRegisterVaccination(event) {
             console.error(error);
         });
 }
-
-/**
- * @param {HTMLElement} field
- * @param {boolean | undefined} required
- */
-const setFieldRequired = (field, required) => {
-    const message = field.parentNode.querySelector(".nota-bene");
-    if (required) {
-        field.setAttribute("required", "");
-        message && message.classList.remove("hidden");
-    } else {
-        field.removeAttribute("required");
-        message && message.classList.add("hidden");
-    }
-    field.setCustomValidity("");
-};
-
-/**
- * Update required states based on selected registration `type`.
- * @param {HTMLFormElement} form
- */
-const updateFormFieldRequiredStates = (form) => {
-    const type = form.elements.type.value;
-    for (const field of form.elements) {
-        setFieldRequired(field, isRequiredField(field.name, type));
-    }
-};
 
 /**
  * Initialize all forms

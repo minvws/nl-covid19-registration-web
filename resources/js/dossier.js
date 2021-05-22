@@ -1,17 +1,17 @@
 import QRious from "qrious";
 import { getXSRFToken } from "./util";
-import trans from "./translate";
+import __ from "./translate";
 import {
     encryptValue,
     generateKeyPair,
     decryptValue,
     toHex,
 } from "./encryption";
-
-function setFailedRequestMessage(element, message) {
-    element.innerText = message;
-    element.classList.remove("hidden");
-}
+import {
+    setFormMessage,
+    setFieldValidation,
+    setManualInputEnabled,
+} from "./forms-util";
 
 export const parseQrCode = (event) => {
     const qrCodeData = event.target.value;
@@ -21,11 +21,11 @@ export const parseQrCode = (event) => {
     try {
         parsedQrData = JSON.parse(qrCodeData);
     } catch (error) {
-        setFailedRequestMessage(failedPreview, trans("Failed to read QR code"));
+        setFormMessage(failedPreview, __("Failed to read QR code"));
         return;
     }
     if (!parsedQrData.dossier_id || !parsedQrData.label) {
-        setFailedRequestMessage(failedPreview, trans("Failed to read QR code"));
+        setFormMessage(failedPreview, __("Failed to read QR code"));
         return;
     } else if (parsedQrData) {
         failedPreview.classList.add("hidden");
@@ -80,7 +80,16 @@ function generateDossierResults(dossiers) {
 export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
     const idCardPreview = document.getElementById("id_card_preview");
     const previousDossiers = document.getElementById("previous_dossiers");
+    const bsnField = document.getElementById("bsn");
+    const bsnLookupStatus = document.getElementById("bsn_lookup_status_text");
+    const manualInputRequired = document.getElementById(
+        "manual_input_required_text"
+    );
 
+    setFieldValidation(bsnField, "");
+    setFormMessage(bsnLookupStatus, "");
+    setFormMessage(manualInputRequired, "");
+    setManualInputEnabled(form, false);
     idCardPreview.classList.add("hidden");
     previousDossiers.classList.add("hidden");
 
@@ -108,26 +117,39 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
             pubkey: toHex(pair.publicKey),
         }),
     });
-    const nameStatusElement = document.getElementById("name_status_text");
+
+    if (response.status == 404) {
+        setFieldValidation(bsnField, __("This BSN could not be found"));
+        return;
+    }
+
+    if (response.status != 200) {
+        setFormMessage(
+            manualInputRequired,
+            __(
+                response.status >= 500
+                    ? "We failed to retrieve name details due to a technical error. Please try again or provide the details manually."
+                    : "The date of birth does not match the one on record. Please check it and try again. If the problem persists, please provide the details manually."
+            )
+        );
+        setManualInputEnabled(form, true);
+        return;
+    }
 
     const content = await response.json();
     if (content.errors) {
-        setFailedRequestMessage(
-            nameStatusElement,
-            trans("Request name details failed")
+        if (content.message) {
+            console.error(content.message);
+        }
+        setFormMessage(
+            manualInputRequired,
+            __(
+                "We failed to retrieve name details due to a technical error. Please try again or provide the details manually."
+            )
         );
+        setManualInputEnabled(form, true);
         return;
     }
-
-    if (response.status !== 200) {
-        setFailedRequestMessage(
-            nameStatusElement,
-            trans(content.message ? content.message : "Something bad")
-        );
-        return;
-    }
-
-    nameStatusElement.classList.add("hidden");
 
     const names = {
         result_first_name: "firstNames",
@@ -197,10 +219,13 @@ export const submitDossier = async (
         return;
     }
 
-    ["first_name", "prefix_surname", "surname"].forEach((key) => {
-        originalFormData[key] = document.getElementById(
+    ["first_name", "prefix_surname"].forEach((key) => {
+        const valueFromIdPreview = document.getElementById(
             "result_" + key
-        ).innerHTML;
+        ).innerText;
+        if (valueFromIdPreview) {
+            originalFormData[key] = valueFromIdPreview;
+        }
     });
 
     document.getElementById("create").classList.add("hidden");
@@ -213,7 +238,7 @@ export const submitDossier = async (
         if (element) {
             let previousValue = originalFormData[key];
             if (previousValue == "on") {
-                previousValue = trans("Yes");
+                previousValue = __("Yes");
             }
             element.innerHTML = previousValue;
         }
