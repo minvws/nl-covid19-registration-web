@@ -179,11 +179,12 @@
                     </div>
 
                     @if($user->organisation && $user->organisation->agb_code)
-                        <input type="hidden" id="agb_code" name="agb_code" value="{{ $user->organisation->agb_code }}">
-                        <x-input-error for="agb_code" id="agb_code_error" />
+                    <input type="hidden" id="agb_code" name="agb_code" value="{{ $user->organisation->agb_code }}">
+                    <x-input-error for="agb_code" id="agb_code_error" />
                     @else
+                    <div>
+                        <label for="agb_code">{{ __('AGB') }}</label>
                         <div>
-                            <label for="agb_code">{{ __('AGB') }}</label>
                             <input
                                 id="agb_code"
                                 name="agb_code"
@@ -194,19 +195,22 @@
                                 />
                             <x-input-error for="agb_code" id="agb_code_error" />
                         </div>
+                    </div>
                     @endif
 
                     <div>
                         <label for="responsible_physician">{{ __('AGB code responsible physician') }}</label>
-                        <input
-                            id="responsible_physician"
-                            name="responsible_physician"
-                            maxlength="8"
-                            type="number"
-                            min="0"
-                            aria-describedby="responsible_physician_error"
-                            />
-                        <x-input-error for="responsible_physician" id="responsible_physician_error" />
+                        <div>
+                            <input
+                                id="responsible_physician"
+                                name="responsible_physician"
+                                maxlength="8"
+                                type="number"
+                                min="0"
+                                aria-describedby="responsible_physician_error"
+                                />
+                            <x-input-error for="responsible_physician" id="responsible_physician_error" />
+                        </div>
                     </div>
 
                     <div>

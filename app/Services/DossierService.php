@@ -166,7 +166,7 @@ class DossierService
         $adminName = $user->name;
 
         /** @var User|null $admin */
-        $admin = $user->created_by;
+        $admin = $user->createdBy;
         if (!is_null($admin)) {
             $adminEmail = $admin->email;
             $adminName = $admin->name;

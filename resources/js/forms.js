@@ -75,7 +75,7 @@ function setFieldValidation(field, message) {
     if (!field || field.type === "hidden" || field.type === "submit") return;
     field.setCustomValidity(message || "");
     const errorElement = field.parentNode.querySelector(
-        ".error :not(#submitError)"
+        ".error:not(#submitError)"
     );
     if (!errorElement) return;
     errorElement.innerText = message;

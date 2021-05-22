@@ -46,6 +46,7 @@
                     <div>
                         <label>{{  __('Name') }}</label>
                         <div>
+                            <div id="confirm_name_failed"></div>
                             <div id="confirm_name"></div>
                             <p class="error hidden"></p>
                         </div>
@@ -414,7 +415,7 @@
                     <label for="vaccination_number">{{ __('Vaccination') }}</label>
                     <div>
                         <div>
-                            <input 
+                            <input
                                 type="radio"
                                 id="vaccination_number_1"
                                 name="vaccination_number"
@@ -424,7 +425,7 @@
                             <label for="vaccination_number_1">{{ __('First') }}</label>
                         </div>
                         <div>
-                            <input 
+                            <input
                                 type="radio"
                                 id="vaccination_number_2"
                                 name="vaccination_number"
@@ -486,7 +487,7 @@
                     <label for="selection_criterion">{{ __('Selection criterion') }}</label>
                     <div>
                     <div>
-                            <input 
+                            <input
                                 type="radio"
                                 id="selection_criterion_0"
                                 name="selection_criterion"
@@ -497,7 +498,7 @@
                         </div>
 
                         <div>
-                            <input 
+                            <input
                                 type="radio"
                                 id="selection_criterion_1"
                                 name="selection_criterion"
@@ -506,7 +507,7 @@
                             <label for="selection_criterion_1">{{ __('Medisch') }}</label>
                         </div>
                         <div>
-                            <input 
+                            <input
                                 type="radio"
                                 id="selection_criterion_2"
                                 name="selection_criterion"
@@ -515,7 +516,7 @@
                             <label for="selection_criterion_2">{{ __('Beroeps') }}</label>
                         </div>
                         <div>
-                            <input 
+                            <input
                                 type="radio"
                                 id="selection_criterion_3"
                                 name="selection_criterion"
