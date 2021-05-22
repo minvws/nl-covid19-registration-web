@@ -339,6 +339,9 @@
     <article id="print" class="hidden print">
         <div>
             <div class="dossier-header">
+                <div id="qr-wrapper">
+                    <canvas id="qr" role="img" aria-label="{{ __('QR code') }}"></canvas>
+                </div>
                 <div>
                     <h1>
                         {{ __('Medical dossier') }}
@@ -348,7 +351,6 @@
                         {{ __('This QR code contains personal information! Do not share or photograph this document.') }}
                     </p>
                 </div>
-                <canvas id="qr" role="img" aria-label="{{ __('QR code') }}"></canvas>
             </div>
 
             <div class="horizontal-scroll">
