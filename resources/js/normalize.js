@@ -87,6 +87,7 @@ const rules = {
             zorgnr: "zorgnummer",
             nooptin: "no-opt-in",
             optout: "no-opt-in",
+            dossiernobsn: "dossier-no-bsn",
         }),
     ],
     bsn: [trim, remove(" ")],

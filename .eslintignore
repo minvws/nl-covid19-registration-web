@@ -1,4 +1,4 @@
 /vendor
 /dist
 /docs
-/public/js/*.min.js
+/public/js

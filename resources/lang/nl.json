@@ -306,5 +306,12 @@
     "Vaccination cycle complete": "Vaccinatiecyclus afgerond",
     "This BSN could not be found": "Dit BSN kon niet gevonden worden",
     "We failed to retrieve name details due to a technical error. Please try again or provide the details manually.": "Het ophalen van naamgegevens is mislukt door een technische fout. Probeer het a.u.b. opnieuw of vul the gegevens handmatig in.",
-    "The date of birth does not match the one on record. Please check it and try again. If the problem persists, please provide the details manually.": "De geboortedatum komt niet overeen met die in het register. Controleer deze a.u.b. en probeer het opnieuw. Indien het probleem aanhoudt, vul dan de gegevens handmatig in."
+    "The date of birth does not match the one on record. Please check it and try again. If the problem persists, please provide the details manually.": "De geboortedatum komt niet overeen met die in het register. Controleer deze a.u.b. en probeer het opnieuw. Indien het probleem aanhoudt, vul dan de gegevens handmatig in.",
+    "Fill in the personal number that is listed on the identification. On new Dutch passports and ID cards, the BSN can be found on the back.": "Voer het persoonsnummer in dat op het identiteitsbewijs staat. Op nieuwe paspoorten en identiteitskaarten staat het BSN op de achterkant.",
+    "Check whether these details match those on the identification. This helps ensure the correct details are registered.": "Controleer of deze gegevens overeenkomen met die op het identiteitsbewijs. Zo weet u zeker dat de goede gegevens in het systeem terecht komen.",
+    "Verify whether the health declaration is filled out correctly and this person cleared to be vaccinated.": "Verifieer of the gezondheidsverklaring correct is ingevuld en deze persoon gevaccineerd mag worden.",
+    "Ask permission to share personal and medical information with the RIVM. This will be used for research into the vaccination campaign.": "Vraag toestemming voor het delen van persoonlijke en medische informatie met het RIVM. Dit wordt gebruikt voor onderzoek in het kader van de vaccinatiecampagne.",
+    "Ask permission to share personal and medical information with the general practitioner.": "Vraag toestemming voor het delen van persoonlijke en medische informatie met de huisarts.",
+    "Check this box if this vaccination will complete the vaccination cycle for this person.": "Aanvinken als met deze vaccinatie bij deze persoon de vaccinatiecyclus wordt afgerond.",
+    "Manual input mode is active. Please carefully check the provided personal details.": "Handmatige invoer is actief. Controleer de opgegeven gegevens a.u.b. zorgvuldig."
 }

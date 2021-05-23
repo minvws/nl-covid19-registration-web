@@ -1,3 +1,6 @@
+import "../../public/js/form-help";
+import "../../public/js/navigation";
+
 import { initForms } from "./forms";
 import { startTimers } from "./timers";
 import { fetchEncryptedNotifications } from "./notifications";

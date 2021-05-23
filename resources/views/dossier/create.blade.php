@@ -4,7 +4,7 @@
             <h1>{{ __('Create medical dossier') }}</h1>
 
             <form
-                class="horizontal-view"
+                class="horizontal-view help"
                 id="import-dossier"
                 name="import-dossier"
                 method="POST"
@@ -29,7 +29,12 @@
                 <fieldset>
                     <legend>{{ __('Personal data') }}</legend>
 
-                    <div>
+                    {{-- Content provided via JavaScript --}}
+                    <p class="warning hidden" id="manual_input_override_active">
+                        {{ __('Manual input mode is active. Please carefully check the provided personal details.') }}
+                    </p>
+
+                    <div id="bsn-field">
                         <label for="bsn">{{ __('BSN') }}</label>
                         <div>
                             <x-required />
@@ -46,6 +51,9 @@
                                 required
                                 aria-describedby="bsn_error"
                             />
+                            <x-collapsed-explanation label="{{ __('BSN') }}">
+                                {{ __('Fill in the personal number that is listed on the identification. On new Dutch passports and ID cards, the BSN can be found on the back.') }}
+                            </x-collapsed-explanation>
                             <x-input-error for="bsn" id="bsn_error" />
                         </div>
                     </div>
@@ -66,9 +74,14 @@
                         </div>
                     </div>
 
-                    <x-button type="button" id="requestData">
-                        {{ __('Request name data') }}
-                    </x-button>
+                    <div class="button-container" id="bsn-lookup-buttons">
+                        <x-button type="button" id="requestData">
+                            {{ __('Request name data') }}
+                        </x-button>
+                        <x-button type="button" id="toggle-no-bsn" class="secondary">
+                            {{ __('Client does not have a BSN') }}
+                        </x-button>
+                    </div>
 
                     {{-- Content provided via JavaScript --}}
                     <p class="error hidden" id="bsn_lookup_status_text"></p>
@@ -149,6 +162,9 @@
                             aria-describedby="checked_bsn_error"
                         >
                         <label for="checked_bsn">{{ __('Yes, I have checked above data') }}</label>
+                        <x-collapsed-explanation label="{{ __('Yes, I have checked above data') }}">
+                            {{ __('Check whether these details match those on the identification. This helps ensure the correct details are registered.') }}
+                        </x-collapsed-explanation>
                         <x-input-error for="checked_bsn" id="checked_bsn_error" />
                     </div>
 
@@ -166,6 +182,9 @@
                             aria-describedby="health_declaration_error"
                         >
                         <label for="health_declaration">{{ __('Health declaration check') }}</label>
+                        <x-collapsed-explanation label="{{ __('Health declaration check') }}">
+                            {{ __('Verify whether the health declaration is filled out correctly and this person cleared to be vaccinated.') }}
+                        </x-collapsed-explanation>
                         <x-input-error for="health_declaration" id="health_declaration_error" />
                     </div>
 
@@ -181,12 +200,18 @@
                     <div>
                         <input type="checkbox" id="rivm_opt_in" name="rivm_opt_in" aria-describedby="rivm_opt_in_error">
                         <label for="rivm_opt_in">{{ __('RIVM opt-in') }}</label>
+                        <x-collapsed-explanation label="{{ __('RIVM opt-in') }}">
+                            {{ __('Ask the client permission to share personal and medical information with the RIVM. This will be used for research into the vaccination campaign.') }}
+                        </x-collapsed-explanation>
                         <x-input-error for="rivm_opt_in" id="rivm_opt_in_error" />
                     </div>
 
                     <div>
                         <input type="checkbox" id="doctor_opt_in" name="doctor_opt_in" aria-describedby="doctor_opt_in_error">
                         <label for="doctor_opt_in">{{ __('doctor opt-in') }}</label>
+                        <x-collapsed-explanation label="{{ __('doctor opt-in') }}">
+                            {{ __('Ask the client permission to share personal and medical information with the general practitioner.') }}
+                        </x-collapsed-explanation>
                         <x-input-error for="doctor_opt_in" id="doctor_opt_in_error" />
                     </div>
                 </fieldset>
@@ -319,6 +344,9 @@
                     <div>
                         <input type="checkbox" id="vaccination_complete" name="vaccination_complete">
                         <label for="vaccination_complete">{{ __('Vaccination cycle complete') }}</label>
+                        <x-collapsed-explanation label="{{ __('Vaccination cycle complete') }}">
+                            {{ __('Check this box if this vaccination will complete the vaccination cycle for this person.') }}
+                        </x-collapsed-explanation>
                     </div>
 
                     @if($user->organisation && $user->organisation->agb_code)

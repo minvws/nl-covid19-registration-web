@@ -15,7 +15,6 @@
         @else
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon"/>
         @endif
-        <script defer src="/js/navigation.min.js" nonce="{{ csp_nonce() }}"></script>
         <script defer src="{{ url('js/app.js') }}" nonce="{{ csp_nonce() }}"></script>
     </head>
     <body>

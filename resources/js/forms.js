@@ -5,7 +5,12 @@ import { validateBackend, validateRecord, validTypes } from "./validate";
 import { normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
-import { submitDossier, requestNameData, parseQrCode } from "./dossier";
+import {
+    submitDossier,
+    requestNameData,
+    parseQrCode,
+    switchToNoBsn,
+} from "./dossier";
 import { sanitizeRecord } from "./sanitize";
 import __ from "./translate";
 import {
@@ -150,7 +155,8 @@ async function submitRegisterVaccination(event) {
     }
 
     // Sanitize and Encrypt the form data
-    const zkviMode = formData["type"] == "dossier";
+    const zkviMode =
+        formData["type"] == "dossier" || formData["type"] == "dossier-no-bsn";
     formData = sanitizeRecord(formData);
     const encryptedFormData = Object.assign({}, formData);
     const pubkey = parsePubkey(encryptedFormData.pubkey);
@@ -337,6 +343,9 @@ export const initForms = async () => {
                 ).catch(console.error);
             }
         });
+
+        const toggleNoBsnButton = document.getElementById("toggle-no-bsn");
+        toggleNoBsnButton.addEventListener("click", switchToNoBsn);
 
         const printButton = document.querySelector("#executePrint");
         printButton.addEventListener("click", function () {

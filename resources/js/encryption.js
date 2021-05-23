@@ -1,3 +1,6 @@
+// TextDecoder polyfill
+import "fast-text-encoding";
+
 import sodium from "libsodium-wrappers";
 import base64 from "base-64";
 
@@ -57,12 +60,16 @@ export const encryptValue = async (value, pubkey) => {
     return uint8ArrayToBase64(result);
 };
 
+const utf8Decoder = new TextDecoder("utf-8");
+
 export const decryptValue = async (value, pubkey, privatekey) => {
     await sodium.ready;
-    return await sodium.crypto_box_seal_open(
-        sodium.from_hex(value),
-        pubkey,
-        privatekey
+    return utf8Decoder.decode(
+        await sodium.crypto_box_seal_open(
+            sodium.from_hex(value),
+            pubkey,
+            privatekey
+        )
     );
 };
 

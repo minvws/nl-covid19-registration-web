@@ -151,12 +151,13 @@ export const fetchEncryptedNotifications = async () => {
     );
     const decryptedNotifications = {};
     for (const notification of notifications.notifications) {
-        const message = await decryptValue(
-            notification.message,
-            pair.publicKey,
-            pair.privateKey
+        notification.message = JSON.parse(
+            await decryptValue(
+                notification.message,
+                pair.publicKey,
+                pair.privateKey
+            )
         );
-        notification.message = JSON.parse(String.fromCharCode(...message));
         // For csv notifications use the file name and the submitted_at date to group the notifications
         // For non csv notifications just use the id
         let groupedLabel = notification.source_filename

@@ -33,6 +33,7 @@ export const validTypes = Object.freeze([
     "no-opt-in",
     "sedula",
     "dossier",
+    "dossier-no-bsn",
     "dossier_vaccination",
 ]);
 
@@ -380,6 +381,22 @@ const baseRules = {
     agb_code: ["optional", "minimum:8", "maximum:8"],
 };
 
+const dossierRules = {
+    bsn: ["required", "numeric", "bsn"],
+    date_of_birth: ["required", "date_of_birth"],
+    checked_bsn: ["required"],
+    health_declaration: ["required"],
+    health_declaration_notes: ["optional"],
+    rivm_opt_in: ["optional"],
+    date_of_vaccination: ["required", "date_string"],
+    location: ["required", "string", "minimum:1", "maximum:128"],
+    vaccination_number: ["required", "in:1,2"],
+    selection_criterion: ["optional", "in:1,2,3"],
+    agb_code: ["optional", "minimum:8", "maximum:8"],
+    responsible_physician: ["required", "minimum:8", "maximum:8"],
+    vaccination_complete: ["optional"],
+};
+
 // Apply specific rules depending on the selected registration `type`
 const rulesByType = {
     bsn: Object.assign({}, baseRules, {
@@ -400,33 +417,16 @@ const rulesByType = {
         location: ["required", "bescas_location"],
         date_of_birth: ["optional", "date_of_birth"],
     }),
-    dossier_vaccination: Object.assign(
-        {},
-        {
-            dossier_id: ["required"],
-            vaccine_name: ["required"],
-            lot_number: ["required"],
-            date_of_vaccination: ["required", "date_string"],
-        }
-    ),
-    dossier: Object.assign(
-        {},
-        {
-            bsn: ["required", "numeric", "bsn"],
-            date_of_birth: ["required", "date_of_birth"],
-            checked_bsn: ["required"],
-            health_declaration: ["required"],
-            health_declaration_notes: ["optional"],
-            rivm_opt_in: ["optional"],
-            date_of_vaccination: ["required", "date_string"],
-            location: ["required", "string", "minimum:1", "maximum:128"],
-            vaccination_number: ["required", "in:1,2"],
-            selection_criterion: ["optional", "in:1,2,3"],
-            agb_code: ["optional", "minimum:8", "maximum:8"],
-            responsible_physician: ["required", "minimum:8", "maximum:8"],
-            vaccination_complete: ["optional"],
-        }
-    ),
+    dossier_vaccination: {
+        dossier_id: ["required"],
+        vaccine_name: ["required"],
+        lot_number: ["required"],
+        date_of_vaccination: ["required", "date_string"],
+    },
+    dossier: dossierRules,
+    "dossier-no-bsn": Object.assign({}, dossierRules, {
+        bsn: ["optional", "numeric", "bsn"],
+    }),
     sedula: Object.assign({}, baseRules, {
         sedula: ["required", "minimum:9", "maximum:9"],
         date_of_birth: ["required", "before_future"],

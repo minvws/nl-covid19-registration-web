@@ -1,8 +1,5 @@
 {
-    "plugins": [
-        "prettier",
-        "cypress"
-    ],
+    "plugins": ["prettier", "cypress"],
     "extends": [
         "eslint:recommended",
         "plugin:prettier/recommended",
@@ -17,6 +14,9 @@
         "browser": true,
         "es6": true,
         "cypress/globals": true
+    },
+    "settings": {
+        "polyfills": ["TextDecoder"]
     },
     "globals": {
         "__ENV": true,

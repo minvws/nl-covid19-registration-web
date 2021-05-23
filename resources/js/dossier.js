@@ -164,12 +164,11 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
 
     // Add decrypted names to view
     for (const key of Object.keys(names)) {
-        let decryptedName = await decryptValue(
+        const decryptedName = await decryptValue(
             content[names[key]],
             pair.publicKey,
             pair.privateKey
         );
-        decryptedName = String.fromCharCode(...decryptedName);
         const item = document.getElementById(key);
         if (key == "result_dossiers") {
             const dossiers = JSON.parse(decryptedName);
@@ -254,3 +253,17 @@ export const submitDossier = async (
         }),
     });
 };
+
+/**
+ * Switch to the "no BSN" manual input override mode.
+ */
+export function switchToNoBsn() {
+    document.getElementById("type").value = "dossier-no-bsn";
+    document.getElementById("bsn").removeAttribute("required");
+    document.getElementById("bsn-field").classList.add("hidden");
+    document.getElementById("bsn-lookup-buttons").classList.add("hidden");
+    setManualInputEnabled(document.querySelector("form"), true);
+    document
+        .getElementById("manual_input_override_active")
+        .classList.remove("hidden");
+}
