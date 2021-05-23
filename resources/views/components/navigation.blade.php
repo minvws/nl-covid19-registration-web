@@ -18,9 +18,11 @@
                     <x-nav-item href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
                         {{ __('Users') }}
                     </x-nav-item>
+                    @if(config('app.mode') !== 'ZKVI')
                     <x-nav-item href="{{ route('uzi-whitelist.create') }}" :active="request()->routeIs('uzi-whitelist.*')">
                         {{ __('UZI Whitelist') }}
                     </x-nav-item>
+                    @endif
                     @endif
                     @if(config('app.mode') !== 'ZKVI')
                     <x-nav-item href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')">
