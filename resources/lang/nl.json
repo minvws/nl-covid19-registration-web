@@ -314,5 +314,7 @@
     "Ask permission to share personal and medical information with the RIVM. This will be used for research into the vaccination campaign.": "Vraag toestemming voor het delen van persoonlijke en medische informatie met het RIVM. Dit wordt gebruikt voor onderzoek in het kader van de vaccinatiecampagne.",
     "Ask permission to share personal and medical information with the general practitioner.": "Vraag toestemming voor het delen van persoonlijke en medische informatie met de huisarts.",
     "Check this box if this vaccination will complete the vaccination cycle for this person.": "Aanvinken als met deze vaccinatie bij deze persoon de vaccinatiecyclus wordt afgerond.",
-    "Manual input mode is active. Please carefully check the provided personal details.": "Handmatige invoer is actief. Controleer de opgegeven gegevens a.u.b. zorgvuldig."
+    "Manual input mode is active. Please carefully check the provided personal details.": "Handmatige invoer is actief. Controleer de opgegeven gegevens a.u.b. zorgvuldig.",
+    "Ask the client permission to share personal and medical information with the RIVM. This will be used for research into the vaccination campaign.": "Vraag de cliënt toestemming om persoonlijke en medische informatie te delen met het RIVM. Hiermee wordt onderzoek gedaan naar de vaccinatiecampagne. ",
+    "Ask the client permission to share personal and medical information with the general practitioner.": "Vraag de cliënt toestemming om persoonlijke en medische informatie met de huisarts te delen. "
 }
