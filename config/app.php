@@ -69,7 +69,7 @@ return [
     |
     */
 
-    'documentation_link' => env('DOCS_LINK', 'https://docs.brba.eu/handleidingen/'),
+    'documentation_link' => env('DOCS_LINK'),
 
     /*
     |--------------------------------------------------------------------------
