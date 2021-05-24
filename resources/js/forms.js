@@ -150,7 +150,8 @@ async function submitRegisterVaccination(event) {
     }
 
     // Sanitize and Encrypt the form data
-    const zkviMode = formData["type"] == "dossier";
+    const zkviMode =
+        formData.type == "dossier" || formData.type == "dossier-manual-input";
     formData = sanitizeRecord(formData);
     const encryptedFormData = Object.assign({}, formData);
     const pubkey = parsePubkey(encryptedFormData.pubkey);

@@ -274,12 +274,33 @@ describe("validateRecord", () => {
             { key: "checked_bsn", error: "Dit is een verplicht veld" },
             { key: "health_declaration", error: "Dit is een verplicht veld" },
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
-            { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccination_number", error: "Dit is een verplicht veld" },
             {
                 key: "responsible_physician",
                 error: "Dit is een verplicht veld",
             },
+        ]);
+    });
+
+    test('type: "dossier-manual-input"', () => {
+        const record = {
+            type: "dossier-manual-input",
+            lot_number: "",
+        };
+        const errors = validateRecord(record, "[]", "[]");
+        expect(errors).toEqual([
+            { key: "bsn", error: "Dit is een verplicht veld" },
+            { key: "date_of_birth", error: "Dit is een verplicht veld" },
+            { key: "checked_bsn", error: "Dit is een verplicht veld" },
+            { key: "health_declaration", error: "Dit is een verplicht veld" },
+            { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
+            { key: "vaccination_number", error: "Dit is een verplicht veld" },
+            {
+                key: "responsible_physician",
+                error: "Dit is een verplicht veld",
+            },
+            { key: "surname", error: "Dit is een verplicht veld" },
+            { key: "location", error: "Dit is een verplicht veld" },
         ]);
     });
 

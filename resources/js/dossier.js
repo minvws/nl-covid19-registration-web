@@ -7,11 +7,7 @@ import {
     decryptValue,
     toHex,
 } from "./encryption";
-import {
-    setFormMessage,
-    setFieldValidation,
-    setManualInputEnabled,
-} from "./forms-util";
+import { setFormMessage, setFieldValidation } from "./forms-util";
 
 export const parseQrCode = (event) => {
     const qrCodeData = event.target.value;
@@ -85,10 +81,12 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
     const manualInputRequired = document.getElementById(
         "manual_input_required_text"
     );
+    const incompleteRecord = document.getElementById("incomplete_record_text");
 
     setFieldValidation(bsnField, "");
     setFormMessage(bsnLookupStatus, "");
     setFormMessage(manualInputRequired, "");
+    setFormMessage(incompleteRecord, "");
     setManualInputEnabled(form, false);
     idCardPreview.classList.add("hidden");
     previousDossiers.classList.add("hidden");
@@ -181,11 +179,17 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
         }
 
         // Also update the form with the location and surname
-        if (key == "result_location") {
-            document.getElementById("location").value = decryptedName;
-        }
-        if (key == "result_surname") {
-            document.getElementById("surname").value = decryptedName;
+        if (key == "result_location" || key == "result_surname") {
+            if (decryptedName) {
+                document.getElementById(names[key]).value = decryptedName;
+            } else {
+                setFormMessage(
+                    incompleteRecord,
+                    __(
+                        "The following data may be incomplete. In that case, checking the BSN and date of birth is sufficient."
+                    )
+                );
+            }
         }
     }
 };
@@ -253,3 +257,23 @@ export const submitDossier = async (
         }),
     });
 };
+
+/**
+ * Toggle hidden state on .manual-input input wrappers in a form and toggle the
+ * input's required attribute.
+ * @param {HTMLFormElement} form
+ * @param {boolean} enabled
+ */
+function setManualInputEnabled(form, enabled) {
+    form.type.value = enabled ? "dossier-manual-input" : "dossier";
+    for (const element of form.querySelectorAll(".manual-input")) {
+        const input = element.querySelector("input");
+        if (enabled) {
+            element.classList.remove("hidden");
+            input.setAttribute("required", "");
+        } else {
+            element.classList.add("hidden");
+            input.removeAttribute("required");
+        }
+    }
+}

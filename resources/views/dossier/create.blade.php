@@ -79,6 +79,9 @@
                     {{-- Content provided via JavaScript --}}
                     <p class="warning hidden" id="manual_input_required_text"></p>
 
+                    {{-- Content provided via JavaScript --}}
+                    <p class="explanation hidden" id="incomplete_record_text"></p>
+
                     <div class="hidden manual-input">
                         <label for="surname">{{ __('Surname') }}</label>
                         <div>

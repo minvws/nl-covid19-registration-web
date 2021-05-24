@@ -77,15 +77,3 @@ export function setFormMessage(element, message) {
         element.classList.add("hidden");
     }
 }
-
-/**
- * Toggle hidden state on .manual-input elements in a form.
- * @param {HTMLFormElement} form
- * @param {boolean} enabled
- */
-export function setManualInputEnabled(form, enabled) {
-    for (const element of form.querySelectorAll(".manual-input")) {
-        if (enabled) element.classList.remove("hidden");
-        else element.classList.add("hidden");
-    }
-}

@@ -316,5 +316,7 @@
     "Check this box if this vaccination will complete the vaccination cycle for this person.": "Aanvinken als met deze vaccinatie bij deze persoon de vaccinatiecyclus wordt afgerond.",
     "Manual input mode is active. Please carefully check the provided personal details.": "Handmatige invoer is actief. Controleer de opgegeven gegevens a.u.b. zorgvuldig.",
     "Ask the client permission to share personal and medical information with the RIVM. This will be used for research into the vaccination campaign.": "Vraag de cliënt toestemming om persoonlijke en medische informatie te delen met het RIVM. Hiermee wordt onderzoek gedaan naar de vaccinatiecampagne. ",
-    "Ask the client permission to share personal and medical information with the general practitioner.": "Vraag de cliënt toestemming om persoonlijke en medische informatie met de huisarts te delen. "
+    "Ask the client permission to share personal and medical information with the general practitioner.": "Vraag de cliënt toestemming om persoonlijke en medische informatie met de huisarts te delen. ",
+    "Identification check": "Identificatie-controle",
+    "The following data may be incomplete. In that case, checking the BSN and date of birth is sufficient.": "Onderstaande gegevens zijn mogelijk incompleet. In dat geval is het voldoende om het BSN en de geboortedatum te controleren."
 }
