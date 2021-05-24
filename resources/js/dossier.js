@@ -253,17 +253,3 @@ export const submitDossier = async (
         }),
     });
 };
-
-/**
- * Switch to the "no BSN" manual input override mode.
- */
-export function switchToNoBsn() {
-    document.getElementById("type").value = "dossier-no-bsn";
-    document.getElementById("bsn").removeAttribute("required");
-    document.getElementById("bsn-field").classList.add("hidden");
-    document.getElementById("bsn-lookup-buttons").classList.add("hidden");
-    setManualInputEnabled(document.querySelector("form"), true);
-    document
-        .getElementById("manual_input_override_active")
-        .classList.remove("hidden");
-}

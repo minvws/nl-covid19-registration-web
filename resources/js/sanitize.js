@@ -2,12 +2,7 @@
  * Remove superfluous PII data from user input.
  */
 export const sanitizeRecord = (registration) => {
-    if (
-        registration.type === "dossier" ||
-        registration.type === "dossier-no-bsn"
-    ) {
-        return registration;
-    }
+    if (registration.type === "dossier") return registration;
     if (registration.type === "bsn") {
         return Object.assign({}, registration, { zorgnummer: "" });
     }

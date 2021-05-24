@@ -29,12 +29,7 @@
                 <fieldset>
                     <legend>{{ __('Personal data') }}</legend>
 
-                    {{-- Content provided via JavaScript --}}
-                    <p class="warning hidden" id="manual_input_override_active">
-                        {{ __('Manual input mode is active. Please carefully check the provided personal details.') }}
-                    </p>
-
-                    <div id="bsn-field">
+                    <div>
                         <label for="bsn">{{ __('BSN') }}</label>
                         <div>
                             <x-required />
@@ -74,14 +69,9 @@
                         </div>
                     </div>
 
-                    <div class="button-container" id="bsn-lookup-buttons">
-                        <x-button type="button" id="requestData">
-                            {{ __('Request name data') }}
-                        </x-button>
-                        <x-button type="button" id="toggle-no-bsn" class="secondary">
-                            {{ __('Client does not have a BSN') }}
-                        </x-button>
-                    </div>
+                    <x-button type="button" id="requestData">
+                        {{ __('Request name data') }}
+                    </x-button>
 
                     {{-- Content provided via JavaScript --}}
                     <p class="error hidden" id="bsn_lookup_status_text"></p>
