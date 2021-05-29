@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Organisation;
 use App\Models\User;
 use App\Models\Vaccination;
 use App\Rules\Base64;
@@ -127,6 +128,10 @@ class CryptoTest extends TestCase
         $adminEmail = $admin->email;
         $adminName = $admin->name;
 
+        $organisation = Organisation::factory()->create();
+        $user->organisation_id = $organisation->id;
+        $user->save();
+
         // Freeze time for testing
         Carbon::setTestNow('2020-01-01 12:34:56');
         $time = now();
@@ -206,7 +211,7 @@ class CryptoTest extends TestCase
             "datetime" => $time->toIso8601String(),
             "row_number" => $row_number,
             "filename" => $filename,
-            "organisation" => config("app.name"),
+            "organisation" => $organisation->agb_code,
             "registrant_name" => $user->name,
             "registrant" => $user->email,
             "user_role" => "registrant",
@@ -248,6 +253,10 @@ class CryptoTest extends TestCase
         $user = $this->setupUser([
             "created_by" => $adminUser->id
         ]);
+
+        $organisation = Organisation::factory()->create();
+        $user->organisation_id = $organisation->id;
+        $user->save();
 
         /** @var User|null $admin */
         $admin = $user->createdby;
@@ -330,7 +339,7 @@ class CryptoTest extends TestCase
             "datetime" => $time->toIso8601String(),
             "row_number" => $row_number,
             "filename" => $filename,
-            "organisation" => config("app.name"),
+            "organisation" => $organisation->agb_code,
             "registrant_name" => $user->name,
             "registrant" => $user->email,
             "user_role" => "registrant",

@@ -83,8 +83,7 @@ class VaccinationService
                             "user_role" => $user->is_admin ? "admin" : "registrant",
                             'admin_name' => $adminName,
                             'admin_email' => $adminEmail,
-                            // TODO: replace this with user->organisation relationship
-                            'organisation' => config("app.name"),
+                            "organisation" => $user->organisation ? $user->organisation->agb_code : 'Onbekend',
                             'datetime' => now()->toIso8601String(),
                         ]
                     ), JSON_THROW_ON_ERROR),

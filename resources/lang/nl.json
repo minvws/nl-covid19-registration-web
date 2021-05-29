@@ -318,5 +318,7 @@
     "Ask the client permission to share personal and medical information with the RIVM. This will be used for research into the vaccination campaign.": "Vraag de cliënt toestemming om persoonlijke en medische informatie te delen met het RIVM. Hiermee wordt onderzoek gedaan naar de vaccinatiecampagne. ",
     "Ask the client permission to share personal and medical information with the general practitioner.": "Vraag de cliënt toestemming om persoonlijke en medische informatie met de huisarts te delen. ",
     "Identification check": "Identificatie-controle",
-    "The following data may be incomplete. In that case, checking the BSN and date of birth is sufficient.": "Onderstaande gegevens zijn mogelijk incompleet. In dat geval is het voldoende om het BSN en de geboortedatum te controleren."
+    "The following data may be incomplete. In that case, checking the BSN and date of birth is sufficient.": "Onderstaande gegevens zijn mogelijk incompleet. In dat geval is het voldoende om het BSN en de geboortedatum te controleren.",
+    "is temporarily unavailable": "is tijdelijk niet beschikbaar",
+    "If you have specific questions, please contact": "Indien u specifieke vragen heeft kunt u contact opnemen met"
 }

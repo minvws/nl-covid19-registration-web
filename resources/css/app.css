@@ -2,8 +2,7 @@
 
 /* TODO: remove when specificity is fixed in Manon */
 .hidden,
-form.horizontal-view > div.hidden,
-form.horizontal-view fieldset > div.hidden {
+form.horizontal-view .hidden {
     display: none;
 }
 
