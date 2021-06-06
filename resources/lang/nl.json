@@ -230,7 +230,7 @@
     "Medical dossier": "Medisch dossier",
     "Request name data": "Naamgegevens ophalen",
     "Or manual entry": "Of handmatige invoer",
-    "Failed to read Qr code": "Het lezen van de Qr code is mislukt, probeer het nog eens",
+    "Please enter a dossier ID or scan a dossier QR code. Make sure the field is empty before scanning the code.": "Voer a.u.b. een dossier ID in of scan een dossier QR-code. Zorg ervoor dat het veld leeg is alvorens de code te scannen.",
     "Dossier id has been used before": "Dossier id is al gebruikt",
     "Dossier id is invalid": "Dossier id is niet geldig",
     "Your password must adhere to the following rules:": "Uw wachtwoord moet voldoen aan de volgende regels:",
@@ -263,7 +263,7 @@
     "User already onboarded!": "Gebruiker reeds geregistreerd.",
     "Inspection request filed.": "Inspectie rapport ingevuld",
     "Dossier ID": "Dossier ID",
-    "QR scan": "QR scan",
+    "QR scan or dossier ID": "QR scan of dossier-ID",
     "First vaccination date": "Eerste vaccinatiedatum",
     "Second vaccination date": "Tweede vaccinatiedatum",
     "Previous Dossiers": "Vorige dossiers",
@@ -320,5 +320,7 @@
     "Identification check": "Identificatie-controle",
     "The following data may be incomplete. In that case, checking the BSN and date of birth is sufficient.": "Onderstaande gegevens zijn mogelijk incompleet. In dat geval is het voldoende om het BSN en de geboortedatum te controleren.",
     "is temporarily unavailable": "is tijdelijk niet beschikbaar",
-    "If you have specific questions, please contact": "Indien u specifieke vragen heeft kunt u contact opnemen met"
+    "If you have specific questions, please contact": "Indien u specifieke vragen heeft kunt u contact opnemen met",
+    "QR scan successful.": "QR-scan geslaagd.",
+    "Valid input includes 0-9 and A-Z. The last character may also be *, ~, $ or =.": "Geldige invoer bestaat uit 0-9 en A-Z. Daarnaast kan het laatste karakter een *, ~, $ of = zijn."
 }

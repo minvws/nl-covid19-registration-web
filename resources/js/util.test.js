@@ -1,4 +1,12 @@
-import { getXSRFToken, getFormData, chunkArray } from "./util";
+import {
+    getXSRFToken,
+    getFormData,
+    chunkArray,
+    debounce,
+    invertCase,
+} from "./util";
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let mockCookie = jest.fn();
 Object.defineProperty(document, "cookie", { get: mockCookie });
@@ -71,4 +79,36 @@ describe("chunkArray", () => {
     test.each(cases)("chunkArray(%j, %n) => %j", (arr, size, expected) => {
         expect(chunkArray(arr, size)).toEqual(expected);
     });
+});
+
+describe("debounce", () => {
+    it("should not call until after delay", async () => {
+        const fn = jest.fn();
+        const debounced = debounce(fn, 100);
+        debounced();
+        debounced();
+        debounced();
+        expect(fn).toHaveBeenCalledTimes(0);
+        await wait(100);
+        expect(fn).toHaveBeenCalledTimes(1);
+    });
+
+    it("should use last args", async () => {
+        const fn = jest.fn();
+        const debounced = debounce(fn, 10);
+        debounced(1);
+        debounced(2);
+        debounced(3);
+        await wait(20);
+        expect(fn).toHaveBeenCalledWith(3);
+    });
+});
+
+test.each([
+    ["abcdEFG", "ABCDefg"],
+    ["0123", "0123"],
+    ["áäéëúü", "ÁÄÉËÚÜ"],
+    ["ÐÆØ", "ðæø"],
+])("invertCase(%j) == %j", (input, expected) => {
+    expect(invertCase(input)).toEqual(expected);
 });

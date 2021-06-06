@@ -1,4 +1,4 @@
-import { normalizeField, normalizeRecord } from "./normalize";
+import { normalizeField, normalizeRecord, normalizeQrJson } from "./normalize";
 
 describe("normalizeField", () => {
     const cases = [
@@ -66,4 +66,22 @@ test("normalizeRecord", () => {
         selection_criterion: "2",
         date_of_vaccination: "2020-01-08",
     });
+});
+
+test.each([
+    ["not json", "not json"],
+    [
+        '{"dossier_id":"AAAAAA","date_of_vaccination":"2021-05-01","label":"Henk de Vries"}',
+        '{"dossier_id":"AAAAAA","date_of_vaccination":"2021-05-01","label":"Henk de Vries"}',
+    ],
+    [
+        '{"DOSSIER_ID":"aaaaaa","DATE_OF_VACCINATION":"2021-05-01","LABEL":"hENK DE vRIES"}',
+        '{"dossier_id":"AAAAAA","date_of_vaccination":"2021-05-01","label":"Henk de Vries"}',
+    ],
+    [
+        '  \t {  "ANY" \t  : "cAPITALIZED json"   }  ',
+        '  \t {  "any" \t  : "Capitalized JSON"   }  ',
+    ],
+])("normalizeQrJson(%j) == %j", (input, expected) => {
+    expect(normalizeQrJson(input)).toEqual(expected);
 });

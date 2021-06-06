@@ -1,5 +1,7 @@
 import QRious from "qrious";
 import { getXSRFToken } from "./util";
+import { normalizeQrJson } from "./normalize";
+import { validateOne } from "./validate";
 import __ from "./translate";
 import {
     encryptValue,
@@ -9,40 +11,67 @@ import {
 } from "./encryption";
 import { setFormMessage, setFieldValidation } from "./forms-util";
 
-export const parseQrCode = (event) => {
-    const qrCodeData = event.target.value;
-    let parsedQrData = null;
-    const failedPreview = document.getElementById("confirm_name_failed");
-    const namePreview = document.getElementById("confirm_name");
+/**
+ * @param {Event} event
+ */
+export const parseQrCodeOrDossierId = (event) => {
+    const form = event.target.closest("form");
+    const errorElement = form.querySelector("#qr_code_or_dossier_id_error");
+    const successElement = form.querySelector("#qr_scan_success");
+    const confirmElement = form.querySelector("#qr_confirm");
+    const dossierIdElement = form.dossier_id;
+    errorElement.classList.add("hidden");
+    successElement.classList.add("hidden");
+    confirmElement.classList.add("hidden");
+
+    let data = event.target.value;
+
+    if (!data) return;
+
+    const maybeJson = /{\s*"/.test(data);
+
+    if (!maybeJson) {
+        dossierIdElement.value = data;
+        const error = validateOne(data, ["required", "base32", "minimum:6"]);
+        if (error) {
+            setFormMessage(errorElement, error);
+        }
+        return;
+    }
+
     try {
-        parsedQrData = JSON.parse(qrCodeData);
+        data = JSON.parse(normalizeQrJson(data));
+        if (!data.dossier_id || !data.label) {
+            throw new Error("Incomplete QR-code data");
+        }
     } catch (error) {
-        setFormMessage(failedPreview, __("Failed to read QR code"));
+        console.error(error);
+        setFormMessage(
+            errorElement,
+            __(
+                "Please enter a dossier ID or scan a dossier QR code. Make sure the field is empty before scanning the code."
+            )
+        );
         return;
     }
-    if (!parsedQrData.dossier_id || !parsedQrData.label) {
-        setFormMessage(failedPreview, __("Failed to read QR code"));
-        return;
-    } else if (parsedQrData) {
-        failedPreview.classList.add("hidden");
-        namePreview.innerHTML = parsedQrData.label;
-        [
-            "dossier_id",
-            "date_of_vaccination",
-            "vaccine_name",
-            "location",
-            "lot_number",
-            "vaccination_number",
-            "selection_criterion",
-        ].forEach((fieldId) => {
-            if (parsedQrData[fieldId]) {
-                const field = document.getElementById(fieldId);
-                if (field) {
-                    field.value = parsedQrData[fieldId];
-                }
-            }
-        });
-    }
+
+    form.querySelector("#confirm_dossier_id").innerText = data.dossier_id;
+    form.querySelector("#confirm_name").innerText = data.label;
+    [
+        "dossier_id",
+        "date_of_vaccination",
+        "vaccine_name",
+        "location",
+        "lot_number",
+        "vaccination_number",
+        "selection_criterion",
+    ].forEach((field) => {
+        if (form[field] && data[field]) {
+            form[field].value = data[field];
+        }
+    });
+    confirmElement.classList.remove("hidden");
+    setFormMessage(successElement, __("QR scan successful."));
 };
 
 function generateDossierResults(dossiers) {
@@ -247,13 +276,19 @@ export const submitDossier = async (
         }
     });
 
+    const name = [];
+    if (originalFormData.first_name) name.push(originalFormData.first_name);
+    if (originalFormData.prefix_surname)
+        name.push(originalFormData.prefix_surname);
+    if (originalFormData.surname) name.push(originalFormData.surname);
+
     new QRious({
         element: document.getElementById("qr"),
         size: 200,
         value: JSON.stringify({
             dossier_id: data.dossierId,
             date_of_vaccination: originalFormData["date_of_vaccination"],
-            label: `${originalFormData["first_name"]} ${originalFormData["prefix_surname"]} ${originalFormData["surname"]}`,
+            label: name.join(" "),
         }),
     });
 };

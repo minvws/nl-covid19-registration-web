@@ -8,6 +8,11 @@ export const sanitizeRecord = (registration) => {
     ) {
         return registration;
     }
+    if (registration.type === "dossier_vaccination") {
+        const result = Object.assign({}, registration);
+        delete result.qr_code_or_dossier_id;
+        return result;
+    }
     if (registration.type === "bsn") {
         return Object.assign({}, registration, { zorgnummer: "" });
     }

@@ -2,6 +2,7 @@
 import "@kingshott/iodine";
 import { validateAgbCodes } from "./async-validate";
 import __ from "./translate";
+import { isValidBase32 } from "./base32";
 
 Iodine.addRule("bsn", (value) => {
     let max_bsn_length = 9;
@@ -106,6 +107,7 @@ Iodine.addRule("date_of_birth", isDateOfBirth);
 Iodine.addRule("bescas_location", isBescasLocation);
 Iodine.addRule("island_code", isIslandCode);
 Iodine.addRule("before_future", IsBeforeFuture);
+Iodine.addRule("base32", isValidBase32);
 
 Iodine.setErrorMessages({
     bsn: __("Please use a valid BSN"),
@@ -136,8 +138,16 @@ Iodine.setErrorMessages({
     lot_number_date_mismatch: __(
         "The date of the vaccination date is before the entry date of this vaccine"
     ),
+    base32: __(
+        "Valid input includes 0-9 and A-Z. The last character may also be *, ~, $ or =."
+    ),
 });
 
+/**
+ * @param {unknown} value
+ * @param {string[]} rules
+ * @return {false|string}
+ */
 export const validateOne = (value, rules) => {
     const result = Iodine.is(value, rules);
     if (typeof result === "string") {
@@ -417,7 +427,7 @@ const rulesByType = {
         date_of_birth: ["optional", "date_of_birth"],
     }),
     dossier_vaccination: {
-        dossier_id: ["required"],
+        dossier_id: ["required", "base32", "minimum:6"],
         vaccine_name: ["required"],
         lot_number: ["required"],
         date_of_vaccination: ["required", "date_string"],

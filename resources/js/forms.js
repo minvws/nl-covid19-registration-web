@@ -5,7 +5,11 @@ import { validateBackend, validateRecord, validTypes } from "./validate";
 import { normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
-import { submitDossier, requestNameData, parseQrCode } from "./dossier";
+import {
+    submitDossier,
+    requestNameData,
+    parseQrCodeOrDossierId,
+} from "./dossier";
 import { sanitizeRecord } from "./sanitize";
 import __ from "./translate";
 import {
@@ -29,6 +33,12 @@ const remember = [
 ];
 
 const switchableFields = ["bsn", "zorgnummer"];
+
+const vaccineBatchFields = [
+    "date_of_vaccination",
+    "vaccine_name",
+    "lot_number",
+];
 
 /**
  * Show temporary password in the edit user view
@@ -260,7 +270,13 @@ export const initForms = async () => {
 
         // Clear validation message on field when user changes it
         registerVaccinationForm.addEventListener("input", function (event) {
-            setFieldValidation(event.target, "");
+            if (vaccineBatchFields.indexOf(event.target.name) !== -1) {
+                vaccineBatchFields.forEach((field) => {
+                    setFieldValidation(registerVaccinationForm[field], "");
+                });
+            } else {
+                setFieldValidation(event.target, "");
+            }
         });
     }
 
@@ -358,16 +374,15 @@ export const initForms = async () => {
             submitRegisterVaccination
         );
 
-        // Add event listener for looking up names
-        const qrCodeField = document.querySelector("#qr_code");
-        qrCodeField.addEventListener("input", parseQrCode);
+        const qrCodeField = document.querySelector("#qr_code_or_dossier_id");
 
-        dossierImportVaccinationForm.addEventListener(
-            "input",
-            function (event) {
+        dossierImportVaccinationForm.addEventListener("input", (event) => {
+            if (event.target == qrCodeField) {
+                parseQrCodeOrDossierId(event);
+            } else {
                 setFieldValidation(event.target, "");
             }
-        );
+        });
     }
 
     const logoutLink = document.querySelector("#logout");

@@ -1,12 +1,18 @@
+import { invertCase } from "./util";
+import { normalizeBase32 } from "./base32";
+
 const trim = (value) => value.trim();
 const replace = (pattern, replacement = "") => {
     const regexp = new RegExp(pattern, "g");
     return (value) => value.replace(regexp, replacement);
 };
+/**
+ * @param {string} value
+ * @return {string}
+ */
 const removeLeadingZeros = (value) => {
-    // Only do this for integers to prevent the removal of '0' in vaccine_name
-    if (parseInt(value)) {
-        return value.toString().replace(/\b0+/g, "");
+    if (/^\d+$/.test(value)) {
+        return String(parseInt(value, 10));
     }
     return value;
 };
@@ -111,6 +117,7 @@ const rules = {
         replace(/^(?:"{3})(.*)(?:"{3})$/, "$1"),
     ],
     note: [],
+    dossier_id: [normalizeBase32],
     default: [trim],
 };
 
@@ -133,3 +140,13 @@ export const normalizeRecord = (record) => {
         return result;
     }, {});
 };
+
+// NB: won't work with utf8 keys, but those are unlikely to be used
+const capitalizedJsonKeyPattern = /"[A-Z]+[^"]*"\s*:/;
+
+/**
+ * @param {string} input
+ * @return {string}
+ */
+export const normalizeQrJson = (input) =>
+    capitalizedJsonKeyPattern.test(input) ? invertCase(input) : input;

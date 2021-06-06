@@ -28,42 +28,45 @@
                 <input type="hidden" name="type" value="dossier_vaccination">
                 @error('pubkey') <p class="error">{{ $message }}</p>@enderror
 
+                <input type="hidden" id="dossier_id" name="dossier_id" required />
+                <x-input-error for="dossier_id" id="dossier_id_error" />
+
                 <p class="error hidden" id="submitError" role="alert">
                     {{ __('The registration of the vaccination failed, please check the information in the form') }}
                 </p>
 
+
                 <fieldset>
-                    <legend id="registration-legend">{{ __('QR scan') }}</legend>
-
-                    <div>
-                        <label for="qr_code">{{ __('QR scan') }}</label>
+                    <legend>{{ __('Dossier') }}</legend>
+                    <div id="qr_scan">
+                        <label for="qr_code_or_dossier_id">{{ __('QR scan or dossier ID') }}</label>
                         <div>
-                            <textarea id="qr_code" name="qr_code" aria-describedby="qr_code_error"></textarea>
-                            <x-input-error for="qr_code" id="qr_code_error" />
+                            <x-required />
+                            <textarea
+                                id="qr_code_or_dossier_id"
+                                name="qr_code_or_dossier_id"
+                                required
+                                aria-describedby="qr_code_or_dossier_id_error"></textarea>
+                            <x-input-error for="qr_code_or_dossier_id" id="qr_code_or_dossier_id_error" />
                         </div>
                     </div>
 
-                    <div>
-                        <label>{{  __('Name') }}</label>
+                    <p id="qr_scan_success" class="confirmation hidden"></p>
+
+                    <dl id="qr_confirm" class="hidden">
                         <div>
-                            <div id="confirm_name_failed"></div>
-                            <div id="confirm_name"></div>
-                            <p class="error hidden"></p>
+                            <dt>{{  __('Dossier ID') }}</dt>
+                            <dd id="confirm_dossier_id"></dd>
                         </div>
-                    </div>
+                        <div>
+                            <dt>{{  __('Name') }}</dt>
+                            <dd id="confirm_name"></dd>
+                        </div>
+                    </dl>
                 </fieldset>
 
                 <fieldset>
-                    <legend>{{ __('Or manual entry') }}</legend>
-
-                    <div>
-                        <label for="dossier_id">{{ __('Dossier ID') }}</label>
-                        <div>
-                            <input id="dossier_id" name="dossier_id" aria-describedby="dossier_id_error" />
-                            <x-input-error for="dossier_id" id="dossier_id_error" />
-                        </div>
-                    </div>
-
+                    <legend>{{ __('Vaccination') }}</legend>
                     <div>
                         <label for="vaccine_name">{{  __('Vaccine name') }}</label>
                         <div>
