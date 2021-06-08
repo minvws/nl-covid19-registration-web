@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AssetController;
+use App\Http\Controllers\AuditTrailRequestController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DossierController;
 use App\Http\Controllers\InspectionRequestController;
@@ -9,7 +10,6 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UziController;
 use App\Http\Controllers\UziWhitelistController;
-use App\Http\Controllers\VaccinationApiController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
@@ -135,6 +135,77 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
     });
 });
 
+
+Route::middleware(['auditor', 'password.chosen'])->group(function () {
+
+    Route::resource(
+        'audit-trail-request',
+        AuditTrailRequestController::class
+    )->only([
+        'createPersonRequest',
+        'createRegistrantRequest',
+        'storePersonRequest',
+        'storeRegistrantRequest',
+        'index',
+        'detail',
+        'mark'
+    ]);
+
+    Route::get(
+        '/audit-trail-request/create-person-request',
+        [AuditTrailRequestController::class, 'createPersonRequest']
+    )
+        ->name("audit-trail-request.create-person-request");
+
+    Route::get(
+        '/audit-trail-request/create-registrant-request',
+        [AuditTrailRequestController::class, 'createRegistrantRequest']
+    )
+        ->name("audit-trail-request.create-registrant-request");
+
+    Route::post(
+        '/audit-trail-request/store-registrant-request',
+        [AuditTrailRequestController::class, 'storeRegistrantRequest']
+    )
+        ->name("audit-trail-request.store-registrant-request");
+
+    Route::post(
+        '/audit-trail-request/store-person-request',
+        [AuditTrailRequestController::class, 'storePersonRequest']
+    )
+        ->name("audit-trail-request.store-person-request");
+
+    Route::post(
+        '/audit-trail-request/store-organisation-request',
+        [AuditTrailRequestController::class, 'storeOrganisationRequest']
+    )
+        ->name("audit-trail-request.store-organisation-request");
+
+    Route::post(
+        '/audit-trail-request/mark-read/{uuid}',
+        [AuditTrailRequestController::class, 'markRead']
+    )
+        ->name("audit-trail-request.markRead");
+
+    Route::get(
+        '/audit-trail-request/view/{uuid}',
+        [AuditTrailRequestController::class, 'view']
+    )
+        ->name("audit-trail-request.view");
+
+    Route::get(
+        '/audit-trail-request/fetch/{uuid}',
+        [AuditTrailRequestController::class, 'fetch']
+    )
+        ->name("audit-trail-request.fetch");
+
+    Route::post(
+        '/audit-trail-request/request-page',
+        [AuditTrailRequestController::class, 'requestPage']
+    )
+        ->name("audit-trail-request.request-page");
+});
+
 // Imported from Fortify
 Route::group(['middleware' => config('fortify.middleware', ['web'])], function () {
     $enableViews = config('fortify.views', true);
@@ -210,18 +281,4 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
         Route::post('/two-factor-challenge', [TwoFactorAuthenticatedSessionController::class, 'store'])
             ->middleware(['guest']);
     }
-});
-
-
-// Machine 2 machine interface
-Route::group(["prefix" => 'v1'], function () {
-    Route::get('pubkey', [VaccinationApiController::class, 'getPubkey'])->name("api.v1.pubkey");
-
-    Route::middleware(['api'])->group(function () {
-        Route::post('upload', [VaccinationApiController::class, 'upload'])->name("api.v1.upload");
-        Route::get('notifications', [VaccinationApiController::class, 'getNotifications'])
-            ->name("api.v1.notifications");
-        Route::post('notifications/markResolved', [VaccinationApiController::class, 'markNotificationResolved'])
-            ->name("api.v1.notification.resolve");
-    });
 });

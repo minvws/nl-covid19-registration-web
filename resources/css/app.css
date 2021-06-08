@@ -42,15 +42,29 @@ form.horizontal-view.sedula > .sedula-field {
 }
 
 /* ID preview on dossier/create */
-#id_card_preview dl {
-    display: flex;
-    flex-direction: column;
-}
-
-#id_card_preview dd {
-    font-size: 0.875rem;
-    color: rgba(0, 123, 199, 1); /* hemelblauw */
-    margin-left: 0;
+#id_card_preview {
+    & dl {
+        display: flex;
+        flex-direction: column;
+        float: left;
+        max-width: 66.66%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 1rem;
+        background: #e3f6f7;
+    }
+    & dd {
+        font-size: 0.875rem;
+        color: rgba(0, 123, 199, 1); /* hemelblauw */
+        margin-left: 0;
+        display: inline;
+    }
+    & dt {
+        width: auto;
+        float: none;
+        display: inline;
+        white-space: normal;
+    }
 }
 
 /* "Previous dossiers" summary on dossier/create */

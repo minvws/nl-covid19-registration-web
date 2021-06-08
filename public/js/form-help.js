@@ -1,4 +1,4 @@
-(function () {
+(function (exports) {
 	'use strict';
 
 	/**
@@ -23,11 +23,31 @@
 		}
 	}
 
+	/**
+	 * Set up a MutationObserver. Returns a disconnect function.
+	 * @param {() => void} handler
+	 * @return {undefined|() => void}
+	 */
+	function onDomUpdate(handler) {
+		if ("MutationObserver" in window) {
+			var observer = new MutationObserver(handler);
+			observer.observe(document, { childList: true, subtree: true });
+			return observer.disconnect.bind(observer);
+		}
+	}
+
 	// @ts-check
 
-	onDomReady(function () {
+	onDomReady(initFormHelp);
+	onDomUpdate(initFormHelp);
+
+	/**
+	 * Collapse collapsible explanations. Safe to call again to collapse newly
+	 * added collapsible explanations.
+	 */
+	function initFormHelp() {
 		findCollapsibleExplanations().forEach(collapseExplanation);
-	});
+	}
 
 	/**
 	 * @return {HTMLElement[]}
@@ -48,10 +68,20 @@
 		);
 		for (var i = 0; i < explanations.length; i++) {
 			var explanation = /** @type {HTMLElement} */ (explanations[i]);
-			var previousSibling = /** @type {HTMLElement} */ (explanation.previousSibling);
+			var previousSibling = /** @type {HTMLElement} */ (
+				explanation.previousSibling
+			);
 			if (
-				previousSibling.tagName !== "DIV" ||
-				previousSibling.querySelector("input, textarea, select")
+				previousSibling.tagName === "DIV" &&
+				!previousSibling.querySelector("input, textarea, select")
+			) {
+				continue;
+			}
+			var nextSibling = /** @type {HTMLElement} */ (explanation.nextSibling);
+			if (
+				!nextSibling ||
+				nextSibling.tagName !== "BUTTON" ||
+				!nextSibling.classList.contains("help-button")
 			) {
 				result.push(explanation);
 			}
@@ -101,4 +131,10 @@
 		}
 	}
 
-}());
+	exports.initFormHelp = initFormHelp;
+
+	Object.defineProperty(exports, '__esModule', { value: true });
+
+	return exports;
+
+}({}));

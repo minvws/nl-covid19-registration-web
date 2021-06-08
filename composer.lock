@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "661fbda194d0c1de2efb15e801f3be06",
+    "content-hash": "494110361161e0f5396a84d5688108bd",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -2204,6 +2204,86 @@
                 }
             ],
             "time": "2021-01-18T20:58:21+00:00"
+        },
+        {
+            "name": "minvws/puzi-laravel",
+            "version": "0.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/minvws/pUZI-laravel.git",
+                "reference": "0e03a587ce169a0f11d5c52046069a5f23b04f1e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/minvws/pUZI-laravel/zipball/0e03a587ce169a0f11d5c52046069a5f23b04f1e",
+                "reference": "0e03a587ce169a0f11d5c52046069a5f23b04f1e",
+                "shasum": ""
+            },
+            "require": {
+                "laravel/framework": "^6.0|^7.0|^8.0",
+                "minvws/puzi-php": "^0.5",
+                "php": ">=7.3"
+            },
+            "require-dev": {
+                "mockery/mockery": "^1.4",
+                "orchestra/testbench": "^6.13",
+                "phpstan/phpstan": "^0.12.80",
+                "phpunit/phpunit": "^9.5",
+                "squizlabs/php_codesniffer": "^3.5",
+                "vimeo/psalm": "^4.4"
+            },
+            "type": "laravel",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "MinVWS\\PUZI\\Laravel\\UziServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "MinVWS\\PUZI\\Laravel\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "EUPL-1.2"
+            ],
+            "authors": [
+                {
+                    "name": "Anne Jan Brouwer",
+                    "email": "brouwer@annejan.com"
+                },
+                {
+                    "name": "Nick ten Cate",
+                    "email": "nick@nicktencate.com"
+                },
+                {
+                    "name": "Mendel Mobach",
+                    "email": "mendel@mobach.nl"
+                },
+                {
+                    "name": "Joshua Thijssen",
+                    "email": "jthijssen@noxlogic.nl"
+                }
+            ],
+            "description": "Laravel authentication middleware for UZI passes.",
+            "keywords": [
+                "UZI",
+                "asn.1",
+                "asn1",
+                "crypto",
+                "cryptography",
+                "security",
+                "signature",
+                "x.509",
+                "x509"
+            ],
+            "support": {
+                "issues": "https://github.com/minvws/pUZI-laravel/issues",
+                "source": "https://github.com/minvws/pUZI-laravel/tree/0.2.0"
+            },
+            "time": "2021-04-06T08:51:17+00:00"
         },
         {
             "name": "minvws/puzi-php",

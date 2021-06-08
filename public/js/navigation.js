@@ -1,4 +1,4 @@
-(function () {
+(function (exports) {
 	'use strict';
 
 	/**
@@ -53,17 +53,23 @@
 
 	// @ts-check
 
-	onDomReady(function () {
+	onDomReady(initNaviation);
+
+	/**
+	 * Add responsive behaviour to header navigation. Safe to call again to make a
+	 * newly added header navigation responsive.
+	 */
+	function initNaviation() {
 		var headers = document.querySelectorAll("header:not(.breadcrumbs)");
 		for (var i = 0; i < headers.length; i++) {
 			var nav = headers[i].querySelector("nav");
-			if (!nav) {
+			if (!nav || nav.querySelector(".menu_toggle")) {
 				continue;
 			}
 			var isCondensed = headers[i].className.indexOf("condensed") !== -1;
 			makeResponsive(/** @type {HTMLElement} */ (nav), isCondensed);
 		}
-	});
+	}
 
 	/**
 	 * @param {HTMLElement} nav
@@ -138,4 +144,10 @@
 		};
 	}
 
-}());
+	exports.initNaviation = initNaviation;
+
+	Object.defineProperty(exports, '__esModule', { value: true });
+
+	return exports;
+
+}({}));

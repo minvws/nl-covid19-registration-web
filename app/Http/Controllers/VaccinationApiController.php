@@ -43,6 +43,7 @@ class VaccinationApiController extends BaseController
 
     /**
      * @return JsonResponse
+     * @throws \MinVWS\PUZI\Exceptions\UziException
      */
     public function upload(ApiRequest $request)
     {
@@ -68,7 +69,9 @@ class VaccinationApiController extends BaseController
     }
 
     /**
+     * @param ApiRequest $request
      * @return JsonResponse
+     * @throws \MinVWS\PUZI\Exceptions\UziException
      */
     public function getNotifications(ApiRequest $request): JsonResponse
     {
@@ -88,6 +91,7 @@ class VaccinationApiController extends BaseController
 
     /**
      * @return JsonResponse
+     * @throws \MinVWS\PUZI\Exceptions\UziException
      */
     public function markNotificationResolved(ApiResolveNotificationRequest $request)
     {

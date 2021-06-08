@@ -24,6 +24,11 @@
                     </x-nav-item>
                     @endif
                     @endif
+                    @if(Auth::user()->is_auditor)
+                        <x-nav-item href="{{ route('audit-trail-request.index') }}" :active="request()->routeIs('audit-trail-request.*')">
+                                {{ __('Request logdata') }}
+                        </x-nav-item>
+                    @endif
                     @if(config('app.mode') !== 'ZKVI')
                     <x-nav-item href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')">
                         {{ __('Additional documentation') }}

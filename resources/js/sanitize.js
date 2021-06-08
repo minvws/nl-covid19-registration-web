@@ -4,7 +4,8 @@
 export const sanitizeRecord = (registration) => {
     if (
         registration.type === "dossier" ||
-        registration.type == "dossier-manual-input"
+        registration.type == "dossier-manual-input" ||
+        registration.type == "audit_trail_person"
     ) {
         return registration;
     }

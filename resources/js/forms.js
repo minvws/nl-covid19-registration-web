@@ -17,6 +17,7 @@ import {
     clearFormValidation,
     updateFormFieldRequiredStates,
 } from "./forms-util";
+import { initAuditTrailFilters } from "./audit-trails";
 
 // Fields to remember and pre-fill
 const remember = [
@@ -103,7 +104,7 @@ async function submitRegisterVaccination(event) {
 
     // Only check extra values in the backend if the entire form is correct
     // to reduce backend calls
-    if (!errors.length) {
+    if (!errors.length && formData["validate_agb_code_route"]) {
         backendErrors = await validateBackend([formData], {
             agbCode: formData["validate_agb_code_route"],
         });
@@ -384,6 +385,26 @@ export const initForms = async () => {
             }
         });
     }
+
+    // Add audit trail request form
+    const auditTrailRequestForm = document.querySelector("#audit_trail_person");
+    if (auditTrailRequestForm) {
+        auditTrailRequestForm.addEventListener(
+            "submit",
+            submitRegisterVaccination
+        );
+    }
+
+    const auditTrailRegistrantRequestForm = document.querySelector(
+        "#audit_trail_registrant"
+    );
+    if (auditTrailRegistrantRequestForm) {
+        auditTrailRegistrantRequestForm.addEventListener(
+            "submit",
+            submitRegisterVaccination
+        );
+    }
+    initAuditTrailFilters();
 
     const logoutLink = document.querySelector("#logout");
     if (logoutLink) {

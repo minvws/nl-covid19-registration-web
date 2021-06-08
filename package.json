@@ -35,7 +35,9 @@
         "qrious": "^4.0.2"
     },
     "resolutions": {
-        "lodash": "^4.17.21"
+        "css-what": "^5.0.1",
+        "lodash": "^4.17.21",
+        "meow": "^8.0.0"
     },
     "devDependencies": {
         "@babel/core": "^7.14.0",
@@ -51,7 +53,7 @@
         "conventional-changelog-cli": "^2.1.1",
         "coverage-badges": "^1.0.4",
         "cross-env": "^7.0",
-        "cssnano": "^5.0.2",
+        "cssnano": "^5.0.5",
         "cypress": "^6.4.0",
         "cypress-movie": "^3.0.5",
         "eslint": "^7.25.0",

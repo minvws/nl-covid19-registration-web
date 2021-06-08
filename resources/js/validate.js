@@ -36,6 +36,7 @@ export const validTypes = Object.freeze([
     "dossier",
     "dossier-manual-input",
     "dossier_vaccination",
+    "audit-trail-person",
 ]);
 
 const yobPattern = /^(19|20)[0-9]{2}$/;
@@ -440,6 +441,20 @@ const rulesByType = {
         surname: ["required", "string"],
         location: ["required", "string", "minimum:1", "maximum:128"],
     }),
+    audit_trail_person: Object.assign(
+        {},
+        {
+            bsn: ["required", "numeric", "bsn"],
+            date_of_birth: ["required", "date_of_birth"],
+            surname: ["required"],
+        }
+    ),
+    audit_trail_registrant: Object.assign(
+        {},
+        {
+            registrant: ["required"],
+        }
+    ),
     sedula: Object.assign({}, baseRules, {
         sedula: ["required", "minimum:9", "maximum:9"],
         date_of_birth: ["required", "before_future"],
