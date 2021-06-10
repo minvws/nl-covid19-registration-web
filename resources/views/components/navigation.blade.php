@@ -29,6 +29,11 @@
                                 {{ __('Request logdata') }}
                         </x-nav-item>
                     @endif
+                    @if(ENV('FEAT_INSPECTION_REQUESTS'))
+                        <x-nav-item href="{{ route(config('routes.inspection-requests').'.index') }}" :active="request()->routeIs('inspection-requests.*')">
+                                {{ __('Inspection requests') }}
+                        </x-nav-item>
+                    @endif
                     @if(config('app.mode') !== 'ZKVI')
                     <x-nav-item href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')">
                         {{ __('Additional documentation') }}

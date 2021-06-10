@@ -131,7 +131,26 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             'create',
             'store',
             'index',
+            'view'
         ])->middleware('feature-flag');
+
+        Route::get(
+            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/view/{uuid}",
+            [InspectionRequestController::class, 'view']
+        )
+            ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".view");
+
+        Route::get(
+            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/fetch/{uuid}",
+            [InspectionRequestController::class, 'fetch']
+        )
+            ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".fetch");
+
+        Route::post(
+            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/mark/{uuid}",
+            [InspectionRequestController::class, 'markRead']
+        )
+            ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".mark");
     });
 });
 

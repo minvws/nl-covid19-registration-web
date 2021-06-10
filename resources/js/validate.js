@@ -5,6 +5,8 @@ import __ from "./translate";
 import { isValidBase32 } from "./base32";
 
 Iodine.addRule("bsn", (value) => {
+    if (!value) return true;
+
     let max_bsn_length = 9;
     let min_bsn_length = 8;
     let char_count = value.length;
@@ -100,7 +102,7 @@ const isIslandCode = (value) => {
 };
 
 const isDateOfBirth = (value) =>
-    isYOB(value) || (isDateString(value) && isYOB(value.slice(0, 4)));
+    !value || isYOB(value) || (isDateString(value) && isYOB(value.slice(0, 4)));
 
 Iodine.addRule("year_of_birth", isYOB);
 Iodine.addRule("date_string", isDateString);
@@ -142,6 +144,9 @@ Iodine.setErrorMessages({
     base32: __(
         "Valid input includes 0-9 and A-Z. The last character may also be *, ~, $ or =."
     ),
+    empty_inspection_request: __(
+        "Enter at least one filter in the inspection request form"
+    ),
 });
 
 /**
@@ -173,6 +178,7 @@ export const validateOne = (value, rules) => {
  * @param rules
  * @param vaccineProductNames
  * @param vaccinationBatches
+ * @param type
  * @return array|false
  */
 export const validateMulti = (
@@ -201,35 +207,39 @@ export const validateMulti = (
         });
     }
     if ("vaccine_name" in rules) {
-        const vaccineNameError = validateVaccineName(
-            values["vaccine_name"],
-            JSON.parse(vaccineProductNames)
-        );
-        if (vaccineNameError) {
-            errors.push({
-                key: "vaccine_name",
-                error: vaccineNameError,
-            });
+        if (
+            rules["vaccine_name"][0] != "optional" ||
+            values["vaccine_name"] != ""
+        ) {
+            const vaccineNameError = validateVaccineName(
+                values["vaccine_name"],
+                JSON.parse(vaccineProductNames)
+            );
+            if (vaccineNameError) {
+                errors.push({
+                    key: "vaccine_name",
+                    error: vaccineNameError,
+                });
+            }
         }
     }
     if ("lot_number" in rules) {
         if (
-            rules["lot_number"][0] == "optional" &&
-            values["lot_number"] == ""
+            rules["lot_number"][0] != "optional" &&
+            values["lot_number"] != ""
         ) {
-            return errors.length ? errors : false;
-        }
-        const vaccinationLotNumberError = validateLotNumber(
-            values["lot_number"],
-            values["date_of_vaccination"],
-            JSON.parse(vaccinationBatches),
-            values["vaccine_name"]
-        );
-        if (vaccinationLotNumberError) {
-            errors.push({
-                key: "lot_number",
-                error: vaccinationLotNumberError,
-            });
+            const vaccinationLotNumberError = validateLotNumber(
+                values["lot_number"],
+                values["date_of_vaccination"],
+                JSON.parse(vaccinationBatches),
+                values["vaccine_name"]
+            );
+            if (vaccinationLotNumberError) {
+                errors.push({
+                    key: "lot_number",
+                    error: vaccinationLotNumberError,
+                });
+            }
         }
     }
     return errors.length ? errors : false;
@@ -465,6 +475,14 @@ const rulesByType = {
         location: ["required"],
         street_name: ["required"],
     }),
+    inspection_request: Object.assign(
+        {},
+        {
+            bsn: ["required", "bsn"],
+            date_of_birth: ["required", "date_of_birth"],
+            reason: ["required", "string"],
+        }
+    ),
 };
 
 /**

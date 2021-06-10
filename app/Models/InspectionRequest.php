@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Auth;
+use Eloquent;
+use Carbon\Carbon;
 use App\Exceptions\InspectionRequestCreationException;
 use App\Models\Casts\SmimeCast;
-use Carbon\Carbon;
-use Eloquent;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use ErrorException;
-use Auth;
 use App\Models\Traits\HasClientSidePublicKey;
 use App\Models\Traits\HasServerSidePublicKey;
 use App\Models\Traits\HasUuid;
+use Exception;
 
 /**
  * App\Models\InspectionRequest
@@ -27,7 +27,7 @@ use App\Models\Traits\HasUuid;
  * @property string $requester
  * @property string $keyid_client
  * @property string $keyid_server
- * @property string $request
+ * @property string $registration
  * @property string $response
  * @method static Builder|Vaccination newModelQuery()
  * @method static Builder|Vaccination newQuery()
@@ -52,13 +52,24 @@ final class InspectionRequest extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'request',
+        'registration',
+        'resolved'
+    ];
+
+    /**
+     * The attributes that should be mutated to dates.
+     *
+     * @var string[]
+     */
+    protected $dates = [
+        'synchronised_at'
     ];
 
     protected $casts = [
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
-        'request' => SmimeCast::class,
+        'resolved' => 'boolean',
+        'registration' => SmimeCast::class,
     ];
 
     protected static function boot()
@@ -75,5 +86,37 @@ final class InspectionRequest extends Model
                 $request->requester = $user->email;
             }
         );
+    }
+
+    /**
+     * @param string $key
+     * @return string
+     */
+    public function getLocalizedEncryptedResponse(string $key): string
+    {
+        // Decrypt using the inspections key
+        $response = $this->response;
+        $keypair = sodium_crypto_box_keypair_from_secretkey_and_publickey(
+            config('crypto.inspections_key'),
+            config('crypto.inspections_public_key')
+        );
+        $decryptedResponse = sodium_crypto_box_seal_open(
+            sodium_hex2bin($response),
+            $keypair
+        );
+
+        if (!$decryptedResponse) {
+            throw new Exception("Decryption failed.");
+        }
+
+        // Encrypt again using provided frontend key
+        $encrypted = sodium_bin2hex(
+            sodium_crypto_box_seal(
+                $decryptedResponse,
+                sodium_hex2bin($key)
+            )
+        );
+        sodium_memzero($decryptedResponse);
+        return $encrypted;
     }
 }

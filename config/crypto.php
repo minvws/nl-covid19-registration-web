@@ -26,6 +26,13 @@ return [
     // Zkvi ca certificate to talk to BSN endpoint (harrie-12)
     'zkvi_bsn_ca' => env("BSN_SSL_CA"),
 
+    // Key to decrypt inspection requests coming from harrie-5
+    // Data will be encrypted again by the frontend / client / javascript
+    'inspections_key' => base64_decode(env('INSPECTIONS_KEY')),
+
+    // Public key to encrypt inspection information 'on the way back' from harrie-5
+    'inspections_public_key' => base64_decode(env('INSPECTIONS_PUBLIC_KEY')),
+
     // Key to decrypt audit requests coming from harrie-5
     // Data will be encrypted again by the frontend / client / javascript
     'audits_key' => base64_decode(env('AUDITS_KEY')),

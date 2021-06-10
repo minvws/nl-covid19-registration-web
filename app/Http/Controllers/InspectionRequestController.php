@@ -5,15 +5,18 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Exceptions\InspectionRequestCreationException;
+use App\Http\Requests\InspectionRequestMarkReadRequest;
 use App\Http\Requests\InspectionRequestStoreRequest;
 use App\Models\InspectionRequest;
 use App\Models\User;
 use App\Models\VaccineBatch;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Throwable;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 
 /**
  * Class InspectionRequestController
@@ -48,8 +51,69 @@ final class InspectionRequestController extends BaseController
         $user = Auth::user();
 
         return view(self::INSPECTION_REQUESTS . '/index', [
-            "requests" => InspectionRequest::where('requester', $user->email)->whereNotNull('response')->get(),
+            "requests" => InspectionRequest::where('requester', $user->email)
+            ->where("resolved", false)->get()
         ]);
+    }
+
+    /**
+     * @return View|Factory|RedirectResponse
+     */
+    public function view(string $uuid)
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        $inspectionRequest = InspectionRequest::where("id", $uuid)->first();
+        if (!$inspectionRequest || $user->email != $inspectionRequest->requester) {
+            return redirect()->route(config('routes.inspection-requests') . '.index')
+            ->with('error', __('Inspection request not found.'));
+        }
+
+        return view(self::INSPECTION_REQUESTS . '/view', [
+            "request" => $inspectionRequest
+        ]);
+    }
+
+    /**
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function fetch(Request $request, string $uuid): JsonResponse
+    {
+        /** @var string $pubKey */
+        $pubKey = $request->header('X-PUBKEY');
+
+        /** @var User $user */
+        $user = Auth::user();
+
+        $inspectionRequest = InspectionRequest::where('id', $uuid)->first();
+
+        // Security: only the requester should be allowed to view the inspection requests using this endpoint
+        if (!$inspectionRequest || $user->email != $inspectionRequest->requester || !$pubKey) {
+            return response()->json(['success' => false]);
+        }
+
+        $out = $inspectionRequest->getLocalizedEncryptedResponse($pubKey);
+
+        return response()->json(['response' => $out, 'success' => true]);
+    }
+
+    /**
+     * @return RedirectResponse
+     */
+    public function markRead(InspectionRequestMarkReadRequest $request, string $uuid)
+    {
+        $inspectionRequest = InspectionRequest::where('id', $uuid)->first();
+        if (!$inspectionRequest) {
+            return redirect()->route(config('routes.inspection-requests') . '.index');
+        }
+
+        $inspectionRequest->resolved = true;
+        $inspectionRequest->read_at = now();
+        $inspectionRequest->save();
+
+        return redirect()->route(config('routes.inspection-requests') . '.index');
     }
 
     /**
@@ -61,13 +125,13 @@ final class InspectionRequestController extends BaseController
     {
         try {
             InspectionRequest::create([
-                "request" => $request->encodeFilterData(),
+                "registration" => $request->encodeFilterData(),
             ]);
         } catch (Throwable $e) {
             throw InspectionRequestCreationException::fromPrevious($e);
         }
 
-        return redirect()->route(config('routes.inspection-requests') . '.create')
+        return redirect()->route(config('routes.inspection-requests') . '.index')
             ->with('success', __('Inspection request filed.'));
     }
 }

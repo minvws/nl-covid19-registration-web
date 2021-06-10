@@ -308,17 +308,31 @@ class AuditTrailRequestController extends BaseController
         }
 
         $aggregate = null;
+        $eventCodes = [];
         // Get the aggregate information if available
         if ($auditTrailRequest->aggregate) {
             $aggregateRequest = $auditTrailRequest->aggregate;
             if ($aggregateRequest->response) {
                 $aggregate = $aggregateRequest->getLocalizedEncryptedResponse($pubKey);
+                $eventCodes = $aggregateRequest->getEventCodeInfo($pubKey);
             }
+        }
+
+        // For organisations we only have one request
+        if ($auditTrailRequest->request_type == "organisation") {
+            $eventCodes = $auditTrailRequest->getEventCodeInfo($pubKey);
         }
 
         // Get the information from this request
         $out = $auditTrailRequest->getLocalizedEncryptedResponse($pubKey);
 
-        return response()->json(['response' => $out, 'aggregate' => $aggregate, 'success' => true]);
+        // Create mapping for all event codes that have been used
+
+        return response()->json([
+            'response' => $out,
+            'aggregate' => $aggregate,
+            'eventCodeLegend' => $eventCodes,
+            'success' => true
+        ]);
     }
 }

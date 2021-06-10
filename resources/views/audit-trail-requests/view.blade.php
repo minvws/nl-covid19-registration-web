@@ -127,16 +127,6 @@
                             <div>
                                 <select name="event" id="audit-event-filter">
                                     <option value=""></option>
-                                    <option value="010001">010001 - Inzage BSN bij SBV-Z</option>
-                                    <option value="010002">010002 - Aanmaken dossier</option>
-                                    <option value="010003">010003 - Registratie vaccinatie</option>
-                                    <option value="030001">030001 - Inzage eerdere vaccinatie</option>
-                                    <option value="020001">020001 - Inzage dossier door gevaccineerde</option>
-                                    <option value="020002">020002 - Inzage dossier door direct behandelaar</option>
-                                    <option value="020003">020003 - Inzage dossier door verantwoordelijke</option>
-                                    <option value="020012">020012 - Inzage aggregaat-data door behandelaar</option>
-                                    <option value="020013">020013 - Inzage aggregaat-data door verantwoordelijke</option>
-                                    <option value="050001">050001 - Export naar RIVM</option>
                                 </select>
                             </div>
                         </div>
@@ -259,6 +249,13 @@
                 </div>
             @endif
 
+            <template id="legend-event-code-template">
+                <tr>
+                    <td class="event"></td>
+                    <td class="description"></td>
+                </tr>
+            </template>
+
             <h1>Legenda event codes</h1>
             <div class="horizontal-scroll">
                 <table>
@@ -268,47 +265,7 @@
                             <th>Omschrijving</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>010001</td>
-                            <td>Inzage bsn bij SBV-Z</td>
-                        </tr>
-                        <tr>
-                            <td>010002</td>
-                            <td>Aanmaken Dossier</td>
-                        </tr>
-                        <tr>
-                            <td>010003</td>
-                            <td>Registratie vaccinatie</td>
-                        </tr>
-                        <tr>
-                            <td>030001</td>
-                            <td>Inzage eerdere vaccinatie</td>
-                        </tr>
-                        <tr>
-                            <td>020001</td>
-                            <td>Inzage dossier door gevaccineerde</td>
-                        </tr>
-                        <tr>
-                            <td>020002</td>
-                            <td>Inzage dossier door direct behandelaar</td>
-                        </tr>
-                        <tr>
-                            <td>020003</td>
-                            <td>Inzage dossier door verantwoordelijke</td>
-                        </tr>
-                        <tr>
-                            <td>020012</td>
-                            <td>Inzage aggregaat-data door behandelaar</td>
-                        </tr>
-                        <tr>
-                            <td>020013</td>
-                            <td>Inzage aggregaat-data door verantwoordelijke</td>
-                        </tr>
-                        <tr>
-                            <td>050001</td>
-                            <td>Export naar RIVM</td>
-                        </tr>
+                    <tbody id="event-legend">
                     </tbody>
                 </table>
             </div>

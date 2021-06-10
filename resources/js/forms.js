@@ -230,6 +230,20 @@ export const initForms = async () => {
         fetchEncryptedNotifications();
     }
 
+    const inspectionRequestForm = document.querySelector(
+        "form#inspection_request"
+    );
+    if (inspectionRequestForm) {
+        inspectionRequestForm.addEventListener(
+            "submit",
+            submitRegisterVaccination
+        );
+        // Clear validation message on field when user changes it
+        inspectionRequestForm.addEventListener("input", function (event) {
+            setFieldValidation(event.target, "");
+        });
+    }
+
     // Add submit handler for register vaccination form
     let registerVaccinationForm = document.forms["register-vaccination"];
     if (registerVaccinationForm) {

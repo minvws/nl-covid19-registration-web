@@ -51,6 +51,31 @@ function renderAggregateData(data) {
     });
 }
 
+function renderEventCodeLegend(eventCodeLegend) {
+    // Populate the event code filter
+    const eventCodeFilter = document.getElementById("audit-event-filter");
+    const eventCodeLegendTemplate = document.getElementById(
+        "legend-event-code-template"
+    );
+    const eventLegend = document.getElementById("event-legend");
+    Object.keys(eventCodeLegend).forEach((eventCode) => {
+        // Add new filter option to event dropdown
+        const description = eventCodeLegend[eventCode];
+        const newFilterOption = document.createElement("option");
+        newFilterOption.value = eventCode;
+        newFilterOption.innerText = description;
+        eventCodeFilter.appendChild(newFilterOption);
+
+        // Add table row to event code legend
+        const eventCodeLegendRow =
+            eventCodeLegendTemplate.content.cloneNode(true);
+        eventCodeLegendRow.querySelector(".event").innerText = eventCode;
+        eventCodeLegendRow.querySelector(".description").innerText =
+            description;
+        eventLegend.appendChild(eventCodeLegendRow);
+    });
+}
+
 /**
  * Fetch encrypted response data from this audit request
  *
@@ -168,6 +193,15 @@ export const fetchEncryptedAuditRequests = async () => {
     } else {
         aggregateProcessingElement.classList.remove("hidden");
     }
+
+    // Decrypt and render the event code legend and filters
+    let decryptedEventCodeLegend = await decryptValue(
+        response.eventCodeLegend,
+        pair.publicKey,
+        pair.privateKey
+    );
+    decryptedEventCodeLegend = JSON.parse(decryptedEventCodeLegend);
+    renderEventCodeLegend(decryptedEventCodeLegend);
 };
 
 function executeFilter(filters) {

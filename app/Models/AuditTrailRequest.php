@@ -122,6 +122,72 @@ final class AuditTrailRequest extends Model
     }
 
     /**
+     * Get all the event codes that are used in this aggegrate response
+     * @param string $key
+     *
+     * @return string|null
+     */
+    public function getEventCodeInfo($key)
+    {
+        $aggregate = $this->response;
+        if (!$aggregate) {
+            return null;
+        }
+
+        $keypair = sodium_crypto_box_keypair_from_secretkey_and_publickey(
+            config('crypto.audits_key'),
+            config('crypto.audits_public_key')
+        );
+        $decryptedResponse = sodium_crypto_box_seal_open(
+            sodium_hex2bin($aggregate),
+            $keypair
+        );
+
+        if (!$decryptedResponse) {
+            throw new Exception("Decryption failed.");
+        }
+
+        $eventCodes = [];
+        // Loop through every aggregate object
+        foreach (json_decode($decryptedResponse)->aggregate as $email => $eventObject) {
+            // Loop through results for this registrant
+            foreach ($eventObject as $eventCode => $actionObject) {
+                // Prevent duplicates
+                if (in_array($eventCode, $eventCodes)) {
+                    continue;
+                }
+                $eventCodes[] = $eventCode;
+            }
+        }
+
+        // Get all available event codes from config
+        $eventCodesMapping = config("audit_trails.event_codes");
+        $eventCodeLegend = [];
+        foreach ($eventCodes as $eventCode) {
+            // Skip unknown event code
+            if (!array_key_exists($eventCode, $eventCodesMapping)) {
+                continue;
+            }
+            $eventCodeLegend[$eventCode] = $eventCodesMapping[$eventCode];
+        }
+
+        // Encrypt again using provided frontend key
+        $value = json_encode($eventCodeLegend);
+        if (!$value) {
+            throw new Exception("Failed to encode event codes");
+        }
+        $encrypted = sodium_bin2hex(
+            sodium_crypto_box_seal(
+                $value,
+                sodium_hex2bin($key)
+            )
+        );
+        sodium_memzero($value);
+
+        return $encrypted;
+    }
+
+    /**
      * @param string $key
      * @return string
      */

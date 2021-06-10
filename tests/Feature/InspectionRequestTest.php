@@ -39,7 +39,8 @@ final class InspectionRequestTest extends TestCase
                 route('inspection-requests.store'),
                 [
                     'bsn' => base64_encode($this->faker->bankAccountNumber),
-                    'lot_number' => base64_encode($this->faker->uuid)
+                    'lot_number' => base64_encode($this->faker->uuid),
+                    'reason' => base64_encode($this->faker->catchPhrase)
                 ]
             );
 
@@ -48,7 +49,7 @@ final class InspectionRequestTest extends TestCase
         $inspectionRequest = InspectionRequest::orderBy('created_at')->first();
         self::assertNull($inspectionRequest->response);
 
-        $response->assertRedirect(route('inspection-requests.create'));
+        $response->assertRedirect(route('inspection-requests.index'));
     }
 
     /**

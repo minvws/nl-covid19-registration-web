@@ -272,9 +272,27 @@ class AuditTrailControllerTest extends TestCase
             "count" => 5,
             "aggregate" => [
                 "test-user@ziekenhuis.test" => [
-                    "READ" => [
-                        "count" => 42,
-                        "failed_count" => 12
+                    "010001" => [
+                        "READ" => [
+                            "count" => 42,
+                            "failed_count" => 12
+                        ]
+                    ]
+                ],
+                "test-user-1@ziekenhuis.test" => [
+                    "010001" => [
+                        "READ" => [
+                            "count" => 900,
+                            "failed_count" => 2
+                        ]
+                    ]
+                ],
+                "test-user-2@ziekenhuis.test" => [
+                    "030001" => [
+                        "READ" => [
+                            "count" => 900,
+                            "failed_count" => 2
+                        ]
                     ]
                 ]
             ]
@@ -336,5 +354,133 @@ class AuditTrailControllerTest extends TestCase
             $keypair
         );
         $this->assertEquals($aggregateData, $decryptedAggregate);
+
+        $decryptedEventCodeLegend = sodium_crypto_box_seal_open(
+            sodium_hex2bin($content["eventCodeLegend"]),
+            $keypair
+        );
+        $this->assertEquals(json_encode([
+            '010001' => 'Inzage bsn bij SBV-Z',
+            "030001" => "Inzage eerdere vaccinatie"
+            ]), $decryptedEventCodeLegend);
+    }
+
+    public function testInvalidEventCodeFetch()
+    {
+        $user = $this->setupUser([
+            'organisation_id' => Organisation::factory(),
+            "is_auditor" => true
+        ]);
+
+        // Encrypt response using harrie-5 public key
+        $data = json_encode([
+            "result" => [
+                ["id" => 1],
+                ["id" => 4],
+                ["id" => 8],
+                ["id" => 12],
+                ["id" => 42],
+            ],
+            "count" => 5,
+            "aggregate" => []
+        ]);
+        $aggregateData = json_encode([
+            "result" => [],
+            "count" => 5,
+            "aggregate" => [
+                "test-user@ziekenhuis.test" => [
+                    // Invalid event code
+                    "9999999" => [
+                        "READ" => [
+                            "count" => 42,
+                            "failed_count" => 12
+                        ]
+                    ]
+                ],
+                "test-user-1@ziekenhuis.test" => [
+                    // Invalid event code
+                    "123456" => [
+                        "READ" => [
+                            "count" => 900,
+                            "failed_count" => 2
+                        ]
+                    ]
+                ],
+                "test-user-2@ziekenhuis.test" => [
+                    // Valid event code
+                    "030001" => [
+                        "READ" => [
+                            "count" => 900,
+                            "failed_count" => 2
+                        ]
+                    ]
+                ]
+            ]
+        ]);
+        $encrypted = sodium_bin2hex(
+            sodium_crypto_box_seal(
+                $data,
+                config('crypto.audits_public_key')
+            )
+        );
+
+        $encryptedAggregate = sodium_bin2hex(
+            sodium_crypto_box_seal(
+                $aggregateData,
+                config('crypto.audits_public_key')
+            )
+        );
+
+        // Create audit trail
+        $auditTrailRequest = $this->createTestAuditRequest("registrant", [
+            "registrant" => "test",
+            "organisation" => "test"
+        ], $user->email);
+
+        // Create aggregate audit trail request
+        $aggregateAuditTrailRequest = $this->createTestAuditRequest("aggregate", [
+            "registrant" => "test",
+            "organisation" => "test"
+        ], $user->email);
+        $aggregateAuditTrailRequest->response = $encryptedAggregate;
+        $aggregateAuditTrailRequest->is_aggregate = true;
+        $aggregateAuditTrailRequest->save();
+
+        // Save aggegrate properties on request
+        $auditTrailRequest->response = $encrypted;
+        $auditTrailRequest->aggregate_id = $aggregateAuditTrailRequest->id;
+        $auditTrailRequest->save();
+
+        // Simulate frontend javascript keypair
+        $keypair = sodium_crypto_box_keypair();
+        $response = $this->actingAs($user)->get("/audit-trail-request/fetch/" . $auditTrailRequest->id, [
+            "uuid" => $auditTrailRequest->id,
+            "X-PUBKEY" => sodium_bin2hex(sodium_crypto_box_publickey($keypair)),
+        ]);
+        $response->assertSessionDoesntHaveErrors();
+        $response->assertStatus(200);
+        $content = json_decode($response->getContent(), true);
+        $this->assertTrue($content["success"]);
+
+        // Attempt to decrypt results
+        $decryptedResponse = sodium_crypto_box_seal_open(
+            sodium_hex2bin($content["response"]),
+            $keypair
+        );
+
+        $this->assertEquals($data, $decryptedResponse);
+        $decryptedAggregate = sodium_crypto_box_seal_open(
+            sodium_hex2bin($content["aggregate"]),
+            $keypair
+        );
+        $this->assertEquals($aggregateData, $decryptedAggregate);
+
+        $decryptedEventCodeLegend = sodium_crypto_box_seal_open(
+            sodium_hex2bin($content["eventCodeLegend"]),
+            $keypair
+        );
+        $this->assertEquals(json_encode([
+            "030001" => "Inzage eerdere vaccinatie"
+            ]), $decryptedEventCodeLegend);
     }
 }

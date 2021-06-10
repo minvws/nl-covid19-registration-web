@@ -29,6 +29,7 @@ export const encryptedFields = [
     "island_code",
     "street_name",
     "sedula",
+    "reason",
     "registrant",
     "health_declaration",
     "health_declaration_notes",

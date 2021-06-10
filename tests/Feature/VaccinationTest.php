@@ -452,7 +452,9 @@ class VaccinationTest extends TestCase
             'island_code' => base64_encode("3001"),
             'street_name' => base64_encode($this->faker->city),
             'pubkey' => config('crypto.pubkey_client'),
-            'row_number' => base64_encode($this->faker->randomNumber(3)),
+            // Random number could return row number 0 which is not valid
+            // Adding +1 here as a workaround
+            'row_number' => base64_encode($this->faker->randomNumber(3) + 1),
             'filename' => base64_encode('foo.csv'),
         ];
     }

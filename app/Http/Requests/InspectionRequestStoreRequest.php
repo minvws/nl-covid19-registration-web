@@ -11,9 +11,11 @@ use Illuminate\Foundation\Http\FormRequest;
 final class InspectionRequestStoreRequest extends FormRequest
 {
     private const BSN = 'bsn';
+    private const DOB = 'date_of_birth';
     private const VACCINE_NAME = 'vaccine_name';
     private const LOT_NUMBER = 'lot_number';
-    private const FILTER_FIELDS = [self::BSN, self::VACCINE_NAME, self::LOT_NUMBER];
+    private const REASON = 'reason';
+    private const FILTER_FIELDS = [self::BSN, self::DOB, self::VACCINE_NAME, self::LOT_NUMBER, self::REASON];
 
     public function authorize(): bool
     {
@@ -24,8 +26,10 @@ final class InspectionRequestStoreRequest extends FormRequest
     {
         return [
             self::BSN => ['nullable', new Base64()],
+            self::DOB => ['nullable', new Base64()],
             self::VACCINE_NAME => ['nullable', new Base64()],
             self::LOT_NUMBER => ['nullable', new Base64()],
+            self::REASON => ['required', new Base64()],
         ];
     }
 
