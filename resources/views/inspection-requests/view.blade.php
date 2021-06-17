@@ -17,6 +17,11 @@
                 </div>
             </div>
 
+            <div>
+                <div class="error hidden" id="failed">
+                </div>
+            </div>
+
             <template id="vaccination-template">
                 <div class="horizontal-scroll">
                     <table>

@@ -17,6 +17,7 @@ final class InspectionRequestTest extends TestCase
     use WithFaker;
 
     private const FEATURE_FLAG_ENABLED = [
+        InspectionRequestController::INSPECTION_REQUESTS => true,
         InspectionRequestController::INSPECTION_REQUESTS . '/*' => true,
     ];
 
@@ -31,7 +32,7 @@ final class InspectionRequestTest extends TestCase
             [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]
         );
 
-        $user = $this->setupUser(['is_admin' => true]);
+        $user = $this->setupUser(['is_admin' => true, "is_auditor" => true]);
 
         $response = $this
             ->actingAs($user)
@@ -80,7 +81,7 @@ final class InspectionRequestTest extends TestCase
     {
         Config::set('feature-flag', []);
 
-        $user = $this->setupUser(['is_admin' => true]);
+        $user = $this->setupUser(['is_admin' => true, "is_auditor" => true]);
         $response = $this
             ->actingAs($user)
             ->call(

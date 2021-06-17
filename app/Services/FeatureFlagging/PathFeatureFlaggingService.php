@@ -57,19 +57,23 @@ final class PathFeatureFlaggingService implements FeatureFlaggingServiceInterfac
         if ($this->matchesEnabledFlag($path)) {
             return true;
         }
-
-        $exploded = explode('/', $path);
-        array_pop($exploded);
-        return $this->isEnabled(implode('/', $exploded));
+        return false;
     }
 
     private function matchesEnabledFlag(string $path): bool
     {
-        $wildcard = sprintf('%s/%s', $path, self::WILDCARD);
-
+        # First exact match
         foreach ($this->flags as $flag => $isEnabled) {
-            if ($flag === $wildcard || $flag === $path) {
+            if ($flag === $path) {
                 return (bool) $isEnabled;
+            }
+        }
+
+        # Then by wildcard
+        foreach ($this->flags as $flag => $isEnabled) {
+            $pos = strrpos((string)$flag, "*");
+            if ($pos && substr((string)$flag, 0, $pos) === substr($path, 0, $pos) && $isEnabled) {
+                return true; #Match if a wildcard match matches, defaults to false
             }
         }
 

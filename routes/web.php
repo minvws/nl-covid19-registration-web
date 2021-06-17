@@ -42,7 +42,7 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             'store'
         ])->parameters([
             config('routes.vaccinations') => 'vaccination'
-        ]);
+        ])->middleware('feature-flag');
 
         Route::get('/' . config('routes.vaccinations') . "/import", [
             VaccinationController::class,
@@ -69,7 +69,7 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             'store',
         ])->parameters([
             config('routes.dossier') => 'dossier'
-        ]);
+        ])->middleware('feature-flag');
 
         Route::post('/' . config('routes.dossier') . '/lookup', [
             DossierController::class,
@@ -123,39 +123,39 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         ]);
         Route::post('/uzi-whitelist.toggle-active/{uziWhitelist}', [UziWhitelistController::class, 'toggleActive'])
             ->name('uzi-whitelist.toggle-active');
-
-        Route::resource(
-            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS),
-            InspectionRequestController::class
-        )->only([
-            'create',
-            'store',
-            'index',
-            'view'
-        ])->middleware('feature-flag');
-
-        Route::get(
-            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/view/{uuid}",
-            [InspectionRequestController::class, 'view']
-        )
-            ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".view");
-
-        Route::get(
-            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/fetch/{uuid}",
-            [InspectionRequestController::class, 'fetch']
-        )
-            ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".fetch");
-
-        Route::post(
-            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/mark/{uuid}",
-            [InspectionRequestController::class, 'markRead']
-        )
-            ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".mark");
     });
 });
 
 
 Route::middleware(['auditor', 'password.chosen'])->group(function () {
+
+    Route::resource(
+        config('routes.' . InspectionRequestController::INSPECTION_REQUESTS),
+        InspectionRequestController::class
+    )->only([
+        'create',
+        'store',
+        'index',
+        'view'
+    ])->middleware('feature-flag');
+
+    Route::get(
+        config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/view/{uuid}",
+        [InspectionRequestController::class, 'view']
+    )
+        ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".view");
+
+    Route::get(
+        config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/fetch/{uuid}",
+        [InspectionRequestController::class, 'fetch']
+    )
+        ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".fetch");
+
+    Route::post(
+        config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/mark/{uuid}",
+        [InspectionRequestController::class, 'markRead']
+    )
+        ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".mark");
 
     Route::resource(
         'audit-trail-request',

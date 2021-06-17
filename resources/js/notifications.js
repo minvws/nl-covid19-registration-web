@@ -45,13 +45,22 @@ function generateCsvNotifications(notifications) {
         // Make a new row for every notification
         let newRow = templateRow.content.cloneNode(true);
         let field_row = newRow.querySelector(".field_row");
-        field_row.innerHTML = notification.source_row;
+        field_row.innerText = notification.source_row;
 
-        let field_reasons = newRow.querySelector(".field_reasons");
+        let fieldReason = newRow.querySelector(".field_reasons");
         let field_resolved = newRow.querySelector(".field_resolved");
         field_resolved.setAttribute("name", notification.id);
+        const notificationEntryTemplate =
+            document.getElementById("notification-entry");
         Object.keys(notification.message).forEach(function (key) {
-            field_reasons.innerHTML += `<p> ${key}: ${notification.message[key]} </p>`;
+            const notificationRow =
+                notificationEntryTemplate.content.cloneNode(true);
+            const keyElement = notificationRow.querySelector(".key");
+            keyElement.innerText = key;
+            const messageElement = notificationRow.querySelector(".message");
+            let messageText = notification.message[key];
+            messageElement.innerText = messageText;
+            fieldReason.appendChild(notificationRow);
         });
 
         // Append new row to table
@@ -68,13 +77,22 @@ function generateNotifications(notifications) {
 
     notifications.forEach((notification) => {
         let registered_at = newNotification.querySelector(".registered_at");
-        registered_at.innerHTML = notification.registered_at;
+        registered_at.innerText = notification.registered_at;
 
-        let field_reason = newNotification.querySelector(".notificationBody");
-        let field_resolved = newNotification.querySelector(".field_resolved");
-        field_resolved.setAttribute("name", notification.id);
+        const fieldReason = newNotification.querySelector(".notificationBody");
+        const notificationEntryTemplate =
+            document.getElementById("notification-entry");
+        const fieldResolved = newNotification.querySelector(".field_resolved");
+        fieldResolved.setAttribute("name", notification.id);
         Object.keys(notification.message).forEach(function (key) {
-            field_reason.innerHTML += `<p><span class='font-semibold'> ${key}</span>: ${notification.message[key]} </p>`;
+            const notificationRow =
+                notificationEntryTemplate.content.cloneNode(true);
+            const keyElement = notificationRow.querySelector(".key");
+            keyElement.innerText = key;
+            const messageElement = notificationRow.querySelector(".message");
+            let messageText = notification.message[key];
+            messageElement.innerText = messageText;
+            fieldReason.appendChild(notificationRow);
         });
     });
     container.appendChild(newNotification);

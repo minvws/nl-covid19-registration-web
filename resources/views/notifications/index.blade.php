@@ -18,6 +18,13 @@
         </div>
     </section>
 
+    <template id="notification-entry">
+        <p>
+            <span class="key"></span>:
+            <span class="message"></span>
+        </p>
+    </template>
+
     <template id="notification">
         <form method="POST" action="{{ route(config('routes.notifications') .'.markResolved') }}">
 

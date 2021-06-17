@@ -6,14 +6,16 @@
                 data-close-label="{{ __('Close menu') }}"
                 data-media="(min-width: 68rem)">
                 <ul>
-                    @if(config('app.mode') == 'ZKVI')
+                    @if(config('app.mode') == 'ZKVI' && config('app.feat_dossier_create'))
                     <x-nav-item href="{{ route(config('routes.dossier').'.create') }}" :active="request()->routeIs(config('routes.dossier').'.*')">
                         {{ __('Dossier') }}
                     </x-nav-item>
                     @endif
+                    @if(config('app.feat_vaccination_create'))
                     <x-nav-item href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'.*')">
                         {{ __('Vaccinations') }}
                     </x-nav-item>
+                    @endif
                     @if(Auth::user()->is_admin)
                     <x-nav-item href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
                         {{ __('Users') }}
@@ -28,11 +30,11 @@
                         <x-nav-item href="{{ route('audit-trail-request.index') }}" :active="request()->routeIs('audit-trail-request.*')">
                                 {{ __('Request logdata') }}
                         </x-nav-item>
-                    @endif
-                    @if(ENV('FEAT_INSPECTION_REQUESTS'))
-                        <x-nav-item href="{{ route(config('routes.inspection-requests').'.index') }}" :active="request()->routeIs('inspection-requests.*')">
-                                {{ __('Inspection requests') }}
-                        </x-nav-item>
+                        @if(ENV('FEAT_INSPECTION_REQUESTS'))
+                            <x-nav-item href="{{ route(config('routes.inspection-requests').'.index') }}" :active="request()->routeIs('inspection-requests.*')">
+                                    {{ __('Inspection requests') }}
+                            </x-nav-item>
+                        @endif
                     @endif
                     @if(config('app.mode') !== 'ZKVI')
                     <x-nav-item href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')">

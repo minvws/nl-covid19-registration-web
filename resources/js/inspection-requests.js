@@ -63,6 +63,14 @@ export const fetchEncryptedInspectionRequests = async () => {
     const template = document.getElementById("vaccination-template");
     const templateRow = document.getElementById("vaccination-template-row");
     const results = document.getElementById("results");
+    let failedElement = document.getElementById("failed");
+
+    if (decryptedResponse["errors"]) {
+        failedElement.classList.remove("hidden");
+        failedElement.innerText = __(decryptedResponse["errors"]);
+        loadingElement.classList.add("hidden");
+        return;
+    }
 
     if (decryptedResponse["count"] == 0) {
         noResultsElement.classList.remove("hidden");

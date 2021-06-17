@@ -18,6 +18,7 @@ import {
     updateFormFieldRequiredStates,
 } from "./forms-util";
 import { initAuditTrailFilters } from "./audit-trails";
+import { initializeInspectionRequestForm } from "./inspection-requests";
 
 // Fields to remember and pre-fill
 const remember = [
@@ -242,6 +243,7 @@ export const initForms = async () => {
         inspectionRequestForm.addEventListener("input", function (event) {
             setFieldValidation(event.target, "");
         });
+        initializeInspectionRequestForm(inspectionRequestForm);
     }
 
     // Add submit handler for register vaccination form

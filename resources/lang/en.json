@@ -357,5 +357,7 @@
     "Type of identification": "Type of identification",
     "Validated": "Validated",
     "Vaccination location postal code digits": "Vaccination location postal code digits",
-    "Postal code digits": "Postal code"
+    "Postal code digits": "Postal code",
+    "Administrator is not allowed to create inspection requests": "Administrator is not allowed to create inspection requests",
+    "Failed to check permissions for registrant": "Failed to check permissions for registrant"
 }

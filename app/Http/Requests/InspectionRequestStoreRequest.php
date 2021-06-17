@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
-use App\Rules\Base64;
 use Auth;
+use App\Models\User;
+use App\Rules\Base64;
 use Illuminate\Foundation\Http\FormRequest;
 
 final class InspectionRequestStoreRequest extends FormRequest
@@ -35,13 +36,36 @@ final class InspectionRequestStoreRequest extends FormRequest
 
     public function encodeFilterData(): string
     {
-        return json_encode(
-            array_filter(array_combine(
-                self::FILTER_FIELDS,
-                array_map(function ($value) {
-                    return $this->get($value);
-                }, self::FILTER_FIELDS)
-            ))
-        ) ?: '';
+        /** @var User $user */
+        $user = Auth::user();
+        $adminEmail = $user->email;
+        $adminName = $user->name;
+
+        /** @var User|null $admin */
+        $admin = $user->createdby;
+        if (!is_null($admin)) {
+            $adminEmail = $admin->email;
+            $adminName = $admin->name;
+        }
+
+        $data =  array_filter(array_combine(
+            self::FILTER_FIELDS,
+            array_map(function ($value) {
+                return $this->get($value);
+            }, self::FILTER_FIELDS)
+        ));
+
+        return json_encode(array_merge(
+            $data,
+            [
+                'registrant' => $user->email,
+                'registrant_name' => $user->name,
+                "user_role" => $user->is_admin ? "admin" : "registrant",
+                'admin_name' => $adminName,
+                'admin_email' => $adminEmail,
+                "organisation" => $user->organisation ? $user->organisation->agb_code : 'Onbekend',
+                'datetime' => now()->toIso8601String()
+            ]
+        )) ?: '';
     }
 }

@@ -373,5 +373,7 @@
     "Type of identification": "Identificatie type",
     "Validated": "Gevalideerd",
     "Vaccination location postal code digits": "Postcode van vaccinatielocatie",
-    "Postal code digits": "Postcode"
+    "Postal code digits": "Postcode",
+    "Administrator is not allowed to create inspection requests": "Huidige administrator heeft geen toestemming om vaccinaties in te zien",
+    "Failed to check permissions for registrant": "Het is niet gelukt om de toegang te controleren van huidige administrator"
 }

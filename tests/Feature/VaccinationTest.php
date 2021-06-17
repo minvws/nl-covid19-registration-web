@@ -19,11 +19,22 @@ class VaccinationTest extends TestCase
     use RefreshDatabase;
     use WithFaker;
 
+    private const FEATURE_FLAG_ENABLED = [
+        'vaccinations/create' => true,
+        'vaccinations' => true
+    ];
+
+    private const FEATURE_FLAG_DISABLED = [
+        'vaccinations/create' => false,
+        'vaccinations' => false
+    ];
+
     /**
      * Check the vaccination create page functions.
      */
     public function testVaccinationCreateNotAuthenticated(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
         $response = $this
             ->get('/' . config('routes.vaccinations') . '/create');
         $response->assertStatus(302);
@@ -32,8 +43,22 @@ class VaccinationTest extends TestCase
     /**
      * Check the vaccination create page functions.
      */
+    public function testVaccinationCreateWithFeatureFlagDisabled(): void
+    {
+        Config::set('feature-flag', self::FEATURE_FLAG_DISABLED);
+        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
+        $user = $this->setupUser();
+        $response = $this
+            ->actingAs($user)
+            ->get('/' . config('routes.vaccinations') . '/create');
+        $response->assertStatus(404);
+    }
+    /**
+     * Check the vaccination create page functions.
+     */
     public function testVaccinationCreate(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this
@@ -47,6 +72,7 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationStore(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_DISABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this
@@ -78,8 +104,7 @@ class VaccinationTest extends TestCase
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
             ]);
-        $response->assertRedirect('/' . config('routes.vaccinations') . '/create')->assertSessionHasNoErrors();
-        $this->assertCount(1, Vaccination::all());
+        $response->assertStatus(404);
     }
 
     /**
@@ -87,6 +112,7 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationZkviStore(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
 
         $user = $this->setupUser();
@@ -242,6 +268,7 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationStoreCheckForSmimeEnvelope(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this->actingAs($user)
@@ -283,6 +310,7 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationStoreKeyIds(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $this->actingAs($user)
@@ -368,6 +396,7 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationImport(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
 
         $user = $this->setupUser();
@@ -395,6 +424,7 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationImportFailures(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
 

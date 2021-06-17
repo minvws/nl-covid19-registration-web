@@ -29,6 +29,30 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Dossier create feature
+    |--------------------------------------------------------------------------
+    |
+    | Set to true when the dossier create feature needs to be enabled, defaults
+    | to false.
+    |
+    */
+
+    'feat_dossier_create' => env('FEAT_DOSSIER_CREATE', false),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Application Mode
+    |--------------------------------------------------------------------------
+    |
+    | Set to true when the vaccination create feature needs to be enabled, defaults
+    | to false.
+    |
+    */
+
+    'feat_vaccination_create' => env('FEAT_VACCINATION_CREATE', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Support email
     |--------------------------------------------------------------------------
     |

@@ -25,20 +25,32 @@ class DossierControllerTest extends TestCase
     use RefreshDatabase;
     use WithFaker;
 
-    // protected function setUp(): void
-    // {
-    //     parent::setUp();
-    //     parent::createApplication();
-    // }
+    private const FEATURE_FLAG_ENABLED = [
+        'dossier/create' => true,
+        'dossier' => true
+    ];
 
-    // protected function tearDown(): void
-    // {
-    //     parent::tearDown();
-    // }
+    private const FEATURE_FLAG_DISABLED = [
+        'dossier/create' => false,
+        'dossier' => false
+    ];
+
+    public function testCreateDossierWhenFeatureFlagDisabled(): void
+    {
+        Config::set('feature-flag', self::FEATURE_FLAG_DISABLED);
+
+        $user = $this->setupUser();
+        $response = $this->actingAs($user)->get("/dossier/create");
+        $response->assertStatus(404);
+        $response = $this->actingAs($user)->post("/dossier", $this->generateFakeDossier());
+        $response->assertStatus(404);
+    }
 
     // TODO: improve these tests
     public function testCreateDossier(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+
         $user = $this->setupUser([
             'organisation_id' => Organisation::factory(),
         ]);
@@ -48,6 +60,8 @@ class DossierControllerTest extends TestCase
 
     public function testStoreDossier(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+
         $user = $this->setupUser();
         $this->assertCount(0, Dossier::all());
         $response = $this->actingAs($user)->post("/dossier", $this->generateFakeDossier());
@@ -58,6 +72,8 @@ class DossierControllerTest extends TestCase
 
     public function testStoreDossierMissingEncryption(): void
     {
+        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+
         $user = $this->setupUser();
         $this->assertCount(0, Dossier::all());
         $dossier = $this->generateFakeDossier();
