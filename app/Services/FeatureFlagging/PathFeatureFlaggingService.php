@@ -20,7 +20,7 @@ final class PathFeatureFlaggingService implements FeatureFlaggingServiceInterfac
     /**
      * @var string[]
      */
-    private array $flags;
+    private $flags;
 
     public function __construct(array $flags)
     {
@@ -48,13 +48,13 @@ final class PathFeatureFlaggingService implements FeatureFlaggingServiceInterfac
         }
     }
 
-    public function isEnabled(string $path): bool
+    public function isEnabled(string $feature): bool
     {
-        if ($path === '') {
+        if ($feature === '') {
             return false;
         }
 
-        if ($this->matchesEnabledFlag($path)) {
+        if ($this->matchesEnabledFlag($feature)) {
             return true;
         }
         return false;
