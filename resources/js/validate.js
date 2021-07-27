@@ -331,7 +331,7 @@ const lotNumberEntryDateIsValid = (lotNumber, batches, date) => {
 export const validateVaccinationDate = (date_of_vaccination, year_of_birth) => {
     const now = Date.now();
     // Date when the vaccination started in NL
-    const nl_vaccination_date = new Date("2021", "0", "4");
+    const nl_vaccination_date = new Date("2020", "8", "1");
     // Convert to dates
     date_of_vaccination = new Date(date_of_vaccination);
     const year_of_vaccination = date_of_vaccination.getFullYear();

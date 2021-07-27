@@ -24,6 +24,7 @@
         @endif
         <x-language />
         <x-header />
+        <x-success-notification />
         <main id="main">
             {{ $slot }}
         </main>

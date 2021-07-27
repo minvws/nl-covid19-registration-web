@@ -1,0 +1,22 @@
+FROM php:8-apache
+
+RUN apt-get update \
+    && apt-get install -y libpq-dev libzip-dev \
+    && docker-php-ext-configure pgsql -with-pgsql=/usr/local/pgsql \
+    && docker-php-ext-install pdo pdo_pgsql pgsql \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN docker-php-ext-install zip
+
+RUN a2enmod rewrite
+RUN a2enmod ssl
+
+RUN pecl install xdebug
+
+RUN mkdir /etc/apache2/ssl
+RUN rm /etc/apache2/sites-enabled/000-default.conf
+
+COPY . /var/www/html
+
+#RUN chown -R www-data /var/www/html/storage
+#RUN chown -R www-data /var/www/html/bootstrap/cache

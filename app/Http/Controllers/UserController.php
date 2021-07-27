@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use Log;
+use Exception;
 use App\Actions\Fortify\PasswordValidationRules;
 use App\Http\Requests\UserEditRequest;
 use App\Http\Requests\UserStoreRequest;
+use App\Models\AccountJob;
 use App\Models\User;
 use App\Services\HorseBatteryService;
-use Exception;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -310,6 +312,52 @@ class UserController extends BaseController
 
         return view('users.edit')
             ->with('user', $user);
+    }
+
+    /**
+     * @param Request $request
+     * @return RedirectResponse
+     * @throws Exception
+     */
+    public function resetAdminPasswordFromRequest(Request $request): RedirectResponse
+    {
+        Log::info("Attempted to reset administrator password using email: " . $request->email);
+        $user = User::where("email", $request->email)->first();
+
+        if (!$user || !$user->is_admin) {
+            Log::info("Attempted to reset administrator password using unknown email: " . $request->email);
+
+            // Unable to find user, but don't reveal user information to the public frontend
+            // Otherwise this form might be used to guess user credentials
+            return redirect()->route("login")
+                ->with('success', __('Password request sent if user is valid'));
+        }
+
+        // Only allow a single open request for each user
+        $jobCount = AccountJob::where("email", $request->email)->whereNull("resolved_at")->count();
+        if ($jobCount > 0) {
+            return redirect()->route("login")
+                ->with('error', __('Password request already sent'));
+        }
+
+        // Create a new account job to request a password change from backend_db worker
+        AccountJob::create([
+            "email" => $user->email,
+            "user_table" => "administrators",
+            "job_type" => "reset_credentials"
+        ]);
+        Log::info("Created new account job to request password change");
+
+        return redirect()->route("login")
+            ->with('success', __('Password request sent if user is valid'));
+    }
+
+    /**
+     * @return Application|Factory|View
+     */
+    public function getAdminPasswordForm()
+    {
+        return view('users.reset');
     }
 
     /**

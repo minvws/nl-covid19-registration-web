@@ -100,13 +100,15 @@ class DossierService
         ];
 
         $dossierId = "";
+        $check = 0;
         for ($i = 0; $i < 5; $i++) {
             $number = random_int(0, 31);
+            $check = ($check * 32 + $number) % 37;
             $dossierId .= $symbols[$number];
         }
 
         // Add the check sumbol
-        $dossierId .= $symbols[random_int(0, 37) % 37];
+        $dossierId .= $symbols[$check];
 
         return $dossierId;
     }

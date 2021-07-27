@@ -375,5 +375,8 @@
     "Vaccination location postal code digits": "Postcode van vaccinatielocatie",
     "Postal code digits": "Postcode",
     "Administrator is not allowed to create inspection requests": "Huidige administrator heeft geen toestemming om vaccinaties in te zien",
-    "Failed to check permissions for registrant": "Het is niet gelukt om de toegang te controleren van huidige administrator"
+    "Failed to check permissions for registrant": "Het is niet gelukt om de toegang te controleren van huidige administrator",
+    "Password request sent if user is valid": "Het verzoek om het wachtwoord te herstellen is gelukt. Indien een geldig administrator email is ingevuld zult u per post een nieuw wachtwoord ontvangen",
+    "Password request already sent": "Het verzoek om het wachtwoord te herstellen is al reeds verzonden voor deze gebruiker",
+    "Do you have an admin account ?": "Heeft u een administrator account ? Vul dan hieronder uw email in. Indien u een registrant account heeft: Neem dan contact op met uw leidinggevende voor een nieuw wachtwoord."
 }

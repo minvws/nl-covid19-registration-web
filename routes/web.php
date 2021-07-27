@@ -240,6 +240,14 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
         ->middleware(['guest'])
         ->name('uzi.login');
 
+    Route::get('/password-reset', [UserController::class, 'getAdminPasswordForm'])
+        ->middleware(['guest'])
+        ->name('password.request');
+
+    Route::post('/password-reset', [UserController::class, 'resetAdminPasswordFromRequest'])
+        ->middleware(['guest'])
+        ->name('password.request.post');
+
     Route::group(['domain' => config('routes.uzi.domain')], function () {
         Route::get('/uzi/login', [UziController::class, 'login'])
         ->middleware(['guest'])
