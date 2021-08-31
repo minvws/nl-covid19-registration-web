@@ -204,8 +204,8 @@
     "Enter a valid G-standard vaccination name":
         "Voer een geldige G-Standaard vaccin-naam in",
     "Enter a valid lot number": "Voer een geldig batchnummer in",
-    "If you see the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”, check you are using the correct <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" rel=\"external\" target=\"_blank\">card reader and software</a> for your UZI card":
-        "Krijgt u de melding “Certificaat niet gevonden” of “Cannot establish a secure connection to server”? Controleer dan of u de juiste <a href=\"https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software\" rel=\"external\" target=\"_blank\">kaartlezer en software</a> gebruikt voor uw UZI-pas.",
+    "If you see the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”, check you are using the correct <a href=\"https://www.uziregister.nl/uzi-pas/activeer-en-installeer-uw-uzi-pas\" rel=\"external\" target=\"_blank\">card reader and software</a> for your UZI card":
+        "Krijgt u de melding “Certificaat niet gevonden” of “Cannot establish a secure connection to server”? Controleer dan of u de juiste <a href=\"https://www.uziregister.nl/uzi-pas/activeer-en-installeer-uw-uzi-pas\" rel=\"external\" target=\"_blank\">kaartlezer en software</a> gebruikt voor uw UZI-pas.",
     "The registration of the vaccination failed, please check the information in the form":
         "Het registreren van de vaccinatie is mislukt, controleer de opgegeven informatie in het bovenstaande formulier.",
     "This lot number does not exist for this vaccine":
