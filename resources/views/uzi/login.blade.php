@@ -18,7 +18,7 @@
 
             <div class="explanation">
                 <p>
-                    {!! __('If you see the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”, check you are using the correct <a href="https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software" rel="external" target="_blank">card reader and software</a> for your UZI card') !!}
+                    {!! __('If you see the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”, check you are using the correct <a href="https://www.uziregister.nl/uzi-pas/activeer-en-installeer-uw-uzi-pas" rel="external" target="_blank">card reader and software</a> for your UZI card') !!}
                 </p>
             </div>
             <p>

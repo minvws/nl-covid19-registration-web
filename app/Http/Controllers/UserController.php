@@ -180,6 +180,55 @@ class UserController extends BaseController
      * @return RedirectResponse|Redirector
      * @throws ValidationException
      */
+    public function closeAccount(Request $request): RedirectResponse
+    {
+        $user = Auth::User();
+        if (is_null($user)) {
+            return redirect("/");
+        }
+
+        $input = $request->all();
+        Validator::make($input, [
+            'close_password_confirmation' => ['required', 'string'],
+            'email_confirmation' => ['required', 'email']
+        ])->after(function ($validator) use ($user, $input) {
+            if (! Hash::check($input['close_password_confirmation'] ?? '', $user->password)) {
+                $validator->errors()->add(
+                    'close_password_confirmation',
+                    __('The provided password does not match your current password.')
+                );
+            }
+            if ($user->email != $input['email_confirmation']) {
+                $validator->errors()->add(
+                    'email_confirmation',
+                    __('The provided email does not match your email')
+                );
+            }
+        })->validate();
+
+        if (
+            AccountJob::where("email", $user->email)
+            ->where("resolved_at", null)->first()
+        ) {
+            return redirect("/user/profile")
+                ->with("error", __("Close account requested already"));
+        }
+
+        AccountJob::create([
+            "email" => $user->email,
+            "user_table" => $user->is_admin ? "administrators" : "registrants",
+            "job_type" => "deactivate"
+        ]);
+
+        return redirect("/user/profile")
+            ->with("success", __("Account close request submitted"));
+    }
+
+    /**
+     * @param Request $request
+     * @return RedirectResponse|Redirector
+     * @throws ValidationException
+     */
     public function changePassword(Request $request): RedirectResponse
     {
         $user = Auth::User();

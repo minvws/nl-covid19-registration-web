@@ -3,10 +3,6 @@
         <div>
             @if(Auth::user()->password_updated_at !== null)
             <h1>{{ __('Profile') }} <span>(id: {{ Auth::user()->profileId() }})</span></h1>
-        </div>
-    </article>
-    <article>
-        <div>
             <h1>{{ __('Update Password') }}</h1>
             @else
             <h1>{{ __('Activate account') }}</h1>
@@ -26,8 +22,7 @@
             <form
                 class="horizontal-view"
                 method="post"
-                action="{{ route(config('routes.users').'.change-password') }}"
-            >
+                action="{{ route(config('routes.users').'.change-password') }}">
                 <div>
                     <label for="current_password">{{ __('Current Password') }}</label>
                     <div>
@@ -38,8 +33,7 @@
                             type="password"
                             required
                             autocomplete="current_password"
-                            aria-describedby="current_password_error"
-                        >
+                            aria-describedby="current_password_error">
                         <x-input-error for="current_password" id="current_password_error" />
                     </div>
                 </div>
@@ -54,8 +48,7 @@
                             type="password"
                             required
                             autocomplete="password"
-                            aria-describedby="password_error"
-                        >
+                            aria-describedby="password_error">
                         <x-input-error for="password" id="password_error" />
                     </div>
                 </div>
@@ -70,13 +63,52 @@
                              type="password"
                              required
                              autocomplete="password_confirmation"
-                             aria-describedby="password_confirmation_error"
-                         >
+                             aria-describedby="password_confirmation_error">
                         <x-input-error for="password_confirmation" id="password_confirmation_error" />
                     </div>
                 </div>
                 <button {{ cypress('save_btn') }}>{{ __('Save') }}</button>
             </form>
         </div>
+        @if(Auth::user()->password_updated_at !== null)
+            <div>
+                <h1>{{ __('Account close request') }}</h1>
+                <div class="warning">
+                    {{ __('Account close info') }}
+                </div>
+                <form
+                    class="horizontal-view"
+                    method="post"
+                    action="{{ route(config('routes.users').'.close-account') }}">
+                    <div>
+                        <label for="email_confirmation">{{ __('Confirm Email') }}</label>
+                        <div>
+                            <x-required />
+                            <input
+                                name="email_confirmation"
+                                type="text"
+                                required
+                                autocomplete="email_confirmation"
+                                aria-describedby="email_confirmation_error">
+                            <x-input-error for="email_confirmation" id="email_confirmation_error" />
+                        </div>
+                    </div>
+                    <div>
+                        <label for="close_password_confirmation">{{ __('Confirm Password') }}</label>
+                        <div>
+                            <x-required />
+                            <input
+                                name="close_password_confirmation"
+                                type="password"
+                                required
+                                autocomplete="close_password_confirmation"
+                                aria-describedby="close_password_confirmation_error">
+                            <x-input-error for="close_password_confirmation" id="close_password_confirmation_error" />
+                        </div>
+                    </div>
+                    <button>{{ __('Save') }}</button>
+                </form>
+            </div>
+        @endif
     </article>
 </x-app-layout>

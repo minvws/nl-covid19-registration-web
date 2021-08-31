@@ -362,5 +362,12 @@
     "Failed to check permissions for registrant": "Failed to check permissions for registrant",
     "Password request sent if user is valid": "The request to change the password has been successfully submitted. You will receive new credentials if you entered a valid administrator email.",
     "Password request already sent": "Password request already sent",
-    "Do you have an admin account ?": "Do you have an admin acccount ? Then you can enter your email address below. For other accounts: Please contact your location administrator"
+    "Do you have an admin account ?": "Do you have an admin acccount ? Then you can enter your email address below. For other accounts: Please contact your location administrator",
+    "Confirm Email": "Confirm Email",
+    "Access denied": "Access denied",
+    "The provided email does not match your email": "The provided email does not match your email",
+    "Close account requested already": "Close account request in currently in progress",
+    "Account close request submitted": "Account close request submitted",
+    "Account close info": "Warning: Your account will be closed after completing this form.",
+    "Account close request": "Account close request"
 }

@@ -6,8 +6,14 @@
                     {{ __('Error') }}
                     {{ __(403) }}
                 </h1>
-                <p>{{ $exception->getMessage() ?: __('Forbidden') }}</p>
+                <p>{{ __($exception->getMessage()) ?: __('Forbidden') }}</p>
                 <a href="{{ '/'.config('routes.login') }}">{{ __('Get back to work') }}</a>
+                <div class="logout">
+                    <form method="post" action="{{ route('logout') }}" class="line-form">
+                        @csrf
+                        <input type="submit" value="{{ __('Logout') }}" />
+                    </form>
+                </div>
             </div>
         </div>
     </section>

@@ -94,6 +94,9 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         ->name('notifications.fetch');
 
         Route::get('/documentatie', [DocumentController::class, 'index'])->name('documents.index');
+
+        Route::post('/' . config('routes.users') . ".close-account", [UserController::class, 'closeAccount'])
+        ->name(config('routes.users') . ".close-account");
     });
 
     Route::middleware(['admin', 'password.chosen'])->group(function () {
@@ -280,8 +283,7 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
     }
 
     Route::post('/' . config('routes.users') . ".change-password", [UserController::class, 'changePassword'])
-        ->name(config('routes.users') . ".change-password")
-    ;
+        ->name(config('routes.users') . ".change-password");
 
     // Password Confirmation...
     if ($enableViews) {
