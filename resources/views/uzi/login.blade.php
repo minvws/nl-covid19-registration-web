@@ -26,7 +26,7 @@
                                     {{ __("Check if you use the correct software for your UZI card") }}
                                 </p>
                                 <p>
-                                    {!! __('Download the <a href="https://www.uziregister.nl/uzi-pas/installatie-van-kaartlezer-en-software" target="_blank">official software</a> for your UZI card.') !!}
+                                    {!! __('Download the <a href="https://www.uziregister.nl/uzi-pas/activeer-en-installeer-uw-uzi-pas" target="_blank">official software</a> for your UZI card.') !!}
                                 </p>
                             </div>
                             <p class="pb-3 mt-4">
