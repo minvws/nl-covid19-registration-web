@@ -25,6 +25,7 @@ Based on Laravel 8
   * ext-xml
 * Node.js >= 10
 * Yarn >= 1
+* OpenSSL >= 1.1 OR LibreSSL >= 3.3
 
 ## Client requirements
 

@@ -49,3 +49,11 @@ export const invertCase = (input) => {
     }
     return result;
 };
+
+export const disableCheckbox = (checkbox, disable = true) => {
+    checkbox.disabled = disable;
+
+    if (disable === true) {
+        checkbox.checked = false;
+    }
+};

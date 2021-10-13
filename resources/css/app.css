@@ -41,6 +41,10 @@ form.horizontal-view.sedula > .sedula-field {
     display: flex;
 }
 
+.left-margin {
+    margin-left: 1.5rem;
+}
+
 /* ID preview on dossier/create */
 #id_card_preview {
     & dl {

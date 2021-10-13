@@ -14,7 +14,8 @@ Field|Rules|Required
 `date_of_vaccination`|`YYYY-MM-DD`|Yes
 `lot_number`|None|Yes
 `location`|None|Yes
-`vaccination_number`|`1` or `2`|Yes
+`vaccination_number`|`1`, `2` or `3`|Yes
+`vaccination_number_3_booster`|`1`|No
 `selection_criterion`|`1`, `2` or `3`|No
 `note`|None|No
 

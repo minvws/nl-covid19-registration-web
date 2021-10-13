@@ -4,6 +4,7 @@ import {
     chunkArray,
     debounce,
     invertCase,
+    disableCheckbox,
 } from "./util";
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -101,6 +102,30 @@ describe("debounce", () => {
         debounced(3);
         await wait(20);
         expect(fn).toHaveBeenCalledWith(3);
+    });
+});
+
+describe("disableCheckbox", () => {
+    it("should be enabled", async () => {
+        const checkbox = document.createElement("input");
+        checkbox.setAttribute("type", "checkbox");
+        checkbox.checked = false;
+
+        disableCheckbox(checkbox, false);
+
+        expect(checkbox).toHaveProperty("disabled", false);
+        expect(checkbox).toHaveProperty("checked", false);
+    });
+
+    it("should uncheck checkbox when disabled", async () => {
+        const checkbox = document.createElement("input");
+        checkbox.setAttribute("type", "checkbox");
+        checkbox.checked = true;
+
+        disableCheckbox(checkbox);
+
+        expect(checkbox).toHaveProperty("disabled", true);
+        expect(checkbox).toHaveProperty("checked", false);
     });
 });
 

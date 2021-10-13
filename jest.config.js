@@ -7,4 +7,5 @@ module.exports = {
     moduleNameMapper: {
         "web-worker:./encryption-worker": "./util",
     },
+    testEnvironment: "jsdom",
 };

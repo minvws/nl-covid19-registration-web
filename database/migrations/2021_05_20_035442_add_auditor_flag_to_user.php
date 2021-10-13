@@ -14,7 +14,7 @@ class AddAuditorFlagToUser extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->boolean('is_auditor')->default('false');
+            $table->boolean('is_auditor')->default(false);
         });
     }
 

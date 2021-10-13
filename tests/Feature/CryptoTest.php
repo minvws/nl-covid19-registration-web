@@ -48,6 +48,7 @@ class CryptoTest extends TestCase
                 'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                 'vaccine_name' => base64_encode($this->faker->name),
                 'vaccination_number' => base64_encode($this->faker->name),
+                'vaccination_number_3_booster' => base64_encode($this->faker->boolean),
                 'agb_code' => base64_encode($this->faker->bankAccountNumber),
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
@@ -107,6 +108,7 @@ class CryptoTest extends TestCase
         $date = base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s'));
         $vaccineName = base64_encode($this->faker->name);
         $vaccinationNumber = base64_encode($this->faker->name);
+        $booster = base64_encode(1);
         $abgCode = base64_encode($this->faker->bankAccountNumber);
         $applicator = base64_encode($this->faker->name);
         $function = base64_encode($this->faker->title);
@@ -149,6 +151,7 @@ class CryptoTest extends TestCase
                 'date_of_vaccination' => $date,
                 'vaccine_name' => $vaccineName,
                 'vaccination_number' => $vaccinationNumber,
+                'vaccination_number_3_booster' => $booster,
                 'agb_code' => $abgCode,
                 'applicator' => $applicator,
                 'applicator_function' => $function,
@@ -196,6 +199,7 @@ class CryptoTest extends TestCase
             "note" => $note,
             "vaccine_name" => $vaccineName,
             "vaccination_number" => $vaccinationNumber,
+            'vaccination_number_3_booster' => $booster,
             "agb_code" => $abgCode,
             "applicator" => $applicator,
             "applicator_function" => $function,
@@ -238,6 +242,7 @@ class CryptoTest extends TestCase
         $date = base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s'));
         $vaccineName = base64_encode($this->faker->name);
         $vaccinationNumber = base64_encode($this->faker->name);
+        $booster = base64_encode(1);
         $abgCode = base64_encode($this->faker->bankAccountNumber);
         $applicator = base64_encode($this->faker->name);
         $function = base64_encode($this->faker->title);
@@ -280,6 +285,7 @@ class CryptoTest extends TestCase
                 'date_of_vaccination' => $date,
                 'vaccine_name' => $vaccineName,
                 'vaccination_number' => $vaccinationNumber,
+                'vaccination_number_3_booster' => $booster,
                 'agb_code' => $abgCode,
                 'applicator' => $applicator,
                 'applicator_function' => $function,
@@ -326,6 +332,7 @@ class CryptoTest extends TestCase
             "note" => $note,
             "vaccine_name" => $vaccineName,
             "vaccination_number" => $vaccinationNumber,
+            'vaccination_number_3_booster' => $booster,
             "agb_code" => $abgCode,
             "applicator" => $applicator,
             "applicator_function" => $function,

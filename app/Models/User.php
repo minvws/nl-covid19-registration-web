@@ -133,6 +133,13 @@ class User extends Authenticatable
     ];
 
     /**
+     * User table users
+     *
+     * @var string
+     */
+    protected $table = 'users';
+
+    /**
      * Attach created
      */
     public static function boot(): void
@@ -234,5 +241,25 @@ class User extends Authenticatable
     public function organisation(): BelongsTo
     {
         return $this->belongsTo(Organisation::class);
+    }
+
+    /**
+     * @return Builder|\Illuminate\Database\Query\Builder
+     */
+    public function users()
+    {
+        $queryBuilder = static::query()
+            ->select()
+            ->from($this->table);
+
+        if ($this->organisation_id) {
+            $queryBuilder->where(function ($subQuery) {
+                $subQuery->where('created_by', $this->id)->orWhere('organisation_id', $this->organisation_id);
+            });
+        } else {
+            $queryBuilder = $queryBuilder->where('created_by', $this->id);
+        }
+
+        return $queryBuilder;
     }
 }

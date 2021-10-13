@@ -436,6 +436,25 @@
                                 value="2">
                             <label for="vaccination_number_2">{{ __('Second') }}</label>
                         </div>
+                        <div>
+                            <input
+                                type="radio"
+                                id="vaccination_number_3"
+                                name="vaccination_number"
+                                aria-describedby="vaccination_number_error"
+                                value="3">
+                            <label for="vaccination_number_3">{{ __('Third') }}</label>
+
+                            <input
+                                class="left-margin"
+                                type="checkbox"
+                                disabled="disabled"
+                                id="vaccination_number_3_booster"
+                                name="vaccination_number_3_booster"
+                                value="1"
+                            >
+                            <label for="vaccination_number_3_booster">{{ __('Booster') }}</label>
+                        </div>
                         <x-input-error for="vaccination_number" id="vaccination_number_error" />
                     </div>
                 </div>

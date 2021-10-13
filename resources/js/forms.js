@@ -1,6 +1,6 @@
 import { importRegisterVaccination, onCsvUpload, validatedRows } from "./csv";
 import { logout } from "./logout";
-import { getFormData } from "./util";
+import { getFormData, disableCheckbox } from "./util";
 import { validateBackend, validateRecord, validTypes } from "./validate";
 import { normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
@@ -285,14 +285,22 @@ export const initForms = async () => {
             submitRegisterVaccination
         );
 
-        // Clear validation message on field when user changes it
         registerVaccinationForm.addEventListener("input", function (event) {
+            // Clear validation message on field when user changes it
             if (vaccineBatchFields.indexOf(event.target.name) !== -1) {
                 vaccineBatchFields.forEach((field) => {
                     setFieldValidation(registerVaccinationForm[field], "");
                 });
             } else {
                 setFieldValidation(event.target, "");
+            }
+
+            // Toggle booster checkbox disable
+            if (event.target.name === "vaccination_number") {
+                const checkbox = registerVaccinationForm.querySelector(
+                    "input[name='vaccination_number_3_booster']"
+                );
+                disableCheckbox(checkbox, event.target.value !== "3");
             }
         });
     }

@@ -70,11 +70,11 @@ class UserController extends BaseController
         return view('users.create')
             ->with(
                 'activeUsers',
-                $user->createdUsers()->whereActive(true)->orderBy('email')->get()
+                $user->users()->whereActive(true)->orderBy('email')->get()
             )
             ->with(
                 'inactiveUsers',
-                $user->createdUsers()->whereActive(false)->orderBy('email')->get()
+                $user->users()->whereActive(false)->orderBy('email')->get()
             );
     }
 
@@ -113,7 +113,7 @@ class UserController extends BaseController
         $loggedInUser = Auth::User();
 
         /** @var User $user */
-        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
+        $user = $loggedInUser->users()->findOrFail($user->id);
         $user->active = !$user->active;
         $user->save();
 
@@ -135,7 +135,7 @@ class UserController extends BaseController
         $loggedInUser = Auth::User();
 
         /** @var User $user */
-        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
+        $user = $loggedInUser->users()->findOrFail($user->id);
 
         if ($user->onboarded) {
             return redirect()->route(config('routes.users') . '.create')
@@ -159,7 +159,7 @@ class UserController extends BaseController
         $loggedInUser = Auth::User();
 
         /** @var User $user */
-        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
+        $user = $loggedInUser->users()->findOrFail($user->id);
         if ($user->onboarded) {
             return redirect()->route(config('routes.users') . '.create')
                 ->with('success', __('User already onboarded!'));
@@ -198,7 +198,7 @@ class UserController extends BaseController
                     __('The provided password does not match your current password.')
                 );
             }
-            if ($user->email != $input['email_confirmation']) {
+            if ($user->email !== $input['email_confirmation']) {
                 $validator->errors()->add(
                     'email_confirmation',
                     __('The provided email does not match your email')
@@ -276,7 +276,7 @@ class UserController extends BaseController
         /** @var User $loggedInUser */
         $loggedInUser = Auth::User();
         /** @var User $user */
-        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
+        $user = $loggedInUser->users()->findOrFail($user->id);
         if ($user->two_factor_secret === null) {
             $this->set2Fa($user);
             return redirect()->route(config('routes.users') . '.create');
@@ -305,7 +305,7 @@ class UserController extends BaseController
         $loggedInUser = Auth::User();
 
         /** @var User $user */
-        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
+        $user = $loggedInUser->users()->findOrFail($user->id);
         $user->forceFill([
             'onboarded' => true,
             'active' => true,
@@ -331,7 +331,7 @@ class UserController extends BaseController
         $loggedInUser = Auth::User();
 
         /** @var User $user */
-        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
+        $user = $loggedInUser->users()->findOrFail($user->id);
         DB::table(config('session.table', 'sessions'))
             ->where('user_id', $user->getAuthIdentifier())
             ->delete();
@@ -351,7 +351,7 @@ class UserController extends BaseController
         $loggedInUser = Auth::User();
 
         /** @var User $user */
-        $user = $loggedInUser->createdUsers()->findOrFail($user->id);
+        $user = $loggedInUser->users()->findOrFail($user->id);
         $password = $this->horseBatteryService->generate();
         $user->password = Hash::make($password);
         $user->onboarded = false;

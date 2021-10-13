@@ -47,6 +47,7 @@
     "Vaccine name": "Vaccine name",
     "First": "First",
     "Second": "Second",
+    "Third": "Third",
     "Vaccination": "Vaccination",
     "AGB": "AGB-code",
     "Agb code does not exists": "This AGB code is not known by the application, do you still want to enter this code ?",

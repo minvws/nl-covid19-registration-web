@@ -14,7 +14,7 @@ class AddSynchronisedAtToInspectionRequest extends Migration
     public function up()
     {
         Schema::table('inspection_requests', function (Blueprint $table) {
-            $table->boolean('synchronised')->default('false');
+            $table->boolean('synchronised')->default(false);
             $table->dateTime('synchronised_at')->nullable();
         });
     }

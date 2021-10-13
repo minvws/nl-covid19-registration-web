@@ -20,12 +20,12 @@ jobs:
         uses: actions/setup-node@v1
         with:
           node-version: ${{ matrix.node-version }}
-      - run: yarn --frozen-lockfile
-      - run: yarn build
-      - run: yarn lint
-      - run: yarn test:badges output branie
-      - run: yarn check-browser-compat
-      - run: yarn audit
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint
+      - run: npm run test:badges output branie
+      - run: npm run check-browser-compat
+      - run: npm run audit
       - run: sed "s/Coverage/coverage/g" badges/coverage.svg > branie_node_code_coverage.svg
       - name: Copy code coverage to reporting server
       # This uploads _two_ files because it looks like this software doesn't understand one and is not tested for it.

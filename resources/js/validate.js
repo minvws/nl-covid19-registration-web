@@ -397,7 +397,8 @@ const baseRules = {
     lot_number: ["required"],
     location: ["required", "string", "minimum:1", "maximum:128"],
     vaccine_name: ["required"],
-    vaccination_number: ["required", "in:1,2"],
+    vaccination_number: ["required", "in:1,2,3"],
+    vaccination_number_3_booster: ["optional", "in:1"],
     selection_criterion: ["optional", "in:1,2,3"],
     agb_code: ["optional", "minimum:8", "maximum:8"],
 };

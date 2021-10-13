@@ -48,7 +48,7 @@ jobs:
           extensions: xdebug, pgsql, zip
 
       - name: Install npm dependencies
-        run: yarn --frozen-lockfile
+        run: npm ci
       - name: Composer install
         run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist --no-dev
 
@@ -66,7 +66,7 @@ jobs:
         run: openssl req -new -x509 -subj /CN=Ontvanger -keyout yubi.key -out yubi.pem -nodes
 
       - name: Run build task
-        run: yarn build
+        run: npm run build
       - name: Create database migrations
         run: php artisan migrate
       - name: Create artisan admin user
@@ -87,9 +87,9 @@ jobs:
           export
           cat cypress.json
       - name: Run Cypress e2e
-        run: yarn cypress:run || true
+        run: npm run cypress:run || true
       - name: Generate report
-        run: yarn cypress:report
+        run: npm run cypress:report
 
       - name: Set env
         run: echo "BRANCH=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
