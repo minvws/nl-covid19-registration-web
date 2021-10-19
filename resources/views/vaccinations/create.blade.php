@@ -436,7 +436,6 @@
                                 value="2">
                             <label for="vaccination_number_2">{{ __('Second') }}</label>
                         </div>
-                        @if(false)
                         <div>
                             <input
                                 type="radio"
@@ -456,7 +455,6 @@
                             >
                             <label for="vaccination_number_3_booster">{{ __('Booster') }}</label>
                         </div>
-                        @endif
                         <x-input-error for="vaccination_number" id="vaccination_number_error" />
                     </div>
                 </div>

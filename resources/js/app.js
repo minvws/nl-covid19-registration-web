@@ -17,3 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchEncryptedInspectionRequests();
     fetchEncryptedAuditRequests();
 });
+
+// Add submit handler to show-totp-link if found on page
+const el = document.getElementById("show-totp-token");
+el &&
+    el.addEventListener("click", (evt) => {
+        evt.preventDefault();
+        document.getElementById("totp-token").style.display = "block";
+    });

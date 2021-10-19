@@ -40,7 +40,14 @@
                     <div class="qr-code" {{ cypress("2fa") }} data-2fa-token="{{ decrypt($user->two_factor_secret) }}">
                         {!! $user->twoFactorQrCodeSvg() !!}
                     </div>
+                    <div>
+                    <button class="btn" id="show-totp-token">Toon token</button>
+                        <span id="totp-token" class="hidden">
+                            Token: {{ decrypt($user->two_factor_secret) }}
+                        </span>
+                    </div>
                 </div>
+
                 @else
                 <p class="explanation">
                     {{ __('Please have the user read the authentication code provided by their authenticator application to you.') }}
