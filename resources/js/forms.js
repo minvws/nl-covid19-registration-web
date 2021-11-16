@@ -1,6 +1,6 @@
 import { importRegisterVaccination, onCsvUpload, validatedRows } from "./csv";
 import { logout } from "./logout";
-import { getFormData, disableCheckbox } from "./util";
+import { getFormData } from "./util";
 import { validateBackend, validateRecord, validTypes } from "./validate";
 import { normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
@@ -293,14 +293,6 @@ export const initForms = async () => {
                 });
             } else {
                 setFieldValidation(event.target, "");
-            }
-
-            // Toggle booster checkbox disable
-            if (event.target.name === "vaccination_number") {
-                const checkbox = registerVaccinationForm.querySelector(
-                    "input[name='vaccination_number_3_booster']"
-                );
-                disableCheckbox(checkbox, event.target.value !== "3");
             }
         });
     }

@@ -295,7 +295,7 @@
                     </div>
                 </div>
 
-                <div>
+                <div class="bescas-field bsn-field coa-number-field sedula-field">
                     <label for="surname">{{ __('Surname') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
@@ -444,16 +444,17 @@
                                 aria-describedby="vaccination_number_error"
                                 value="3">
                             <label for="vaccination_number_3">{{ __('Third') }}</label>
-
+                        </div>
+                        <div>
                             <input
                                 class="left-margin"
                                 type="checkbox"
                                 disabled="disabled"
-                                id="vaccination_number_3_booster"
-                                name="vaccination_number_3_booster"
+                                id="vaccination_booster"
+                                name="vaccination_booster"
                                 value="1"
                             >
-                            <label for="vaccination_number_3_booster">{{ __('Booster') }}</label>
+                            <label for="vaccination_booster">{{ __('Booster') }}</label>
                         </div>
                         <x-input-error for="vaccination_number" id="vaccination_number_error" />
                     </div>

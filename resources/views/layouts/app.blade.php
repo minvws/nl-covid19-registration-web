@@ -15,7 +15,7 @@
         @else
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon"/>
         @endif
-        <script defer src="{{ url('js/app.js') }}" nonce="{{ csp_nonce() }}"></script>
+        <script defer src="{{ url('js/app.js') }}" ></script>
     </head>
     <body>
         <x-old-browser-error />

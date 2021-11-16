@@ -17,16 +17,24 @@ class Basic extends Policy
     public function configure()
     {
         $this->addDirective(Directive::DEFAULT, Keyword::SELF)
-            ->addDirective(Directive::SCRIPT, Keyword::STRICT_DYNAMIC)
-            ->addDirective(Directive::STYLE, Keyword::SELF)
             ->addDirective(Directive::CONNECT, [Keyword::SELF, 'data:'])
             ->addDirective(Directive::BLOCK_ALL_MIXED_CONTENT, false)
             ->addDirective(Directive::FORM_ACTION, Keyword::SELF)
             ->addDirective(Directive::IMG, Scheme::DATA)
             ->addDirective(Directive::IMG, Keyword::SELF)
             ->addDirective(Directive::OBJECT, Keyword::NONE)
-            ->addNonceForDirective(Directive::SCRIPT)
-            ->addNonceForDirective(Directive::STYLE)
         ;
+
+        if (config('app.debug')) {
+            $this->addDirective(Directive::SCRIPT, [Keyword::SELF, Keyword::UNSAFE_INLINE])
+                ->addDirective(Directive::STYLE, [Keyword::SELF, Keyword::UNSAFE_INLINE])
+            ;
+        } else {
+            $this->addDirective(Directive::SCRIPT, Keyword::STRICT_DYNAMIC)
+                ->addDirective(Directive::STYLE, Keyword::SELF)
+                ->addNonceForDirective(Directive::SCRIPT)
+                ->addNonceForDirective(Directive::STYLE)
+            ;
+        }
     }
 }

@@ -49,7 +49,7 @@
                 </ul>
             </nav>
             <div class="logout">
-                <button {{ cypress("logout_btn") }} id="logout">
+                <button id="logout">
                     {{ __('Logout') }}
                 </button>
             </div>

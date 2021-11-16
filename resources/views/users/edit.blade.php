@@ -12,7 +12,7 @@
 
             <div class="explanation">
                 <p>{{ __('Printing failed?')}}</p>
-                <x-button cypress-tag="showpwd_btn" id="tempPasswordButton">
+                <x-button id="tempPasswordButton">
                     {{ __('Show temporary password')}}
                 </x-button>
             </div>
@@ -37,7 +37,7 @@
                 </p>
                 <div>
                     <label>{{ __('QR code') }}</label>
-                    <div class="qr-code" {{ cypress("2fa") }} data-2fa-token="{{ decrypt($user->two_factor_secret) }}">
+                    <div class="qr-code" data-2fa-token="{{ decrypt($user->two_factor_secret) }}">
                         {!! $user->twoFactorQrCodeSvg() !!}
                     </div>
                     <div>
@@ -71,7 +71,7 @@
                     </div>
                 </div>
 
-                <x-button cypress-tag="activate_btn">{{ __('Activate') }}</x-button>
+                <x-button>{{ __('Activate') }}</x-button>
             </div>
         </div>
     </section>

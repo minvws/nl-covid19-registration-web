@@ -258,7 +258,6 @@ return [
         App\Providers\HorseBatteryServiceProvider::class,
         App\Providers\UziServiceProvider::class,
         App\Providers\SmimeServiceProvider::class,
-        App\Providers\CypressServiceProvider::class,
         App\Providers\NotificationServiceProvider::class,
         App\Providers\VaccinationServiceProvider::class,
         App\Providers\DossierServiceProvider::class,

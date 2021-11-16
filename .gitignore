@@ -21,13 +21,10 @@ yarn-error.log
 _ide_helper.php
 docs/coverage
 .vscode
-cypress.json
-cypress/reports/videos/*
-cypress/reports/screenshots/*
-cypress/results/*
 branie_php_code_coverage.svg
 branie_php_clover.xml
 .coverage
 badges
 branie_node_code_coverage.svg
 storage/framework/degraded
+yarn.lock

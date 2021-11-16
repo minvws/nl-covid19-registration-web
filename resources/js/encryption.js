@@ -17,7 +17,7 @@ export const encryptedFields = [
     "location",
     "vaccine_name",
     "vaccination_number",
-    "vaccination_number_3_booster",
+    "vaccination_booster",
     "applicator",
     "agb_code",
     "applicator_function",

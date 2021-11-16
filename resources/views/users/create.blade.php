@@ -59,7 +59,7 @@
                     </div>
                 </div>
 
-                <x-button cypress-tag="register_btn">{{ __('Register') }}</x-button>
+                <x-button>{{ __('Register') }}</x-button>
             </form>
 
             @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->exists() && old('email') != Auth::User()->email)

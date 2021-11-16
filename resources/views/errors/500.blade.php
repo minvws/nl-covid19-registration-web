@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-error-layout>
     <section class="auth">
         <div>
             <div class="error">
@@ -12,4 +12,4 @@
             </div>
         </div>
     </section>
-</x-guest-layout>
+</x-error-layout>

@@ -25,7 +25,7 @@ class VaccinationService
         "note",
         "vaccine_name",
         "vaccination_number",
-        "vaccination_number_3_booster",
+        "vaccination_booster",
         "agb_code",
         "applicator",
         "applicator_function",

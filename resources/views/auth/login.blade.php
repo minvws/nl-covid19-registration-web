@@ -35,7 +35,7 @@
                 <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
                 @endif
 
-                <x-button cypress-tag="login_btn">{{ __('Login') }}</x-button>
+                <x-button>{{ __('Login') }}</x-button>
             </form>
         </div>
     </div>

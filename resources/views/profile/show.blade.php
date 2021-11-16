@@ -67,7 +67,7 @@
                         <x-input-error for="password_confirmation" id="password_confirmation_error" />
                     </div>
                 </div>
-                <button {{ cypress('save_btn') }}>{{ __('Save') }}</button>
+                <button>{{ __('Save') }}</button>
             </form>
         </div>
         @if(Auth::user()->password_updated_at !== null)

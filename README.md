@@ -130,29 +130,6 @@ yarn build:css --verbose --watch
 If - for screenshot purposes for instance - you need to display the rijkslogo instead of the 
 branie logo in staging, you can click on the logo so it will change into the correct logo.
 
-# Cypress E2E tests
-brba uses cypress to run end-to-end tests. In order to run, you first need to make sure you have a valid `cypress.json` configuration file. You can 
-use the `cypress.json.dist` as a template.
-
-Make sure the base url is correct, and add the credentials to an admin users on the test system. If you are testing on a clean database, make sure 
-you create a user first with the `php artisan admin:create` command.
-
-Afterwards, you can run cypress through:
-    
-    yarn cypress run
-    
-Next, you can generate a HTML report:
-
-    yarn report:generate
-
-or, you can open cypress GUI:
-
-    yarn run cypress open
-    
-Note that this needs a working X-server environment. For WSL users, please see [this blog](https://dev.to/nickymeuleman/using-graphical-user-interfaces-like-cypress-in-wsl2-249j) for more information
-
 ## Running tests in parallel
 It's currently not possible to run tests in parallel.
 
-## Video and screenshots
-Cypress automatically generates video and screenshots from the given tests. These can be found in `./cypress/videos` and `./cypress/screenshots` directories.
