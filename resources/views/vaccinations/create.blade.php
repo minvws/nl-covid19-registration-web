@@ -449,7 +449,6 @@
                             <input
                                 class="left-margin"
                                 type="checkbox"
-                                disabled="disabled"
                                 id="vaccination_booster"
                                 name="vaccination_booster"
                                 value="1"

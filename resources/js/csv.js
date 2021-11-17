@@ -31,6 +31,7 @@ const optionalColumns = [
     "street_name",
     "prefix_surname",
     "island_code",
+    "vaccination_booster",
 ];
 
 // Amount of chunks the 'chunked' import / validation method will use

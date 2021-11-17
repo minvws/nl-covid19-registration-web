@@ -145,6 +145,7 @@ describe("parseCsvFile", () => {
 
     const validCases = [
         ["./__test/valid.csv"],
+        ["./__test/booster.csv"],
         ["./__test/caribbean.csv"],
         ["./__test/caribbean-sedula.csv"],
     ];
