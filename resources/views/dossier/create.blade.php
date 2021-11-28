@@ -337,7 +337,7 @@
                                     name="vaccination_number"
                                     aria-describedby="vaccination_number_error"
                                     value="3">
-                                <label for="vaccination_number_2">{{ __('Third') }}</label>
+                                <label for="vaccination_number_3">{{ __('Third') }}</label>
                             </div>
                             <div>
                                 <input
@@ -351,14 +351,6 @@
                             </div>
                             <x-input-error for="vaccination_number" id="vaccination_number_error" />
                         </div>
-                    </div>
-
-                    <div>
-                        <input type="checkbox" id="vaccination_complete" name="vaccination_complete">
-                        <label for="vaccination_complete">{{ __('Vaccination cycle complete') }}</label>
-                        <x-collapsed-explanation label="{{ __('Vaccination cycle complete') }}">
-                            {{ __('Check this box if this vaccination will complete the vaccination cycle for this person.') }}
-                        </x-collapsed-explanation>
                     </div>
 
                     @if($user->organisation && $user->organisation->agb_code)
