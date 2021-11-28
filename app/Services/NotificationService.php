@@ -24,7 +24,7 @@ class NotificationService
     public function fetch(string $pubKey, User $user)
     {
         $notifications = [];
-        foreach ($user->userNotifications->whereNull('resolved_at')->sortBy("source_row") as $notification) {
+        foreach ($user->userNotifications()->whereNull('resolved_at')->get() as $notification) {
             $notifications[] = [
                 'id' => $notification->id,
                 'message' => $notification->getLocalizedEncryptedMessage($pubKey),

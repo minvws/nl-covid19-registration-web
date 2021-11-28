@@ -108,7 +108,7 @@ class DossierService
         }
 
         // Add the check sumbol
-        $dossierId .= $symbols[$check];
+        $dossierId .= $symbols[abs($check)];
 
         return $dossierId;
     }

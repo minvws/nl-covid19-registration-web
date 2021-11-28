@@ -175,11 +175,14 @@ class User extends Authenticatable
     }
 
     /**
-     * @return HasMany
+     * @return mixed
      */
-    public function userNotifications(): HasMany
+    public function userNotifications()
     {
-        return $this->hasMany(UserNotification::class);
+        $ids = array_merge([$this->id], $this->users()->pluck('id')->toArray());
+
+        // Get notifications
+        return UserNotification::whereIn('user_id', $ids);
     }
 
     /**

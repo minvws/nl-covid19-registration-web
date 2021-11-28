@@ -25,21 +25,20 @@ class UserTest extends TestCase
     {
         /** @var User $user */
         $user = User::factory()->create();
-        $this->assertEmpty($user->userNotifications);
+        $this->assertEquals(0, $user->userNotifications()->count());
         /** @var UserNotification $notification */
         $notification = UserNotification::factory()->create(['user_id' => $user->id]);
         /** @var User $user */
         $user = User::find($user->id);
-        $this->assertCount(1, $user->userNotifications);
-        $this->assertInstanceOf(Collection::class, $user->userNotifications);
-        $this->assertInstanceOf(UserNotification::class, $user->userNotifications->first());
+        $this->assertEquals(1, $user->userNotifications()->count());
+        $this->assertInstanceOf(UserNotification::class, $user->userNotifications()->first());
         /** @var UserNotification $userUserNotification */
-        $userUserNotification = $user->userNotifications->first();
+        $userUserNotification = $user->userNotifications()->first();
         $this->assertEquals($notification->id, $userUserNotification->id);
         UserNotification::factory()->create(['user_id' => $user->id]);
         /** @var User $user */
         $user = User::find($user->id);
-        $this->assertCount(2, $user->userNotifications);
+        $this->assertEquals(2, $user->userNotifications()->count());
     }
 
     /**
