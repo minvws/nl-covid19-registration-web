@@ -271,8 +271,7 @@
                                     id="selection_criterion_0"
                                     name="selection_criterion"
                                     aria-describedby="selection_criterion_error"
-                                    value=""
-                                    checked>
+                                    value="">
                                 <label for="selection_criterion_0">{{ __('Geen') }}</label>
                             </div>
 
@@ -291,7 +290,8 @@
                                     id="selection_criterion_2"
                                     name="selection_criterion"
                                     aria-describedby="selection_criterion_error"
-                                    value="2">
+                                    value="2"
+                                    checked>
                                 <label for="selection_criterion_2">{{ __('Beroeps') }}</label>
                             </div>
                             <div>
@@ -307,51 +307,17 @@
                         </div>
                     </div>
 
-                    <div>
-                        <label for="vaccination_number">{{ __('Vaccination') }}</label>
-                        <div>
-                            <x-required />
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="vaccination_number_1"
-                                    name="vaccination_number"
-                                    aria-describedby="vaccination_number_error"
-                                    value="1"
-                                    checked>
-                                <label for="vaccination_number_1">{{ __('First') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="vaccination_number_2"
-                                    name="vaccination_number"
-                                    aria-describedby="vaccination_number_error"
-                                    value="2">
-                                <label for="vaccination_number_2">{{ __('Second') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="vaccination_number_3"
-                                    name="vaccination_number"
-                                    aria-describedby="vaccination_number_error"
-                                    value="3">
-                                <label for="vaccination_number_3">{{ __('Third') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    class="left-margin"
-                                    type="checkbox"
-                                    id="vaccination_booster"
-                                    name="vaccination_booster"
-                                    value="1"
-                                >
-                                <label for="vaccination_booster">{{ __('Booster') }}</label>
-                            </div>
-                            <x-input-error for="vaccination_number" id="vaccination_number_error" />
-                        </div>
-                    </div>
+                    <input
+                        type="hidden"
+                        id="vaccination_number"
+                        name="vaccination_number"
+                        value="3">
+
+                    <input
+                        type="hidden"
+                        id="vaccination_booster"
+                        name="vaccination_booster"
+                        value="1">
 
                     @if($user->organisation && $user->organisation->agb_code)
                         <input type="hidden" id="allow_agb_code" name="allow_agb_code" value="on">
