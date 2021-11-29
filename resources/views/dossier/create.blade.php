@@ -429,8 +429,8 @@
                         </tr>
 
                         <tr>
-                            <td>{{ __('Vaccination cycle complete') }}</td>
-                            <td id="confirm_vaccination_complete"></td>
+                            <td>{{ __('Booster') }}</td>
+                            <td id="confirm_vaccination_booster"></td>
                         </tr>
                     </tbody>
                 </table>
