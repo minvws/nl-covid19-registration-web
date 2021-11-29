@@ -411,11 +411,11 @@ const dossierRules = {
     health_declaration_notes: ["optional"],
     rivm_opt_in: ["optional"],
     date_of_vaccination: ["required", "date_string"],
-    vaccination_number: ["required", "in:1,2"],
+    vaccination_number: ["required", "in:1,2,3"],
+    vaccination_booster: ["optional", "in:1"],
     selection_criterion: ["optional", "in:1,2,3"],
     agb_code: ["optional", "minimum:8", "maximum:8"],
     responsible_physician: ["required", "minimum:8", "maximum:8"],
-    vaccination_complete: ["optional"],
 };
 
 // Apply specific rules depending on the selected registration `type`
