@@ -39,6 +39,7 @@ class DossierStoreRequest extends FormRequest
             'note' => ['required', new Base64()],
             'vaccine_name' => ['required', new Base64()],
             'vaccination_number' => ['required', new Base64()],
+            'vaccination_booster' => ['required', new Base64()],
             'agb_code' => ['required', new Base64()],
             'health_declaration' => ['required', new Base64()],
             'applicator_function' => ['required', new Base64()],

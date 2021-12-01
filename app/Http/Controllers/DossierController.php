@@ -42,6 +42,7 @@ class DossierController extends BaseController
      *
      * This is only used during ZKVI mode
      *
+     * @param DossierStoreRequest $request
      * @return JsonResponse
      */
     public function store(DossierStoreRequest $request): JsonResponse
@@ -50,7 +51,7 @@ class DossierController extends BaseController
         $user = Auth::user();
 
         // Create the medical dossier
-        $dossier = Dossiers::import([$request->all()], $user);
+        $dossier = Dossiers::import($request->all(), $user);
         if (!$dossier) {
             return response()->json([
                 "errors" => [

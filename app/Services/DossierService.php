@@ -29,12 +29,12 @@ class DossierService
         "health_declaration_notes",
         "vaccine_name",
         "vaccination_number",
+        "vaccination_booster",
         "agb_code",
         "applicator_function",
         "selection_criterion",
         "rivm_opt_in",
         "doctor_opt_in",
-        "vaccination_complete"
     ];
 
     /**

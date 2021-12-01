@@ -424,11 +424,6 @@
                         </tr>
 
                         <tr>
-                            <td>{{ __('Vaccination') }}</td>
-                            <td id="confirm_vaccination_number"></td>
-                        </tr>
-
-                        <tr>
                             <td>{{ __('Booster') }}</td>
                             <td id="confirm_vaccination_booster"></td>
                         </tr>

@@ -102,6 +102,7 @@ class DossierControllerTest extends TestCase
             'vaccine_name' => base64_encode($this->faker->name),
             'health_declaration' => base64_encode(1),
             'vaccination_number' => base64_encode($this->faker->name),
+            'vaccination_booster' => base64_encode($this->faker->name),
             'agb_code' => base64_encode($this->faker->bankAccountNumber),
             'applicator' => base64_encode($this->faker->name),
             'location' => base64_encode($this->faker->name),

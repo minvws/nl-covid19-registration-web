@@ -7,4 +7,5 @@ header,
 
 @page {
     size: 50%;   /* auto is the initial value */
+    line-height: 80%;
 }
