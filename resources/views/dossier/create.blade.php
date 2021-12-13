@@ -105,7 +105,6 @@
                                 id="prefix_surname"
                                 name="prefix_surname"
                                 type="text"
-                                required
                                 aria-describedby="prefix_surname_error"
                             />
                             <x-input-error for="prefix_surname" id="prefix_surname_error" />
