@@ -21,6 +21,8 @@ class DossierService
 {
     protected const ALLOWED_FIELDS = [
         "bsn",
+        "first_name",
+        "prefix_surname",
         "surname",
         "date_of_birth",
         "date_of_vaccination",
@@ -205,7 +207,7 @@ class DossierService
         }
 
         $result = $response->json();
-        if ($result['errors']) {
+        if (isset($result['errors']) && $result['errors']) {
             return false;
         }
 

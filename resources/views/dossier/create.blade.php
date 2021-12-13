@@ -83,6 +83,37 @@
                     <p class="explanation hidden" id="incomplete_record_text"></p>
 
                     <div class="hidden manual-input">
+                        <label for="first_name">{{ __('First Name') }}</label>
+                        <div>
+                            <x-required />
+                            <input
+                                id="first_name"
+                                name="first_name"
+                                type="text"
+                                required
+                                aria-describedby="first_name_error"
+                            />
+                            <x-input-error for="first_name" id="first_name_error" />
+                        </div>
+                    </div>
+
+                    <div class="hidden manual-input">
+                        <label for="prefix_surname">{{ __('Prefix Surname') }}</label>
+                        <div>
+                            <x-required />
+                            <input
+                                id="prefix_surname"
+                                name="prefix_surname"
+                                type="text"
+                                required
+                                aria-describedby="prefix_surname_error"
+                            />
+                            <x-input-error for="prefix_surname" id="prefix_surname_error" />
+                        </div>
+                    </div>
+
+
+                    <div class="hidden manual-input">
                         <label for="surname">{{ __('Surname') }}</label>
                         <div>
                             <x-required />

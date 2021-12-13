@@ -84,8 +84,8 @@ class DossierController extends BaseController
         }
 
         return response()->json([
-            "firstNames" => $result["firstNames"],
-            "prefixSurname" => $result["prefixSurname"],
+            "first_name" => $result["firstNames"],
+            "prefix_surname" => $result["prefixSurname"],
             "surname" => $result["surname"],
             "location" => $result["location"],
             "dossiers" => $result["dossiers"]

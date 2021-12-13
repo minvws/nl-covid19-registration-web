@@ -179,8 +179,8 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
     }
 
     const names = {
-        result_first_name: "firstNames",
-        result_prefix_surname: "prefixSurname",
+        result_first_name: "first_name",
+        result_prefix_surname: "prefix_surname",
         result_surname: "surname",
         result_location: "location",
         result_dossiers: "dossiers",
@@ -208,7 +208,12 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
         }
 
         // Also update the form with the location and surname
-        if (key == "result_location" || key == "result_surname") {
+        if (
+            key == "result_location" ||
+            key == "result_surname" ||
+            key == "result_first_name" ||
+            key == "result_prefix_surname"
+        ) {
             if (decryptedName) {
                 document.getElementById(names[key]).value = decryptedName;
             } else {
