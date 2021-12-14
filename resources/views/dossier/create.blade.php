@@ -100,7 +100,6 @@
                     <div class="hidden manual-input">
                         <label for="prefix_surname">{{ __('Prefix Surname') }}</label>
                         <div>
-                            <x-required />
                             <input
                                 id="prefix_surname"
                                 name="prefix_surname"

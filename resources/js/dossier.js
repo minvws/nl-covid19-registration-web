@@ -310,7 +310,9 @@ function setManualInputEnabled(form, enabled) {
         const input = element.querySelector("input");
         if (enabled) {
             element.classList.remove("hidden");
-            input.setAttribute("required", "");
+            if (input.id !== "prefix_surname") {
+                input.setAttribute("required", "");
+            }
         } else {
             element.classList.add("hidden");
             input.removeAttribute("required");
