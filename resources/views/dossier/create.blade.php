@@ -347,7 +347,7 @@
                                     name="vaccination_number"
                                     aria-describedby="vaccination_number_error"
                                     value="1">
-                                <label for="vaccination_number_1">{{ __('First') }}</label>
+                                <label for="vaccination_number_1">{{ __('First') }} {{ __('Vaccination') }}</label>
                             </div>
                             <div>
                                 <input
@@ -356,7 +356,7 @@
                                     name="vaccination_number"
                                     aria-describedby="vaccination_number_error"
                                     value="2">
-                                <label for="vaccination_number_2">{{ __('Second') }}</label>
+                                <label for="vaccination_number_2">{{ __('Second') }} {{ __('Vaccination') }}</label>
                             </div>
                             <div>
                                 <input
@@ -366,7 +366,7 @@
                                     aria-describedby="vaccination_number_error"
                                     value="3"
                                     checked>
-                                <label for="vaccination_number_2">{{ __('Third') }}</label>
+                                <label for="vaccination_number_3">{{ __('Third') }} {{ __('Vaccination') }}</label>
                             </div>
                             <div>
                                 <input
@@ -376,7 +376,7 @@
                                     name="vaccination_booster"
                                     value="1"
                                     checked>
-                                <label for="vaccination_booster">{{ __('Booster') }}</label>
+                                <label for="vaccination_booster">{{ __('This Vaccination is a Booster') }}</label>
                             </div>
                             <x-input-error for="vaccination_number" id="vaccination_number_error" />
                         </div>

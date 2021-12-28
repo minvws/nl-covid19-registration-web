@@ -8,5 +8,7 @@
     "UZI role not Doctor, Assistant, Nurse or Pharmacist":
         "ZKVI is toegankelijk voor artsen, assistenten, verplegend personeel en apothekers.",
     "Please let us know":
-        "Kunt u een bericht sturen naar helpdesk@zkvi.nl?"
+        "Kunt u een bericht sturen naar helpdesk@zkvi.nl?",
+    "This Vaccination is a Booster":
+        "Deze Vaccinatie is een Booster"
 }
