@@ -20,7 +20,6 @@ use Illuminate\Http\Request;
  */
 final class FeatureFlag
 {
-
     /** @var FeatureFlaggingServiceInterface */
     protected $featureFlaggingService;
 

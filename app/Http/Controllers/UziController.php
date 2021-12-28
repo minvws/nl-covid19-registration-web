@@ -21,7 +21,6 @@ use MinVWS\PUZI\Exceptions\UziException;
  */
 class UziController extends BaseController
 {
-
     /** @var UziService */
     protected $uziService;
 

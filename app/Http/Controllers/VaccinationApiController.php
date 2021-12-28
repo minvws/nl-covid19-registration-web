@@ -19,7 +19,6 @@ use App\Http\Requests\ApiResolveNotificationRequest;
  */
 class VaccinationApiController extends BaseController
 {
-
     /** @var UziService */
     protected $uziService;
 

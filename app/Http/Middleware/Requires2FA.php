@@ -20,7 +20,6 @@ use MinVWS\PUZI\Exceptions\UziException;
  */
 class Requires2FA
 {
-
     /** @var UziService */
     protected $uziService;
 

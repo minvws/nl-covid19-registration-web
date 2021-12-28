@@ -11,7 +11,6 @@ use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
  */
 class LowerCast implements CastsAttributes
 {
-
     /**
      * @param \Illuminate\Database\Eloquent\Model $model
      * @param string $key

@@ -9,7 +9,6 @@ namespace App\Services;
  */
 class HorseBatteryService
 {
-
     /** @var array<string> */
     protected $wordlist;
 
