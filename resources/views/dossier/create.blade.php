@@ -365,22 +365,27 @@
                                     name="vaccination_number"
                                     aria-describedby="vaccination_number_error"
                                     value="3"
-                                    checked>
+                                    >
                                 <label for="vaccination_number_3">{{ __('Third') }} {{ __('Vaccination') }}</label>
                             </div>
                             <div>
                                 <input
-                                    class="left-margin"
-                                    type="checkbox"
-                                    id="vaccination_booster"
-                                    name="vaccination_booster"
-                                    value="1"
+                                    type="radio"
+                                    id="vaccination_number_3_booster"
+                                    name="vaccination_number"
+                                    aria-describedby="vaccination_number_error"
+                                    value="3"
                                     checked>
-                                <label for="vaccination_booster">{{ __('This Vaccination is a Booster') }}</label>
+                                <label for="vaccination_number_3">{{ __('Booster') }}</label>
                             </div>
                             <x-input-error for="vaccination_number" id="vaccination_number_error" />
                         </div>
                     </div>
+                    <input
+                        type="hidden"
+                        id="vaccination_booster"
+                        name="vaccination_booster"
+                        value="1">
 
                     @if($user->organisation && $user->organisation->agb_code)
                         <input type="hidden" id="allow_agb_code" name="allow_agb_code" value="on">
