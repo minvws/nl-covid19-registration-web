@@ -376,7 +376,7 @@
                                     aria-describedby="vaccination_number_error"
                                     value="3"
                                     checked>
-                                <label for="vaccination_number_3">{{ __('Booster') }}</label>
+                                <label for="vaccination_number_3_booster">{{ __('Booster') }}</label>
                             </div>
                             <x-input-error for="vaccination_number" id="vaccination_number_error" />
                         </div>

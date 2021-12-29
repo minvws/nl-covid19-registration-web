@@ -85,10 +85,11 @@ async function submitRegisterVaccination(event) {
 
     // When ZKVI mode unset booster if vac is 1,2,3; but set if booster is used.
     if (zkviMode) {
-        if (formData["vaccination_number"] == 3 && document.getElementById("vaccination_number_3_booster").checked)
-            formData["vaccination_booster"] = "1"
-        else
+        if (document.getElementById("vaccination_number_3_booster").checked) {
+            formData["vaccination_booster"] = "1";
+        } else {
             delete formData["vaccination_booster"];
+        }
     }
 
     // Swap out the location dropdown data in case of bescas
@@ -172,7 +173,6 @@ async function submitRegisterVaccination(event) {
             sessionStorage.setItem(field, value);
         }
     }
-
 
     formData = sanitizeRecord(formData);
     const encryptedFormData = Object.assign({}, formData);
