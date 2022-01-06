@@ -26,34 +26,38 @@
     </template>
 
     <template id="notification">
-        <form method="POST" action="{{ route(config('routes.notifications') .'.markResolved') }}">
+        <form method="POST" class="line-form" action="{{ route(config('routes.notifications') .'.markResolved') }}">
+            <div class="warning" role="group" aria-label="{{ __('warning') }}">
+                {{-- Content provided via JavaScript --}}
+                <h2 class="registered_at"></h2>
 
-            {{-- Content provided via JavaScript --}}
-            <h2 class="registered_at"></h2>
+                {{-- Content provided via JavaScript --}}
+                <span class="nota-bene">{{ __('Registrator') }}: <span class="user_name"></span></span>
 
-            <p>
-                {{ __('Not all records could be processed from the vaccination registration') }}:
-                <a href="{{ route(config('routes.vaccinations').'.create') }}" target="_blank">
-                    {{ __('Register vaccination') }}
-                </a>.
-            </p>
+                <p>
+                    {{ __('Not all records could be processed from the vaccination registration') }}:
+                    <a href="{{ route(config('routes.vaccinations').'.create') }}" target="_blank">
+                        {{ __('Register vaccination') }}
+                    </a>.
+                </p>
 
-            {{-- Content provided via JavaScript --}}
-            <div class="warning">
+                {{-- Content provided via JavaScript --}}
                 <p class="notificationBody"></p>
+
+                {{-- Content provided via JavaScript --}}
+                <input type="hidden" name="resolvedIds" class="resolvedIds" value="">
+                @error('resolvedIds')
+                    <p class="error">{{ $message }}</p>
+                @enderror
+
+                <div class="required">
+                    <x-required />
+                    <input class="field_resolved" id="resolved-checkbox" type="checkbox" name="resolved">
+                    <label class="field_resolved_label" for="resolved-checkbox">{{ __('The issues related to this registration have been solved') }}</label>
+                </div>
+
+                <x-button disabled>{{ __('Mark as resolved') }}</x-button>
             </div>
-
-            {{-- Content provided via JavaScript --}}
-            <input type="hidden" name="resolvedIds" class="resolvedIds" value="">
-            @error('resolvedIds')
-                <p class="error">{{ $message }}</p>
-            @enderror
-
-            <x-required />
-            <input class="field_resolved" type="checkbox" name="resolved">
-            <label>{{ __('The issues related to this registration have been solved') }}</label>
-
-            <x-button disabled>{{ __('Mark as resolved') }}</x-button>
         </form>
     </template>
 
@@ -68,45 +72,49 @@
     </template>
 
     <template id="notificationCsv">
-        <form method="POST" action="{{ route(config('routes.notifications') .'.markResolved') }}">
+        <form method="POST" class="line-form" action="{{ route(config('routes.notifications') .'.markResolved') }}">
+            <div class="warning" role="group" aria-label="{{ __('warning') }}">
+                {{-- Content provided via JavaScript --}}
+                <h2 class="registered_at"></h2>
 
-            {{-- Content provided via JavaScript --}}
-            <h2 class="registered_at"></h2>
+                {{-- Content provided via JavaScript --}}
+                <span class="nota-bene">{{ __('Registrator') }}: <span class="user_name"></span></span>
 
-            {{-- Content provided via JavaScript --}}
-            <p>{{ __('CSV file') }}: <strong class="source_filename"></strong></p>
+                {{-- Content provided via JavaScript --}}
+                <p>{{ __('CSV file') }}: <strong class="source_filename"></strong></p>
 
-            {{-- Content provided via JavaScript --}}
-            <p>{{ __('Submitted at') }}: <strong class="source_submitted_at"></strong></p>
+                {{-- Content provided via JavaScript --}}
+                <p>{{ __('Submitted at') }}: <strong class="source_submitted_at"></strong></p>
 
-            <p>
-                {{ __('Not all records could be processed from the csv file') }}:
-                <a href="{{ route(config('routes.vaccinations').'.import') }}" target="_blank">
-                    {{ __('Import CSV') }}
-                </a>.
-            </p>
+                <p>
+                    {{ __('Not all records could be processed from the csv file') }}:
+                    <a href="{{ route(config('routes.vaccinations').'.import') }}" target="_blank">
+                        {{ __('Import CSV') }}
+                    </a>.
+                </p>
 
-            <div class="horizontal-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th> <input type="checkbox" name="resolveAll" /></th>
-                            <th> {{ __('Row number') }}</th>
-                            <th> {{ __('Reason') }}</th>
-                        </tr>
-                    </thead>
-                    {{-- Content provided via JavaScript --}}
-                    <tbody></tbody>
-                </table>
+                <div class="horizontal-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th> <input type="checkbox" name="resolveAll" /></th>
+                                <th> {{ __('Row number') }}</th>
+                                <th> {{ __('Reason') }}</th>
+                            </tr>
+                        </thead>
+                        {{-- Content provided via JavaScript --}}
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                {{-- Content provided via JavaScript --}}
+                <input type="hidden" name="resolvedIds" class="resolvedIds" value="">
+                @error('resolvedIds')
+                    <p class="error">{{ $message }}</p>
+                @enderror
+
+                <x-button disabled>{{ __('Mark selected as resolved') }}</x-button>
             </div>
-
-            {{-- Content provided via JavaScript --}}
-            <input type="hidden" name="resolvedIds" class="resolvedIds" value="">
-            @error('resolvedIds')
-                <p class="error">{{ $message }}</p>
-            @enderror
-
-            <x-button disabled>{{ __('Mark selected as resolved') }}</x-button>
         </form>
     </template>
 </x-app-layout>

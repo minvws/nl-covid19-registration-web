@@ -33,6 +33,7 @@ class NotificationService
                 'source_row' => $notification->source_row,
                 'source_filename' => $notification->source_filename,
                 'source_submitted_at' => $notification->source_submitted_at,
+                'user_name' => $notification->user->name
             ];
         }
         return $notifications;

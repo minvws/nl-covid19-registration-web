@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Organisation;
 use App\Models\User;
 use App\Models\UserNotification;
 use Carbon\Carbon;
@@ -135,38 +136,55 @@ class UserNotificationTest extends TestCase
     }
 
     /**
-     * Assert that the user can only mark their own notifications as resolved
+     * Assert that the user can only mark their own or same organisation notifications as resolved
      */
-    public function testUserCanOnlyResolveOwnNotifications(): void
+    public function testUserCanOnlyResolveOwnOrganisationNotifications(): void
     {
-        $user1 = $this->setupUser();
-        $user2 = User::factory()->create();
+        $sameOrganisation = Organisation::factory()->create();
+
+        $user = $this->setupUser();
+        $user->organisation()->associate($sameOrganisation);
+
+        $sameOrganisationUser = User::factory()->create();
+        $sameOrganisationUser->organisation()->associate($sameOrganisation);
+        $sameOrganisationUser->save();
+
+        $differentOrganisation = Organisation::factory()->create();
+
+        $differentOrganisationUser = User::factory()->create();
+        $differentOrganisationUser->created_by = null;
+        $differentOrganisationUser->organisation()->associate($differentOrganisation);
+        $differentOrganisationUser->save();
 
         $notification1 = UserNotification::factory()->create([
-            'user_id' => $user1->id,
+            'user_id' => $user->id,
             'message' => json_encode(['message' =>  'footest']),
         ]);
         $notification2 = UserNotification::factory()->create([
-            'user_id' => $user2->id,
+            'user_id' => $sameOrganisationUser->id,
             'message' => json_encode(['message' =>  'bartest']),
         ]);
+        $notification3 = UserNotification::factory()->create([
+            'user_id' => $differentOrganisationUser->id,
+            'message' => json_encode(['message' =>  'foofootest']),
+        ]);
 
-        // User 1 cannot mark user2 notification
-        $this->actingAs($user1)
+        // User cannot mark differentOrganisationUser notification
+        $this->actingAs($user)
+            ->post(config('routes.notifications') . '/markResolved', [
+                "resolvedIds" => json_encode([$notification3->id])
+            ])
+            ->assertStatus(403);
+
+        // User can mark sameOrganisationUser notification
+        $this->actingAs($user)
             ->post(config('routes.notifications') . '/markResolved', [
                 "resolvedIds" => json_encode([$notification2->id])
             ])
-            ->assertStatus(403);
-
-        // User 2 cannot mark user1 notification
-        $this->actingAs($user2)
-            ->post(config('routes.notifications') . '/markResolved', [
-                "resolvedIds" => json_encode([$notification1->id])
-            ])
-            ->assertStatus(403);
+            ->assertRedirect(config('routes.notifications'));
 
         // Users can mark their own notifications
-        $this->actingAs($user1)
+        $this->actingAs($user)
             ->post(config('routes.notifications') . '/markResolved', [
                 "resolvedIds" => json_encode([$notification1->id])
             ])

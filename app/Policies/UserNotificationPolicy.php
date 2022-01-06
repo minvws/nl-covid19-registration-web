@@ -25,6 +25,6 @@ class UserNotificationPolicy
      */
     public function markResolved(User $user, UserNotification $notification): bool
     {
-        return $notification->user_id === $user->id;
+        return $user->users()->pluck('id')->add($user->id)->contains($notification->user_id);
     }
 }

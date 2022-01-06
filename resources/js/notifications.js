@@ -79,11 +79,25 @@ function generateNotifications(notifications) {
         let registered_at = newNotification.querySelector(".registered_at");
         registered_at.innerText = notification.registered_at;
 
+        let user_name = newNotification.querySelector(".user_name");
+        user_name.innerText = notification.user_name;
+
         const fieldReason = newNotification.querySelector(".notificationBody");
         const notificationEntryTemplate =
             document.getElementById("notification-entry");
         const fieldResolved = newNotification.querySelector(".field_resolved");
         fieldResolved.setAttribute("name", notification.id);
+        fieldResolved.setAttribute(
+            "id",
+            fieldResolved.getAttribute("id") + "-" + notification.id
+        );
+        const fieldResolvedLabel = newNotification.querySelector(
+            ".field_resolved_label"
+        );
+        fieldResolvedLabel.setAttribute(
+            "for",
+            fieldResolvedLabel.getAttribute("for") + "-" + notification.id
+        );
         Object.keys(notification.message).forEach(function (key) {
             const notificationRow =
                 notificationEntryTemplate.content.cloneNode(true);
