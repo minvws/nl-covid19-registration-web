@@ -15,25 +15,28 @@
                     <div>{{ session('status') }}</div>
                 @endif
 
-                <div>
-                    <label for="email">{{ __('Email') }}</label>
-                    <input id="email" type="email" name="email" :value="old('email')" required @if(config('app.mode') == 'ZKVI') autocomplete="off" @else autocomplete="email" @endif autofocus>
-                </div>
+                <fieldset>
+                    <legend>{{__('Login details') }}</legend>
+                    <div>
+                        <label for="email">{{ __('Email') }}</label>
+                        <input id="email" type="email" name="email" :value="old('email')" required @if(config('app.mode') == 'ZKVI') autocomplete="off" @else autocomplete="email" @endif autofocus>
+                    </div>
 
-                <div>
-                    <label for="password">{{ __('Password') }}</label>
-                    <input id="password" type="password" name="password" required @if(config('app.mode') == 'ZKVI') autocomplete="off" @else autocomplete="current-password" @endif>
-                </div>
+                    <div>
+                        <label for="password">{{ __('Password') }}</label>
+                        <input id="password" type="password" name="password" required @if(config('app.mode') == 'ZKVI') autocomplete="off" @else autocomplete="current-password" @endif>
+                    </div>
 
-                @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}">
-                        {{ __('Forgot your password?') }}
-                    </a>
-                @endif
+                    @if (Route::has('password.request'))
+                        <a href="{{ route('password.request') }}">
+                            {{ __('Forgot your password?') }}
+                        </a>
+                    @endif
 
-                @if(config('app.mode') !== 'ZKVI')
-                <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
-                @endif
+                    @if(config('app.mode') !== 'ZKVI')
+                    <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
+                    @endif
+                </fieldset>
 
                 <x-button>{{ __('Login') }}</x-button>
             </form>

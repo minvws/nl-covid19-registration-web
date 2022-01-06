@@ -3,6 +3,8 @@
     role="alert"
     aria-live="polite"
     class="hidden warning no-print"
+    role="group" 
+    aria-label="{{ __('Warning') }}"
 >
     <div>
         <p>

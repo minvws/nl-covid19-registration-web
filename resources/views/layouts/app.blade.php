@@ -7,7 +7,7 @@
         <link rel="preload" href="/img/ro-logo.svg" as="image">
         <link rel="preload" href="/fonts/RO-SansWebText-Regular.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="/fonts/RO-SansWebText-Bold.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="/fonts/ro-icons-2.1.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/ro-icons-3.6.woff" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="{{ url('css/app.css') }}">
         <link rel="stylesheet" type="text/css" media="print" href="{{ url('css/print.css') }}">
         @if(config('app.mode') == 'ZKVI')

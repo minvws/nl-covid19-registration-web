@@ -3,9 +3,8 @@
         <div>
             <h1>{{ __('Register user') }}</h1>
 
-            <p>
-                {{ __('Please enter the full name and email address of a new registrator.')}}
-            </p>
+            <p>{{ __('Please enter the full name and email address of a new registrator.')}}</p>
+
             <p>
                 {{ __('A registrator can register vaccinations.')}}
                 {{ __('Please ensure this person is standing next to you and has installed the authenticator app to scan the QR code.')}}
@@ -22,7 +21,10 @@
                 autocomplete="off"
             >
                 @error('email')
-                    <p class="error" id="email_error">{{ $message }}</p>
+                    <p class="error" id="email_error" role="group" aria-label="{{__('error') }}">
+                        <span>{{__('Error') }}:</span> {{ $message }}
+                    </p>
+
                     @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->exists())
                         <a href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">
                             {{__('Finish onboarding user') }}
@@ -30,34 +32,37 @@
                     @endif
                 @enderror
 
-                <div>
-                    <label for="email">{{ __('Email') }}</label>
+                <fieldset>
+                    <legend>{{__('Gebruikersinformatie') }}</legend>
                     <div>
-                        <input
-                            id="email"
-                            name="email"
-                            type="email"
-                            required
-                            autofocus
-                            aria-describedby="email_error"
-                        />
-                        {{-- Error is displayed above --}}
+                        <label for="email">{{ __('Email') }}</label>
+                        <div>
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                required
+                                autofocus
+                                aria-describedby="email_error"
+                            />
+                            {{-- Error is displayed above --}}
+                        </div>
                     </div>
-                </div>
 
-                <div>
-                    <label for="name">{{  __('Name') }}</label>
                     <div>
-                        <input
-                            id="name"
-                            name="name"
-                            type="text"
-                            required
-                            aria-describedby="name_error"
-                        />
-                        <x-input-error for="name" id="name_error" />
+                        <label for="name">{{  __('Name') }}</label>
+                        <div>
+                            <input
+                                id="name"
+                                name="name"
+                                type="text"
+                                required
+                                aria-describedby="name_error"
+                            />
+                            <x-input-error for="name" id="name_error" />
+                        </div>
                     </div>
-                </div>
+                </fieldset>
 
                 <x-button>{{ __('Register') }}</x-button>
             </form>
@@ -129,8 +134,9 @@
                 </table>
             </div>
             @else
-            <div class="bg-color-offset padded-panel">
-                <p>{{ __('No active users found') }}</p>
+                <p class="system-notification" role="group" aria-label="{{__('system message') }}">
+                    {{ __('No active users found') }}
+                </p>
             </div>
             @endif
         </div>
@@ -176,9 +182,9 @@
                 </table>
             </div>
             @else
-            <div class="bg-color-offset padded-panel">
-                <p>{{ __('No inactive users found') }}</p>
-            </div>
+            <p class="system-notification" role="group" aria-label="{{__('system message') }}">
+                {{ __('No inactive users found') }}
+            </p>
             @endif
         </div>
     </section>

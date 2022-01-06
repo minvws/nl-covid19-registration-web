@@ -4,7 +4,8 @@
             <nav
                 data-open-label="{{ __('Menu') }}"
                 data-close-label="{{ __('Close menu') }}"
-                data-media="(min-width: 68rem)">
+                data-media="(min-width: 68rem)"
+                aria-label="{{__('Breadcrumbs') }}">
                 <ul>
                     @if(config('app.mode') == 'ZKVI' && config('app.feat_dossier_create'))
                     <x-nav-item href="{{ route(config('routes.dossier').'.create') }}" :active="request()->routeIs(config('routes.dossier').'.*')">

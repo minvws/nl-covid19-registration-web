@@ -370,5 +370,6 @@
     "Close account requested already": "Close account request in currently in progress",
     "Account close request submitted": "Account close request submitted",
     "Account close info": "Warning: Your account will be closed after completing this form.",
-    "Account close request": "Account close request"
+    "Account close request": "Account close request",
+    "explanation": "toelichting"
 }

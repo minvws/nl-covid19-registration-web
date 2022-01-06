@@ -1,7 +1,8 @@
 <x-guest-layout>
     <section class="auth">
         <div>
-            <div class="error">
+            <div class="error" role="group" aria-label="{{__('error') }}">
+                <span>{{__('Error') }}:</span>
                 <h1>
                     {{ __('Error') }}
                     {{ __(503) }}

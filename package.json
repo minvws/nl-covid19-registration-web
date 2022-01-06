@@ -10,7 +10,7 @@
         "build": "npm run production",
         "production": "cross-env NODE_ENV=production npm-run-all -p build:js build:css",
         "build:js": "rollup -c",
-        "build:css": "postcss resources/css/app.css -o public/css/app.css && postcss resources/css/print.css -o public/css/print.css",
+        "build:css": "postcss resources/css/app.css -o public/css/app.css --watch --verbose && postcss resources/css/print.css -o public/css/print.css --watch --verbose",
         "lint": "eslint .",
         "test": "jest",
         "test:badges": "npm run test && coverage-badges",

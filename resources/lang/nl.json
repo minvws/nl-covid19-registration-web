@@ -52,6 +52,7 @@
     "First": "Eerste",
     "Second": "Tweede",
     "Third": "Derde",
+    "Fourth": "Vierde",
     "Vaccination": "Vaccinatie",
     "Field": "Veld",
     "AGB": "AGB-code verantwoordelijke praktijk",
@@ -70,6 +71,9 @@
     "New Password": "Nieuw wachtwoord",
     "Confirm Password": "Bevestiging wachtwoord",
     "Activate account": "Account activeren",
+    "Password": "Wachtwoord",
+    "Explanation for":"Toelichting voor",
+    "Close explanation for": "Sluit toelichting voor",
     "Choose a new strong password to activate you account.":
         "Kies een nieuw sterk wachtwoord om uw account te activeren.",
     "Tip: a good password is long, easy to remember & type, but hard to guess. For example: unless someone who knows you well could guess it, \"quantum danger banana bread puppy\" is a good password.":
@@ -144,7 +148,8 @@
     "Invalid base64 encoding. Please re-enter data.":
         "Ongeldige base64 encodering. Graag data opnieuw invullen.",
     "Get back to work": "Ga terug naar het beginscherm.",
-    "Error": "Foutcode",
+    "Error": "Foutmelding",
+    "error": "foutmelding",
     "Unauthorized": "Niet geautoriseerd",
     "Forbidden": "Niet toegestaan",
     "Precondition Failed": "De informatie is niet compleet",
@@ -386,5 +391,23 @@
     "Close account requested already": "Het accountsluitverzoek is op dit moment nog in behandeling",
     "Account close request submitted": "Het accountsluitverzoek is in behandling",
     "Account close info": "Let op: na het invullen van het onderstaande formulier zal uw account gesloten worden.",
-    "Account close request": "Account sluitverzoek"
+    "Account close request": "Account sluitverzoek",
+    "Legal documents navigation": "Juridische documentatie navigatie",
+    "warning": "waarschuwing",
+    "Warning": "Waarschuwing",
+    "Logo ZKVI, go to ZKVI homepage": "Logo ZKVI, ga naar de homepage van ZKVI",
+    "Breadcrumbs": "Kruimelpad",
+    "Logo ZKVI": "ZKVI logo",
+    "ZKVI staging logo, go to ZKVI staging homepage":"ZKVI staging logo, ga naar de ZKVI staging homepage",
+    "Rijksoverheid logo, go to the homepage":"Logo Rijksoverheid, ga naar de homepage",
+    "Confirmation": "Bevestiging",
+    "confirmation": "bevestiging",
+    "Explanation": "Toelichting",
+    "explanation": "toelichting",
+    "User information": "Gebruikersinformatie",
+    "System message": "Systeembericht",
+    "system message": "systeembericht",
+    "Login details": "Inloggegevens",
+    "Authentication": "Authenticatie",
+    "Account details": "Accountgegevens"
 }

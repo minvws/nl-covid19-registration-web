@@ -5,7 +5,8 @@
             <h1>{{ __('Additional documentation') }}</h1>
             <p>{{ __('Additional information, frequently asked questions and an overview of the documentation.')}}</p>
 
-            <p class="explanation">
+            <p class="explanation" role="group" aria-label="{{__('explanation') }}">
+                <span>{{__('Explanation') }}:</span>
                 {{ __('If you want to read the instruction manual first, please click here')}}
                 <a href="{{ config('app.documentation_link') }}" target="_blank" rel="noreferrer">{{ config('app.documentation_link') }}</a>
             </p>
@@ -45,7 +46,7 @@
     </article>
     @endif
 
-    <article id="csv-import">
+    <article id="csv-import" class="bg-color-offset">
         <div>
             <h1>{{ __('CSV Import') }}</h1>
             <p>{{ __('If you register vaccinations in your own system, you can enter them in a single operation with the CSV upload option. Your file must conform to the specifications in the user guide.') }}</p>
@@ -81,7 +82,7 @@
                 @endauth
             </ul>
 
-            <p class="warning">{{ __('This invitation is not for elderly with mobility issues who need to be vaccinated at home. Neither is it for people who live in health care institutions.') }}</p>
+            <p class="warning" role="group" aria-label="{{__('warning') }}"><span>{{__('Warning') }}:</span> {{ __('This invitation is not for elderly with mobility issues who need to be vaccinated at home. Neither is it for people who live in health care institutions.') }}</p>
         </div>
     </article>
 </x-app-layout>

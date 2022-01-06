@@ -1,4 +1,4 @@
-@import "manon-yellow.css";
+@import "manon-yellow.css"; /* v3.0.0 */
 
 /* TODO: remove when specificity is fixed in Manon */
 .hidden,
@@ -13,15 +13,8 @@ form.horizontal-view .hidden {
     }
 }
 
-/* Workaround for layout issue when nav is collapsed */
-section > div > .logout {
-    flex-grow: 0;
-}
-
-/* For "no results" panels" */
-div.padded-panel {
-    padding: 2rem;
-    margin: 2rem 0;
+form div.explanation {
+    margin-top: 0;
 }
 
 /* Hiding form fields that are specific to a state on the form */
@@ -180,66 +173,4 @@ form button.action-button {
 /* Hiding home icon within nav because zkvi and brba do not have a home */
 body > header nav ul li:first-child a:before {
     display: none;
-}
-
-@font-face {
-    font-family: "RO Sans";
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-    src: url("/fonts/RO-SansWebText-Regular.woff2") format("woff2"),
-        url("/fonts/RO-SansWebText-Regular.woff") format("woff");
-}
-
-@font-face {
-    font-family: "RO Sans";
-    font-weight: normal;
-    font-style: italic;
-    font-display: swap;
-    src: url("/fonts/RO-SansWebText-Italic.woff2") format("woff2"),
-        url("/fonts/RO-SansWebText-Italic.woff") format("woff");
-}
-
-@font-face {
-    font-family: "RO Sans";
-    font-weight: bold;
-    font-style: normal;
-    font-display: swap;
-    src: url("/fonts/RO-SansWebText-Bold.woff2") format("woff2"),
-        url("/fonts/RO-SansWebText-Bold.woff") format("woff");
-}
-
-@font-face {
-    font-family: "RO Serif";
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-    src: url("/fonts/RO-SerifWeb-Regular.woff2") format("woff2"),
-        url("/fonts/RO-SerifWeb-Regular.woff") format("woff");
-}
-
-@font-face {
-    font-family: "RO Serif";
-    font-weight: normal;
-    font-style: italic;
-    font-display: swap;
-    src: url("/fonts/RO-SerifWeb-Italic.woff2") format("woff2"),
-        url("/fonts/RO-SerifWeb-Italic.woff") format("woff");
-}
-
-@font-face {
-    font-family: "RO Serif";
-    font-weight: bold;
-    font-style: normal;
-    font-display: swap;
-    src: url("/fonts/RO-SerifWeb-Bold.woff2") format("woff2"),
-        url("/fonts/RO-SerifWeb-Bold.woff") format("woff");
-}
-
-@font-face {
-    font-family: "RO Icons";
-    font-weight: normal;
-    font-style: normal;
-    src: url("/fonts/ro-icons-2.1.woff2") format("woff2"),
-        url("/fonts/ro-icons-2.1.woff") format("woff");
 }

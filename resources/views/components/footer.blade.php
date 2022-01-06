@@ -1,15 +1,13 @@
 <footer class="no-print">
 	<div>
         @if(config('app.mode') === 'ZKVI')
-	    <h1>
-		Ziekenhuizen Kunnen Vaccinaties Invoeren
-            </h1>
+	    	<span>Ziekenhuizen Kunnen Vaccinaties Invoeren</span>
         @else
-            <h1>Voor de registratie van uw vaccinatie</h1>
+            <span>Voor de registratie van uw vaccinatie</span>
         @endif
 
         @if(config('app.mode') !== 'ZKVI')
-        <nav>
+        <nav aria-label="Juridische documentatie navigatie">
 	      <ul>
 	        <li><a href="{{ route('privacy') }}">Privacyverklaring</a></li>
 	      </ul>

@@ -10,7 +10,8 @@
                 @endif
                 >{{ Session::get('password') }}</body>" class="hidden"></iframe>
 
-            <div class="explanation">
+            <div class="explanation" role="group" aria-label="{{__('explanation') }}">
+                <span>{{__('Explanation') }}:</span>
                 <p>{{ __('Printing failed?')}}</p>
                 <x-button id="tempPasswordButton">
                     {{ __('Show temporary password')}}
@@ -31,7 +32,8 @@
                 @method('put')
 
                 @if(Session::has('fresh2fa'))
-                <p class="explanation">
+                <p class="explanation" role="group" aria-label="{{__('explanation') }}">
+                    <span>{{__('Explanation') }}:</span>
                     {{-- TODO figure out why :name / $user->name replacement didn't work --}}
                     {{ __('Please have the user scan this QR code using their 2FA application and have them read the resulting code to you.') }}
                 </p>

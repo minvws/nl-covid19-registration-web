@@ -75,7 +75,7 @@ describe("validateOne", () => {
             "Voer een geldig geboortejaar in, in de vorm YYYY",
         ],
         [
-            "2022",
+            "2038",
             ["date_of_birth"],
             "Voer een geldig geboortejaar in, in de vorm YYYY",
         ],

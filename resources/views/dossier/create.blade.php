@@ -22,14 +22,15 @@
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
                 @error('pubkey')<p class="error">{{ $message }}</p>@enderror
 
-                <p id="submitError" class="error hidden" role="alert">
+                <p id="submitError" class="error hidden" role="alert" aria-label="{{__('error') }}">
+                    <span>{{__('Error') }}:</span>
                     {{ __('The registration of the vaccination failed, please check the information in the form') }}
                 </p>
 
                 <fieldset>
                     <legend>{{ __('Personal data') }}</legend>
 
-                    <div>
+                    <div class="required">
                         <label for="bsn">{{ __('BSN') }}</label>
                         <div>
                             <x-required />
@@ -53,7 +54,7 @@
                         </div>
                     </div>
 
-                    <div>
+                    <div class="required">
                         <label for="date_of_birth">{{ __('Date of birth') }}</label>
                         <div>
                             <x-required />
@@ -74,15 +75,15 @@
                     </x-button>
 
                     {{-- Content provided via JavaScript --}}
-                    <p class="error hidden" id="bsn_lookup_status_text"></p>
+                    <p class="error hidden" role="group" aria-label="{{__('error') }}" id="bsn_lookup_status_text"></p>
 
                     {{-- Content provided via JavaScript --}}
-                    <p class="warning hidden" id="manual_input_required_text"></p>
+                    <p class="warning hidden" role="group" aria-label="{{__('warning') }}" id="manual_input_required_text"></p>
 
                     {{-- Content provided via JavaScript --}}
-                    <p class="explanation hidden" id="incomplete_record_text"></p>
+                    <p class="explanation hidden" role="group" aria-label="{{__('explanation') }}" id="incomplete_record_text"></p>
 
-                    <div class="hidden manual-input">
+                    <div class="hidden manual-input required">
                         <label for="first_name">{{ __('First Name') }}</label>
                         <div>
                             <x-required />
@@ -111,7 +112,7 @@
                     </div>
 
 
-                    <div class="hidden manual-input">
+                    <div class="hidden manual-input required">
                         <label for="surname">{{ __('Surname') }}</label>
                         <div>
                             <x-required />
@@ -126,7 +127,7 @@
                         </div>
                     </div>
 
-                    <div class="hidden manual-input">
+                    <div class="hidden manual-input required">
                         <label for="manual-location">{{  __('Location') }}</label>
                         <div>
                             <x-required />
@@ -175,7 +176,7 @@
                         </template>
                     </div>
 
-                    <div>
+                    <div class="required">
                         <x-required />
                         <input
                             type="checkbox"
@@ -195,7 +196,7 @@
                 <fieldset>
                     <legend>{{ __('Health declaration') }}</legend>
 
-                    <div>
+                    <div class="required">
                         <x-required />
                         <input
                             type="checkbox"
@@ -241,7 +242,7 @@
                 <fieldset>
                     <legend>{{ __('Vaccination') }}</legend>
 
-                    <div>
+                    <div class="required">
                         <label for="date_of_vaccination" >{{ __('Date of injection') }}</label>
                         <div>
                             <x-required />
@@ -291,8 +292,8 @@
                         </div>
                     </div>
 
-                    <div>
-                        <label for="selection_criterion">{{ __('Selection criterion') }}</label>
+                    <fieldset class="grouped-choice-list">
+                        <legend for="selection_criterion">{{ __('Selection criterion') }}</legend>
                         <div>
                             <div>
                                 <input
@@ -334,10 +335,10 @@
                             </div>
                             <x-input-error for="selection_criterion" id="selection_criterion_error" />
                         </div>
-                    </div>
+                    </fieldset>
 
-                    <div>
-                        <label for="vaccination_number">{{ __('Vaccination') }}</label>
+                    <fieldset class="required grouped-choice-list">
+                        <legend for="vaccination_number">{{ __('Vaccination') }}</legend>
                         <div>
                             <x-required />
                             <div>
@@ -371,6 +372,16 @@
                             <div>
                                 <input
                                     type="radio"
+                                    id="vaccination_number_4"
+                                    name="vaccination_number"
+                                    aria-describedby="vaccination_number_error"
+                                    value="4"
+                                >
+                                <label for="vaccination_number_4">{{ __('Fourth') }} {{ __('Vaccination') }}</label>
+                            </div>
+                            <div>
+                                <input
+                                    type="radio"
                                     id="vaccination_number_3_booster"
                                     name="vaccination_number"
                                     aria-describedby="vaccination_number_error"
@@ -380,7 +391,7 @@
                             </div>
                             <x-input-error for="vaccination_number" id="vaccination_number_error" />
                         </div>
-                    </div>
+                    </fieldset>
                     <input
                         type="hidden"
                         id="vaccination_booster"

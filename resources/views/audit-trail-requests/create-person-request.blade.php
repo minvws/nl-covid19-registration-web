@@ -21,7 +21,7 @@
                 <fieldset>
                     <legend>{{ __('Request personal logdata') }}</legend>
 
-                    <div>
+                    <div class="required">
                         <label for="bsn">{{ __('BSN') }}</label>
                         <div>
                             <x-required />
@@ -41,7 +41,7 @@
                             <x-input-error for="bsn" id="bsn_error" />
                         </div>
                     </div>
-                    <div>
+                    <div class="required">
                         <label for="surname">{{ __('Surname') }}</label>
                         <div>
                             <x-required />
@@ -55,7 +55,7 @@
                             <x-input-error for="surname" id="surname_error" />
                         </div>
                     </div>
-                    <div>
+                    <div class="required">
                         <label for="date_of_birth" >{{ __('Date of birth') }}</label>
                         <div>
                             <x-required />

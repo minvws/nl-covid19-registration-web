@@ -11,36 +11,39 @@
                 action="{{ route('uzi-whitelist.store') }}"
                 autocomplete="off"
             >
-                <div>
-                    <label for="name">{{  __('Name') }}</label>
-                    <div>
-                        <x-required />
-                        <input
-                            id="name"
-                            name="name"
-                            type="text"
-                            required
-                            autofocus
-                            aria-describedby="name_error"
-                        />
-                        <x-input-error for="name" id="name_error" />
+                <fieldset>
+                    <legend>{{__('User information') }}</legend>
+                    <div class="required">
+                        <label for="name">{{  __('Name') }}</label>
+                        <div>
+                            <x-required />
+                            <input
+                                id="name"
+                                name="name"
+                                type="text"
+                                required
+                                autofocus
+                                aria-describedby="name_error"
+                            />
+                            <x-input-error for="name" id="name_error" />
+                        </div>
                     </div>
-                </div>
 
-                <div>
-                    <label for="uzi_number">{{ __('UZI-number') }}</label>
-                    <div>
-                        <x-required />
-                        <input
-                            id="uzi_number"
-                            name="uzi_number"
-                            type="text"
-                            required
-                            aria-describedby="uzi_number_error"
-                        />
-                        <x-input-error for="uzi_number" id="uzi_number_error" />
+                    <div class="required">
+                        <label for="uzi_number">{{ __('UZI-number') }}</label>
+                        <div>
+                            <x-required />
+                            <input
+                                id="uzi_number"
+                                name="uzi_number"
+                                type="text"
+                                required
+                                aria-describedby="uzi_number_error"
+                            />
+                            <x-input-error for="uzi_number" id="uzi_number_error" />
+                        </div>
                     </div>
-                </div>
+                </fieldset>
 
                 <x-button>{{ __('Register') }}</x-button>
             </form>
@@ -69,9 +72,9 @@
                 </div>
 
                 @else
-                    <div class="bg-color-offset padded-panel">
-                        <p>{{ __('No active users found') }}</p>
-                    </div>
+                    <p class="system-notification" role="group" aria-label="{{__('system message') }}">
+                        {{ __('No active users found') }}
+                    </p>
                 @endif
             </div>
         </div>
@@ -98,9 +101,9 @@
                         </table>
                     </div>
                 @else
-                    <div class="bg-color-offset padded-panel">
-                        <p>{{ __('No inactive users found') }}</p>
-                    </div>
+                    <p class="system-notification" role="group" aria-label="{{__('system message') }}">
+                        {{ __('No inactive users found') }}
+                    </p>
                 @endif
             </div>
         </div>

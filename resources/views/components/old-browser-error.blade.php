@@ -1,14 +1,18 @@
 <noscript>
-    <section class="error">
+    <section class="error" role="group" aria-label="{{__('foutmelding') }}">
         <div>
-            <p>
-                {{ __('Javascript not detected') }}
-            </p>
+            <span>{{__('Error') }}:</span>
+            <p>{{ __('Javascript not detected') }}</p>
         </div>
     </div>
 </noscript>
-<section class="error hidden no-print" id="browserErrorMessage">
+<section 
+    class="error hidden no-print" 
+    role="group" 
+    aria-label="{{__('foutmelding') }}"
+    id="browserErrorMessage">
     <div>
+        <span>{{__('Error') }}:</span>
         <p>{{ __('Browser too old') }}</p>
         <ul>
             <li><a href="https://www.google.com/chrome/">Google Chrome</a></li>

@@ -16,7 +16,8 @@
                 <li>{{ __('Enter the PIN code for the selected certificate and press OK.') }}</li>
             </ol>
 
-            <div class="explanation">
+            <div class="explanation" role="group" aria-label="{{__('explanation') }}">
+                <span>{{__('Explanation') }}:</span>
                 <p>
                     {!! __('If you see the message “Certificaat niet gevonden” or “Cannot establish a secure connection to server”, check you are using the correct <a href="https://www.uziregister.nl/uzi-pas/activeer-en-installeer-uw-uzi-pas" rel="external" target="_blank">card reader and software</a> for your UZI card') !!}
                 </p>

@@ -142,8 +142,8 @@
                 <fieldset aria-labelledby="registration-legend" id="type-switcher" name="type-switcher">
                     <legend id="registration-legend">{{ __('Registration') }}</legend>
 
-                    <div>
-                        <label>{{ __('No opt-in') }}</label>
+                    <fieldset class="grouped-choice-list">
+                        <legend>{{ __('No opt-in') }}</legend>
                         <div>
                             <div>
                                 <input type="radio" name="type" id="type-no-opt-in" value="no-opt-in">
@@ -155,10 +155,10 @@
                                 <label for="type-bescas">{{ __('BES and CBA islands') }}</label>
                             </div>
                         </div>
-                    </div>
+                    </fieldset>
 
-                    <div>
-                        <label>{{ __('Opt-in allowed') }}</label>
+                    <fieldset class="grouped-choice-list">
+                        <legend>{{ __('Opt-in allowed') }}</legend>
                         <div>
                             <div>
                                 <input type="radio" name="type" checked id="type-bsn" value="bsn">
@@ -175,7 +175,7 @@
                                 <label for="type-sedula">{{ __('Sedula') }}</label>
                             </div>
                         </div>
-                    </div>
+                    </fieldset>
 
                     <div>
                         <input type="hidden" id="type"/>
@@ -414,8 +414,8 @@
                     </div>
                 </div>
 
-                <div>
-                    <label for="vaccination_number">{{ __('Vaccination') }}</label>
+                <fieldset class="grouped-choice-list">
+                    <legend for="vaccination_number">{{ __('Vaccination') }}</legend>
                     <div>
                         <div>
                             <input
@@ -447,6 +447,15 @@
                         </div>
                         <div>
                             <input
+                                type="radio"
+                                id="vaccination_number_4"
+                                name="vaccination_number"
+                                aria-describedby="vaccination_number_error"
+                                value="4">
+                            <label for="vaccination_number_4">{{ __('Fourth') }}</label>
+                        </div>
+                        <div>
+                            <input
                                 class="left-margin"
                                 type="checkbox"
                                 id="vaccination_booster"
@@ -457,7 +466,7 @@
                         </div>
                         <x-input-error for="vaccination_number" id="vaccination_number_error" />
                     </div>
-                </div>
+                </fieldset>
 
                 <div>
                     <label for="agb_code">{{ __('AGB') }}</label>
@@ -505,10 +514,10 @@
                     </div>
                 </div>
 
-                <div>
-                    <label for="selection_criterion">{{ __('Selection criterion') }}</label>
+                <fieldset class="grouped-choice-list">
+                    <legend for="selection_criterion">{{ __('Selection criterion') }}</legend>
                     <div>
-                    <div>
+                        <div>
                             <input
                                 type="radio"
                                 id="selection_criterion_0"
@@ -548,7 +557,7 @@
                         </div>
                         <x-input-error for="selection_criterion" id="selection_criterion_error" />
                     </div>
-                </div>
+                </fieldset>
 
                 <div>
                     <label for="note">{{ __('Note') }}</label>

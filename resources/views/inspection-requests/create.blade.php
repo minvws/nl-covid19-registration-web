@@ -21,7 +21,7 @@
                 <fieldset>
                     <legend>{{ __('Search by') }}</legend>
 
-                    <div>
+                    <div class="required">
                         <label for="bsn">{{ __('BSN') }}</label>
                         <div>
                             <x-required />
@@ -40,7 +40,7 @@
                         </div>
                     </div>
 
-                    <div>
+                    <div class="required">
                         <label for="date_of_birth">{{ __('Year of birth') }}</label>
                         <div>
                             <x-required />
@@ -55,7 +55,7 @@
                         </div>
                     </div>
 
-                    <div>
+                    <div class="required">
                         <label for="vaccine_name">{{  __('Vaccine name') }}</label>
                         <div>
                             <x-required />
@@ -74,7 +74,7 @@
                         </div>
                     </div>
 
-                    <div>
+                    <div class="required">
                         <label for="vaccine_name">{{  __('Lot number') }}</label>
                         <div>
                             <x-required />
@@ -93,7 +93,7 @@
                         </div>
                     </div>
 
-                <div>
+                <div class="required">
                     <label for="reason">{{ __('Reason for inspection request') }}</label>
                     <div>
                         <x-required />

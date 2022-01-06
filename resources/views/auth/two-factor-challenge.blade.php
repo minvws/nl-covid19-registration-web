@@ -16,10 +16,13 @@
             >
                 <x-validation-errors />
 
-                <div>
-                    <label for="code">{{ __('Code') }}</label>
-                    <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" required autofocus autocomplete="off" x-ref="code" />
-                </div>
+                <fieldset>
+                    <legend>{{__('Authentication') }}</legend>
+                    <div>
+                        <label for="code">{{ __('Code') }}</label>
+                        <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" required autofocus autocomplete="off" x-ref="code" />
+                    </div>
+                </fieldset>
 
                 <x-button>{{ __('Login') }}</x-button>
             </form>
