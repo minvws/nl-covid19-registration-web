@@ -262,6 +262,8 @@ return [
         App\Providers\VaccinationServiceProvider::class,
         App\Providers\DossierServiceProvider::class,
         App\Providers\InspectionRequestProvider::class,
+        App\Providers\GuzzleHttpClientServiceProvider::class,
+        App\Providers\UziPhpLaravelConfigurationServiceProvider::class,
     ],
 
     /*

@@ -198,7 +198,7 @@ return [
     |
     */
 
-    'same_site' => 'strict',
+    'same_site' => null,
 
 
     // Allow the admin user to have multiple session instead of only a single session.

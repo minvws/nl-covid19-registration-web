@@ -95,9 +95,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'password_updated_at',
         'is_admin',
         'is_auditor',
+        'onboarded',
+        'active',
         'created_by',
+        'organisation_id',
     ];
 
     /**

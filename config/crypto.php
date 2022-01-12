@@ -9,7 +9,7 @@ return [
 
     // 32 byte cryptographically random key used for at-rest encryption of fields in the database (not send to
     // other systems)
-    'local_key' => base64_decode(env('LOCAL_KEY')),
+    'local_key' => base64_decode(env('LOCAL_KEY', '')),
 
     // Token to request name details using BSN numbers
     'zkvi_bsn_token' => env("BSN_TOKEN"),
@@ -28,15 +28,15 @@ return [
 
     // Key to decrypt inspection requests coming from harrie-5
     // Data will be encrypted again by the frontend / client / javascript
-    'inspections_key' => base64_decode(env('INSPECTIONS_KEY')),
+    'inspections_key' => base64_decode(env('INSPECTIONS_KEY', '')),
 
     // Public key to encrypt inspection information 'on the way back' from harrie-5
-    'inspections_public_key' => base64_decode(env('INSPECTIONS_PUBLIC_KEY')),
+    'inspections_public_key' => base64_decode(env('INSPECTIONS_PUBLIC_KEY', '')),
 
     // Key to decrypt audit requests coming from harrie-5
     // Data will be encrypted again by the frontend / client / javascript
-    'audits_key' => base64_decode(env('AUDITS_KEY')),
+    'audits_key' => base64_decode(env('AUDITS_KEY', '')),
 
     // Public key to encrypt inspection information 'on the way back' from harrie-5
-    'audits_public_key' => base64_decode(env('AUDITS_PUBLIC_KEY'))
+    'audits_public_key' => base64_decode(env('AUDITS_PUBLIC_KEY', ''))
 ];

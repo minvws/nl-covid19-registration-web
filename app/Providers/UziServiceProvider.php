@@ -3,9 +3,13 @@
 namespace App\Providers;
 
 use App\Services\UziService;
+use GuzzleHttp\Client;
 use Illuminate\Support\ServiceProvider;
 use MinVWS\PUZI\UziReader;
 use MinVWS\PUZI\UziValidator;
+use Minvws\UziPhpLaravel\OidcConfigurationProvider;
+use Minvws\UziPhpLaravel\OidcHelper;
+use Minvws\UziPhpLaravel\OpenIdProvider;
 
 class UziServiceProvider extends ServiceProvider
 {
