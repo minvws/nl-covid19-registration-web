@@ -474,6 +474,16 @@
                                 checked>
                             <label for="vaccination_number_BS02">{{ __('Second Booster') }}</label>
                         </div>
+                        <div>
+                            <input
+                                type="radio"
+                                id="vaccination_number_unknown"
+                                name="vaccination_number"
+                                aria-describedby="vaccination_number_error"
+                                value="0"
+                                checked>
+                            <label for="vaccination_number_unknown">{{ __('Unknown') }}</label>
+                        </div>
                         <x-input-error for="vaccination_number" id="vaccination_number_error" />
                     </div>
                 </fieldset>
