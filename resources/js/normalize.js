@@ -150,3 +150,121 @@ const capitalizedJsonKeyPattern = /"[A-Z]+[^"]*"\s*:/;
  */
 export const normalizeQrJson = (input) =>
     capitalizedJsonKeyPattern.test(input) ? invertCase(input) : input;
+
+export const neutralizeString = (string) => {
+    return [trim, lowerCase, remove("[ -_]")].reduce(
+        (result, rule) => rule(result),
+        string
+    );
+};
+
+/**
+ * Make sure to use unique keys and aliases
+ */
+export const vaccineCsvHeaderMapping = {
+    source: {
+        aliases: ["bron"],
+    },
+    type: { aliases: [] },
+    bsn: {
+        aliases: ["burger_service_nummer", "ssn", "social_security_number"],
+    },
+    zorgnummer: {
+        aliases: ["healthcare_number"],
+    },
+    surname: {
+        aliases: ["last_name", "achternaam"],
+    },
+    date_of_birth: {
+        aliases: ["geboortedatum"],
+    },
+    date_of_vaccination: {
+        aliases: ["vaccinatie_datum", "datum_toediening"],
+    },
+    lot_number: {
+        aliases: ["lot_nummer", "batch_nummer"],
+    },
+    location: {
+        aliases: ["locatie", "woonplaats"],
+    },
+    note: {
+        aliases: ["notitie"],
+    },
+    vaccine_name: {
+        aliases: ["vaccin_naam", "naam_vaccin"],
+    },
+    vaccination_number: {
+        aliases: ["vaccinatie_nummer"],
+    },
+    vaccination_booster: {
+        aliases: ["vaccinatie_booster"],
+    },
+    agb_code: {
+        aliases: [],
+    },
+    applicator: {
+        aliases: ["toediener"],
+    },
+    applicator_function: {
+        aliases: ["functie_toediener"],
+    },
+    selection_criterion: {
+        aliases: ["selectie_criterium"],
+    },
+    row_number: {
+        aliases: ["rij_nummer"],
+    },
+    filename: {
+        aliases: ["bestandsnaam"],
+    },
+    gender: {
+        aliases: ["geslacht"],
+    },
+    identifier: {
+        aliases: [],
+    },
+    first_name: {
+        aliases: ["voornaam"],
+    },
+    sedula: {
+        aliases: [],
+    },
+    prefix_surname: {
+        aliases: ["voorvoegsel_achternaam"],
+    },
+    island_code: {
+        aliases: ["eiland_code"],
+    },
+    street_name: {
+        aliases: ["straatnaam"],
+    },
+    dossier_id: {
+        aliases: [],
+    },
+};
+
+export const vaccineCsvNormalizeHeader = (header) => {
+    const neutralizedHeader = neutralizeString(header);
+
+    // First lets look for the obvious header names
+    for (const key of Object.keys(vaccineCsvHeaderMapping)) {
+        if (neutralizedHeader === neutralizeString(key)) {
+            // Found the header in keys
+            return key;
+        }
+    }
+
+    // Check for aliases
+    for (const [key, obj] of Object.entries(vaccineCsvHeaderMapping)) {
+        if (obj.aliases) {
+            for (const alias of obj.aliases) {
+                if (neutralizedHeader === neutralizeString(alias)) {
+                    // Found alias, return the correct key
+                    return key;
+                }
+            }
+        }
+    }
+
+    return header;
+};

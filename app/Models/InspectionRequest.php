@@ -24,6 +24,7 @@ use Exception;
  * @property string $id
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ * @property Carbon $read_at
  * @property string $requester
  * @property string $keyid_client
  * @property string $keyid_server
@@ -68,6 +69,7 @@ final class InspectionRequest extends Model
     protected $casts = [
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'read_at' => 'datetime',
         'resolved' => 'boolean',
         'registration' => SmimeCast::class,
     ];

@@ -1,9 +1,10 @@
 import Papa from "papaparse/papaparse.min";
 
-import { normalizeRecord } from "./normalize";
+import { vaccineCsvNormalizeHeader, normalizeRecord } from "./normalize";
 import { validateBackend, validateRecord, validateRecords } from "./validate";
 import { sanitizeRecord } from "./sanitize";
 import { getXSRFToken } from "./util";
+import stringSimilarity from "string-similarity";
 import WebWorker from "web-worker:./encryption-worker";
 import __ from "./translate";
 
@@ -139,6 +140,9 @@ export const parseCsvFile = async (file, form) => {
     return new Promise((resolve, reject) => {
         Papa.parse(file, {
             header: true,
+            transformHeader: (columnHeader) => {
+                return vaccineCsvNormalizeHeader(columnHeader);
+            },
             skipEmptyLines: true,
             error: (error) => {
                 console.error("Error reading CSV file", error);
@@ -191,7 +195,9 @@ export const parseCsvFile = async (file, form) => {
                         errors.push({
                             row: 1,
                             key: column,
-                            error: __("Unknown or invalid column"),
+                            error:
+                                __("Unknown or invalid column") +
+                                suggestSimilarColumn(column),
                         });
                     });
                     return reject(new ParseError(errors));
@@ -466,6 +472,20 @@ function checkColumns(columns) {
         ),
         extra: extraColumnsFound,
     };
+}
+
+function suggestSimilarColumn(column) {
+    const result = stringSimilarity.findBestMatch(
+        column,
+        requiredColumns.concat(optionalColumns)
+    );
+
+    // Anything under 0.7 should not be considered similar, to avoid wrong suggestion
+    return result.bestMatch.rating > 0.7
+        ? __("– did you mean :bestMatch?", {
+              bestMatch: result.bestMatch.target,
+          })
+        : "";
 }
 
 export class ParseError extends Error {

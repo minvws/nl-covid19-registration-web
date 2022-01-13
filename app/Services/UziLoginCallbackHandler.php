@@ -6,26 +6,26 @@ use App\Models\User;
 use App\Models\UziWhitelist;
 use App\Providers\RouteServiceProvider;
 use Exception;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use MinVWS\PUZI\Laravel\Exceptions\UziException;
 use Minvws\UziPhpLaravel\Contracts\UziLoginCallbackHandlerInterface;
 use Minvws\UziPhpLaravel\UziUser;
-use Symfony\Component\HttpFoundation\Response;
 
 class UziLoginCallbackHandler implements UziLoginCallbackHandlerInterface
 {
     /**
      * @throws UziException
      */
-    public function handleUziLogin(UziUser $uziUser): Response
+    public function handleUziLogin(UziUser $uziUser): RedirectResponse
     {
         if (empty($uziUser->uziNumber)) {
             throw new UziException('User does not have an valid uziNumber');
         }
 
         try {
-            if (!$uziUser->hasAllowedRoles()) {
+            if (!$uziUser->hasAnyRole(config('uzi.allowed_roles'))) {
                 throw new UziException('UZI role not Doctor, Assistant, Nurse or Pharmacist');
             }
 
@@ -33,10 +33,9 @@ class UziLoginCallbackHandler implements UziLoginCallbackHandlerInterface
                 ['email' => $uziUser->email],
                 $this->getUserData($uziUser)
             );
-        } catch(UziException) {
+        } catch (UziException) {
             // User does not have valid role, check if user is on whitelist
             $uziWhitelist = $this->getUziWhitelist($uziUser->uziNumber);
-
             $user = User::firstOrCreate(
                 ['email' => $uziUser->email],
                 $this->getUserData($uziUser, [
@@ -44,9 +43,9 @@ class UziLoginCallbackHandler implements UziLoginCallbackHandlerInterface
                 ])
             );
         }
-
+        /** @var User $user */
         Auth::login($user);
-        return redirect(RouteServiceProvider::HOME);
+        return new RedirectResponse(RouteServiceProvider::HOME);
     }
 
     /**
@@ -58,7 +57,7 @@ class UziLoginCallbackHandler implements UziLoginCallbackHandlerInterface
             'name' => $uziUser->uziNumber,
             'password' => Hash::make(random_bytes(32)),
             'password_updated_at' => now(),
-            'is_admin' => $uziUser->hasAdminRole(),
+            'is_admin' => $uziUser->hasAnyRole(config('uzi.admin_roles')),
             'onboarded' => true,
             'active' => true,
             'created_by' => null,
@@ -75,6 +74,8 @@ class UziLoginCallbackHandler implements UziLoginCallbackHandlerInterface
             throw new UziException('User is not in UZI Whitelist');
         }
 
-        return UziWhitelist::whereUziNumber($uziNumber)->whereActive(true)->firstOrFail();
+        /** @var UziWhitelist $whitelist */
+        $whitelist =  UziWhitelist::whereUziNumber($uziNumber)->whereActive(true)->firstOrFail();
+        return $whitelist;
     }
 }

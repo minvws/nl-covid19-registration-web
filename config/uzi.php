@@ -24,6 +24,7 @@ return [
         UziConstants::UZI_ROLE_PHARMACIST,
     ],
 
+    'max_enabled' => env('UZI_MAX_ENABLED', false),
     'response_type' => env('UZI_RESPONSE_TYPE', ''),
     'client_id' => env('UZI_CLIENT_ID', ''),
     'redirect_uri' => env('UZI_REDIRECT_URI', ''),

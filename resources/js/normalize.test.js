@@ -1,4 +1,10 @@
-import { normalizeField, normalizeRecord, normalizeQrJson } from "./normalize";
+import {
+    normalizeField,
+    normalizeRecord,
+    normalizeQrJson,
+    vaccineCsvHeaderMapping,
+    vaccineCsvNormalizeHeader,
+} from "./normalize";
 
 describe("normalizeField", () => {
     const cases = [
@@ -84,4 +90,41 @@ test.each([
     ],
 ])("normalizeQrJson(%j) == %j", (input, expected) => {
     expect(normalizeQrJson(input)).toEqual(expected);
+});
+
+describe("vaccineCsvHeaderMapping", () => {
+    it("Should have unique keys", () => {
+        let isUnique = true;
+
+        // Combine all keys and aliases into 1 array
+        const allHeaderPossibilities = Object.keys(vaccineCsvHeaderMapping);
+        Object.values(vaccineCsvHeaderMapping).forEach((value) => {
+            if (value.aliases) {
+                value.aliases.forEach((alias) => {
+                    allHeaderPossibilities.push(alias);
+                });
+            }
+        });
+
+        // Check if the header possibilities are unique
+        isUnique =
+            new Set(allHeaderPossibilities).size ===
+            allHeaderPossibilities.length;
+
+        expect(isUnique).toBe(true);
+    });
+});
+
+describe("vaccineCsvNormalizeHeader", () => {
+    it.each([
+        ["bron", "source"],
+        ["bSn", "bsn"],
+        ["burger_service_nummer", "bsn"],
+        ["healthcare_number", "zorgnummer"],
+        ["Healthcare Number", "zorgnummer"],
+        ["selectie_criterium", "selection_criterion"],
+        ["unknown_header", "unknown_header"],
+    ])('Is normalized ("%s") => "%s"', (field, expected) => {
+        expect(vaccineCsvNormalizeHeader(field)).toBe(expected);
+    });
 });

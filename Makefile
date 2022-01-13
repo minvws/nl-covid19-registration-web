@@ -39,8 +39,8 @@ clean: ## Clean local certificates and data
 start-dev:  ## Start local development setup
 	echo "Installing dependencies"
 	composer install
-	yarn
-	yarn build
+	npm i
+	npm run build
 	${MAKE} serve-dev
 
 generate-keys-dev: ## Generate key dev
@@ -58,8 +58,8 @@ test: ## Runs tests
 	vendor/bin/phpstan analyse
 	vendor/bin/pest
 	vendor/bin/phpcs
-	yarn lint
-	yarn test
+	npm run lint
+	npm test
 	vendor/bin/psalm
 
 test-php:
@@ -72,8 +72,8 @@ test-php:
 	vendor/bin/psalm
 
 test-js:
-	yarn lint
-	yarn test
+	npm run lint
+	npm test
 
 help: ## Display available commands
 	echo "Available make commands:"

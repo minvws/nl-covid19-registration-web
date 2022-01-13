@@ -249,6 +249,7 @@
     "Number of columns does not match column headers": "Aantal kolommen komt niet overeen met kolomkoppen",
     "Missing column": "Ontbrekende kolom",
     "Unknown or invalid column": "Onbekende of ongeldige kolom",
+    "– did you mean :bestMatch?": "- bedoelde je ':bestMatch'?",
     "The file could not be read": "Het bestand kon niet gelezen worden",
     "Request name details failed": "Het ophalen van naamgegevens is mislukt, probeer het opnieuw",
     "BSN was not found": "BSN niet gevonden",

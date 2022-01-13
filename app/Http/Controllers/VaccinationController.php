@@ -36,8 +36,8 @@ class VaccinationController extends BaseController
     public function create()
     {
         return view('vaccinations.create', [
-            'vaccineProductNames' => VaccineBatch::distinct()->pluck('product_name'),
-            'vaccinationBatches' => VaccineBatch::all()
+            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
+            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values()
         ]);
     }
 
@@ -74,8 +74,8 @@ class VaccinationController extends BaseController
     public function getImport()
     {
         return view('vaccinations.import', [
-            'vaccineProductNames' => VaccineBatch::distinct()->pluck('product_name'),
-            'vaccinationBatches' => VaccineBatch::all()
+            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
+            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values()
         ]);
     }
 

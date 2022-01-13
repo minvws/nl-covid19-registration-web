@@ -40,7 +40,7 @@ class HorseBatteryService
         for ($i = 1; $i <= $wordCount; $i++) {
             $plain = false;
             while (!$plain) {
-                $key = random_int(0, $length - 1);
+                $key = random_int(0, $length - 1); /** @phpstan-ignore-line */
                 if ((preg_match("/^[a-zA-Z0-9\-]+$/", $this->wordlist[$key]) == 1)) {
                     $plain = true;
                     $pw = $pw . ucwords($this->wordlist[$key]);

@@ -108,6 +108,60 @@ describe("parseCsvFile", () => {
         }
     });
 
+    test("ParseError: invalid-alias-headers.csv", async () => {
+        expect.assertions(2);
+        try {
+            const file = readMockFile("./__test/invalid-alias-headers.csv");
+            await parseCsvFile(file);
+        } catch (error) {
+            expect(error).toBeInstanceOf(ParseError);
+            expect(error.errors).toEqual([
+                {
+                    row: 1,
+                    key: "applicator",
+                    error: "Ontbrekende kolom",
+                },
+                {
+                    row: 1,
+                    key: "onbekende_header",
+                    error: "Onbekende of ongeldige kolom",
+                },
+            ]);
+        }
+    });
+
+    test("ParseError: similarity-columns.csv", async () => {
+        expect.assertions(2);
+        try {
+            const file = readMockFile("./__test/similarity-columns.csv");
+            await parseCsvFile(file);
+        } catch (error) {
+            expect(error).toBeInstanceOf(ParseError);
+            expect(error.errors).toEqual([
+                {
+                    row: 1,
+                    key: "surname",
+                    error: "Ontbrekende kolom",
+                },
+                {
+                    row: 1,
+                    key: "date_of_vaccination",
+                    error: "Ontbrekende kolom",
+                },
+                {
+                    row: 1,
+                    key: "zurname",
+                    error: "Onbekende of ongeldige kolom- bedoelde je 'surname'?",
+                },
+                {
+                    row: 1,
+                    key: "date_of_vacinnation",
+                    error: "Onbekende of ongeldige kolom- bedoelde je 'date_of_vaccination'?",
+                },
+            ]);
+        }
+    });
+
     const validationErrorCases = [
         ["./__test/missing-pii.csv"],
         ["./__test/invalid-date.csv"],
@@ -145,6 +199,7 @@ describe("parseCsvFile", () => {
 
     const validCases = [
         ["./__test/valid.csv"],
+        ["./__test/alias-headers.csv"],
         ["./__test/booster.csv"],
         ["./__test/caribbean.csv"],
         ["./__test/caribbean-sedula.csv"],

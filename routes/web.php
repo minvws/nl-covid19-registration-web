@@ -239,9 +239,11 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
             ->name('login');
     }
 
-    Route::get('/uzi-max-login', [\Minvws\UziPhpLaravel\UziController::class, 'get'])
-        ->middleware(['guest'])
-        ->name('uzi-max.login');
+    if (config('uzi.max_enabled')) {
+        Route::get('/uzi-max-login', [\Minvws\UziPhpLaravel\UziController::class, 'get'])
+            ->middleware(['guest'])
+            ->name('uzi-max.login');
+    }
 
     Route::get('/uzi-login', [UziController::class, 'index'])
         ->middleware(['guest'])

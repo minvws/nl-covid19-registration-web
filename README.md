@@ -23,8 +23,7 @@ Based on Laravel 8
   * ext-mbstring
   * ext-sodium
   * ext-xml
-* Node.js >= 10
-* Yarn >= 1
+* Node.js >= 16
 * OpenSSL >= 1.1 OR LibreSSL >= 3.3
 
 ## Client requirements
@@ -101,29 +100,17 @@ To do this, try the following:
 
 ## JavaScript build options
 
-Install Yarn:
-
-```
-npm install yarn
-```
-
 Install packages:
 
 ```
-yarn install
-```
-
-Use the `OBFUSCATE` env var to enable JS [obfuscation](https://github.com/javascript-obfuscator/javascript-obfuscator). E.g.:
-
-```
-OBFUSCATE=true yarn build
+npm install
 ```
 
 To automatically build Javascript & CSS (Hot reload / watcher for file changes) run this: 
 
 ```
-yarn build:js --watch
-yarn build:css --verbose --watch
+npm run build:js --watch
+npm run build:css --verbose --watch
 ```
 
 # Displaying the "rijkslogo" on staging

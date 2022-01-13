@@ -31,8 +31,8 @@ class DossierController extends BaseController
     public function create()
     {
         return view('dossier.create', [
-            'vaccineProductNames' => VaccineBatch::distinct()->pluck('product_name'),
-            'vaccinationBatches' => VaccineBatch::all(),
+            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
+            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values(),
             'user' => Auth::user(),
         ]);
     }

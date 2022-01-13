@@ -34,10 +34,12 @@
                     @endif
 
                     @if(config('app.mode') !== 'ZKVI')
-                    <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
+                        <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
                     @endif
 
-                    <a href="{{ route('uzi-max.login') }}">{{ __('Login with UZI trial') }}</a>
+                    @if(config('uzi.max_enabled'))
+                        <a href="{{ route('uzi-max.login') }}">{{ __('Login with UZI trial') }}</a>
+                    @endif
                 </fieldset>
 
                 <x-button>{{ __('Login') }}</x-button>
