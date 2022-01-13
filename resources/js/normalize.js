@@ -1,6 +1,8 @@
 import { invertCase } from "./util";
 import { normalizeBase32 } from "./base32";
 
+const vaccinationBoosterPattern = /^BS(\d+)$/i;
+
 const trim = (value) => value.trim();
 const replace = (pattern, replacement = "") => {
     const regexp = new RegExp(pattern, "g");
@@ -131,14 +133,29 @@ export const normalizeField = (field, value) => {
 };
 
 export const normalizeRecord = (record) => {
-    if (record["type"] === "bescas") {
-        record["date_of_birth"] = bescasDate(record["date_of_birth"]);
+    // Clone to avoid mutating input
+    const result = Object.assign({}, record);
+
+    // Conditionally normalize birth of date for bescas
+    if (result["type"] === "bescas") {
+        result["date_of_birth"] = bescasDate(result["date_of_birth"]);
     }
 
-    return Object.keys(record).reduce((result, key) => {
-        result[key] = normalizeField(key, record[key]);
-        return result;
-    }, {});
+    // Derive vaccination_booster from vaccination_number, if necessary
+    const booster =
+        typeof result.vaccination_number === "string" &&
+        result.vaccination_number.match(vaccinationBoosterPattern);
+    if (booster) {
+        delete result.vaccination_number;
+        result.vaccination_booster = String(parseInt(booster[1], 10));
+    }
+
+    // Apply other normalization rules
+    for (const key of Object.keys(result)) {
+        result[key] = normalizeField(key, result[key]);
+    }
+
+    return result;
 };
 
 // NB: won't work with utf8 keys, but those are unlikely to be used

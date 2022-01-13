@@ -172,7 +172,6 @@ describe("validateRecord", () => {
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
-            { key: "vaccination_number", error: "Dit is een verplicht veld" },
             { key: "bsn", error: "Dit is een verplicht veld" },
             { key: "surname", error: "Dit is een verplicht veld" },
             { key: "date_of_birth", error: "Dit is een verplicht veld" },
@@ -197,7 +196,6 @@ describe("validateRecord", () => {
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
-            { key: "vaccination_number", error: "Dit is een verplicht veld" },
             { key: "zorgnummer", error: "Dit is een verplicht veld" },
             { key: "surname", error: "Dit is een verplicht veld" },
             { key: "date_of_birth", error: "Dit is een verplicht veld" },
@@ -222,7 +220,6 @@ describe("validateRecord", () => {
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
-            { key: "vaccination_number", error: "Dit is een verplicht veld" },
             { key: "sedula", error: "Dit is een verplicht veld" },
             { key: "date_of_birth", error: "Dit is een verplicht veld" },
             { key: "first_name", error: "Dit is een verplicht veld" },
@@ -250,7 +247,6 @@ describe("validateRecord", () => {
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
-            { key: "vaccination_number", error: "Dit is een verplicht veld" },
             {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",
@@ -274,7 +270,6 @@ describe("validateRecord", () => {
             { key: "checked_bsn", error: "Dit is een verplicht veld" },
             { key: "health_declaration", error: "Dit is een verplicht veld" },
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
-            { key: "vaccination_number", error: "Dit is een verplicht veld" },
             {
                 key: "responsible_physician",
                 error: "Dit is een verplicht veld",
@@ -294,7 +289,6 @@ describe("validateRecord", () => {
             { key: "checked_bsn", error: "Dit is een verplicht veld" },
             { key: "health_declaration", error: "Dit is een verplicht veld" },
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
-            { key: "vaccination_number", error: "Dit is een verplicht veld" },
             {
                 key: "responsible_physician",
                 error: "Dit is een verplicht veld",
@@ -333,7 +327,6 @@ describe("validateRecord", () => {
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
-            { key: "vaccination_number", error: "Dit is een verplicht veld" },
             {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",
@@ -359,7 +352,6 @@ describe("validateRecord", () => {
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
-            { key: "vaccination_number", error: "Dit is een verplicht veld" },
             {
                 key: "date_of_vaccination",
                 error: "De toedieningsdatum kan niet in de toekomst plaatsvinden",
@@ -386,7 +378,6 @@ describe("validateRecord", () => {
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
-            { key: "vaccination_number", error: "Dit is een verplicht veld" },
             {
                 key: "selection_criterion",
                 error: "Kies één van de voorgeschreven waarden",
@@ -422,7 +413,6 @@ describe("validateRecord", () => {
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
-            { key: "vaccination_number", error: "Dit is een verplicht veld" },
             {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",

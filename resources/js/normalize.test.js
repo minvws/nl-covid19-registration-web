@@ -61,16 +61,47 @@ describe("normalizeField", () => {
     );
 });
 
-test("normalizeRecord", () => {
-    const normalized = normalizeRecord({
-        type: "ZNR",
-        selection_criterion: "Beroep",
-        date_of_vaccination: "2020/1/8",
+describe("normalizeRecord", () => {
+    it("should normalize all fields", () => {
+        const normalized = normalizeRecord({
+            type: "ZNR",
+            selection_criterion: "Beroep",
+            date_of_vaccination: "2020/1/8",
+        });
+        expect(normalized).toEqual({
+            type: "zorgnummer",
+            selection_criterion: "2",
+            date_of_vaccination: "2020-01-08",
+        });
     });
-    expect(normalized).toEqual({
-        type: "zorgnummer",
-        selection_criterion: "2",
-        date_of_vaccination: "2020-01-08",
+
+    it("should limit DOB to 1931 for bescas", () => {
+        const normalized = normalizeRecord({
+            type: "bescas",
+            date_of_birth: "1920",
+        });
+        expect(normalized).toEqual({
+            type: "bescas",
+            date_of_birth: "1931",
+        });
+    });
+
+    it("should not mutate input", () => {
+        const input = {
+            type: "bescas",
+            date_of_birth: "1920",
+        };
+        Object.freeze(input);
+        normalizeRecord(input);
+    });
+
+    it("should derive vaccination_booster from vaccination_number /^BSd+$/", () => {
+        const normalized = normalizeRecord({
+            vaccination_number: "BS02",
+        });
+        expect(normalized).toEqual({
+            vaccination_booster: "2",
+        });
     });
 });
 

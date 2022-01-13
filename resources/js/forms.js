@@ -83,15 +83,6 @@ async function submitRegisterVaccination(event) {
     const zkviMode =
         formData.type == "dossier" || formData.type == "dossier-manual-input";
 
-    // When ZKVI mode unset booster if vac is 1,2,3; but set if booster is used.
-    if (zkviMode) {
-        if (document.getElementById("vaccination_number_3_booster").checked) {
-            formData["vaccination_booster"] = "1";
-        } else {
-            delete formData["vaccination_booster"];
-        }
-    }
-
     // Swap out the location dropdown data in case of bescas
     if (formData["type"] === "bescas") {
         formData["location"] = formData["location_bescas"];
@@ -133,6 +124,11 @@ async function submitRegisterVaccination(event) {
                     formData["allow_agb_code"]
                 ) {
                     continue;
+                }
+                // Since vaccination_booster is derived from vaccination_number,
+                // any errors for it should be reported there.
+                if (backendError.key === "vaccination_booster") {
+                    backendError.key = "vaccination_number";
                 }
                 filteredBackendErrors.push(backendError);
             }

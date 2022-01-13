@@ -10,20 +10,27 @@ export const sanitizeRecord = (registration) => {
     ) {
         return registration;
     }
+
+    // Clone to avoid mutating input
+    const result = Object.assign({}, registration);
+
     if (registration.type === "dossier_vaccination") {
-        const result = Object.assign({}, registration);
         delete result.qr_code_or_dossier_id;
         return result;
     }
+
     if (registration.type === "bsn") {
-        return Object.assign({}, registration, { zorgnummer: "" });
+        result.zorgnummer = "";
+        return result;
     }
+
     if (registration.type === "zorgnummer") {
-        return Object.assign({}, registration, { bsn: "" });
+        result.bsn = "";
+        return result;
     }
-    return Object.assign({}, registration, {
-        bsn: "",
-        zorgnummer: "",
-        surname: "",
-    });
+
+    result.bsn = "";
+    result.zorgnummer = "";
+    result.surname = "";
+    return result;
 };

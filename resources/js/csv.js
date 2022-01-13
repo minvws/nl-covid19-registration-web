@@ -266,6 +266,14 @@ async function processCsvData(data, filename, form) {
     if (backendErrors) {
         for (let index = 0; index < backendErrors.length; index++) {
             const backendError = backendErrors[index];
+            // If vaccination_booster was derived from vaccination_number,
+            // report the error on that column instead
+            if (backendError.key === "vaccination_booster") {
+                const row = rows.length && rows[backendError.row - 2];
+                if (row && row.vaccination_booster) {
+                    backendError.key = "vaccination_number";
+                }
+            }
             errors.push({
                 row: backendError.row,
                 key: backendError.key,

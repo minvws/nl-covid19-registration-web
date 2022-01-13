@@ -57,4 +57,16 @@ describe("sanitizeRecord", () => {
     test.each(cases)("%s", (_name, input, expected) => {
         expect(sanitizeRecord(input)).toEqual(expected);
     });
+
+    it("should not mutate input", () => {
+        const input = {
+            type: "no-opt-in",
+            bsn: "111222333",
+            zorgnummer: "12345",
+            date_of_birth: "1970",
+            surname: "Jansen",
+        };
+        Object.freeze(input);
+        sanitizeRecord(input);
+    });
 });

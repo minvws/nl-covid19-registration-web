@@ -456,13 +456,23 @@
                         </div>
                         <div>
                             <input
-                                class="left-margin"
-                                type="checkbox"
-                                id="vaccination_booster"
-                                name="vaccination_booster"
-                                value="1"
-                            >
-                            <label for="vaccination_booster">{{ __('Booster') }}</label>
+                                type="radio"
+                                id="vaccination_number_BS01"
+                                name="vaccination_number"
+                                aria-describedby="vaccination_number_error"
+                                value="BS01"
+                                checked>
+                            <label for="vaccination_number_BS01">{{ __('First Booster') }}</label>
+                        </div>
+                        <div>
+                            <input
+                                type="radio"
+                                id="vaccination_number_BS02"
+                                name="vaccination_number"
+                                aria-describedby="vaccination_number_error"
+                                value="BS02"
+                                checked>
+                            <label for="vaccination_number_BS02">{{ __('Second Booster') }}</label>
                         </div>
                         <x-input-error for="vaccination_number" id="vaccination_number_error" />
                     </div>
