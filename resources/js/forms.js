@@ -1,8 +1,13 @@
 import { importRegisterVaccination, onCsvUpload, validatedRows } from "./csv";
 import { logout } from "./logout";
 import { getFormData } from "./util";
-import { validateBackend, validateRecord, validTypes } from "./validate";
-import { normalizeRecord } from "./normalize";
+import {
+    validateBackend,
+    validateRecord,
+    validateVaccinationDateAge,
+    validTypes,
+} from "./validate";
+import { date, normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
 import {
@@ -16,6 +21,7 @@ import {
     setFieldValidation,
     clearFormValidation,
     updateFormFieldRequiredStates,
+    dismissFormNotifications,
 } from "./forms-util";
 import { initAuditTrailFilters } from "./audit-trails";
 import { initializeInspectionRequestForm } from "./inspection-requests";
@@ -103,6 +109,19 @@ async function submitRegisterVaccination(event) {
         form.vaccineProductNames.value,
         form.vaccinationBatches.value
     );
+
+    if (formData["date_of_vaccination"]) {
+        const validateVaccinationDateAgeError = validateVaccinationDateAge(
+            formData["date_of_vaccination"],
+            formData["date_of_vaccination_max_days_old"]
+        );
+        if (validateVaccinationDateAgeError) {
+            errors.push({
+                key: "date_of_vaccination",
+                error: validateVaccinationDateAgeError,
+            });
+        }
+    }
 
     errors = errors ? errors : [];
     let backendErrors = [];
@@ -258,6 +277,9 @@ export const initForms = async () => {
         // Update field required states
         updateFormFieldRequiredStates(registerVaccinationForm);
 
+        // Dismiss previous success and errors upon changing values in form
+        dismissFormNotifications(registerVaccinationForm);
+
         // Add event handlers for the type switch
         const typeElement =
             registerVaccinationForm.querySelector("#type-switcher");
@@ -308,6 +330,9 @@ export const initForms = async () => {
     if (importVaccinationForm) {
         const csvFileInput = importVaccinationForm.querySelector("#csvfile");
 
+        // Dismiss previous success and errors upon changing values in form
+        dismissFormNotifications(importVaccinationForm);
+
         // Add change handler to when file gets added to the form input
         csvFileInput.addEventListener(
             "change",
@@ -346,6 +371,9 @@ export const initForms = async () => {
     if (dossierForm) {
         dossierForm.addEventListener("submit", submitRegisterVaccination);
 
+        // Dismiss previous success and errors upon changing values in form
+        dismissFormNotifications(dossierForm);
+
         // Add event listener for looking up names
         const requestDataButton = document.querySelector("#requestData");
         requestDataButton.addEventListener("click", function () {
@@ -383,6 +411,8 @@ export const initForms = async () => {
             window.print();
         });
 
+        warnOldDateOfVaccination(dossierForm);
+
         dossierForm.addEventListener("input", function (event) {
             setFieldValidation(event.target, "");
         });
@@ -397,7 +427,12 @@ export const initForms = async () => {
             submitRegisterVaccination
         );
 
+        // Dismiss previous success and errors upon changing values in form
+        dismissFormNotifications(dossierImportVaccinationForm);
+
         const qrCodeField = document.querySelector("#qr_code_or_dossier_id");
+
+        warnOldDateOfVaccination(dossierImportVaccinationForm);
 
         dossierImportVaccinationForm.addEventListener("input", (event) => {
             if (event.target == qrCodeField) {
@@ -440,4 +475,43 @@ export const initForms = async () => {
 
     // Set old input data in fields
     setOldInputs();
+};
+
+const warnOldDateOfVaccination = function (form) {
+    // Add event handlers for the date of vaccination field
+    const dateOfVaccinationElement = form.querySelector("#date_of_vaccination");
+
+    const dateOfVaccinationMaxDaysOld = parseInt(
+        form.querySelector("#date_of_vaccination_max_days_old").value
+    );
+
+    if (dateOfVaccinationMaxDaysOld) {
+        const warningElement =
+            dateOfVaccinationElement.parentNode.querySelector(".warning");
+        warningElement.innerHTML =
+            "<span>" +
+            __("Warning") +
+            ":</span> " +
+            __("Date of injection is more than :days days old", {
+                days: dateOfVaccinationMaxDaysOld,
+            });
+
+        dateOfVaccinationElement.addEventListener("input", function (event) {
+            const date_of_vaccination = new Date(
+                date(event.target.value) // Normalize date
+            );
+
+            const now = new Date();
+            const maxDaysOldDate = new Date(
+                new Date().setDate(now.getDate() - dateOfVaccinationMaxDaysOld)
+            );
+
+            if (!warningElement) return;
+            if (date_of_vaccination < maxDaysOldDate) {
+                warningElement.classList.remove("hidden");
+            } else {
+                warningElement.classList.add("hidden");
+            }
+        });
+    }
 };

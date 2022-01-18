@@ -1,0 +1,7 @@
+PyNaCl
+psycopg2-binary
+pyotp
+robotframework
+robotframework-otp
+robotframework-browser
+robotframework-postgresqldb

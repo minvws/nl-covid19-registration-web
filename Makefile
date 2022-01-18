@@ -75,6 +75,14 @@ test-js:
 	npm run lint
 	npm test
 
+install-rf:
+	python -m venv env
+	env/bin/python -m pip install -r tests/robot_framework/requirements.txt
+	env/bin/rfbrowser init
+
+test-rf:
+	env/bin/python -m robot -d tests/robot_framework/results -x outputxunit.xml -i BRBA tests/robot_framework
+
 help: ## Display available commands
 	echo "Available make commands:"
 	echo

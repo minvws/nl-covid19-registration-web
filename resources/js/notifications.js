@@ -21,9 +21,8 @@ const getRequestOptions = (XSRFToken, pubkey) => ({
         : { "X-Requested-With": "XMLHttpRequest", "X-PUBKEY": pubkey },
 });
 
-function generateCsvNotifications(notifications) {
+function generateCsvNotifications(notifications, container) {
     // Get the templates for CSV notifications
-    const container = document.getElementById("notificationContainer");
     if (!container) return;
     const template = document.getElementById("notificationCsv");
     let newNotification = template.content.cloneNode(true);
@@ -69,9 +68,8 @@ function generateCsvNotifications(notifications) {
     container.appendChild(newNotification);
 }
 
-function generateNotifications(notifications) {
+function generateNotifications(notifications, container) {
     // Get the templates for normal notifications
-    const container = document.getElementById("notificationContainer");
     const template = document.getElementById("notification");
     let newNotification = template.content.cloneNode(true);
 
@@ -112,12 +110,12 @@ function generateNotifications(notifications) {
     container.appendChild(newNotification);
 }
 
-function addNotifications(notifications) {
+function addNotifications(notifications, container) {
     if (notifications[0].source_filename) {
-        generateCsvNotifications(notifications);
+        generateCsvNotifications(notifications, container);
         return;
     }
-    generateNotifications(notifications);
+    generateNotifications(notifications, container);
 }
 
 /**
@@ -171,18 +169,28 @@ function selectAll(form) {
  * Then the browser will decrypt the message again using 'decryptValue'
  */
 export const fetchEncryptedNotifications = async () => {
+    const myContainer = document.getElementById("myNotificationContainer");
+    if (!myContainer) return;
+
     const container = document.getElementById("notificationContainer");
     if (!container) return;
+
     let loadingElement = document.getElementById("loading");
     loadingElement.classList.remove("hidden");
+
+    let loggedInUserId = parseInt(
+        document.getElementById("loggedInUserId").value
+    );
 
     const pair = await generateKeyPair();
     const notifications = await fetchNotifications(
         "/notifications/fetch",
         toHex(pair.publicKey)
     );
+    const myDecryptedNotifications = {};
     const decryptedNotifications = {};
-    for (const notification of notifications.notifications) {
+    for (let key = 0; key < notifications.notifications.length; key++) {
+        const notification = notifications.notifications[key];
         notification.message = JSON.parse(
             await decryptValue(
                 notification.message,
@@ -191,19 +199,46 @@ export const fetchEncryptedNotifications = async () => {
             )
         );
         // For csv notifications use the file name and the submitted_at date to group the notifications
-        // For non csv notifications just use the id
+        // For non csv notifications use the key to keep the sorting
         let groupedLabel = notification.source_filename
             ? notification.source_filename + notification.source_submitted_at
-            : notification.id;
+            : key;
 
-        if (!(groupedLabel in decryptedNotifications)) {
-            decryptedNotifications[groupedLabel] = [];
+        if (loggedInUserId === notification.user_id) {
+            if (!(groupedLabel in myDecryptedNotifications)) {
+                myDecryptedNotifications[groupedLabel] = [];
+            }
+            myDecryptedNotifications[groupedLabel].push(notification);
+        } else {
+            if (!(groupedLabel in decryptedNotifications)) {
+                decryptedNotifications[groupedLabel] = [];
+            }
+            decryptedNotifications[groupedLabel].push(notification);
         }
-        decryptedNotifications[groupedLabel].push(notification);
     }
-    Object.keys(decryptedNotifications).forEach(function (groupedLabel) {
-        addNotifications(decryptedNotifications[groupedLabel]);
-    });
+    if (Object.keys(myDecryptedNotifications).length) {
+        Object.keys(myDecryptedNotifications).forEach(function (groupedLabel) {
+            addNotifications(
+                myDecryptedNotifications[groupedLabel],
+                myContainer
+            );
+        });
+    } else {
+        const emptyConfirmation =
+            myContainer.getElementsByClassName("confirmation")[0];
+        emptyConfirmation.classList.remove("hidden");
+    }
+
+    if (Object.keys(decryptedNotifications).length) {
+        Object.keys(decryptedNotifications).forEach(function (groupedLabel) {
+            addNotifications(decryptedNotifications[groupedLabel], container);
+        });
+    } else {
+        const emptyConfirmation =
+            container.getElementsByClassName("confirmation")[0];
+        emptyConfirmation.classList.remove("hidden");
+    }
+
     loadingElement.classList.add("hidden");
 
     // Add change handler for 'resolved' checkbox

@@ -13,8 +13,21 @@
                 <p>{{ __('Notifications loading') }}</p>
             </div>
 
+            <h3>{{ __('My notifications') }}</h3>
             {{-- Content provided via JavaScript --}}
-            <div id="notificationContainer"></div>
+            <div id="myNotificationContainer">
+                <p class="hidden confirmation" role="group">
+                    {{ __('No new notifications') }}
+                </p>
+            </div>
+
+            <h3>{{ __('Colleague notifications') }}</h3>
+            {{-- Content provided via JavaScript --}}
+            <div id="notificationContainer">
+                <p class="hidden confirmation" role="group">
+                    {{ __('No new notifications') }}
+                </p>
+            </div>
         </div>
     </section>
 

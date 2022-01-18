@@ -43,6 +43,13 @@ class Vaccination extends Model
     use HasServerSidePublicKey;
 
     /**
+     * Preferred location of changing the default value, but can be overwritten by .env
+     *
+     * @var int
+     */
+    public const ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD = 7;
+
+    /**
      * @var bool
      */
     public $timestamps = false;

@@ -36,6 +36,7 @@
 
         <x-footer />
 
+        <input id="loggedInUserId" type="hidden" value="{{ auth()->user()->id }}">
         <input id="logoutTimeout" type="hidden" value="{{ config('frontend.idle_timeout') }}">
         <input id="logoutCountdown" type="hidden" value="{{ config('frontend.idle_countdown') }}">
         <input id="idleTimer" type="hidden" value="{{ config('frontend.idle_timer') }}">

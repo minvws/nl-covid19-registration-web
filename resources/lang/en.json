@@ -30,6 +30,9 @@
     "The provided two factor authentication code was invalid.":
         "The provided two factor authentication code was invalid.",
     "Notifications": "Notifications",
+    "No new notifications": "No new notifications",
+    "My notifications": "My notifications",
+    "Colleague notifications": "Colleague notifications",
     "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.":
         "Notifications mean that data you have entered could not be validated. When you mark a notification as resolved, we assume all issues relating to corresponding registration have been solved.",
     "Mark as resolved": "Mark as resolved",
@@ -42,6 +45,7 @@
     "No opt-in": "No opt-in",
     "Opt-in allowed": "Opt-in allowed",
     "Date of injection": "Date of injection",
+    "Date of injection is more than :days days old": "Date of injection is more than :days days old",
     "Year of birth": "Year of birth",
     "Date of birth": "Date of birth",
     "Vaccine name": "Vaccine name",

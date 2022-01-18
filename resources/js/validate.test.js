@@ -11,6 +11,7 @@ import {
     lotNumberBar,
     createVaccineNameSelect,
 } from "./__test/helpers/vaccine-name-select-helper";
+import __ from "./translate";
 
 describe("validateOne", () => {
     const cases = [
@@ -33,51 +34,46 @@ describe("validateOne", () => {
         // graceful support for other delimiters and missing 0-pad on MM or DD are covered via ./normalize.js
         ["1970-01-01", ["date_string"], false],
         [
-            "01-01-1970",
-            ["date_string"],
-            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
-        ],
-        [
             "70-01-01",
             ["date_string"],
-            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+            "Voer een geldige datum in, in de vorm JJJJ-MM-DD of DD-MM-JJJJ",
         ],
         [
             "1970-1-1",
             ["date_string"],
-            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+            "Voer een geldige datum in, in de vorm JJJJ-MM-DD of DD-MM-JJJJ",
         ],
         [
             "1970-13-01",
             ["date_string"],
-            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+            "Voer een geldige datum in, in de vorm JJJJ-MM-DD of DD-MM-JJJJ",
         ],
         [
             "1970-02-31",
             ["date_string"],
-            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+            "Voer een geldige datum in, in de vorm JJJJ-MM-DD of DD-MM-JJJJ",
         ],
         [
             "1970-1-1",
             ["date_string"],
-            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+            "Voer een geldige datum in, in de vorm JJJJ-MM-DD of DD-MM-JJJJ",
         ],
         [
             "1970-01",
             ["date_string"],
-            "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+            "Voer een geldige datum in, in de vorm JJJJ-MM-DD of DD-MM-JJJJ",
         ],
         ["1900", ["date_of_birth"], false],
         ["2021", ["date_of_birth"], false],
         [
             "1899",
             ["date_of_birth"],
-            "Voer een geldig geboortejaar in, in de vorm YYYY",
+            "Voer een geldig geboortejaar in, in de vorm JJJJ",
         ],
         [
             "2038",
             ["date_of_birth"],
-            "Voer een geldig geboortejaar in, in de vorm YYYY",
+            "Voer een geldig geboortejaar in, in de vorm JJJJ",
         ],
     ];
 
@@ -347,7 +343,7 @@ describe("validateRecord", () => {
         expect(errors).toEqual([
             {
                 key: "date_of_vaccination",
-                error: "Voer een geldige datum in, in de vorm YYYY-MM-DD",
+                error: "Voer een geldige datum in, in de vorm JJJJ-MM-DD of DD-MM-JJJJ",
             },
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
@@ -355,6 +351,35 @@ describe("validateRecord", () => {
             {
                 key: "date_of_vaccination",
                 error: "De toedieningsdatum kan niet in de toekomst plaatsvinden",
+            },
+            {
+                key: "vaccine_name",
+                error: "Voer een geldige G-Standaard vaccin-naam in",
+            },
+            {
+                key: "lot_number",
+                error: "Dit batchnummer bestaat niet voor dit vaccin",
+            },
+        ]);
+    });
+
+    test("date_of_vaccination too old", () => {
+        const date_of_vaccination_max_days_old = 7;
+        const record = {
+            type: "dossier_vaccination",
+            date_of_vaccination: "2022-01-01",
+            date_of_vaccination_max_days_old: date_of_vaccination_max_days_old,
+        };
+        const errors = validateRecord(record, "[]", "[]");
+        expect(errors).toEqual([
+            { key: "dossier_id", error: "Dit is een verplicht veld" },
+            { key: "vaccine_name", error: "Dit is een verplicht veld" },
+            { key: "lot_number", error: "Dit is een verplicht veld" },
+            {
+                key: "date_of_vaccination",
+                error: __("Date of injection is more than :days days old", {
+                    days: date_of_vaccination_max_days_old,
+                }),
             },
             {
                 key: "vaccine_name",

@@ -24,16 +24,19 @@ class NotificationService
     public function fetch(string $pubKey, User $user)
     {
         $notifications = [];
-        foreach ($user->userNotifications()->whereNull('resolved_at')->get() as $notification) {
+        foreach (
+            $user->userNotifications()->whereNull('resolved_at')->orderBy('user_id', 'ASC')->get() as $notification
+        ) {
             $notifications[] = [
-                'id' => $notification->id,
-                'message' => $notification->getLocalizedEncryptedMessage($pubKey),
-                'registered_at' => $notification->getLocalizedRegisteredAt(),
-                'source' => $notification->source,
-                'source_row' => $notification->source_row,
-                'source_filename' => $notification->source_filename,
+                'id'                  => $notification->id,
+                'message'             => $notification->getLocalizedEncryptedMessage($pubKey),
+                'registered_at'       => $notification->getLocalizedRegisteredAt(),
+                'source'              => $notification->source,
+                'source_row'          => $notification->source_row,
+                'source_filename'     => $notification->source_filename,
                 'source_submitted_at' => $notification->source_submitted_at,
-                'user_name' => $notification->user->name
+                'user_id'             => $notification->user_id,
+                'user_name'           => $notification->user->name
             ];
         }
         return $notifications;

@@ -32,7 +32,7 @@ describe("normalizeField", () => {
         ["date_of_vaccination", "1970-01-01", "1970-01-01"],
         ["date_of_vaccination", "1970/01/01", "1970-01-01"],
         ["date_of_vaccination", "13/12/1970", "1970-12-13"],
-        ["date_of_vaccination", "1970-1-1 ", "1970-01-01"],
+        ["date_of_vaccination", "1-1-1970 ", "1970-01-01"],
         ["note", "  preserve\n  whitespace", "  preserve\n  whitespace"],
         ["lot_number", " 12345 ", "12345"],
         ["vaccination_number", " 12345 ", "12345"],

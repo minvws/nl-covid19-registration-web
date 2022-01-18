@@ -8,9 +8,10 @@
     aria-label="{{__('warning') }}"
 >
     <div>
-        <span>{{__('Warning') }}:</span>
-        <p>{{ __('There is an unread notification for you') }}</p>
-        <a href="{{route(config('routes.notifications').'.index') }}">{{ __('Read notifications') }}</a>
+        <p>
+            <span>{{__('Warning') }}:</span> {{ __('There is an unread notification for you') }} <br />
+            <a href="{{route(config('routes.notifications').'.index') }}">{{ __('Read notifications') }}</a>
+        </p>
     </div>
 </section>
 @endunless

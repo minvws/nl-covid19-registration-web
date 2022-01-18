@@ -120,7 +120,7 @@ Iodine.setErrorMessages({
     minimum: __("Enter at least [PARAM] character"),
     maximum: __("Enter at most [PARAM] characters"),
     selection_criterion: __("Select one of the provided values"),
-    date_string: __("Enter a valid date in YYYY-MM-DD format"),
+    date_string: __("Enter a valid date in YYYY-MM-DD or DD-MM-YYYY format"),
     date_of_birth: __("Enter a valid date of birth in YYYY format"),
     date_of_vaccination: __("Enter a valid vaccination date"),
     date_of_vaccination_future: __("Vaccination date cannot be in the future"),
@@ -206,6 +206,26 @@ export const validateMulti = (
             error: vaccinationDateError,
         });
     }
+
+    // Check if date of vaccination is not too far in the past. Only ZKVI
+    if (values["type"] === "dossier_vaccination") {
+        const dateOfVaccination = new Date(values["date_of_vaccination"]);
+        const dateOfVaccinationMaxDaysOld =
+            values["date_of_vaccination_max_days_old"];
+
+        const validateVaccinationDateAgeError = validateVaccinationDateAge(
+            dateOfVaccination,
+            dateOfVaccinationMaxDaysOld
+        );
+
+        if (validateVaccinationDateAgeError) {
+            errors.push({
+                key: "date_of_vaccination",
+                error: validateVaccinationDateAgeError,
+            });
+        }
+    }
+
     if ("vaccine_name" in rules) {
         if (
             rules["vaccine_name"][0] != "optional" ||
@@ -349,6 +369,35 @@ export const validateVaccinationDate = (date_of_vaccination, year_of_birth) => {
     // date_of_vaccination must be after the introduction date of all NL vaccines
     if (date_of_vaccination < nl_vaccination_date) {
         return Iodine.getErrorMessage("date_of_vaccination_past");
+    }
+    return false;
+};
+
+/**
+ * Extra validation for the vaccination date
+ *
+ * Returns error message in string or false if valid
+ *
+ * @param date_of_vaccination
+ * @param date_of_vaccination_max_days_old
+ * @return string|false
+ */
+export const validateVaccinationDateAge = (
+    date_of_vaccination,
+    date_of_vaccination_max_days_old
+) => {
+    const dateOfVaccination = new Date(date_of_vaccination);
+    const dateOfVaccinationMaxDaysOld = date_of_vaccination_max_days_old;
+
+    const now = new Date();
+    const maxDaysOldDate = new Date(
+        new Date().setDate(now.getDate() - dateOfVaccinationMaxDaysOld)
+    );
+
+    if (dateOfVaccination < maxDaysOldDate) {
+        return __("Date of injection is more than :days days old", {
+            days: dateOfVaccinationMaxDaysOld,
+        });
     }
     return false;
 };

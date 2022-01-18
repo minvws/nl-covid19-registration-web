@@ -27,7 +27,11 @@ const bescasDate = (value) => {
     return value;
 };
 
-const date = (value) => {
+export const date = (value) => {
+    if (typeof value !== "string") {
+        return value;
+    }
+
     const split = value.split(/[-/\\]/);
     if (split.length !== 3) {
         return value;
@@ -35,7 +39,7 @@ const date = (value) => {
 
     // Default format: year, month, day
     let [year, month, day] = split;
-    if (year.length == 2) {
+    if (year.length <= 2) {
         // Convert other format: day, month, year
         let tempDay = day;
         let tempYear = year;

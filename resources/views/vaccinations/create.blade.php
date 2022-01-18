@@ -26,6 +26,7 @@
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
                 <input type="hidden" name="type" value="dossier_vaccination">
+                <input type="hidden" name="date_of_vaccination_max_days_old" id="date_of_vaccination_max_days_old" value="{{ env('ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD', App\Models\Vaccination::ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD) }}">
                 @error('pubkey') <p class="error">{{ $message }}</p>@enderror
 
                 <input type="hidden" id="dossier_id" name="dossier_id" required />
@@ -104,12 +105,13 @@
                             <input
                                 id="date_of_vaccination"
                                 name="date_of_vaccination"
-                                type="date"
-                                pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
+                                type="text"
                                 required
                                 aria-describedby="date_of_vaccination_error"
                             />
                             <x-input-error for="date_of_vaccination" id="date_of_vaccination_error" />
+                            <p class="warning hidden" id="date_of_vaccination_warning">
+                            </p>
                         </div>
                     </div>
                 </fieldset>

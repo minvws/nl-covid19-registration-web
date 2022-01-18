@@ -36,6 +36,22 @@ export const clearFormValidation = (form) => {
 };
 
 /**
+ * Dismiss all previous form success and error messages upon changing values
+ * @param {HTMLFormElement} form
+ */
+export const dismissFormNotifications = (form) => {
+    const sections = document.getElementsByTagName("section");
+
+    form.addEventListener("input", function () {
+        for (const section of sections) {
+            if (section.matches(".confirmation.no-print, .error.no-print")) {
+                section.classList.add("hidden");
+            }
+        }
+    });
+};
+
+/**
  * Toggle the required attribute and indicator of a form field.
  * @param {HTMLElement} field
  * @param {boolean | undefined} required
