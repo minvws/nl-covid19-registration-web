@@ -6,6 +6,7 @@ use App\Models\Casts\LowerCast;
 use App\Models\Traits\Encrypted;
 use Eloquent;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -25,59 +26,59 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  *
  * @property int $id
  * @property string $name
- * @property string $email
+ * @property mixed|string $email
  * @property Carbon|null $email_verified_at
- * @property string|null $password_updated_at
  * @property string $password
  * @property string|null $remember_token
- * @property bool $is_admin
- * @property bool $is_auditor
- * @property bool $active
- * @property bool $onboarded
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
+ * @property bool $is_admin
+ * @property bool $onboarded
+ * @property string|null $password_updated_at
  * @property int|null $created_by
- * @property-read Team|null $currentTeam
- * @property-read User|null $createdBy
- * @property-read DatabaseNotificationCollection|DatabaseNotification[] $notifications
- * @property-read int|null $notifications_count
- * @property-read Collection|UserNotification[] $userNotifications
- * @property-read int|null $user_notifications_count
- * @property-read Collection|User[] $createdUsers
- * @property-read int|null $created_users_count
- * @property-read Collection|UziWhitelist[] $uziWhitelists
- * @property-read int|null $uzi_whitelists_count
- * @method static Builder|User newModelQuery()
- * @method static Builder|User newQuery()
- * @method static Builder|User query()
- * @method static Builder|User whereCreatedAt($value)
- * @method static Builder|User whereEmail($value)
- * @method static Builder|User whereEmailVerifiedAt($value)
- * @method static Builder|User wherePasswordUpdatedAt($value)
- * @method static Builder|User whereCreatedBy($value)
- * @method static Builder|User whereId($value)
- * @method static Builder|User whereName($value)
- * @method static Builder|User wherePassword($value)
- * @method static Builder|User whereIsAdmin($value)
- * @method static Builder|User whereOnboarded($value)
- * @method static Builder|User whereRememberToken($value)
- * @method static Builder|User whereTwoFactorRecoveryCodes($value)
- * @method static Builder|User whereTwoFactorSecret($value)
- * @method static Builder|User whereUpdatedAt($value)
- * @method static Builder|User whereActive($value)
- * @mixin Eloquent
+ * @property bool $active
  * @property Carbon|null $last_login_at
  * @property bool $synchronised
  * @property string|null $synchronised_at
+ * @property string|null $organisation_id
+ * @property bool $is_auditor
+ * @property-read User|null $createdBy
+ * @property-read Collection|User[] $createdUsers
+ * @property-read int|null $created_users_count
+ * @property-read Collection|\App\Models\GeneralNotification[] $generalNotifications
+ * @property-read int|null $general_notifications_count
+ * @property-read DatabaseNotificationCollection|DatabaseNotification[] $notifications
+ * @property-read int|null $notifications_count
+ * @property-read \App\Models\Organisation|null $organisation
+ * @property-read Collection|\App\Models\UziWhitelist[] $uziWhitelists
+ * @property-read int|null $uzi_whitelists_count
  * @method static \Database\Factories\UserFactory factory(...$parameters)
+ * @method static Builder|User newModelQuery()
+ * @method static Builder|User newQuery()
+ * @method static Builder|User query()
+ * @method static Builder|User whereActive($value)
+ * @method static Builder|User whereCreatedAt($value)
+ * @method static Builder|User whereCreatedBy($value)
+ * @method static Builder|User whereEmail($value)
+ * @method static Builder|User whereEmailVerifiedAt($value)
+ * @method static Builder|User whereId($value)
+ * @method static Builder|User whereIsAdmin($value)
+ * @method static Builder|User whereIsAuditor($value)
  * @method static Builder|User whereLastLoginAt($value)
+ * @method static Builder|User whereName($value)
+ * @method static Builder|User whereOnboarded($value)
+ * @method static Builder|User whereOrganisationId($value)
+ * @method static Builder|User wherePassword($value)
+ * @method static Builder|User wherePasswordUpdatedAt($value)
+ * @method static Builder|User whereRememberToken($value)
  * @method static Builder|User whereSynchronised($value)
  * @method static Builder|User whereSynchronisedAt($value)
- * @property int|null $organisation_id
- * @method static Builder|User whereOrganisationId($value)
- * @property-read \App\Models\Organisation|null $organisation
+ * @method static Builder|User whereTwoFactorRecoveryCodes($value)
+ * @method static Builder|User whereTwoFactorSecret($value)
+ * @method static Builder|User whereUpdatedAt($value)
+ * @mixin Eloquent
  */
 class User extends Authenticatable
 {
@@ -243,11 +244,24 @@ class User extends Authenticatable
     }
 
     /**
+     * @return bool
+     */
+    public function canCreateNotifications(): bool
+    {
+        return in_array($this->email, config('notification.users'), true);
+    }
+
+    /**
      * @return BelongsTo
      */
     public function organisation(): BelongsTo
     {
         return $this->belongsTo(Organisation::class);
+    }
+
+    public function generalNotifications(): BelongsToMany
+    {
+        return $this->belongsToMany(GeneralNotification::class);
     }
 
     /**

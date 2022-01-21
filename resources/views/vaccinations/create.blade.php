@@ -99,7 +99,7 @@
 
 
                     <div>
-                        <label for="date_of_vaccination" >{{ __('Date of injection') }}</label>
+                        <label for="date_of_vaccination" >{{ __('Date of vaccination') }}</label>
                         <div>
                             <x-required />
                             <input
@@ -375,7 +375,7 @@
                 </div>
 
                 <div>
-                    <label for="date_of_vaccination" >{{ __('Date of injection') }}</label>
+                    <label for="date_of_vaccination" >{{ __('Date of vaccination') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
                         <input

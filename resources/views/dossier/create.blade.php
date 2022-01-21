@@ -244,7 +244,7 @@
                     <legend>{{ __('Vaccination') }}</legend>
 
                     <div class="required">
-                        <label for="date_of_vaccination" >{{ __('Date of injection') }}</label>
+                        <label for="date_of_vaccination" >{{ __('Date of vaccination') }}</label>
                         <div>
                             <x-required />
                             <input
@@ -500,7 +500,7 @@
                             <th colspan="2">{{ __('Vaccination') }}</th>
                         </tr>
                         <tr>
-                            <td>{{ __('Date of injection') }}</td>
+                            <td>{{ __('Date of vaccination') }}</td>
                             <td id="confirm_date_of_vaccination"></td>
                         </tr>
 

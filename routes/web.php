@@ -4,6 +4,7 @@ use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuditTrailRequestController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DossierController;
+use App\Http\Controllers\GeneralNotificationController;
 use App\Http\Controllers\InspectionRequestController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\NotificationController;
@@ -93,6 +94,11 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         Route::get('/' . config('routes.notifications') . '/fetch', [NotificationController::class, 'fetch'])
         ->name('notifications.fetch');
 
+        Route::post('/general-notifications/markRead', [
+            GeneralNotificationController::class,
+            'markRead'
+        ])->name("general-notifications.markRead");
+
         Route::get('/documentatie', [DocumentController::class, 'index'])->name('documents.index');
 
         Route::post('/' . config('routes.users') . ".close-account", [UserController::class, 'closeAccount'])
@@ -126,6 +132,18 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         ]);
         Route::post('/uzi-whitelist.toggle-active/{uziWhitelist}', [UziWhitelistController::class, 'toggleActive'])
             ->name('uzi-whitelist.toggle-active');
+
+        Route::middleware(['general-notifications'])->group(function () {
+            Route::resource('general-notifications', GeneralNotificationController::class)
+                ->parameter('general-notifications', 'notification')
+                ->only(['create', 'store', 'edit' , 'update', 'destroy']);
+
+            Route::put('general-notifications/{notification}', [GeneralNotificationController::class, 'update'])
+                ->name('general-notifications.update');
+
+            Route::patch('general-notifications/{notification}', [GeneralNotificationController::class, 'patch'])
+                ->name('general-notifications.patch');
+        });
     });
 });
 

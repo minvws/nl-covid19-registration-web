@@ -6,7 +6,6 @@ namespace App\Models;
 
 use Auth;
 use Eloquent;
-use Carbon\Carbon;
 use App\Exceptions\InspectionRequestCreationException;
 use App\Models\Casts\SmimeCast;
 use Illuminate\Database\Eloquent\Builder;
@@ -22,26 +21,31 @@ use Exception;
  *
  * @author Pauline Vos <info@pauline-vos.nl>
  * @property string $id
- * @property Carbon $created_at
- * @property Carbon $updated_at
- * @property Carbon $read_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @property string $requester
  * @property string $keyid_client
  * @property string $keyid_server
- * @property string $registration
- * @property string $response
- * @method static Builder|Vaccination newModelQuery()
- * @method static Builder|Vaccination newQuery()
- * @method static Builder|Vaccination query()
- * @method static Builder|Vaccination whereId($value)
- * @mixin Eloquent
+ * @property SmimeCast $registration
+ * @property string|null $response
+ * @property bool $read
+ * @property \Illuminate\Support\Carbon|null $read_at
+ * @property bool $resolved
+ * @method static Builder|InspectionRequest newModelQuery()
+ * @method static Builder|InspectionRequest newQuery()
+ * @method static Builder|InspectionRequest query()
  * @method static Builder|InspectionRequest whereCreatedAt($value)
+ * @method static Builder|InspectionRequest whereId($value)
  * @method static Builder|InspectionRequest whereKeyidClient($value)
  * @method static Builder|InspectionRequest whereKeyidServer($value)
- * @method static Builder|InspectionRequest whereRequest($value)
+ * @method static Builder|InspectionRequest whereRead($value)
+ * @method static Builder|InspectionRequest whereReadAt($value)
+ * @method static Builder|InspectionRequest whereRegistration($value)
  * @method static Builder|InspectionRequest whereRequester($value)
+ * @method static Builder|InspectionRequest whereResolved($value)
  * @method static Builder|InspectionRequest whereResponse($value)
  * @method static Builder|InspectionRequest whereUpdatedAt($value)
+ * @mixin Eloquent
  */
 final class InspectionRequest extends Model
 {
@@ -93,11 +97,17 @@ final class InspectionRequest extends Model
     /**
      * @param string $key
      * @return string
+     * @throws \SodiumException
+     * @throws Exception
      */
     public function getLocalizedEncryptedResponse(string $key): string
     {
         // Decrypt using the inspections key
         $response = $this->response;
+        if (empty($response)) {
+            throw new Exception("Received empty response.");
+        }
+
         $keypair = sodium_crypto_box_keypair_from_secretkey_and_publickey(
             config('crypto.inspections_key'),
             config('crypto.inspections_public_key')

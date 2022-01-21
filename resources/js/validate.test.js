@@ -363,7 +363,9 @@ describe("validateRecord", () => {
         ]);
     });
 
-    test("date_of_vaccination too old", () => {
+    // Disabled because of revert #916.
+    // TODO: Perhaps reactivate in future.
+    test.skip("date_of_vaccination too old", () => {
         const date_of_vaccination_max_days_old = 7;
         const record = {
             type: "dossier_vaccination",
@@ -377,9 +379,12 @@ describe("validateRecord", () => {
             { key: "lot_number", error: "Dit is een verplicht veld" },
             {
                 key: "date_of_vaccination",
-                error: __("Date of injection is more than :days days old", {
-                    days: date_of_vaccination_max_days_old,
-                }),
+                error: __(
+                    "Date of vaccination was more than :days days in the past",
+                    {
+                        days: date_of_vaccination_max_days_old,
+                    }
+                ),
             },
             {
                 key: "vaccine_name",

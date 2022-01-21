@@ -264,6 +264,7 @@ return [
         App\Providers\InspectionRequestProvider::class,
         App\Providers\GuzzleHttpClientServiceProvider::class,
         App\Providers\UziPhpLaravelConfigurationServiceProvider::class,
+        App\Providers\GeneralNotificationServiceProvider::class,
     ],
 
     /*
@@ -316,5 +317,6 @@ return [
         'Notifications' => App\Facades\NotificationsFacade::class,
         'Dossiers' => App\Facades\DossiersFacade::class,
         'Vaccinations' => App\Facades\VaccinationsFacade::class,
+        'GeneralNotifications' => App\Facades\GeneralNotificationsFacade::class,
     ],
 ];

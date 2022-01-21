@@ -12,20 +12,28 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 /**
  * App\Models\AccountJob
  *
- * @property int $id
+ * @property string $id
+ * @property string|null $created_at
+ * @property string|null $updated_at
  * @property string $email
+ * @property mixed|null $response_data
+ * @property Carbon|null $resolved_at
  * @property string $user_table
  * @property string $job_type
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property Carbon|null $resolved_at
+ * @property bool $failed
  * @method static Builder|AccountJob newModelQuery()
  * @method static Builder|AccountJob newQuery()
  * @method static Builder|AccountJob query()
  * @method static Builder|AccountJob whereCreatedAt($value)
- * @method static Builder|AccountJob whereUpdatedAt($value)
- * @mixin Eloquent
+ * @method static Builder|AccountJob whereEmail($value)
+ * @method static Builder|AccountJob whereFailed($value)
  * @method static Builder|AccountJob whereId($value)
+ * @method static Builder|AccountJob whereJobType($value)
+ * @method static Builder|AccountJob whereResolvedAt($value)
+ * @method static Builder|AccountJob whereResponseData($value)
+ * @method static Builder|AccountJob whereUpdatedAt($value)
+ * @method static Builder|AccountJob whereUserTable($value)
+ * @mixin Eloquent
  */
 class AccountJob extends Model
 {
@@ -59,6 +67,6 @@ class AccountJob extends Model
      * @var string[]
      */
     protected $casts = [
-        'resolved_at' => 'datetime'
+        'resolved_at' => 'datetime',
     ];
 }

@@ -1,12 +1,7 @@
 import { importRegisterVaccination, onCsvUpload, validatedRows } from "./csv";
 import { logout } from "./logout";
 import { getFormData } from "./util";
-import {
-    validateBackend,
-    validateRecord,
-    validateVaccinationDateAge,
-    validTypes,
-} from "./validate";
+import { validateBackend, validateRecord, validTypes } from "./validate";
 import { date, normalizeRecord } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
@@ -25,6 +20,7 @@ import {
 } from "./forms-util";
 import { initAuditTrailFilters } from "./audit-trails";
 import { initializeInspectionRequestForm } from "./inspection-requests";
+import { initGeneralNotifications } from "./general-notifications";
 
 // Fields to remember and pre-fill
 const remember = [
@@ -109,19 +105,6 @@ async function submitRegisterVaccination(event) {
         form.vaccineProductNames.value,
         form.vaccinationBatches.value
     );
-
-    if (formData["date_of_vaccination"]) {
-        const validateVaccinationDateAgeError = validateVaccinationDateAge(
-            formData["date_of_vaccination"],
-            formData["date_of_vaccination_max_days_old"]
-        );
-        if (validateVaccinationDateAgeError) {
-            errors.push({
-                key: "date_of_vaccination",
-                error: validateVaccinationDateAgeError,
-            });
-        }
-    }
 
     errors = errors ? errors : [];
     let backendErrors = [];
@@ -475,6 +458,9 @@ export const initForms = async () => {
 
     // Set old input data in fields
     setOldInputs();
+
+    // Initialize general notifications
+    initGeneralNotifications();
 };
 
 const warnOldDateOfVaccination = function (form) {
@@ -492,7 +478,7 @@ const warnOldDateOfVaccination = function (form) {
             "<span>" +
             __("Warning") +
             ":</span> " +
-            __("Date of injection is more than :days days old", {
+            __("Date of vaccination was more than :days days in the past", {
                 days: dateOfVaccinationMaxDaysOld,
             });
 

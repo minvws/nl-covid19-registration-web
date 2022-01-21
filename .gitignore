@@ -3,6 +3,7 @@
 /public/storage
 /public/version.json
 /storage/*.key
+/storage/temp/*
 /vendor
 /dist/js
 /public/css

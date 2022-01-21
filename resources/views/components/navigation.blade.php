@@ -27,6 +27,11 @@
                     </x-nav-item>
                     @endif
                     @endif
+                    @if(Auth::user()->canCreateNotifications())
+                    <x-nav-item href="{{ route('general-notifications.create') }}" :active="request()->routeIs('general-notifications.*')">
+                        {{ __('General Notifications') }}
+                    </x-nav-item>
+                    @endif
                     @if(Auth::user()->is_auditor)
                         <x-nav-item href="{{ route('audit-trail-request.index') }}" :active="request()->routeIs('audit-trail-request.*')">
                                 {{ __('Request logdata') }}

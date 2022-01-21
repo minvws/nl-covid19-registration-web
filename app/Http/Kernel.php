@@ -73,6 +73,7 @@ class Kernel extends HttpKernel
         'active' => \App\Http\Middleware\Active::class,
         'password.chosen' => \App\Http\Middleware\PasswordChosen::class,
         'feature-flag' => \App\Http\Middleware\FeatureFlag::class,
+        'general-notifications' => \App\Http\Middleware\UserCanCreateNotifications::class,
     ];
 
     /**

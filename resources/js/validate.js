@@ -207,25 +207,6 @@ export const validateMulti = (
         });
     }
 
-    // Check if date of vaccination is not too far in the past. Only ZKVI
-    if (values["type"] === "dossier_vaccination") {
-        const dateOfVaccination = new Date(values["date_of_vaccination"]);
-        const dateOfVaccinationMaxDaysOld =
-            values["date_of_vaccination_max_days_old"];
-
-        const validateVaccinationDateAgeError = validateVaccinationDateAge(
-            dateOfVaccination,
-            dateOfVaccinationMaxDaysOld
-        );
-
-        if (validateVaccinationDateAgeError) {
-            errors.push({
-                key: "date_of_vaccination",
-                error: validateVaccinationDateAgeError,
-            });
-        }
-    }
-
     if ("vaccine_name" in rules) {
         if (
             rules["vaccine_name"][0] != "optional" ||
@@ -395,7 +376,7 @@ export const validateVaccinationDateAge = (
     );
 
     if (dateOfVaccination < maxDaysOldDate) {
-        return __("Date of injection is more than :days days old", {
+        return __("Date of vaccination was more than :days days in the past", {
             days: dateOfVaccinationMaxDaysOld,
         });
     }

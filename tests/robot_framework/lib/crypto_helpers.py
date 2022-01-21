@@ -2,8 +2,6 @@ import json
 import nacl.public
 
 from nacl.encoding import Base64Encoder
-from nacl.encoding import HexEncoder
-from subprocess import call
 import subprocess
 
 class crypto_helpers:

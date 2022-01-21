@@ -86,6 +86,7 @@ jobs:
       run: echo "PUBKEY_CLIENT=$(cat ec.pub)" >> $GITHUB_ENV
     - name: Run Laravel Server
       env:
+        APP_DEBUG: false
         DB_CONNECTION: pgsql
         DB_HOST: 127.0.0.1
         DB_PORT: 5432
@@ -108,18 +109,11 @@ jobs:
       run: |
         sed -i 's/DB_DATABASE=harrie_3/DB_DATABASE=ci_db_test/g' .env
         sed -i 's/DB_USERNAME=/DB_USERNAME=postgres/g' .env
-        sed -i 's/DB_PASSWORD=/DB_PASSWORD=postgres/g' .env 
+        sed -i 's/DB_PASSWORD=/DB_PASSWORD=postgres/g' .env
     - name: Mirate database
       run: php artisan migrate
     - name: Seed database
       run: php artisan db:seed
-    # - name: Create user
-    #   env:
-    #     PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
-    #     LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
-    #   run: |
-    #     OTP_VAR=$(php artisan user:create "test@email.com" "Robot" "password1234!" | grep -o "[A-Z0-9]\{16\}")
-    #     echo "OTP_CODE=$OTP_VAR" >> $GITHUB_ENV
     - name: Set up Python 3.8.5
       uses: actions/setup-python@v2
       with:

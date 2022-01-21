@@ -7,7 +7,6 @@ namespace App\Models;
 use Auth;
 use Eloquent;
 use Exception;
-use Carbon\Carbon;
 use App\Models\Traits\HasUuid;
 use App\Models\Casts\SmimeCast;
 use Illuminate\Database\Eloquent\Model;
@@ -22,26 +21,47 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * App\Models\AuditTrailRequest
  *
  * @property string $id
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @property string $requester
+ * @property string $public_key
+ * @property SmimeCast $registration
  * @property string $keyid_client
  * @property string $keyid_server
- * @property string $request
  * @property string|null $response
- * @method static Builder|Vaccination newModelQuery()
- * @method static Builder|Vaccination newQuery()
- * @method static Builder|Vaccination query()
- * @method static Builder|Vaccination whereId($value)
- * @mixin Eloquent
+ * @property bool $resolved
+ * @property int $request_offset
+ * @property string|null $parent_id
+ * @property string|null $aggregate_id
+ * @property \Illuminate\Support\Carbon|null $start_date
+ * @property \Illuminate\Support\Carbon|null $end_date
+ * @property string $request_type
+ * @property bool $is_aggregate
+ * @property-read AuditTrailRequest|null $aggregate
+ * @property-read \Illuminate\Database\Eloquent\Collection|AuditTrailRequest[] $children
+ * @property-read int|null $children_count
+ * @property-read AuditTrailRequest|null $parent
+ * @method static Builder|AuditTrailRequest newModelQuery()
+ * @method static Builder|AuditTrailRequest newQuery()
+ * @method static Builder|AuditTrailRequest query()
+ * @method static Builder|AuditTrailRequest whereAggregateId($value)
  * @method static Builder|AuditTrailRequest whereCreatedAt($value)
+ * @method static Builder|AuditTrailRequest whereEndDate($value)
+ * @method static Builder|AuditTrailRequest whereId($value)
+ * @method static Builder|AuditTrailRequest whereIsAggregate($value)
  * @method static Builder|AuditTrailRequest whereKeyidClient($value)
  * @method static Builder|AuditTrailRequest whereKeyidServer($value)
- * @method static Builder|AuditTrailRequest whereRequest($value)
+ * @method static Builder|AuditTrailRequest whereParentId($value)
+ * @method static Builder|AuditTrailRequest wherePublicKey($value)
+ * @method static Builder|AuditTrailRequest whereRegistration($value)
+ * @method static Builder|AuditTrailRequest whereRequestOffset($value)
+ * @method static Builder|AuditTrailRequest whereRequestType($value)
  * @method static Builder|AuditTrailRequest whereRequester($value)
+ * @method static Builder|AuditTrailRequest whereResolved($value)
  * @method static Builder|AuditTrailRequest whereResponse($value)
+ * @method static Builder|AuditTrailRequest whereStartDate($value)
  * @method static Builder|AuditTrailRequest whereUpdatedAt($value)
- * @method static \Database\Factories\AuditTrailRequestFactory factory(...$parameters)
+ * @mixin Eloquent
  */
 final class AuditTrailRequest extends Model
 {
