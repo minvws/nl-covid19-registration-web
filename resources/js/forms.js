@@ -59,13 +59,28 @@ function setOldInputs() {
     for (const field of remember) {
         let data = sessionStorage.getItem(field);
         if (!data) continue;
-        let input = document.getElementById(field);
+        let input = document.querySelector("input[name=" + field + "]");
         if (!input) continue;
+        if (input.type === "radio") {
+            setOldRadioInput(field, data);
+            continue;
+        }
         input.value = data;
-        if (input.type == "checkbox") {
-            input.checked = data == "on" ? true : false;
+        if (input.type === "checkbox") {
+            input.checked = data === "on";
         }
     }
+}
+
+function setOldRadioInput(field, data) {
+    Array.from(
+        document.querySelectorAll("input[type=radio][name=" + field + "]"),
+        (input) => (input.checked = false)
+    );
+
+    let input = document.getElementById(field + "_" + data);
+    if (!input) return;
+    input.checked = true;
 }
 
 /**
@@ -161,15 +176,23 @@ async function submitRegisterVaccination(event) {
 
     // Iterate through fields to remember
     for (const field of remember) {
-        let input = document.getElementById(field);
-        if (input) {
-            // Update local storage
-            let value = input.value;
-            if (input.type == "checkbox") {
-                value = input.checked ? "on" : null;
-            }
-            sessionStorage.setItem(field, value);
+        let input = document.querySelector("input[name=" + field + "]");
+        if (!input) continue;
+
+        let value = input.value;
+        if (input.type === "radio") {
+            let input = document.querySelector(
+                "input[name=" + field + "]:checked"
+            );
+            if (!input) continue;
+            value = input.value;
         }
+        if (input.type === "checkbox") {
+            value = input.checked ? "on" : null;
+        }
+
+        // Update local storage
+        sessionStorage.setItem(field, value);
     }
 
     formData = sanitizeRecord(formData);

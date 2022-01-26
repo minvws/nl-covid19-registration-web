@@ -21,6 +21,7 @@
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
                 <input type="hidden" name="date_of_vaccination_max_days_old" id="date_of_vaccination_max_days_old" value="{{ env('ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD', App\Models\Vaccination::ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD) }}">
+                <input type="hidden" name="bsn_external" id="bsn_external" value="">
                 @error('pubkey')<p class="error">{{ $message }}</p>@enderror
 
                 <p id="submitError" class="error hidden" role="alert" aria-label="{{__('error') }}">
@@ -367,8 +368,7 @@
                                     id="vaccination_number_3"
                                     name="vaccination_number"
                                     aria-describedby="vaccination_number_error"
-                                    value="3"
-                                    >
+                                    value="3">
                                 <label for="vaccination_number_3">{{ __('Third') }} {{ __('Vaccination') }}</label>
                             </div>
                             <div>
@@ -377,8 +377,7 @@
                                     id="vaccination_number_4"
                                     name="vaccination_number"
                                     aria-describedby="vaccination_number_error"
-                                    value="4"
-                                >
+                                    value="4">
                                 <label for="vaccination_number_4">{{ __('Fourth') }} {{ __('Vaccination') }}</label>
                             </div>
                             <div>
@@ -387,8 +386,7 @@
                                     id="vaccination_number_BS01"
                                     name="vaccination_number"
                                     aria-describedby="vaccination_number_error"
-                                    value="BS01"
-                                    checked>
+                                    value="BS01">
                                 <label for="vaccination_number_BS01">{{ __('First Booster') }}</label>
                             </div>
                             <div>
@@ -397,8 +395,7 @@
                                     id="vaccination_number_BS02"
                                     name="vaccination_number"
                                     aria-describedby="vaccination_number_error"
-                                    value="BS02"
-                                    checked>
+                                    value="BS02">
                                 <label for="vaccination_number_BS02">{{ __('Second Booster') }}</label>
                             </div>
                             <div>

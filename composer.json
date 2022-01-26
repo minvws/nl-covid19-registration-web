@@ -27,7 +27,7 @@
         "minvws/puzi-php": "^0.5",
         "minvws/uzi-php-laravel": "dev-main",
         "phpseclib/phpseclib": "^3.0",
-        "spatie/laravel-csp": "^2.6",
+        "spatie/laravel-csp": "^2.7",
         "symfony/process": "^5.2"
     },
     "require-dev": {

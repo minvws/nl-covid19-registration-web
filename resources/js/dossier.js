@@ -184,6 +184,7 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
         result_surname: "surname",
         result_location: "location",
         result_dossiers: "dossiers",
+        result_bsn_external: "bsn_external",
     };
 
     // Unhide ID card preview
@@ -197,14 +198,16 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
             pair.privateKey
         );
         const item = document.getElementById(key);
-        if (key == "result_dossiers") {
-            const dossiers = JSON.parse(decryptedName);
-            if (dossiers && dossiers.length) {
-                previousDossiers.classList.remove("hidden");
-                generateDossierResults(dossiers);
+        if (item) {
+            if (key == "result_dossiers") {
+                const dossiers = JSON.parse(decryptedName);
+                if (dossiers && dossiers.length) {
+                    previousDossiers.classList.remove("hidden");
+                    generateDossierResults(dossiers);
+                }
+            } else {
+                item.innerHTML = decryptedName;
             }
-        } else {
-            item.innerHTML = decryptedName;
         }
 
         // Also update the form with the location and surname
@@ -212,10 +215,14 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
             key == "result_location" ||
             key == "result_surname" ||
             key == "result_first_name" ||
-            key == "result_prefix_surname"
+            key == "result_prefix_surname" ||
+            key == "result_bsn_external"
         ) {
             if (decryptedName) {
                 document.getElementById(names[key]).value = decryptedName;
+            } else if (key == "result_prefix_surname") {
+                // Not everybody has a prefix surname
+                document.getElementById(names[key]).value = "";
             } else {
                 setFormMessage(
                     incompleteRecord,

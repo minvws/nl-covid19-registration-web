@@ -425,8 +425,7 @@
                                 id="vaccination_number_1"
                                 name="vaccination_number"
                                 aria-describedby="vaccination_number_error"
-                                value="1"
-                                checked>
+                                value="1">
                             <label for="vaccination_number_1">{{ __('First') }}</label>
                         </div>
                         <div>
@@ -462,8 +461,7 @@
                                 id="vaccination_number_BS01"
                                 name="vaccination_number"
                                 aria-describedby="vaccination_number_error"
-                                value="BS01"
-                                checked>
+                                value="BS01">
                             <label for="vaccination_number_BS01">{{ __('First Booster') }}</label>
                         </div>
                         <div>
@@ -472,8 +470,7 @@
                                 id="vaccination_number_BS02"
                                 name="vaccination_number"
                                 aria-describedby="vaccination_number_error"
-                                value="BS02"
-                                checked>
+                                value="BS02">
                             <label for="vaccination_number_BS02">{{ __('Second Booster') }}</label>
                         </div>
                         <div>
@@ -482,8 +479,7 @@
                                 id="vaccination_number_unknown"
                                 name="vaccination_number"
                                 aria-describedby="vaccination_number_error"
-                                value="0"
-                                checked>
+                                value="0">
                             <label for="vaccination_number_unknown">{{ __('Unknown') }}</label>
                         </div>
                         <x-input-error for="vaccination_number" id="vaccination_number_error" />

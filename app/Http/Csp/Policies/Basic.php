@@ -30,8 +30,9 @@ class Basic extends Policy
                 ->addDirective(Directive::STYLE, [Keyword::SELF, Keyword::UNSAFE_INLINE])
             ;
         } else {
-            $this->addDirective(Directive::SCRIPT, Keyword::STRICT_DYNAMIC)
+            $this->addDirective(Directive::SCRIPT, [Keyword::SELF, Keyword::UNSAFE_EVAL])
                 ->addDirective(Directive::STYLE, Keyword::SELF)
+                ->addDirective(Directive::WORKER, 'blob:')
                 ->addNonceForDirective(Directive::SCRIPT)
                 ->addNonceForDirective(Directive::STYLE)
             ;

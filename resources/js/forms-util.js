@@ -7,10 +7,10 @@ import { isRequiredField } from "./validate";
  */
 export const setFieldValidation = (field, message) => {
     if (!field || field.type === "hidden" || field.type === "submit") return;
-    field.setCustomValidity(message || "");
-    const errorElement = field.parentNode.querySelector(
-        ".error:not(#submitError)"
-    );
+    if (typeof field.setCustomValidity === "function") {
+        field.setCustomValidity(message || "");
+    }
+    const errorElement = getErrorElement(field);
     if (!errorElement) return;
     errorElement.innerText = message;
     if (message) {
@@ -18,6 +18,21 @@ export const setFieldValidation = (field, message) => {
     } else {
         errorElement.classList.add("hidden");
     }
+};
+
+/**
+ * Get the error element of field or default error message field
+ * @param {HTMLElement} field
+ * @return {HTMLElement | undefined}
+ */
+export const getErrorElement = (field) => {
+    if (field instanceof NodeList) field = field[0];
+    if (!field) return;
+    if (field.hasAttribute("aria-describedby")) {
+        return document.getElementById(field.getAttribute("aria-describedby"));
+    }
+
+    return field.parentNode.querySelector(".error:not(#submitError)");
 };
 
 /**

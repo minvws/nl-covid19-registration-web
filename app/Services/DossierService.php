@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Http\Requests\LookupBsnRequest;
+use Illuminate\Support\Arr;
 use JsonException;
 use App\Models\User;
 use App\Models\Dossier;
@@ -60,15 +61,15 @@ class DossierService
      */
     public function import(array $data, User $user)
     {
+        $bsn_external = $data['bsn_external'] ?? null;
+
         // Filter only allowed fields
-        $allowed_fields = self::ALLOWED_FIELDS;
-        $data = array_filter($data, function ($key) use ($allowed_fields) {
-            return in_array($key, $allowed_fields);
-        }, ARRAY_FILTER_USE_KEY);
+        $data = Arr::only($data, self::ALLOWED_FIELDS);
 
         try {
             return Dossier::create([
                 'dossier_id' => $this->generateUniqueCode(),
+                'bsn_external' => $bsn_external,
                 'registration' => json_encode(array_merge(
                     $data,
                     [

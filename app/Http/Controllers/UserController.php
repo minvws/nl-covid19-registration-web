@@ -385,8 +385,9 @@ class UserController extends BaseController
         // Only allow a single open request for each user
         $jobCount = AccountJob::where("email", $request->email)->whereNull("resolved_at")->count();
         if ($jobCount > 0) {
+            // Dont reveal that the user exists. Give same success message as first reset request
             return redirect()->route("login")
-                ->with('error', __('Password request already sent'));
+                ->with('success', __('Password request sent if user is valid'));
         }
 
         // Create a new account job to request a password change from backend_db worker
