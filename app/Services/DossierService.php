@@ -66,6 +66,16 @@ class DossierService
         // Filter only allowed fields
         $data = Arr::only($data, self::ALLOWED_FIELDS);
 
+        $adminEmail = $user->email;
+        $adminName = $user->name;
+
+        /** @var User|null $admin */
+        $admin = $user->createdby;
+        if (!is_null($admin)) {
+            $adminEmail = $admin->email;
+            $adminName = $admin->name;
+        }
+
         try {
             return Dossier::create([
                 'dossier_id' => $this->generateUniqueCode(),
@@ -74,6 +84,11 @@ class DossierService
                     $data,
                     [
                         'registrant' => $user->email,
+                        'registrant_name' => $user->name,
+                        "user_role" => $user->is_admin ? "admin" : "registrant",
+                        'admin_name' => $adminName,
+                        'admin_email' => $adminEmail,
+                        "organisation" => $user->organisation ? $user->organisation->agb_code : 'Onbekend',
                         'datetime' => now()->toIso8601String(),
                     ]
                 ), JSON_THROW_ON_ERROR),

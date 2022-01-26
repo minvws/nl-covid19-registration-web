@@ -86,7 +86,7 @@
                     <p class="explanation hidden" role="group" aria-label="{{__('explanation') }}" id="incomplete_record_text"></p>
 
                     <div class="hidden manual-input required">
-                        <label for="first_name">{{ __('First Name') }}</label>
+                        <label for="first_name">{{ __('First name') }}</label>
                         <div>
                             <x-required />
                             <input
@@ -101,7 +101,7 @@
                     </div>
 
                     <div class="hidden manual-input">
-                        <label for="prefix_surname">{{ __('Prefix Surname') }}</label>
+                        <label for="prefix_surname">{{ __('Prefix surname') }}</label>
                         <div>
                             <input
                                 id="prefix_surname"
