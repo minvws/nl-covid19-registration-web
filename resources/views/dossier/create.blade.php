@@ -422,7 +422,7 @@
                     @endif
                 </fieldset>
 
-                <x-button type="submit">{{ __('Register') }}</x-button>
+                <x-button type="submit" id="submitDossier">{{ __('Register') }}</x-button>
             </form>
         </div>
     </section>

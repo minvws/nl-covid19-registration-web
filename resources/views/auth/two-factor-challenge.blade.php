@@ -24,7 +24,7 @@
                     </div>
                 </fieldset>
 
-                <x-button>{{ __('Login') }}</x-button>
+                <x-button id="submitTwoFactor">{{ __('Login') }}</x-button>
             </form>
         </div>
     </section>

@@ -32,9 +32,9 @@
                         {{ __('General Notifications') }}
                     </x-nav-item>
                     @endif
-                    @if(Auth::user()->is_auditor)
+                    @if(Auth::user()->is_auditor && config('app.mode') == 'ZKVI')
                         <x-nav-item href="{{ route('audit-trail-request.index') }}" :active="request()->routeIs('audit-trail-request.*')">
-                                {{ __('Request logdata') }}
+                            {{ __('Request logdata') }}
                         </x-nav-item>
                         @if(ENV('FEAT_INSPECTION_REQUESTS'))
                             <x-nav-item href="{{ route(config('routes.inspection-requests').'.index') }}" :active="request()->routeIs('inspection-requests.*')">

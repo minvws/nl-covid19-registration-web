@@ -64,7 +64,7 @@
                     </div>
                 </fieldset>
 
-                <x-button>{{ __('Register') }}</x-button>
+                <x-button id="submitRegisterUser">{{ __('Register') }}</x-button>
             </form>
 
             @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->exists() && old('email') != Auth::User()->email)
@@ -92,7 +92,7 @@
         <div>
             <h1>{{ __('Active users') }}</h1>
             @if(count($activeUsers))
-            <div class="horizontal-scroll">
+            <div class="horizontal-scroll" id="activeUsersTable">
                 <table>
                     <caption>{{ __('Active users') }}:</caption>
                     <thead>
@@ -110,7 +110,7 @@
                             <td>{{ $user->email }}</td>
                             <td>
                                 <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
-                                    <x-button class="ro-icon ro-icon-on-off action-button">{{ __('Deactivate') }}</x-button>
+                                    <x-button class="ro-icon ro-icon-on-off action-button submitDeactivateUser">{{ __('Deactivate') }}</x-button>
                                 </form>
                             </td>
                             <td>
@@ -146,7 +146,7 @@
         <div>
             <h1>{{ __('Inactive users') }}</h1>
             @if(count($inactiveUsers))
-            <div class="horizontal-scroll">
+            <div class="horizontal-scroll" id="inactiveUsersTable">
                 <table>
                     <caption>{{ __('Inactive users') }}:</caption>
                     <thead>
@@ -163,7 +163,7 @@
                             <td>{{ $user->email }}</td>
                             <td>
                                 <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
-                                    <x-button class="ro-icon ro-icon-on-off action-button">{{ __('Activate') }}</x-button>
+                                    <x-button class="ro-icon ro-icon-on-off action-button submitActivateUser">{{ __('Activate') }}</x-button>
                                 </form>
                             </td>
                             <td>

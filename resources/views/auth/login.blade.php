@@ -42,7 +42,7 @@
                     @endif
                 </fieldset>
 
-                <x-button>{{ __('Login') }}</x-button>
+                <x-button id="submitLogin">{{ __('Login') }}</x-button>
             </form>
         </div>
     </div>

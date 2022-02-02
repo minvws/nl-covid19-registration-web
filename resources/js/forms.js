@@ -2,7 +2,7 @@ import { importRegisterVaccination, onCsvUpload, validatedRows } from "./csv";
 import { logout } from "./logout";
 import { getFormData } from "./util";
 import { validateBackend, validateRecord, validTypes } from "./validate";
-import { date, normalizeRecord } from "./normalize";
+import { date, normalizeRecord, vaccinationBatches } from "./normalize";
 import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
 import {
@@ -21,6 +21,7 @@ import {
 import { initAuditTrailFilters } from "./audit-trails";
 import { initializeInspectionRequestForm } from "./inspection-requests";
 import { initGeneralNotifications } from "./general-notifications";
+import stringSimilarity from "string-similarity";
 
 // Fields to remember and pre-fill
 const remember = [
@@ -319,6 +320,8 @@ export const initForms = async () => {
             submitRegisterVaccination
         );
 
+        suggestSimilarLotNumber(registerVaccinationForm);
+
         registerVaccinationForm.addEventListener("input", function (event) {
             // Clear validation message on field when user changes it
             if (vaccineBatchFields.indexOf(event.target.name) !== -1) {
@@ -439,6 +442,7 @@ export const initForms = async () => {
         const qrCodeField = document.querySelector("#qr_code_or_dossier_id");
 
         warnOldDateOfVaccination(dossierImportVaccinationForm);
+        suggestSimilarLotNumber(dossierImportVaccinationForm);
 
         dossierImportVaccinationForm.addEventListener("input", (event) => {
             if (event.target == qrCodeField) {
@@ -523,4 +527,42 @@ const warnOldDateOfVaccination = function (form) {
             }
         });
     }
+};
+
+const suggestSimilarLotNumber = function (form) {
+    const lotNumberElement = form.querySelector("#lot_number");
+
+    const batches = vaccinationBatches();
+    const lotNumbers = [];
+    for (let batch of batches) {
+        lotNumbers.push(batch.lot_number);
+    }
+
+    const warningElement =
+        lotNumberElement.parentNode.querySelector(".warning");
+    if (!warningElement) return;
+
+    lotNumberElement.addEventListener("input", function (event) {
+        const lotNumber = event.target.value;
+
+        const result = stringSimilarity.findBestMatch(lotNumber, lotNumbers);
+
+        if (result.bestMatch.rating === 1) {
+            // We found an exact match
+            warningElement.classList.add("hidden");
+        } else if (result.bestMatch.rating >= 0.5) {
+            // We found a similar lot number, suggest it
+            warningElement.innerHTML =
+                "<span>" +
+                __("Warning") +
+                ":</span> " +
+                __("Lot number incorrect. Did you mean: :lotNumber?", {
+                    lotNumber: result.bestMatch.target,
+                });
+            warningElement.classList.remove("hidden");
+        } else {
+            // Anything under 0.5 should not be considered similar, to avoid wrong suggestion
+            warningElement.classList.add("hidden");
+        }
+    });
 };

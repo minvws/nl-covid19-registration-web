@@ -80,7 +80,7 @@
                         </div>
                     </div>
                 </fieldset>
-                <button>{{ __('Save') }}</button>
+                <button id="submitNewPassword">{{ __('Save') }}</button>
             </form>
         </div>
         @if(Auth::user()->password_updated_at !== null)

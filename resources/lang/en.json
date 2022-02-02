@@ -19,6 +19,7 @@
     "required fields": "required fields",
     "required": "required",
     "Lot number": "Lot number",
+    "Lot number incorrect. Did you mean: :lotNumber?": "Lot number incorrect. Did you mean: :lotNumber?",
     "BSN": "Dutch citizen service number",
     "Location": "Residence",
     "Create medical dossier": "Create medical dossier",

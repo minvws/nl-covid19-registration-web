@@ -87,6 +87,7 @@
     "Login": "Inloggen",
     "Code": "Authenticatiecode",
     "Lot number": "Batchnummer",
+    "Lot number incorrect. Did you mean: :lotNumber?": "Batchnummer is incorrect. Bedoelt u: :lotNumber?",
     "BSN": "Burgerservicenummer",
     "Location": "Woonplaats",
     "Note": "Notitie",

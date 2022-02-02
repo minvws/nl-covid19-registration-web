@@ -81,8 +81,7 @@ install-rf:
 	env/bin/rfbrowser init
 
 test-rf: ## Robot Framework tests (run fe + postgres first)
-	php artisan migrate:fresh --seed
-	env/bin/python -m robot -d tests/robot_framework/results -x outputxunit.xml -i BRBA tests/robot_framework
+	env/bin/python -m robot -d tests/robot_framework/results -x outputxunit.xml -i BRBAORZKVI tests/robot_framework
 
 help: ## Display available commands
 	echo "Available make commands:"

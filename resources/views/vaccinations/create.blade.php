@@ -91,9 +91,10 @@
                                 name="lot_number"
                                 type="text"
                                 required
-                                aria-describedby="lot_number_error"
+                                aria-describedby="lot_number_error lot_number_warning"
                             />
                             <x-input-error for="lot_number" id="lot_number_error" />
+                            <x-input-warning for="lot_number" id="lot_number_warning" />
                         </div>
                     </div>
 
@@ -107,16 +108,15 @@
                                 name="date_of_vaccination"
                                 type="text"
                                 required
-                                aria-describedby="date_of_vaccination_error"
+                                aria-describedby="date_of_vaccination_error date_of_vaccination_warning"
                             />
                             <x-input-error for="date_of_vaccination" id="date_of_vaccination_error" />
-                            <p class="warning hidden" id="date_of_vaccination_warning">
-                            </p>
+                            <x-input-warning for="date_of_vaccination" id="date_of_vaccination_warning" />
                         </div>
                     </div>
                 </fieldset>
 
-                <x-button type="submit">{{ __('Register') }}</x-button>
+                <x-button type="submit" id="submitVaccination">{{ __('Register') }}</x-button>
             </form>
             @else
             <form
@@ -410,9 +410,10 @@
                             id="lot_number"
                             name="lot_number"
                             type="text"
-                            aria-describedby="lot_number_error"
+                            aria-describedby="lot_number_error lot_number_warning"
                         />
                         <x-input-error for="lot_number" id="lot_number_error" />
+                        <x-input-warning for="lot_number" id="lot_number_warning" />
                     </div>
                 </div>
 
@@ -585,7 +586,7 @@
                     </div>
                 </div>
 
-                <x-button type="submit">{{ __('Register') }}</x-button>
+                <x-button type="submit" id="submitVaccination">{{ __('Register') }}</x-button>
             </form>
             @endif
         </div>

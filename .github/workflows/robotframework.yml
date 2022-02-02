@@ -95,6 +95,7 @@ jobs:
         DB_PASSWORD: postgres
         DB_SSLMODE: prefer
         PUBKEY_CLIENT: ${{ env.PUBKEY_CLIENT }}
+        ZKVI_PUBKEY_CLIENT: ${{ env.PUBKEY_CLIENT }}
         CERTIFICATE_RECIPIENT: ${{ github.workspace }}/ontvanger.pem
         CERTIFICATE_TEST: ${{ github.workspace }}/ontvanger.pem
         CERTIFICATE_HSM_TEST: ${{ github.workspace }}/hsm.pem
@@ -110,10 +111,8 @@ jobs:
         sed -i 's/DB_DATABASE=harrie_3/DB_DATABASE=ci_db_test/g' .env
         sed -i 's/DB_USERNAME=/DB_USERNAME=postgres/g' .env
         sed -i 's/DB_PASSWORD=/DB_PASSWORD=postgres/g' .env
-    - name: Mirate database
-      run: php artisan migrate
-    - name: Seed database
-      run: php artisan db:seed
+    - name: Mirate and seed database
+      run: php artisan migrate:fresh --seed
     - name: Set up Python 3.8.5
       uses: actions/setup-python@v2
       with:
@@ -131,9 +130,10 @@ jobs:
         PASSWORD_BRBA: ${{ secrets.PASSWORD_BRBA }}
         OTP_CODE: ${{env.OTP_CODE}}
         PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
+        ZKVI_PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
         LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
       run: |
-        python -m robot -d tests/robot_framework/results -x outputxunit.xml -i BRBA tests/robot_framework
+        python -m robot -d tests/robot_framework/results -x outputxunit.xml -i BRBAORZKVI tests/robot_framework
     - name: Upload RF test results
       uses: actions/upload-artifact@v1
       if: always()
@@ -146,3 +146,4 @@ jobs:
       if: always()
       with:
         files: tests/robot_framework/results/outputxunit.xml
+        check_name: Robot Framework FE tests

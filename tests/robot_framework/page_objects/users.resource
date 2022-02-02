@@ -31,8 +31,7 @@ I add user as admin
     Go To       ${url_create_user}
     Fill Text   id=email    ${USER_DICT["new_user"]["user_email"]}
     Fill Text   id=name     ${USER_DICT["new_user"]["user_name"]}
-    Click       xpath=//form/button
-
+    Click       id=submitRegisterUser
     ${tmp_password}     Get Text    css=#temp_pwd p
     Click       id=tempPasswordButton
     Click       id=show-totp-token
@@ -41,18 +40,18 @@ I add user as admin
     ${token}    Evaluate    $token.split()[1]
     ${OTP}      Get OTP     ${token}
     Fill Text   id=code     ${OTP}
-    Click       " Activeren "
+    Click       id=submitActivateAccount
     Set To Dictionary  ${USER_DICT["new_user"]}  user_password  ${tmp_password}
     Set To Dictionary  ${USER_DICT["new_user"]}  OTP_CODE       ${token}
     Take Screenshot         fullPage=True
 
-I see user is added message
-    # HMMMM....
-    Get Text    //html      *=  Gebruiker is toegevoegd en geactiveerd
+I see that new user is active
+    Get Text    //html                  *=  Gebruiker is toegevoegd en geactiveerd
     ...  message=No confirmation found for registered user!
-    Get Text    //table     *=  ${USER_DICT["new_user"]["user_email"]}
+    Get Text    id=activeUsersTable     *=  ${USER_DICT["new_user"]["user_email"]}
     ...  message=User not found in user table
 
 I see user in db: ${user_email}
+    Sleep  2s
     ${registered_user}      Execute Sql String Mapped   select * from users where email\='${user_email}'
     Should Not Be Empty     ${registered_user}  User with email: ${user_email} not found in db!

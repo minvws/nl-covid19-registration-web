@@ -35,7 +35,7 @@ I decrypt and validate all CMS values
     Should Be Equal As Strings  ${DECR_NAME}            ${INPUT_NAME}
     Should Be Equal As Strings  ${DECR_VACC_NAME}       ${INPUT_VACC_NAME}
     Should Be Equal As Strings  ${DECR_LOT_NUMBER}      ${INPUT_LOT_NR}
-    Should Be Equal As Strings  ${DECR_VAC_DATE}        ${INPUT_VACC_YEAR}-${INPUT_VACC_MONTH}-${INPUT_VACC_DAY}
+    Should Be Equal As Strings  ${DECR_VAC_DATE}        ${INPUT_VACC_DATE}
     Should Be Equal As Strings  ${DECR_SOURCE}          web
     Should Be Equal As Strings  ${DECR_TYPE}            bsn
     Should Be Equal As Strings  ${DECR_VACC_NR}         1

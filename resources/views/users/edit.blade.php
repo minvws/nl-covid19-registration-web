@@ -73,7 +73,7 @@
                     </div>
                 </div>
 
-                <x-button>{{ __('Activate') }}</x-button>
+                <x-button id="submitActivateAccount">{{ __('Activate') }}</x-button>
             </div>
         </div>
     </section>
