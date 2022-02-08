@@ -112,7 +112,7 @@ class AuditTrailRequestController extends BaseController
 
         $aggregateRequest = AuditTrailRequest::create([
             'requester' => $user->email,
-            'public_key' => $request->pubkey,
+            'public_key' => base64_encode(config('crypto.audits_public_key')),
             'parent' => $request->parent,
             'start_date' => $request->start_date,
             'end_date' => $request->end_date,
@@ -151,7 +151,7 @@ class AuditTrailRequestController extends BaseController
 
         $aggregateRequest = AuditTrailRequest::create([
             'requester' => $user->email,
-            'public_key' => $request->pubkey,
+            'public_key' => base64_encode(config('crypto.audits_public_key')),
             'parent' => $request->parent,
             'start_date' => $request->start_date,
             'end_date' => $request->end_date,
@@ -188,7 +188,7 @@ class AuditTrailRequestController extends BaseController
 
         AuditTrailRequest::create([
             'requester' => $user->email,
-            'public_key' => config('crypto.pubkey_client'),
+            'public_key' => base64_encode(config('crypto.audits_public_key')),
             'start_date' => $request->start_date,
             'end_date' => $request->end_date,
             'request_type' => 'organisation',

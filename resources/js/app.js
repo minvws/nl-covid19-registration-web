@@ -1,3 +1,4 @@
+import "../../public/js/filters";
 import "../../public/js/form-help";
 import "../../public/js/navigation";
 

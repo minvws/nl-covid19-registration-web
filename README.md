@@ -78,12 +78,6 @@ make test
 
 For more specific testing, see [our testing docs](docs/testing.md).
 
-# Testing with sail
-If you run this project with laravel sail. Then you can run all tests with:
-```
-sail artisan test --env=sail-testing
-```
-
 # TLS connectivity between harrie-3 and postgres
     
 Add the following to your .env:

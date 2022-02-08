@@ -24,6 +24,7 @@ use Exception;
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property string $requester
+ * @property string $public_key
  * @property string $keyid_client
  * @property string $keyid_server
  * @property SmimeCast $registration
@@ -38,6 +39,7 @@ use Exception;
  * @method static Builder|InspectionRequest whereId($value)
  * @method static Builder|InspectionRequest whereKeyidClient($value)
  * @method static Builder|InspectionRequest whereKeyidServer($value)
+ * @method static Builder|InspectionRequest wherePublicKey($value)
  * @method static Builder|InspectionRequest whereRead($value)
  * @method static Builder|InspectionRequest whereReadAt($value)
  * @method static Builder|InspectionRequest whereRegistration($value)
@@ -57,6 +59,7 @@ final class InspectionRequest extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
+        'public_key',
         'registration',
         'resolved'
     ];

@@ -15,7 +15,7 @@
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
 
                 <p class="error hidden" id="submitError">
-                {{ __('Could not file your request. Please check the error messages below.') }}
+                    {{ __('Could not file your request. Please check the error messages below.') }}
                 </p>
 
                 <fieldset>
@@ -24,7 +24,7 @@
                     <div class="required">
                         <label for="bsn">{{ __('BSN') }}</label>
                         <div>
-                            <x-required />
+                            <x-required/>
                             <input
                                 id="bsn"
                                 name="bsn"
@@ -34,16 +34,17 @@
                                 maxlength="9"
                                 pattern="[0-9]{8,9}"
                                 title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
+                                aria-describedby="bsn_error"
                                 autofocus
                             />
-                            <x-input-error for="bsn" id="bsn_error" />
+                            <x-input-error for="bsn" id="bsn_error"/>
                         </div>
                     </div>
 
                     <div class="required">
                         <label for="date_of_birth">{{ __('Year of birth') }}</label>
                         <div>
-                            <x-required />
+                            <x-required/>
                             <input
                                 id="date_of_birth"
                                 name="date_of_birth"
@@ -51,54 +52,17 @@
                                 title="{{ __('Year of Birth, between 1900 and current year. YYYY format.') }}"
                                 aria-describedby="date_of_birth_error"
                             />
-                            <x-input-error for="date_of_birth" id="date_of_birth_error" />
+                            <x-input-error for="date_of_birth" id="date_of_birth_error"/>
                         </div>
                     </div>
 
                     <div class="required">
-                        <label for="vaccine_name">{{  __('Vaccine name') }}</label>
+                        <label for="reason">{{ __('Reason for inspection request') }}</label>
                         <div>
-                            <x-required />
-                            <select
-                                id="vaccine_name"
-                                name="vaccine_name"
-                                aria-describedby="vaccine_name_error"
-                            >
-                                <option />
-                                @foreach ($vaccineProductNames as $vaccin)
-                                    <option value="{{ $vaccin }}">{{ $vaccin }}</option>
-                                    {{ $vaccin }}
-                                @endforeach
-                            </select>
-                            <x-input-error for="vaccine_name" id="vaccine_name_error" />
+                            <x-required/>
+                            <textarea id="reason" name="reason" aria-describedby="reason_error"></textarea>
+                            <x-input-error for="reason" id="reason_error"/>
                         </div>
-                    </div>
-
-                    <div class="required">
-                        <label for="vaccine_name">{{  __('Lot number') }}</label>
-                        <div>
-                            <x-required />
-                            <select
-                                id="lot_number"
-                                name="lot_number"
-                                aria-describedby="lot_number_error"
-                            >
-                                <option />
-                                @foreach ($vaccinationBatches as $batch)
-                                    <option value="{{ $batch->lot_number }}">{{ $batch->lot_number }}</option>
-                                    {{ $batch->lot_number }}
-                                @endforeach
-                            </select>
-                            <x-input-error for="lot_number" id="lot_number_error" />
-                        </div>
-                    </div>
-
-                <div class="required">
-                    <label for="reason">{{ __('Reason for inspection request') }}</label>
-                    <div>
-                        <x-required />
-                        <textarea id="reason" name="reason" aria-describedby="reason_error"></textarea>
-                        <x-input-error for="reason" id="reason_error" />
                     </div>
                 </fieldset>
 

@@ -16,26 +16,27 @@
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="[]">
 
                 <p class="error hidden" id="submitError">
-                {{ __('Could not file your request. Please check the error messages below.') }}
+                    {{ __('Could not file your request. Please check the error messages below.') }}
                 </p>
 
                 <fieldset>
-                <legend>{{ __('Request registrant logdata') }}</legend>
+                    <legend>{{ __('Request registrant logdata') }}</legend>
 
                     <div>
                         <label for="registrant">{{  __('Registrant') }}</label>
                         <div>
                             <select id="registrant" name="registrant" aria-describedby="registrant_error">
-                                <option />
+                                <option/>
                                 @foreach ($user->createdUsers as $registrant)
                                     <option value="{{ $registrant->email }}">{{ $registrant->name }}</option>
                                     {{ $registrant->name }}
                                 @endforeach
                                 <option value="{{ $user->email }}">{{ $user->name }}</option>
                             </select>
-                            <x-input-error for="registrant" id="registrant_error" />
+                            <x-input-error for="registrant" id="registrant_error"/>
                         </div>
                     </div>
+
                     <div>
                         <label for="role">{{  __('Request as') }}</label>
                         <div>
@@ -44,12 +45,12 @@
                                 <option value="06">06 - Indirecte zorgprofessional</option>
                                 <option value="07">07 - Ondersteunde zorgpartij</option>
                             </select>
-                            <x-input-error for="registrant" id="registrant_error" />
+                            <x-input-error for="registrant" id="registrant_error"/>
                         </div>
                     </div>
 
                     <div>
-                        <label for="start_date" >{{ __('Start date') }}</label>
+                        <label for="start_date">{{ __('Start date') }}</label>
                         <div>
                             <input
                                 id="start_date"
@@ -58,12 +59,12 @@
                                 pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
                                 aria-describedby="start_date_error"
                             />
-                            <x-input-error for="start_date" id="start_date_error" />
+                            <x-input-error for="start_date" id="start_date_error"/>
                         </div>
                     </div>
 
                     <div>
-                        <label for="end_date" >{{ __('End date') }}</label>
+                        <label for="end_date">{{ __('End date') }}</label>
                         <div>
                             <input
                                 id="end_date"
@@ -72,7 +73,7 @@
                                 pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
                                 aria-describedby="end_date_error"
                             />
-                            <x-input-error for="end_date" id="end_date_error" />
+                            <x-input-error for="end_date" id="end_date_error"/>
                         </div>
                     </div>
 

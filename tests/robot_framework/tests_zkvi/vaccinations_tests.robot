@@ -14,10 +14,10 @@ Create a new dossier
     When I create a dossier
     Then I see the dossier_id
 
-Resigter vaccination and link to dossier
+Register vaccination and link to dossier
     Given I login as user: user
     And I am logged in
     When I register vaccination and link to dossier
     Then I see a confirmation message
 
-# Regster new vaccination using CSV
+# Register new vaccination using CSV

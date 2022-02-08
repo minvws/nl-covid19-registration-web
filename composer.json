@@ -23,6 +23,7 @@
         "laravel/jetstream": "^1.6",
         "laravel/sanctum": "^2.8",
         "laravel/tinker": "^2.5",
+        "minvws/horsebattery-laravel": "^1.0",
         "minvws/puzi-laravel": "^0.2.0",
         "minvws/puzi-php": "^0.5",
         "minvws/uzi-php-laravel": "dev-main",
@@ -86,6 +87,10 @@
         {
             "type": "git",
             "url": "git@github.com:91divoc-ln/uzi-php-laravel.git"
+        },
+        {
+            "type": "git",
+            "url": "git@github.com:91divoc-ln/horsebattery-laravel.git"
         }
     ]
 }

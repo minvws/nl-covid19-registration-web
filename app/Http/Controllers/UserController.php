@@ -9,7 +9,6 @@ use App\Http\Requests\UserEditRequest;
 use App\Http\Requests\UserStoreRequest;
 use App\Models\AccountJob;
 use App\Models\User;
-use App\Services\HorseBatteryService;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -23,6 +22,7 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
+use Minvws\HorseBattery\PasswordGenerator;
 
 /**
  * Class UserController.
@@ -40,21 +40,16 @@ class UserController extends BaseController
      * @var TwoFactorAuthenticationProvider
      */
     protected $provider;
-    /**
-     * @var HorseBatteryService
-     */
-    private $horseBatteryService;
 
     /**
-     * Create a new controller instance.
-     *
-     * @param TwoFactorAuthenticationProvider $provider
-     * @param HorseBatteryService $horseBatteryService
+     * @var PasswordGenerator
      */
-    public function __construct(TwoFactorAuthenticationProvider $provider, HorseBatteryService $horseBatteryService)
+    private $passwordGenerator;
+
+    public function __construct(TwoFactorAuthenticationProvider $provider, PasswordGenerator $passwordGenerator)
     {
         $this->provider = $provider;
-        $this->horseBatteryService = $horseBatteryService;
+        $this->passwordGenerator = $passwordGenerator;
     }
 
     /**
@@ -87,7 +82,7 @@ class UserController extends BaseController
      */
     public function store(UserStoreRequest $request): RedirectResponse
     {
-        $password = $this->horseBatteryService->generate();
+        $password = $this->passwordGenerator->generate();
         $user = User::create([
             'name' => $request->name,
             'email' => strtolower($request->email),
@@ -166,7 +161,7 @@ class UserController extends BaseController
         }
 
         // Generate new password
-        $password = $this->horseBatteryService->generate();
+        $password = $this->passwordGenerator->generate();
         $user->password = Hash::make($password);
         $user->save();
 
@@ -352,7 +347,7 @@ class UserController extends BaseController
 
         /** @var User $user */
         $user = $loggedInUser->users()->findOrFail($user->id);
-        $password = $this->horseBatteryService->generate();
+        $password = $this->passwordGenerator->generate();
         $user->password = Hash::make($password);
         $user->onboarded = false;
         $user->save();

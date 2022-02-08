@@ -49,10 +49,10 @@
             <div class="horizontal-scroll hidden" id="content">
                 <table>
                     <thead>
-                    <tr>
-                        <th>{{ __('Key') }}</th>
-                        <th>{{ __('Details') }}</th>
-                    </tr>
+                        <tr>
+                            <th>{{ __('Key') }}</th>
+                            <th>{{ __('Details') }}</th>
+                        </tr>
                     </thead>
                     <tbody>
                         <tr>
@@ -74,7 +74,7 @@
                     </tbody>
                 </table>
 
-                
+
                 <template id="event-row-template">
                     <tr>
                         <td class="event-code"></td>
@@ -104,50 +104,57 @@
                     </div>
                 </template>
 
-                <div id="results-container" class="hidden">
-                    
-                    <h1 class="flex-auto"><span id="page-result-amount"></span> {{__('Results') }}:</h1>
-
-                    <div class="button-container">
+                <div id="results-container">
+                    <section class="filter">
                         <div>
-                            <label for="action">{{  __('Action') }}</label>
-                            <div>
-                                <select name="action" id="audit-action-filter" >
-                                    <option value=""></option>
-                                    <option value="CREATE">CREATE</option>
-                                    <option value="READ">READ</option>
-                                    <option value="UPDATE">UPDATE</option>
-                                    <option value="DELETE">DELETE</option>
-                                    <option value="EXECUTE">EXECUTE</option>
-                                </select>
-                            </div>
+                            <p><span id="page-result-amount"></span> {{__('Results') }}</p>
+                            <button aria-expanded="false" data-hide-filters-label="Verberg filters">
+                                Toon filters
+                            </button>
                         </div>
-                        <div>
-                            <label for="event">{{  __('Event') }}</label>
-                            <div>
-                                <select name="event" id="audit-event-filter">
-                                    <option value=""></option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label for="role">{{  __('Role') }}</label>
-                            <div>
-                                <select name="role" id="audit-role-filter">
-                                    <option value=""></option>
-                                    <option value="05">05 - Zorgprofessional</option>
-                                    <option value="06">06 - Indirecte zorgprofessional</option>
-                                    <option value="07">07 - Ondersteunde zorgpartij</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
+                        <form action="" method="post" class="horizontal-view help">
+                            <fieldset>
+                                <div>
+                                    <label for="audit-action-filter">{{  __('Action') }}</label>
+                                    <div>
+                                        <select name="action" id="audit-action-filter">
+                                            <option value=""></option>
+                                            <option value="CREATE">CREATE</option>
+                                            <option value="READ">READ</option>
+                                            <option value="UPDATE">UPDATE</option>
+                                            <option value="DELETE">DELETE</option>
+                                            <option value="EXECUTE">EXECUTE</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="audit-event-filter">{{  __('Event') }}</label>
+                                    <div>
+                                        <select name="event" id="audit-event-filter">
+                                            <option value=""></option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="audit-role-filter">{{  __('Role') }}</label>
+                                    <div>
+                                        <select name="role" id="audit-role-filter">
+                                            <option value=""></option>
+                                            <option value="05">05 - Zorgprofessional</option>
+                                            <option value="06">06 - Indirecte zorgprofessional</option>
+                                            <option value="07">07 - Ondersteunde zorgpartij</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </section>
 
                     <div class="horizontal-scroll sticky-header">
                         <table class="condensed" id="results">
                             <thead>
                                 <tr>
-                                    <th >{{ __('Created at') }}</th>
+                                    <th>{{ __('Created at') }}</th>
                                     <th>{{ __('Rol') }}</th>
                                     <th>{{ __('Action') }}</th>
                                     <th>{{ __('Event') }}</th>
@@ -164,7 +171,7 @@
                         <table class="condensed hidden" id="filter-results">
                             <thead>
                                 <tr>
-                                    <th >{{ __('Created at') }}</th>
+                                    <th>{{ __('Created at') }}</th>
                                     <th>{{ __('Rol') }}</th>
                                     <th>{{ __('Action') }}</th>
                                     <th>{{ __('Event') }}</th>
@@ -210,7 +217,7 @@
                             type="hidden"
                             value="{{ $request->parent_id ? $request->parent_id : $request->id }}"/>
                         <div>
-                            <x-required />
+                            <x-required/>
                             <input
                                 type="checkbox"
                                 id="checked_pages"
@@ -218,7 +225,7 @@
                                 aria-describedby="checked_pages_error"
                                 required>
                             <label for="checked_pages">{{ __('Yes, I want to request more pages and I understand this will create another inspection request') }}</label>
-                            <x-input-error for="checked_pages" id="checked_pages_error" />
+                            <x-input-error for="checked_pages" id="checked_pages_error"/>
                         </div>
                         <button class="secondary">Meer pagina's aanvragen</button>
                     </form>
@@ -231,7 +238,7 @@
                     <table class="condensed">
                         <thead>
                             <tr>
-                                <th >{{ __('Created at') }}</th>
+                                <th>{{ __('Created at') }}</th>
                                 <th>{{ __('Pagina') }}</th>
                                 <th>{{ __('Status') }}</th>
                             </tr>
@@ -261,7 +268,7 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Event</tha>
+                            <th>Event</th>
                             <th>Omschrijving</th>
                         </tr>
                     </thead>
@@ -276,7 +283,7 @@
                 </div>
                 @csrf
                 <div>
-                    <x-required />
+                    <x-required/>
                     <input
                         type="checkbox"
                         id="checked_marked"
@@ -284,7 +291,7 @@
                         aria-describedby="checked_marked_error"
                         required>
                     <label for="checked_marked">{{ __('Yes, I want to mark this request as read') }}</label>
-                    <x-input-error for="checked_marked" id="checked_marked_error" />
+                    <x-input-error for="checked_marked" id="checked_marked_error"/>
                 </div>
                 <button type="submit">{{ __('Mark as read') }}</button>
             </form>

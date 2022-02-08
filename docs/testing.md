@@ -4,6 +4,12 @@ To run static analysis and tests:
 make test
 ```
 
+# Testing with sail
+If you run this project with laravel sail, run all tests with:
+```
+sail artisan test --env=sail-testing
+```
+
 For more specific testing, see below.
 
 ### Static Analysis

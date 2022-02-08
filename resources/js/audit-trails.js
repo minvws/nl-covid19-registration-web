@@ -205,15 +205,8 @@ export const fetchEncryptedAuditRequests = async () => {
 };
 
 function executeFilter(filters) {
-    const filterResults = document.getElementById("filter-results");
     const result = document.getElementById("results");
 
-    // Reset the filter table contents
-    filterResults.querySelector("tbody").innerHTML = "";
-    filterResults.classList.add("hidden");
-
-    // Clone the rows to the filtered table
-    // This is faster than hiding the rows directly in the loop
     const foundItems = [];
     for (var i = 1, row; (row = result.rows[i]); i++) {
         let matchCount = 0;
@@ -223,24 +216,20 @@ function executeFilter(filters) {
                 filterIndex < filters.length;
                 filterIndex++
             ) {
-                if (cell.innerText == filters[filterIndex]) {
+                if (cell.innerText === filters[filterIndex]) {
                     matchCount++;
                 }
             }
         }
-        if (matchCount == filters.length) {
+        if (matchCount === filters.length) {
+            row.classList.remove("hidden");
             foundItems.push(row.cloneNode(true));
+        } else {
+            row.classList.add("hidden");
         }
     }
 
-    // Add the found items to the filtered table
-    foundItems.forEach((item) => {
-        filterResults.querySelector("tbody").appendChild(item);
-    });
-
-    // Visiblity updates
-    result.classList.add("hidden");
-    filterResults.classList.remove("hidden");
+    document.getElementById("page-result-amount").innerText = foundItems.length;
 }
 
 export const initAuditTrailFilters = async () => {

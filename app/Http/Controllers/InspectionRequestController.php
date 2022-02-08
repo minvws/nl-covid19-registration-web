@@ -125,6 +125,7 @@ final class InspectionRequestController extends BaseController
     {
         try {
             InspectionRequest::create([
+                'public_key'   => base64_encode(config('crypto.inspections_public_key')),
                 "registration" => $request->encodeFilterData(),
             ]);
         } catch (Throwable $e) {
