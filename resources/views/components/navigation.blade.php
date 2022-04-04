@@ -7,6 +7,9 @@
                 data-media="(min-width: 68rem)"
                 aria-label="{{__('Breadcrumbs') }}">
                 <ul>
+                    <x-nav-item href="{{ route(config('routes.home')) }}" :active="request()->routeIs(config('routes.home'))">
+                        {{ config('app.mode') }}
+                    </x-nav-item>
                     @if(config('app.mode') == 'ZKVI' && config('app.feat_dossier_create'))
                     <x-nav-item href="{{ route(config('routes.dossier').'.create') }}" :active="request()->routeIs(config('routes.dossier').'.*')">
                         {{ __('Dossier') }}

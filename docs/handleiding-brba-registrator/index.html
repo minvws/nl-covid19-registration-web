@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>BRBA gebruikershandleiding</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="static/css/manon-yellow.css" rel="stylesheet" />
+    <link href="static/img/favicon.ico" rel="shortcut icon" />
+    <script defer src="static/js/sidemenu.js"></script>
+  </head>
+
+  <header>
+    <a href="#main-content" class="button focus-only">Ga direct naar inhoud</a>
+    <a href="" class="ro-logo">
+      <img src="static/img/ro-logo.svg" alt="Logo Rijksoverheid" />
+      Rijksoverheid
+    </a>
+
+    <nav></nav>
+  </header>
+
+  <main class="sidemenu" id="main-content" tabindex="-1">
+    <nav
+      data-open-label="Zijbalknavigatie"
+      data-close-label="Sluit zijbalknavigatie"
+    >
+      <ul>
+        <li><a href="#inleiding">Inleiding - wat is BRBA</a></li>
+        <li><a href="#inloggen">Inloggen</a></li>
+        <li><a href="#inloggen-uzi-pas">Inloggen met UZI pas</a></li>
+        <li><a href="#inloggen-zonder-uzi-pas">Inloggen zonder UZI pas</a></li>
+        <li><a href="#vaccinaties-invoeren">Vaccinaties invoeren</a></li>
+        <li>
+          <a href="#online-registratieformulier"
+            >Het online registratieformulier</a
+          >
+        </li>
+        <li><a href="#csv-invoeren">CSV invoeren</a></li>
+        <li><a href="#voorbeeld-csv">Voorbeeld csv</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <article>
+        <section>
+          <div>
+            <h1>BRBA handleiding</h1>
+            <h2>Inloggen en invoeren door registrator</h2>
+          </div>
+        </section>
+
+        <section id="inleiding">
+          <div>
+            <h2>Wat is BRBA?</h2>
+            <p>
+              De webapplicatie BRBA biedt een eenvoudige manier om de
+              vaccinaties in het kader van de COVID19-campagne vanuit uw eigen
+              bronregistratie door te geven aan het RIVM ten behoeve van CIMS.
+              BRBA gebruikt u als uw eigen registratiesysteem niet al is
+              aangesloten op CIMS.
+            </p>
+
+            <h3>Vaccinaties doorgeven aan RIVM</h3>
+            <p>
+              Via BRBA kunt u vaccinaties doorgeven aan RIVM. U houdt uw eigen
+              bronregistratie bij en geeft op basis hiervan door aan het RIVM.
+              Deze gegevens worden gebruikt voor de analyse van de
+              vaccinatiecampagne en als bron voor het EU Digital Covid
+              Certificate.
+            </p>
+          </div>
+        </section>
+
+        <section id="inloggen">
+          <div class="column2">
+            <h2>Inloggen</h2>
+
+            <div>
+              <p>
+                Om BRBA te gebruiken heeft u een computer, internet en een
+                smartphone met een Authenticator-app voor tweestapsverificatie
+                nodig.
+              </p>
+
+              <h3>Inloggen met UZI-pas</h3>
+              <p>
+                Met de persoonlijke UZI-pas kunnen artsen, apothekers,
+                verpleegkundigen en doktersassistenten direct inloggen bij
+                BRBA. U kunt inloggen met uw pas en pincode, de procedure voor
+                het aanmaken van accounts is bij gebruik van de UZI-pas niet van
+                toepassing.
+              </p>
+
+              <h3>Inloggen zonder UZI-pas</h3>
+              <p>
+                Bij uw locatieverantwoordelijke haalt u persoonlijk uw
+                accountgegevens op voor het gebruik van BRBA. Uw account is
+                persoonlijk en niet overdraagbaar. Als uw collega helpt met
+                invoeren, heeft hij/zij een tweede account nodig. Dit account
+                kan eenvoudig worden aangemaakt door uw
+                locatieverantwoordelijke. Uw locatieverantwoordelijke vult het
+                e-mailadres en uw volledige naam in om een account voor u aan te
+                maken. Hierna wordt het wachtwoord afgedrukt en wordt er een
+                QR-code weergegeven, die u scant met de Authenticator-app. Is de
+                code juist, dan is uw registratoraccount aangemaakt.
+              </p>
+              <p>
+                Met uw nieuwe account kunt u inloggen via de browser en moet u
+                een nieuw wachtwoord aanmaken. Na gebruik kunt u uitloggen. Als
+                u 2 uur niet actief bent, logt het systeem u automatisch uit.
+              </p>
+              <br />
+              <img src="static/img/inloggen-vragen.png" alt="inloggen vragen" />
+            </div>
+          </div>
+        </section>
+
+        <section id="inloggen-uzi-pas">
+          <div>
+            <h2>Inloggen met UZI pas</h2>
+
+            <div class="column-3">
+              <div>
+                Ga naar
+                <a
+                  href="https://brba.nl/"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  BRBA.nl</a
+                >, kies de optie Inloggen met UZI-pas en volg de instructies
+                voor het inloggen.
+                <br />
+                U komt in het hoofdmenu en kunt direct aan de slag.
+              </div>
+              <img src="static/img/brba_inloggen_met_uzipas-1.png" alt="" />
+              <img src="static/img/brba_inloggen_met_uzipas-2.png" alt="" />
+            </div>
+          </div>
+        </section>
+
+        <section id="inloggen-zonder-uzi-pas">
+          <div>
+            <h2>Inloggen zonder UZI pas - eerste keer inloggen</h2>
+
+            <div class="column-2">
+              <div>
+                <p>
+                  Haal uw registrator account persoonlijk op bij de beheerder
+                  die verantwoordelijk is voor uw locatie. Samen maakt u het
+                  account aan en koppelt u uw smartphone met authenticator app
+                  aan uw account.
+                </p>
+                <p>
+                  Inloggen werkt met tweestapsverificatie om misbruik van uw
+                  account te voorkomen. Tijdens het inloggen voert u de
+                  6-cijferige code in die wordt weergegeven in de
+                  Authenticator-app op uw smartphone.
+                </p>
+                <p>
+                  Bent u uw wachtwoord of tweestapsverificatie kwijt? Uw
+                  beheerder kan uw account herstellen.
+                </p>
+              </div>
+              <div><img src="static/img/authenticator-app.png" alt="" /></div>
+            </div>
+
+            <div class="column-4">
+              <div>
+                <img src="static/img/brba_inloggen_gebruikersaccount-1.png" alt="" />
+                <br />
+                <strong>Stap 1</strong><br />
+                Log in op www.brba.nl met uw account en het eenmalige wachtwoord
+                dat u op papier heeft meegekregen van uw beheerder.
+              </div>
+              <div>
+                <img src="static/img/brba_inloggen_gebruikersaccount-2-2fa.png" alt="" />
+                <br />
+                <strong>Stap 2</strong><br />
+                Open de Authenticator-app op uw smartphone en voer de
+                6-cijferige code in de browser in.
+              </div>
+              <div>
+                <img src="static/img/brba_inloggen_gebruikersaccount-3-kies_nieuw_wachtwoord.png" alt="" />
+                <br />
+                <strong>Stap 3</strong><br />
+                Verander het eenmalige wachtwoord en bewaar uw nieuwe wachtwoord
+                goed.
+              </div>
+              <div>
+                <img src="static/img/brba_inloggen_gebruikersaccount-4-hoofdmenu.png" alt="" />
+                <br />
+                <strong>Stap 4</strong><br />
+                U kunt nu vaccinaties registreren of een CSV bestand uploaden.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="vaccinaties-invoeren">
+          <div>
+            <h2>Vaccinaties invoeren</h2>
+
+            <div class="column-2">
+              <div>
+                De webapplicatie BRBA biedt een eenvoudige manier om de
+                vaccinaties in het kader van de COVID19-campagne vanuit uw eigen
+                bronregistratie door te geven aan het RIVM ten behoeve van CIMS.
+                <br /><br />BRBA gebruikt u als uw eigen systeem niet al is
+                aangesloten op CIMS.
+              </div>
+              <div><img src="static/img/toestemming.png" alt="" /></div>
+            </div>
+
+            <div class="column-2">
+              <div>
+                U kunt meteen aan de slag wanneer u bent ingelogd. In het
+                systeem vult u de gegevens in. Bij velden die niet of maar
+                weinig veranderen blijft de informatie staan totdat u de velden
+                aanklikt. Zo kunt u snel werken wanneer u grote aantallen
+                gevaccineerden invoert. Als u alle gegevens heeft ingevuld,
+                klikt u op [Registreer].
+                <br /><br />
+                Het systeem stuurt de gegevens dan via een veilige verbinding
+                naar de server. Daar worden de gegevens gecontroleerd. BRBA
+                controleert het BSN en de vaccingegevens en stuurt een melding
+                terug.
+                <br /><br />
+                Als de validatie is mislukt, ziet u in de foutmelding wat er is
+                misgegaan en kunt u de gegevens corrigeren. Als de validatie is
+                gelukt, worden de gegevens opgeslagen op de server.
+                <h3>Als er gegevens ontbreken</h3>
+                Heeft degene die is gevaccineerd bijvoorbeeld geen BSN? Dan
+                wordt deze niet opgenomen in de CIMS database van het RIVM. U
+                kunt kiezen voor het gebruik van het COA zorgnummer, maar dit is
+                alleen in zeer specifieke situaties relevant. Dit selecteert u
+                in het invulmenu.
+              </div>
+              <div>
+                <img src="static/img/registreer-1.png" alt="" />
+                <img src="static/img/registreer-2.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="online-registratieformulier">
+          <div>
+            <h2>Het online registratieformulier</h2>
+
+            <div class="column-3">
+              <div><img src="static/img/brba_registreer_vaccinatie-2-invulvelden.png" alt="" /></div>
+              <div>
+                <h3>Toelichting vaccinatielabels</h3>
+                <p>Kies welke vaccinatie er gezet is.</p>
+                <p>
+                  De 2e boostervaccinatie krijgt een apart kenmerk mee voor de
+                  registratie, zodat er een onderscheid gemaakt kan worden ten
+                  opzichte van de basisserie en de 1e boostervaccinatie. Dus
+                  ‘Eerste booster’ voor de eerste boostervaccinatie van de
+                  betreffende persoon, ‘Tweede booster’ voor de tweede
+                  boostervaccinatie van de betreffende persoon. Dit ongeacht
+                  wanneer de persoon de prik haalt.
+                </p>
+                <p>
+                  Iemand die tijdens de periode dat de 2e boostercampagne is
+                  gestart, zijn/haar 1e boosterprik komt halen, wordt gelabeld
+                  als ‘Eerste booster’.
+                </p>
+                <p>
+                  Iemand die in die periode voor zijn/haar 2e boosterprik komt,
+                  wordt als ‘Tweede booster’ gelabeld.
+                </p>
+                <p>
+                  De uitvoerder mag bij het registreren uitgaan van de door de
+                  te vaccineren burger verstrekte informatie. Indien niet
+                  duidelijk is welke vaccinatie in de reeks aan de orde is,
+                  kiest u voor ‘Tweede booster’.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="csv-invoeren">
+          <div>
+            <h2>CSV invoeren</h2>
+
+            <div class="column-2">
+              <div>
+                <p>
+                  <strong>
+                    Wilt u vaccinaties vanuit uw eigen systeem in één keer
+                    invoeren in BRBA? Dat kan met de CSV upload mogelijk. Uw
+                    bestand moet voldoen aan de specificatie die in deze
+                    handleiding is opgenomen en wordt gevalideerd. Hiermee kunt
+                    u een aanzienlijke hoeveelheid tijd besparen en wordt
+                    ‘dubbel invullen’ voorkomen.
+                  </strong>
+                </p>
+
+                <p>
+                  Zorg dat u alle gegevens goed klaarzet voor verwerking. Hebben
+                  mensen geen opt-in gekozen voor het delen van data met het
+                  RIVM, dan kunt u alsnog de gezette vaccinatie met het RIVM
+                  delen, maar dan zonder de persoonsgegevens. Zo houdt het RIVM
+                  zicht op de hoeveelheid vaccinaties.
+                </p>
+                <p>
+                  Na het uploaden worden uw gegevens gevalideerd. Voldoen uw
+                  gegevens niet, dan krijgt u daar een notificatie van met het
+                  regelnummer van de fout. Na correctie van deze regel kan het
+                  record opnieuw worden ingeladen. Let er wel op dat u ook de
+                  data in uw eigen systeem aanpast.
+                </p>
+              </div>
+              <div><img src="static/img/brba_registreer_vaccinaties_csv_import-1.png" alt="" /></div>
+            </div>
+
+            <div>
+              <h3>Specificaties CSV</h3>
+              <div class="column-2">
+                <div>
+                  <p>
+                    De specificaties van het CSV bestand vindt u op de volgende
+                    pagina.
+                  </p>
+                </div>
+                <div>
+                  <img src="static/img/csv-vragen.png" alt="" />
+                </div>
+              </div>
+
+              <h4>Stap 1: van uw registratiesysteem naar Excel</h4>
+              <p>
+                Heeft u een eigen registratiesysteem waaruit u kunt exporteren?
+                Dan is het gebruik van de CSV upload een optie voor u. Als u de
+                gegevens via Excel of een vergelijkbaar programma zoals Open
+                Office wilt omzetten in een CSV bestand, zorg dan dat het
+                formaat van het werkblad waarin u ze importeert op ‘tekst’
+                staat. Excel staat erom bekend de data aan te passen als deze
+                niet in het goede formaat wordt ingelezen.
+              </p>
+              <h4>Stap 2: van Excel naar .csv</h4>
+              <p>
+                CSV is een Comma Seperated Value bestand, de velden worden
+                gescheiden door een komma of punt-komma. De indeling van uw
+                bestand en de waarden in de velden moeten zijn opgezet zoals
+                opgenomen in de specificatie van deze handleiding.
+              </p>
+              <h4>Stap 3: Uploaden en valideren</h4>
+              <p>
+                Als u zeker bent dat uw bestand aan de specificaties voldoet
+                kunt u het uploaden. Start met de CSV importfunctie met een
+                bestand van bijvoorbeeld 10 records. Dan ziet u meteen of het
+                bestand gevalideerd kan worden. De validator controleert of alle
+                velden in de records in uw bestand gevalideerd kunnen worden.
+                Elk veld dat niet gevalideerd wordt geeft een foutmelding op
+                regelnummer en veldnaam. Corrigeer de data en lever het hele
+                bestand opnieuw aan.
+              </p>
+              <h4>Foutmeldingen met CSV bestanden</h4>
+              <p>
+                Bij de invoer van CSV bestanden zijn drie typen foutmeldingen
+                gedefinieerd. Bij een foutmelding wordt het gehele bestand
+                afgekeurd en wordt er geen data geïmporteerd.
+              </p>
+              <ol>
+                <li>
+                  Validatie van velden: Een foutmelding die aangeeft welke regel
+                  en welk veld niet is gevalideerd. Actie: Corrigeer de inhoud
+                  van de velden en probeer het nogmaals.
+                </li>
+                <li>
+                  Parse Error: Een misvormd bestand, zonder headers, met
+                  misvormde headers of niet correcte indeling. Actie: Controleer
+                  de bestandsindeling conform de informatie in deze handleiding.
+                </li>
+                <li>
+                  Upload of encryption error: Een zeldzame error, de
+                  versleuteling gaat niet zoals verwacht of de server accepteert
+                  de vorm van input niet. Actie: Neem contact op met
+                  helpdesk@brba.nl
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="voorbeeld-csv">
+          <div>
+            <h2>Voorbeeld .csv bestand</h2>
+
+            <div>
+              <div>
+                In Excel wordt de informatie als volgt weergegeven:
+                <img src="static/img/csv-2.png" alt="" />
+              </div>
+              <div>
+                Als het bestand klaar is exporteert u de informatie als .csv.
+                Opent u het bestand in een teksteditor dan ziet het er als volgt
+                uit:
+                <img src="static/img/csv-3.png" alt="" />
+              </div>
+
+              <div class="column-2">
+                <div>
+                  <p>
+                    <strong>Velden in het CSV bestand:</strong><br />
+                    Type, bsn, zorgnummer, surname, date_of_birth,
+                    date_of_vaccination, lot_number, location, note,
+                    vaccine_name, vaccination_number, agb_code, applicator,
+                    applicator_function, selection_criterion
+                  </p>
+                  <strong>
+                    De velden moeten als volgt worden aangeleverd:
+                  </strong>
+                  <br />
+                  <img src="static/img/csv-4.png" alt="" />
+                </div>
+                <div>
+                  De data uit de CSV bestanden wordt in BRBA gecontroleerd en
+                  gevalideerd. Hiernaast ziet u precies welk format gebruikt
+                  wordt en welke regels worden toegepast bij de interpretatie
+                  van de data. Let op de correcte header, het gebruik van , of ;
+                  als veldscheiding en “aanhalingstekens” rond de vaccinnaam als
+                  de velden door een , gescheiden worden.<br />
+                  <img src="static/img/csv-5.png" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      <span>Voor de registratie van uw vaccinatie</span>
+    </div>
+  </footer>
+</html>

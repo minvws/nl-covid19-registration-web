@@ -1,9 +1,8 @@
-import { importRegisterVaccination, onCsvUpload, validatedRows } from "./csv";
+import { importRows, onCsvUpload, validatedRows } from "./csv";
 import { logout } from "./logout";
 import { getFormData } from "./util";
 import { validateBackend, validateRecord, validTypes } from "./validate";
 import { date, normalizeRecord, vaccinationBatches } from "./normalize";
-import { fetchEncryptedNotifications } from "./notifications";
 import { parsePubkey, encryptValue, encryptedFields } from "./encryption";
 import {
     submitDossier,
@@ -17,6 +16,7 @@ import {
     clearFormValidation,
     updateFormFieldRequiredStates,
     dismissFormNotifications,
+    setFormMessage,
 } from "./forms-util";
 import { initAuditTrailFilters } from "./audit-trails";
 import { initializeInspectionRequestForm } from "./inspection-requests";
@@ -257,12 +257,6 @@ export const initForms = async () => {
     // Check if there are forms on this page
     if (!document.querySelector("form")) return;
 
-    // Fetch the encrypted notification forms
-    // and display it on the /notifications page
-    if (document.querySelector("#notificationContainer")) {
-        fetchEncryptedNotifications();
-    }
-
     const inspectionRequestForm = document.querySelector(
         "form#inspection_request"
     );
@@ -312,6 +306,27 @@ export const initForms = async () => {
 
             // Update field required states
             updateFormFieldRequiredStates(registerVaccinationForm);
+
+            // Manually overwrite required states
+            if (selectedType === "bescas") {
+                // Manually set required to get an html5 error when empty, but dont validate in js
+                document
+                    .querySelector("#location_bescas")
+                    .setAttribute("required", "");
+                // Disable form validation because field is not visible, and will be manually set later
+                document.querySelector("#location").removeAttribute("required");
+            }
+
+            if (selectedType === "sedula") {
+                // Manually set required to get an html5 error when empty, but dont validate in js
+                document
+                    .querySelector("#date_of_birth_sedula")
+                    .setAttribute("required", "");
+                // Disable form validation because field is not visible, and will be manually set later
+                document
+                    .querySelector("#date_of_birth")
+                    .removeAttribute("required");
+            }
         });
 
         // Submit handler
@@ -343,17 +358,12 @@ export const initForms = async () => {
         dismissFormNotifications(importVaccinationForm);
 
         // Add change handler to when file gets added to the form input
-        csvFileInput.addEventListener(
-            "change",
-            async function (event) {
-                // Get all the form data
-                // PubKey, vaccinationBatches and vaccineProductNames
-                let formData = normalizeRecord(
-                    getFormData(importVaccinationForm)
-                );
-                onCsvUpload(event, formData);
-            }.bind(importVaccinationForm)
-        );
+        csvFileInput.addEventListener("change", async function (event) {
+            // Get all the form data
+            // PubKey, vaccinationBatches and vaccineProductNames
+            let formData = normalizeRecord(getFormData(importVaccinationForm));
+            onCsvUpload(event, formData);
+        });
 
         importVaccinationForm["allow_agb_code"].addEventListener(
             "click",
@@ -363,14 +373,50 @@ export const initForms = async () => {
                     getFormData(importVaccinationForm)
                 );
                 onCsvUpload({ target: csvFileInput }, formData);
-            }.bind(importVaccinationForm)
+            }
         );
 
         importVaccinationForm.addEventListener(
             "submit",
             function handleSubmit(event) {
-                importRegisterVaccination(event, validatedRows);
+                importRows(event, validatedRows);
                 importVaccinationForm.querySelector("button").disabled = true;
+            }
+        );
+    }
+
+    // Add submit handler for csv file import
+    let importDossierCsvForm = document.querySelector("#import-dossier-csv");
+    if (importDossierCsvForm) {
+        const csvFileInput = importDossierCsvForm.querySelector("#csvfile");
+
+        // Dismiss previous success and errors upon changing values in form
+        dismissFormNotifications(importDossierCsvForm);
+
+        // Add change handler to when file gets added to the form input
+        csvFileInput.addEventListener("change", function (event) {
+            // Get all the form data
+            // PubKey, vaccinationBatches and vaccineProductNames
+            let formData = normalizeRecord(getFormData(importDossierCsvForm));
+            onCsvUpload(event, formData);
+        });
+
+        importDossierCsvForm["allow_agb_code"].addEventListener(
+            "click",
+            function () {
+                if (!csvFileInput.files.length) return;
+                let formData = normalizeRecord(
+                    getFormData(importDossierCsvForm)
+                );
+                onCsvUpload({ target: csvFileInput }, formData);
+            }
+        );
+
+        importDossierCsvForm.addEventListener(
+            "submit",
+            function handleSubmit(event) {
+                importRows(event, validatedRows);
+                importDossierCsvForm.querySelector("button").disabled = true;
             }
         );
     }
@@ -383,9 +429,12 @@ export const initForms = async () => {
         // Dismiss previous success and errors upon changing values in form
         dismissFormNotifications(dossierForm);
 
+        const submitButton = document.querySelector("#submitDossier");
         // Add event listener for looking up names
         const requestDataButton = document.querySelector("#requestData");
         requestDataButton.addEventListener("click", function () {
+            submitButton.dataset.bsn_data_requested = true;
+
             let formData = normalizeRecord(getFormData(dossierForm));
             const zkviPubkey = parsePubkey(formData.zkviPubKey);
             const bsn = formData["bsn"];
@@ -412,6 +461,27 @@ export const initForms = async () => {
                     date_of_birth,
                     zkviPubkey
                 ).catch(console.error);
+            }
+        });
+
+        // Add event listener for submitting form
+        submitButton.addEventListener("click", function () {
+            let formData = normalizeRecord(getFormData(dossierForm));
+            if (
+                !submitButton.dataset.bsn_data_requested &&
+                !formData["first_name"]
+            ) {
+                const bsnLookupStatus = document.getElementById(
+                    "bsn_lookup_status_text"
+                );
+
+                setFormMessage(
+                    bsnLookupStatus,
+                    __(
+                        "In order to submit the form you have to request the name first"
+                    )
+                );
+                requestDataButton.scrollIntoView();
             }
         });
 

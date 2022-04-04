@@ -1,6 +1,6 @@
 <?php
 
-use Laravel\Jetstream\Features;
+declare(strict_types=1);
 
 return [
 

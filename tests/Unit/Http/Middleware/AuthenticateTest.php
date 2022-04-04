@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // phpcs:disable PSR1.Classes.ClassDeclaration.MultipleClasses
 
 namespace Tests\Unit\Http\Middleware;

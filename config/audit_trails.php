@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'event_codes' => [
         '010001' => 'Inzage bsn bij SBV-Z',

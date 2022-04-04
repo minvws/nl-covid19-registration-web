@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ZKVI gebruikershandleiding</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="static/css/manon-yellow.css" rel="stylesheet" />
+    <link href="static/img/favicon.ico" rel="shortcut icon" />
+    <script defer src="static/js/sidemenu.js"></script>
+  </head>
+
+  <header>
+    <a href="#main-content" class="button focus-only">Ga direct naar inhoud</a>
+    <a href="" class="ro-logo">
+      <img src="static/img/ro-logo.svg" alt="Logo Rijksoverheid" />
+      Rijksoverheid
+    </a>
+
+    <nav></nav>
+  </header>
+
+  <main class="sidemenu" id="main-content" tabindex="-1">
+    <nav
+      data-open-label="Zijbalknavigatie"
+      data-close-label="Sluit zijbalknavigatie"
+    >
+      <ul>
+        <li><a href="#inleiding">Inleiding</a></li>
+        <li><a href="#voorbereiding">Voorbereiding en randvoorwaarden</a></li>
+        <li>
+          <a href="#accounts1">Accounts: aanmaken, inloggen, accountbeheer</a>
+          <ul>
+            <li><a href="#accounts2">Accounts</a></li>
+            <li><a href="#accounts3">Gebruiker registreren</a></li>
+            <li><a href="#accounts4">Accountbeheer</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#vaccinatieproces">Vaccinatieproces en keuzemogelijkheden</a>
+        </li>
+        <li>
+          <a href="#vaccinatieproces-stap1-1">
+            Stap 1: Aanmaken en inzage medisch dossier
+          </a>
+          <ul>
+            <li>
+              <a href="#vaccinatieproces-stap1-2">
+                Stap 1: Aanmaken medisch dossier
+              </a>
+            </li>
+            <li>
+              <a href="#vaccinatieproces-stap1-3">
+                Medisch dossier
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="#vaccinatieproces-stap2">Stap 2: vaccinatie</a></li>
+        <li><a href="#vaccinatieproces-stap3">Stap 3: Registratie</a></li>
+        <li><a href="#test-bsn">Test BSN’s</a></li>
+        <li><a href="#verklaring">Verklaring doorgifte huisarts</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <article>
+        <section>
+          <div>
+            <img src="static/img/zkvi-logo.svg" width="100" alt="zkvi">
+            <h1>Gebruikershandleiding</h1>
+          </div>
+        </section>
+
+        <section id="inleiding">
+          <div>
+            <h2>ZKVI: Eenvoudig registratiesysteem</h2>
+
+            <ul>
+              <li>Gebouwd in overleg met LNAZ, NVZ en NFU voor opschaling</li>
+              <li>Eenvoudig proces voor snelle registratie</li>
+              <li>
+                Dataminimalisatie en datakwaliteit: data registreren die bestaat
+              </li>
+              <li>
+                Moderne techniek, cryptografie, logging en monitoring voor
+                veilige data opslag
+              </li>
+              <li>Key users in elk ziekenhuis voor praktische vragen</li>
+              <li>
+                Helpdesk voor ondersteuning, feedback, incidenten:
+                helpdesk@zkvi.nl
+              </li>
+              <li>
+                1e lijn telefonische ondersteuning (geen incidenten): 088 932 43
+                32
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="voorbereiding">
+          <div>
+            <h2>Voorbereiding en randvoorwaarden</h2>
+
+            <div class="column-2">
+              <div>
+                <h4>Accounts en inloggen</h4>
+                <ul>
+                  <li>
+                    Key users per ziekenhuis:
+                    <ul>
+                      <li>Aangewezen door Raad van Bestuur</li>
+                      <li>Lokaal aanspreekpunt voor ZKVI</li>
+                      <li>Doen accountbeheer in ZKVI</li>
+                      <li>AGB code gekoppeld aan organisatie</li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Key user maakt accounts voor baliemedewerkers en
+                    registratoren aan
+                  </li>
+                  <li>
+                    Inloggen met username, password en tweetrapsverificatie op
+                    de smartphone.
+                  </li>
+                  <li>
+                    Benodigd: Authenticator-app, zoals:
+                    <ul>
+                      <li>Google Authenticator</li>
+                      <li>Microsoft Authenticator</li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4>Vaccinaties registreren</h4>
+                <ul>
+                  <li>
+                    Inloggen op ZKVI.nl met modern browser:
+                    <ul>
+                      <li>Mozilla Firefox v78.7+</li>
+                      <li>Google Chrome v87+ of Microsoft Edge v40+</li>
+                      <li>Safari v14+</li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Benodigdheden:
+                    <ul>
+                      <li>Computer met modern browser en internet</li>
+                      <li>
+                        Formulieren, pennen (1 per vaccin tenzij je A4 print)
+                      </li>
+                      <li>RIVM registratiekaart</li>
+                      <li>RIVM stickers met batchnummer (2 per vaccinatie)</li>
+                      <li>
+                        Aanbevolen:
+                        <ul>
+                          <li>Lokale (of snelle) printer met A4 of</li>
+                          <li>Zebraprinter Gx420, ZQ610</li>
+                          <li>QR code scanner</li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="accounts1">
+          <div>
+            <h2>Accounts: aanmaken, inloggen, accountbeheer</h2>
+
+            <div class="column-2">
+              <div>
+                <h4>Accounts en inloggen</h4>
+                <ul>
+                  <li>
+                    Key user ontvangt:
+                    <ul>
+                      <li>Mail met zipbestand met password</li>
+                      <li>Password per sms</li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Account activeren:
+                    <ul>
+                      <li>Open zipbestand met password</li>
+                      <li>PDFL account, eenmalig password en QR-code</li>
+                      <li>Scan QR-code voor 2FA met authenticator app</li>
+                      <li>
+                        Log in op ZKVI.nl met eenmalig password en
+                        authenticator-code. Maak definitief password aan.
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Maak accounts aan voor:
+                    <ul>
+                      <li>Medewerker die intake doet</li>
+                      <li>Registrant</li>
+                    </ul>
+                  </li>
+
+                  <li>Key users aangewezen door RvB ziekenhuis</li>
+                  <li>
+                    Intake/registrant accoutns onder verantwoordelijkheid bij
+                    key user
+                  </li>
+                  <li>Logging van alle acties in het systeem onder NEN7513.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4>Gebruikersbeheer</h4>
+                <ul>
+                  <li>
+                    Menu gebruiker:
+                    <ul>
+                      <li>Nieuwe gebruikersaccounts aanmaken</li>
+                      <li>Passwords en Authenticatiecode (2FA) resetten</li>
+                      <li>Gebruiker deactiveren of activeren (na campagne)</li>
+                    </ul>
+                  </li>
+
+                  <li>Accounts aanmaken:</li>
+                  <ul>
+                    <li>Authenticator laten installeren op telefoon</li>
+                    <li>Medewerker is fysiek aanwezig</li>
+                    <li>
+                      Menu ‘gebruiker’
+                      <ol>
+                        <li>Accountgegevens invoeren</li>
+                        <li>One time password uitprinten of opschrijven</li>
+                        <li>Medewerker scant QR code, voert code in</li>
+                        <li>Account is geactiveerd</li>
+                        <li>Ter plekke inloggen ter controle</li>
+                      </ol>
+                    </li>
+
+                    <li>
+                      Accounts aanpassen:
+                      <ul>
+                        <li>Deactiveren en activeren</li>
+                        <li>Passwords en authenticatiecode (2FA) resetten</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="accounts2">
+          <div>
+            <h2>Accounts</h2>
+
+            <div class="column-2">
+              <div><img src="static/img/accounts1.png" alt=""></div>
+              <div><img src="static/img/accounts2.png" alt=""></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="accounts3">
+          <div>
+            <h2>Gebruiker registreren</h2>
+
+            <div class="column-2">
+              <div>
+                <ul>
+                  <li>
+                    Gebruiker is aanwezig en heeft Authenticator-app
+                    geïnstalleerd op de smartphone
+                  </li>
+                  <li>Log in op ZKVI.nl als lokaal beheerder</li>
+                  <li>Kies in de menubalk <strong>Gebruiker</strong></li>
+                  <li>
+                    Voer naam en e-mailadres in en klik op
+                    <strong>Registreer</strong>
+                  </li>
+                  <li>
+                    Print tijdelijk wachtwoord uit of klik op
+                    <strong>Toon tijdelijk wachtwoord</strong>
+                  </li>
+                  <li>Gebruiker scant QR-code met de Authenticator-app</li>
+                  <li>
+                    Voer authenticatiecode in en klik op
+                    <strong>Activeren</strong>
+                  </li>
+                  <li>Gebruiker kan nu inloggen met het eenmalig wachtwoord</li>
+                </ul>
+              </div>
+              <div>
+                <img src="static/img/account-register.png" alt="">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="accounts4">
+          <div>
+            <h2>Accountbeheer</h2>
+
+            <div class="column-2">
+              <div>
+                <ul>
+                  <li>Menu: gebruiker</li>
+                  <li>Password en 2FA reset zijn mogelijk</li>
+                  <li>Password reset geeft een nieuw tijdelijk password</li>
+                  <li>
+                    2FA reset: gebruiker is fysiek aanwezig en scant nieuwe
+                    QR-code met de Authenticator-app
+                  </li>
+                  <li>Sluit sessie van gebruiker om deze uit te loggen</li>
+                  <li>
+                    Deactiveer gebruikers die niet meer actief (mogen) zijn:
+                    bijvoorbeeld als er niet geprikt wordt of bij uit dienst
+                  </li>
+                  <li>Gebruikers zijn gekoppeld aan de organisatie</li>
+                  <li>
+                    Alle lokaal beheerders van dezelfde organisatie zien de
+                    gebruikers in deze organisatie
+                  </li>
+                </ul>
+              </div>
+              <div><img src="static/img/account-management.png" alt=""></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="vaccinatieproces">
+          <div>
+            <h2>Vaccinatieproces en keuzemogelijkheden</h2>
+
+            <div><img src="static/img/vaccinprocess.png" alt=""></div>
+          </div>
+        </section>
+
+        <section id="vaccinatieproces-stap1-1">
+          <div>
+            <h2>Stap 1: Aanmaken en inzage medisch dossier</h2>
+
+            <div class="column-2">
+              <div>
+                <ul>
+                  <li>Log in op ZKVI.nl</li>
+                  <li>
+                    Controleer het ID bewijs:
+                    <ul>
+                      <li>Voer het BSN nummer en de geboortedatum in</li>
+                      <li>Klik op <strong>Naamgegevens ophalen</strong></li>
+                      <li>
+                        Controleer of deze correct zijn. Zo ja, vink aan:<br />
+                        [x] Ik heb bovenstaande gegevens gecontroleerd
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Inzage: ZKVI controleert of er al een vaccinatie in het
+                    systeem staat en geeft dit weer t.b.v. triage
+                  </li>
+                  <li>
+                    Controle gezondheidsverklaring + notities:
+                    <ul>
+                      <li>Controleer de gezondheidsverklaring</li>
+                      <li>
+                        Medische beoordeling:<br />
+                        “Mag deze persoon geprikt worden?”<br />
+                        Zo ja, vink aan:<br />
+                        [x] Gezondheidsverklaring goedgekeurd<br />
+                        [x] Noteer bijzonderheden in het notitieveld
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Opt-in voor delen:
+                    <ul>
+                      <li>RIVM CIMS voor analyse</li>
+                      <li>Huisarts (toekomstig)</li>
+                    </ul>
+                  </li>
+
+                  <li>Geef de privacy informatie mee!</li>
+                </ul>
+              </div>
+              <div><img src="static/img/vaccinprocess-1.png" alt=""></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="vaccinatieproces-stap1-2">
+          <div>
+            <h2>Stap 1: Aanmaken medisch dossier</h2>
+
+            <strong>Stap 1</strong>: Controle identiteit en
+            gezondheidsverklaring
+
+            <div class="column-2">
+              <div>
+                <ul>
+                  <li>Vaccinatiedatum</li>
+                  <li>
+                    Selectiecriterium:
+                    <ul>
+                      <li>Geen (optioneel)</li>
+                      <li>Medisch (prioriteit vanwege medische conditie)</li>
+                      <li>
+                        Beroeps (prioriteit vanwege beroep, zorgmedewerker)
+                      </li>
+                      <li>Leeftijd (oproep leeftijdcohort)</li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Vaccinatie:
+                    <ul>
+                      <li>Eerste vaccinatie</li>
+                      <li>Tweede vaccinatie</li>
+                      <li>Booster 1</li>
+                      <li>Booster 2</li>
+                    </ul>
+                  </li>
+
+                  <li>Status vaccinatieschema: afgerond/ nog niet afgerond</li>
+                  <li>
+                    Alles correct ingevuld? Klik dan op
+                    <strong>Registreer</strong> om het dossier aan te maken
+                  </li>
+                </ul>
+              </div>
+              <div><img src="static/img/vaccinprocess-2.png" alt=""></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="vaccinatieproces-stap1-3">
+          <div>
+            <h2>Medisch dossier</h2>
+
+            <div class="column-2">
+              <div>
+                <ul>
+                  <li>
+                    Stap 1: controle en formulieren
+
+                    <ul>
+                      <li>Controleer de gegevens</li>
+                      <li>Schrijf de RIVM registratiekaart</li>
+                      <li>Geef het interne dossier mee naar de prikker:</li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Optie 1:
+                    <ul>
+                      <li>Pak het interne formulier (zie rechts)</li>
+                      <li>
+                        Schrijf de ID code met 6 karakters op het formulier
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Optie 2:
+                    <ul>
+                      <li>
+                        Druk op <strong>Afdrukken</strong> om het dossier met de
+                        QR-code af te drukken op 1 A4
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Optie 3:
+                    <ul>
+                      <li>Pak het interne formulier</li>
+                      <li>
+                        Druk op <strong>Afdrukken</strong> om een sticker met de
+                        QR-code af te drukken met een Zebraprinter Gx420/ ZQ610
+                      </li>
+                      <li>
+                        Geef de RIVM registratiekaart en het formulier mee
+                      </li>
+                      <li>
+                        Stuur de patiënt naar de prikker voor de vaccinatie
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+              <div><img src="static/img/vaccinprocess-3.png" alt=""></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="vaccinatieproces-stap2">
+          <div>
+            <h2>Stap 2: Vaccinatie</h2>
+
+            <div class="column-2">
+              <div>
+                <ul>
+                  <li>Prikker controleert formulier</li>
+                  <li>Prikker zet vaccinatie</li>
+                  <li>
+                    Prikker plakt sticker met batchnummer op intern formulier en
+                    houdt deze achter
+                  </li>
+                  <li>
+                    Prikker plakt sticker met batchnummer op RIVM
+                    registratiekaart en geeft deze mee
+                  </li>
+                  <li>Prikker geeft gezondheidsverklaring mee</li>
+                  <li>Patiënt gaat door naar wachtruimte</li>
+                </ul>
+              </div>
+              <div><img src="static/img/vaccinatie.png" alt=""></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="vaccinatieproces-stap3">
+          <div>
+            <h2>Stap 3: Registratie</h2>
+
+            <div class="column-2">
+              <div>
+                <ul>
+                  <li>Registrator haalt formulieren op bij prikker</li>
+                  <li>Registrator logt in op ZKVI.nl</li>
+                  <li>Menu: <strong>Vaccinaties</strong></li>
+
+                  <li>
+                    Optie 1:
+                    <ul>
+                      <li>Selecteer het invoerveld</li>
+                      <li>Scan de QR-code</li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    Optie 2:
+                    <ul>
+                      <li>Vul de ID code met 6 karakters in bij ID code</li>
+                      <li>Kies het juiste vaccine</li>
+                      <li>
+                        Vul het <strong>Batchnummer</strong> in (blijft staan)
+                      </li>
+                      <li>
+                        Vul de <strong>vaccinatiedatum</strong> in (blijft
+                        staan)
+                      </li>
+                      <li>
+                        Klik op <strong>Registreer</strong> en het dossier is
+                        compleet
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+              <div><img src="static/img/registration-1.png" alt=""></div>
+            </div>
+
+            <img src="static/img/registration-2.png" alt="">
+          </div>
+        </section>
+
+        <section id="test-bsn">
+          <div>
+            <h2>Test BSN CIBG</h2>
+
+            <div><img src="static/img/testbsn.png" alt=""></div>
+          </div>
+        </section>
+
+        <section id="verklaring">
+          <div>
+            <h2>Verklaring doorgifte huisarts</h2>
+
+            <div><img src="static/img/huisartsverklaring.png" alt=""></div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      <span>Ziekenhuizen Kunnen Vaccinaties Invoeren</span>
+    </div>
+  </footer>
+</html>

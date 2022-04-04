@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -7,7 +9,6 @@ use Illuminate\Support\Facades\App;
 use MinVWS\PUZI\Exceptions\UziException;
 use Illuminate\Contracts\Auth\Factory as Auth;
 use Illuminate\Auth\AuthenticationException;
-use MinVWS\PUZI\Laravel\AuthenticatableUziUser;
 use MinVWS\PUZI\UziReader;
 use MinVWS\PUZI\UziValidator;
 

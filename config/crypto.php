@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     // X509 certificate for encrypting SMIME packages
-    'certificates_recipients' => explode(",", env('RECIPIENT_CERTIFICATES')),
+    'certificates_recipients' => explode(",", env('RECIPIENT_CERTIFICATES', '')),
 
     // Ed25519 public key part for client (javascript) side encryption of data before it enters the backend
     'pubkey_client' => env('PUBKEY_CLIENT'),

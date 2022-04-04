@@ -205,7 +205,7 @@
                     </div>
                 </div>
 
-                <div class="bescas-field bsn-field" id="bsn-field">
+                <div class="bescas-field bsn-field required" id="bsn-field">
                     <label for="bsn">{{ __('BSN') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
@@ -225,7 +225,7 @@
                     </div>
                 </div>
 
-                <div class="coa-number-field sedula-field" id="zorgnummer-field">
+                <div class="coa-number-field sedula-field required" id="zorgnummer-field">
                     <label for="zorgnummer">{{ __('COA healtcare number') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
@@ -254,7 +254,7 @@
                     </div>
                 </div>
 
-                <div class="no-opt-in-field bescas-field bsn-field coa-number-field">
+                <div class="no-opt-in-field bescas-field bsn-field coa-number-field required">
                     <label for="date_of_birth">{{ __('Year of birth') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
@@ -269,7 +269,7 @@
                     </div>
                 </div>
 
-                <div class="sedula-field">
+                <div class="sedula-field required">
                     <label for="first_name">{{ __('First name') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
@@ -297,7 +297,7 @@
                     </div>
                 </div>
 
-                <div class="bescas-field bsn-field coa-number-field sedula-field">
+                <div class="bescas-field bsn-field coa-number-field sedula-field required">
                     <label for="surname">{{ __('Surname') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
@@ -311,7 +311,7 @@
                     </div>
                 </div>
 
-                <div class="sedula-field">
+                <div class="sedula-field required">
                     <label for="island_code">{{  __('Island code') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
@@ -329,7 +329,7 @@
                     </div>
                 </div>
 
-                <div class="no-opt-in-field bsn-field coa-number-field">
+                <div class="no-opt-in-field bsn-field coa-number-field sedula-field required">
                     <label for="location">{{  __('Location') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
@@ -347,7 +347,7 @@
                     <label for="location_bescas">{{  __('Location') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
-                        <select name="location_bescas" aria-describedby="location_bescas_error">
+                        <select id="location_bescas" name="location_bescas" aria-describedby="location_bescas_error">
                             <option value=""></option>
                             <option value="AR">Aruba</option>
                             <option value="BO">Bonaire</option>
@@ -360,8 +360,8 @@
                     </div>
                 </div>
 
-                <div class="sedula-field">
-                    <label for="location">{{  __('Streetname') }}</label>
+                <div class="sedula-field required">
+                    <label for="street_name">{{  __('Streetname') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
                         <input
@@ -374,7 +374,7 @@
                     </div>
                 </div>
 
-                <div>
+                <div class="required">
                     <label for="date_of_vaccination" >{{ __('Date of vaccination') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
@@ -402,7 +402,7 @@
                     </div>
                 </div>
 
-                <div>
+                <div class="required">
                     <label for="lot_number">{{  __('Lot number') }}</label>
                     <div>
                         <x-required />{{-- Hidden by JS when not applicable --}}
@@ -410,6 +410,7 @@
                             id="lot_number"
                             name="lot_number"
                             type="text"
+                            data-error-element-id="lot_number_error"
                             aria-describedby="lot_number_error lot_number_warning"
                         />
                         <x-input-error for="lot_number" id="lot_number_error" />
@@ -544,7 +545,7 @@
                                 aria-describedby="selection_criterion_error"
                                 value=""
                                 checked>
-                            <label for="selection_criterion_0">{{ __('Geen') }}</label>
+                            <label for="selection_criterion_0">{{ __('Nonspecified') }}</label>
                         </div>
 
                         <div>
@@ -554,7 +555,7 @@
                                 name="selection_criterion"
                                 aria-describedby="selection_criterion_error"
                                 value="1">
-                            <label for="selection_criterion_1">{{ __('Medisch') }}</label>
+                            <label for="selection_criterion_1">{{ __('Medical') }}</label>
                         </div>
                         <div>
                             <input
@@ -563,7 +564,7 @@
                                 name="selection_criterion"
                                 aria-describedby="selection_criterion_error"
                                 value="2">
-                            <label for="selection_criterion_2">{{ __('Beroeps') }}</label>
+                            <label for="selection_criterion_2">{{ __('Occupational') }}</label>
                         </div>
                         <div>
                             <input
@@ -572,7 +573,7 @@
                                 name="selection_criterion"
                                 aria-describedby="selection_criterion_error"
                                 value="3">
-                            <label for="selection_criterion_3">{{ __('Leeftijd') }}</label>
+                            <label for="selection_criterion_3">{{ __('Age') }}</label>
                         </div>
                         <x-input-error for="selection_criterion" id="selection_criterion_error" />
                     </div>

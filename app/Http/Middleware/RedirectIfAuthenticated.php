@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
 use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 
 /**
@@ -30,15 +31,11 @@ class RedirectIfAuthenticated
         $guards = empty($guards) ? [null] : $guards;
 
         foreach ($guards as $guard) {
-            if (Auth::guard($guard)->check()) {
+            if (auth()->guard($guard)->check()) {
                 /** @var User $user */
-                $user = Auth::user();
-                if ($user->is_admin) {
-                    return Redirect::route(config('routes.users') . '.create');
-                }
-
+                $user = auth()->user();
                 if ($user->password_updated_at != null) {
-                    return Redirect::route(config('routes.vaccinations') . '.create');
+                    return Redirect::route('home');
                 } else {
                     return Redirect::route('profile.show');
                 }

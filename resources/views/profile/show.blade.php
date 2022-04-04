@@ -104,7 +104,7 @@
                                     name="email_confirmation"
                                     type="text"
                                     required
-                                    autocomplete="email_confirmation"
+                                    autocomplete="new-password"
                                     aria-describedby="email_confirmation_error">
                                 <x-input-error for="email_confirmation" id="email_confirmation_error" />
                             </div>
@@ -117,13 +117,25 @@
                                     name="close_password_confirmation"
                                     type="password"
                                     required
-                                    autocomplete="close_password_confirmation"
+                                    autocomplete="new-password"
                                     aria-describedby="close_password_confirmation_error">
                                 <x-input-error for="close_password_confirmation" id="close_password_confirmation_error" />
                             </div>
                         </div>
+                        <div class="required">
+                            <x-required />
+                            <input
+                                type="checkbox"
+                                id="confirm-account-close"
+                                name="confirm"
+                                aria-describedby="confirmed_error"
+                                value="1"
+                                required>
+                            <label for="confirm-account-close">{{ __('I understand that my account will be closed and I will not be able to login afterwards') }}</label>
+                            <x-input-error for="confirm" id="confirmed_error" />
+                        </div>
                     </fieldset>
-                    <button>{{ __('Save') }}</button>
+                    <button>{{ __('Close my account') }}</button>
                 </form>
             </div>
         @endif

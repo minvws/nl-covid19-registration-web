@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use Log;
@@ -57,19 +59,41 @@ class UserController extends BaseController
      *
      * @return View|Factory
      */
-    public function create()
+    public function create(Request $request)
     {
         /** @var User $user */
         $user = Auth::User();
 
+        /** @var User $activeUsers */
+        $activeUsers = $user->users()->whereActive(true);
+        $activeUsersBuilder = $activeUsers->sortable();
+
+        /** @var string|null $activeUsersFilter */
+        $activeUsersFilter = $request->get('active_users_filter');
+        if (!is_null($activeUsersFilter)) {
+            $activeUsersBuilder
+                ->whereRaw('LOWER(users.email) LIKE ? ', ['%' . strtolower($activeUsersFilter) . '%']);
+        }
+
+        /** @var User $inactiveUsers */
+        $inactiveUsers = $user->users()->whereActive(false);
+        $inactiveUsersBuilder = $inactiveUsers->sortable();
+
+        /** @var string|null $inactiveUsersFilter */
+        $inactiveUsersFilter = $request->get('inactive_users_filter');
+        if (!is_null($inactiveUsersFilter)) {
+            $inactiveUsersBuilder
+                ->whereRaw('LOWER(users.email) LIKE ? ', ['%' . strtolower($inactiveUsersFilter) . '%']);
+        }
+
         return view('users.create')
             ->with(
                 'activeUsers',
-                $user->users()->whereActive(true)->orderBy('email')->get()
+                $activeUsersBuilder->get()
             )
             ->with(
                 'inactiveUsers',
-                $user->users()->whereActive(false)->orderBy('email')->get()
+                $inactiveUsersBuilder->get()
             );
     }
 
@@ -185,7 +209,8 @@ class UserController extends BaseController
         $input = $request->all();
         Validator::make($input, [
             'close_password_confirmation' => ['required', 'string'],
-            'email_confirmation' => ['required', 'email']
+            'email_confirmation' => ['required', 'email'],
+            'confirm' => ['required']
         ])->after(function ($validator) use ($user, $input) {
             if (! Hash::check($input['close_password_confirmation'] ?? '', $user->password)) {
                 $validator->errors()->add(

@@ -72,8 +72,8 @@ describe("validateOne", () => {
         ],
         [
             "2038",
-            ["date_of_birth"],
-            "Voer een geldig geboortejaar in, in de vorm JJJJ",
+            ["year_before_future"],
+            "Jaartal mag niet in de toekomst liggen",
         ],
     ];
 

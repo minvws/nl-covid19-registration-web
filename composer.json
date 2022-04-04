@@ -18,6 +18,7 @@
         "fideloper/proxy": "^4.4",
         "fruitcake/laravel-cors": "^2.0",
         "guzzlehttp/guzzle": "^7.2",
+        "kyslik/column-sortable": "^6.4",
         "laravel-lang/lang": "~8.0",
         "laravel/framework": "^8.20",
         "laravel/jetstream": "^1.6",
@@ -44,13 +45,18 @@
         "nunomaduro/larastan": "^1.0",
         "pestphp/pest": "^0.3.18",
         "phpunit/phpunit": "^9.5",
+        "slevomat/coding-standard": "^7.0",
         "squizlabs/php_codesniffer": "^3.5",
         "vimeo/psalm": "^4.3"
     },
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
     },
     "extra": {
         "laravel": {
@@ -87,10 +93,6 @@
         {
             "type": "git",
             "url": "git@github.com:91divoc-ln/uzi-php-laravel.git"
-        },
-        {
-            "type": "git",
-            "url": "git@github.com:91divoc-ln/horsebattery-laravel.git"
         }
     ]
 }

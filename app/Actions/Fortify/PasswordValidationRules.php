@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Actions\Fortify;
+declare(strict_types=1);
 
-use Laravel\Fortify\Rules\Password;
+namespace App\Actions\Fortify;
 
 trait PasswordValidationRules
 {

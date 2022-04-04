@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Services\UziService;
@@ -55,7 +57,6 @@ class UziController extends BaseController
         }
         auth()->login($user);
 
-        return redirect()->route(config('routes.vaccinations') . '.create')
-            ->with('success', __('Logged in successfully'));
+        return redirect()->route('home')->with('success', __('Logged in successfully'));
     }
 }

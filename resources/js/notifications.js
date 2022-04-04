@@ -31,6 +31,7 @@ function generateCsvNotifications(notifications, container) {
     // Get the source information from the first notification
     let firstNotification = notifications[0];
     let source_filename = newNotification.querySelector(".source_filename");
+    let import_link = newNotification.querySelector(".import_link");
     let registered_at = newNotification.querySelector(".registered_at");
     let source_submitted_at = newNotification.querySelector(
         ".source_submitted_at"
@@ -39,6 +40,9 @@ function generateCsvNotifications(notifications, container) {
     source_filename.innerHTML = firstNotification.source_filename;
     source_submitted_at.innerHTML = firstNotification.source_submitted_at;
     registered_at.innerHTML = firstNotification.registered_at;
+    if (firstNotification.source === "csv-dossier") {
+        import_link.href = import_link.getAttribute("data-csv-dossier-link");
+    }
 
     notifications.forEach((notification) => {
         // Make a new row for every notification

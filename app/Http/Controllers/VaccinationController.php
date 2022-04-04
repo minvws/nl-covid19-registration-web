@@ -1,8 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DossierVaccinationRequest;
+use Illuminate\Contracts\Routing\ResponseFactory;
 use Validator;
 use Dossiers;
 use Vaccinations;
@@ -153,12 +156,12 @@ class VaccinationController extends BaseController
      * Imports a batch of vaccinations
      *
      * @param Request $request
-     * @return JsonResponse
+     * @return JsonResponse|ResponseFactory|\Illuminate\Http\Response
      */
-    public function import(Request $request): JsonResponse
+    public function import(Request $request): JsonResponse|ResponseFactory|\Illuminate\Http\Response
     {
-        if (! Auth::check()) {
-            return response()->json([], Response::HTTP_FORBIDDEN);
+        if (!auth()->check()) {
+            return response('Unauthorized access forbidden', Response::HTTP_FORBIDDEN);
         }
 
         /** @var User $user */

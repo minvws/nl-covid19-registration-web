@@ -28,6 +28,12 @@ export const setFieldValidation = (field, message) => {
 export const getErrorElement = (field) => {
     if (field instanceof NodeList) field = field[0];
     if (!field) return;
+    if (field.hasAttribute("data-error-element-id")) {
+        // Explicitly state the id when aria-describedby contains more than 1 element
+        return document.getElementById(
+            field.getAttribute("data-error-element-id")
+        );
+    }
     if (field.hasAttribute("aria-describedby")) {
         return document.getElementById(field.getAttribute("aria-describedby"));
     }

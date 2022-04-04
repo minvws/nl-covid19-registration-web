@@ -11,7 +11,7 @@
         <p>
             <span>{{ $notification->readable_notification_class }}: {{ $notification->title }}</span>
         </p>
-        <p>{{ $notification->description }}</p>
+        <p>{!! $notification->purified_description !!}</p>
 
         @if ($notification->needs_confirmation)
         <form method="POST" class="line-form general-notification-form" action="{{ route('general-notifications.markRead') }}">

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Unit\Services;
 
 use App\Services\UziLoginCallbackHandler;
@@ -21,7 +23,7 @@ class UziLoginCallbackHandlerTest extends TestCase
 
         $uziUser = new UziUser(
             requestId: 'test',
-            iss: 1,
+            iss: '1',
             exp: 2,
             nbf: 3,
             uraNumber: "",

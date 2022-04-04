@@ -1,16 +1,22 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use Dossiers;
 use Auth;
 use App\Models\User;
 use App\Models\VaccineBatch;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Contracts\View\View;
-use App\Http\Requests\LookupBsnRequest;
 use App\Http\Requests\DossierStoreRequest;
+use App\Http\Requests\LookupBsnRequest;
+use App\Rules\DossierImportRules;
+use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class DossierController.
@@ -51,7 +57,7 @@ class DossierController extends BaseController
         $user = Auth::user();
 
         // Create the medical dossier
-        $dossier = Dossiers::import($request->all(), $user);
+        $dossier = Dossiers::create($request->all(), $user);
         if (!$dossier) {
             return response()->json([
                 "errors" => [
@@ -91,5 +97,46 @@ class DossierController extends BaseController
             "dossiers" => $result["dossiers"],
             "bsn_external" => $result["bsn_external"],
         ]);
+    }
+
+    /**
+     * Get the csv import view
+     *
+     * @return View|Factory
+     */
+    public function getImport()
+    {
+        return view('dossier.import', [
+            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
+            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values(),
+        ]);
+    }
+
+    /**
+     * Imports a batch of dossiers
+     *
+     * @param Request $request
+     * @return JsonResponse|ResponseFactory|\Illuminate\Http\Response
+     */
+    public function import(Request $request): JsonResponse|ResponseFactory|\Illuminate\Http\Response
+    {
+        if (!auth()->check()) {
+            return response('Unauthorized access forbidden', Response::HTTP_FORBIDDEN);
+        }
+
+        /** @var User $user */
+        $user = auth()->user();
+
+        // Manually validate the data, so we don't get redirected on failures
+        $rules = new DossierImportRules();
+        $validator = \Validator::make($request->all(), $rules->getRules());
+        if ($validator->fails()) {
+            return new JsonResponse(['errors' => $validator->errors()], Response::HTTP_BAD_REQUEST);
+        }
+
+        $errors = Dossiers::import($request->dossiers, $user);
+
+        $status = count($errors) ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK;
+        return new JsonResponse(['errors' => $errors], $status);
     }
 }

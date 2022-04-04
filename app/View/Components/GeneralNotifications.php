@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\View\Components;
 
 use App\Models\GeneralNotification;
@@ -19,7 +21,6 @@ class GeneralNotifications extends Component
      */
     public function __construct()
     {
-        // TODO: Supply carbon date with timezone of user
         $this->notifications = GeneralNotification::current()->get();
     }
 
@@ -31,10 +32,5 @@ class GeneralNotifications extends Component
     public function render(): Factory|View
     {
         return view('components.general-notifications');
-    }
-
-    public function shouldRender(): bool
-    {
-        return request()->routeIs(config('routes.vaccinations') . '.create');
     }
 }

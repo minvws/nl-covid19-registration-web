@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use App\Models\User;
@@ -7,7 +9,6 @@ use App\Models\UziWhitelist;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use MinVWS\PUZI\Exceptions\UziAllowedRoleException;
-use MinVWS\PUZI\Exceptions\UziAllowedTypeException;
 use MinVWS\PUZI\Exceptions\UziException;
 use MinVWS\PUZI\UziConstants;
 use MinVWS\PUZI\UziReader;

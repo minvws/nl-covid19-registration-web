@@ -1,6 +1,6 @@
 * Settings *
 Resource        ../page_objects/general.resource
-Force Tags      BRBA    users
+Force Tags      CI  users
 Suite Setup     Suite Setup Steps: BRBA
 Suite Teardown  BRBA Teardown Steps
 Test Setup      Setup Browser

@@ -21,14 +21,14 @@ I create a new user: ${user_type}
     ${command}          Set Variable    php artisan ${user_type}:create '${USER["user_email"]}' '${USER["user_name"]}' '${USER["user_password"]}'
     Run Process         ${command}      shell=True          alias=create_user
     ${stdout}           ${stderr}       Get Process Result  create_user  stdout=True  stderr=True
-    Should Be Empty     ${stderr}       Error creating user: ${USER["user_email"]} in Robot Framework!
+    Should Be Empty     ${stderr}       Error creating user: ${USER["user_email"]} in Robot Framework: ${stderr}
     ${OTP_CODE}         Get Regexp Matches  ${stdout}   [A-Z0-9]{16}
     Should Not Be Empty  ${OTP_CODE}       Error creating user: ${USER["user_email"]}, no OTP code found!
     Set To Dictionary   ${USER_DICT["${user_type}"]}  OTP_CODE  ${OTP_CODE[0]}
 
 I add user as admin
     [Documentation]  Creating a new user using admin user in the FE.
-    Go To       ${url_create_user}
+    Go To       ${base_url}/users/create
     Fill Text   id=email    ${USER_DICT["new_user"]["user_email"]}
     Fill Text   id=name     ${USER_DICT["new_user"]["user_name"]}
     Click       id=submitRegisterUser

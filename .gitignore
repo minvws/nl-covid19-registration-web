@@ -29,3 +29,4 @@ badges
 branie_node_code_coverage.svg
 storage/framework/degraded
 yarn.lock
+*.pyc

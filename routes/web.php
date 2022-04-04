@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuditTrailRequestController;
 use App\Http\Controllers\DocumentController;
@@ -38,6 +40,11 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
     Route::get('/pdf/{file}', [AssetController::class, 'pdf'])->name('pdf');
 
     Route::middleware(['password.chosen'])->group(function () {
+        // Home page
+        Route::get('/home', function () {
+            return view('home');
+        })->name('home');
+
         Route::resource(config('routes.vaccinations'), VaccinationController::class)->only([
             'create',
             'store'
@@ -71,6 +78,16 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
         ])->parameters([
             config('routes.dossier') => 'dossier'
         ])->middleware('feature-flag');
+
+        Route::get('/' . config('routes.dossier') . "/import", [
+            DossierController::class,
+            'getImport'
+        ])->name('dossier.import');
+
+        Route::post('/' . config('routes.dossier') . "/import", [
+            DossierController::class,
+            'import'
+        ])->name("dossier.import");
 
         Route::post('/' . config('routes.dossier') . '/lookup', [
             DossierController::class,
@@ -118,8 +135,9 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
             ->name(config('routes.users') . ".regenerate");
         Route::get('/' . config('routes.users') . ".{user}/edit", [UserController::class, 'edit'])
             ->name(config('routes.users') . ".edit");
+        Route::match(['get', 'post'], '/' . config('routes.users') . "/create", [UserController::class, 'create'])
+            ->name(config('routes.users') . ".create");
         Route::resource(config('routes.users'), UserController::class)->only([
-            'create',
             'store',
             'edit',
             'update',

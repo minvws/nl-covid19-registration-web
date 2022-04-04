@@ -42,8 +42,11 @@ export const validTypes = Object.freeze([
 ]);
 
 const yobPattern = /^(19|20)[0-9]{2}$/;
-const isYOB = (value) =>
-    yobPattern.test(value) && parseInt(value, 10) <= new Date().getFullYear();
+const isYOB = (value) => yobPattern.test(value);
+
+const IsYearBeforeFuture = (value) => {
+    return parseInt(value, 10) <= new Date().getFullYear();
+};
 
 const datePattern = /^(\d{4})-(\d{2})-(\d{2})$/;
 const isDateString = (value) => {
@@ -105,6 +108,7 @@ const isDateOfBirth = (value) =>
     !value || isYOB(value) || (isDateString(value) && isYOB(value.slice(0, 4)));
 
 Iodine.addRule("year_of_birth", isYOB);
+Iodine.addRule("year_before_future", IsYearBeforeFuture);
 Iodine.addRule("date_string", isDateString);
 Iodine.addRule("date_of_birth", isDateOfBirth);
 Iodine.addRule("bescas_location", isBescasLocation);
@@ -121,6 +125,8 @@ Iodine.setErrorMessages({
     maximum: __("Enter at most [PARAM] characters"),
     selection_criterion: __("Select one of the provided values"),
     date_string: __("Enter a valid date in YYYY-MM-DD or DD-MM-YYYY format"),
+    year_of_birth: __("Enter a valid date of birth in YYYY format"),
+    year_before_future: __("Year cannot be in the future"),
     date_of_birth: __("Enter a valid date of birth in YYYY format"),
     date_of_vaccination: __("Enter a valid vaccination date"),
     date_of_vaccination_future: __("Vaccination date cannot be in the future"),
@@ -229,16 +235,27 @@ export const validateMulti = (
             rules["lot_number"][0] != "optional" &&
             values["lot_number"] != ""
         ) {
-            const vaccinationLotNumberError = validateLotNumber(
-                values["lot_number"],
-                values["date_of_vaccination"],
-                JSON.parse(vaccinationBatches),
-                values["vaccine_name"]
-            );
-            if (vaccinationLotNumberError) {
+            if (
+                !lotNumberMatchesVaccineName(
+                    values["lot_number"],
+                    JSON.parse(vaccinationBatches),
+                    values["vaccine_name"]
+                )
+            ) {
                 errors.push({
                     key: "lot_number",
-                    error: vaccinationLotNumberError,
+                    error: Iodine.getErrorMessage("lot_number_mismatch"),
+                });
+            } else if (
+                !lotNumberEntryDateIsValid(
+                    values["lot_number"],
+                    JSON.parse(vaccinationBatches),
+                    new Date(values["date_of_vaccination"])
+                )
+            ) {
+                errors.push({
+                    key: "date_of_vaccination",
+                    error: Iodine.getErrorMessage("lot_number_date_mismatch"),
                 });
             }
         }
@@ -258,45 +275,6 @@ export const validateMulti = (
 export const validateVaccineName = (vaccine_name, vaccine_product_names) => {
     const state = vaccine_product_names.indexOf(vaccine_name) != -1;
     if (!state) return Iodine.getErrorMessage("vaccine_name");
-    return false;
-};
-
-/**
- * Extra validation for the lot number
- *
- * Returns error message in string or false if valid
- *
- * @param lot_number
- * @param date_of_vaccination
- * @param vaccinationBatches
- * @return string|false
- */
-const validateLotNumber = (
-    lot_number,
-    date_of_vaccination,
-    vaccinationBatches,
-    vaccineName
-) => {
-    if (
-        !lotNumberMatchesVaccineName(
-            lot_number,
-            vaccinationBatches,
-            vaccineName
-        )
-    ) {
-        return Iodine.getErrorMessage("lot_number_mismatch");
-    }
-
-    if (
-        !lotNumberEntryDateIsValid(
-            lot_number,
-            vaccinationBatches,
-            new Date(date_of_vaccination)
-        )
-    ) {
-        return Iodine.getErrorMessage("lot_number_date_mismatch");
-    }
-
     return false;
 };
 
@@ -435,7 +413,7 @@ const baseRules = {
 
 const dossierRules = {
     bsn: ["required", "numeric", "bsn"],
-    date_of_birth: ["required", "date_of_birth"],
+    date_of_birth: ["required", "date_of_birth", "before_future"],
     checked_bsn: ["required"],
     health_declaration: ["required"],
     health_declaration_notes: ["optional"],
@@ -453,20 +431,20 @@ const rulesByType = {
     bsn: Object.assign({}, baseRules, {
         bsn: ["required", "numeric", "bsn"],
         surname: ["required", "string"],
-        date_of_birth: ["required", "date_of_birth"],
+        date_of_birth: ["required", "year_of_birth", "year_before_future"],
         location: ["optional", "string", "minimum:1", "maximum:128"],
     }),
     zorgnummer: Object.assign({}, baseRules, {
         zorgnummer: ["required"],
         surname: ["required", "string"],
-        date_of_birth: ["required", "date_of_birth"],
+        date_of_birth: ["required", "year_of_birth", "year_before_future"],
     }),
     "no-opt-in": Object.assign({}, baseRules, {
-        date_of_birth: ["optional", "date_of_birth"],
+        date_of_birth: ["optional", "year_of_birth", "year_before_future"],
     }),
     bescas: Object.assign({}, baseRules, {
         location: ["required", "bescas_location"],
-        date_of_birth: ["optional", "date_of_birth"],
+        date_of_birth: ["optional", "year_of_birth", "year_before_future"],
     }),
     dossier_vaccination: {
         dossier_id: ["required", "base32", "minimum:6"],
@@ -498,7 +476,7 @@ const rulesByType = {
     ),
     sedula: Object.assign({}, baseRules, {
         sedula: ["required", "minimum:9", "maximum:9"],
-        date_of_birth: ["required", "before_future"],
+        date_of_birth: ["required", "year_before_future"],
         first_name: ["required"],
         prefix_surname: ["optional"],
         surname: ["required"],

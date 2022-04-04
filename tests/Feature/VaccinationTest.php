@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature;
 
 use App\Models\Dossier;
@@ -99,7 +101,7 @@ class VaccinationTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
-                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
@@ -152,7 +154,7 @@ class VaccinationTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
-                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'filename' => base64_encode('foo.csv'),
                 'dossier_id' => $dossier->dossier_id,
                 'pubkey' => config('crypto.pubkey_client'),
@@ -210,7 +212,7 @@ class VaccinationTest extends TestCase
                    'applicator' => base64_encode($this->faker->name),
                    'applicator_function' => base64_encode($this->faker->title),
                    'selection_criterion' => base64_encode($this->faker->name),
-                   'row_number' => base64_encode($this->faker->randomNumber(3)),
+                   'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                    'filename' => base64_encode('foo.csv'),
                    'pubkey' => config('crypto.pubkey_client'),
                    'js_detected' => "0",
@@ -250,7 +252,7 @@ class VaccinationTest extends TestCase
                 'island_code' => base64_encode("3001"),
                 'street_name' => base64_encode($this->faker->city),
                 'selection_criterion' => ($this->faker->name),
-                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => 1,
@@ -290,7 +292,7 @@ class VaccinationTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
-                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'sedula' => base64_encode($this->faker->bankAccountNumber),
                 'first_name' => base64_encode($this->faker->name),
                 'prefix_surname' => base64_encode($this->faker->name),
@@ -333,7 +335,7 @@ class VaccinationTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
-                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'sedula' => base64_encode($this->faker->bankAccountNumber),
                 'first_name' => base64_encode($this->faker->name),
                 'prefix_surname' => base64_encode($this->faker->name),
@@ -379,7 +381,7 @@ class VaccinationTest extends TestCase
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
                 'selection_criterion' => base64_encode($this->faker->name),
-                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'sedula' => base64_encode($this->faker->bankAccountNumber),
                 'first_name' => base64_encode($this->faker->name),
                 'prefix_surname' => base64_encode($this->faker->name),
@@ -486,7 +488,7 @@ class VaccinationTest extends TestCase
             'pubkey' => config('crypto.pubkey_client'),
             // Random number could return row number 0 which is not valid
             // Adding +1 here as a workaround
-            'row_number' => base64_encode($this->faker->randomNumber(3) + 1),
+            'row_number' => base64_encode((string)($this->faker->randomNumber(3) + 1)),
             'filename' => base64_encode('foo.csv'),
         ];
     }

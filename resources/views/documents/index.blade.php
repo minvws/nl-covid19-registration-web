@@ -72,7 +72,7 @@
             <p>{{ __('Additional information for general practices on the invitation process of the 90+') }}</p>
 
             <ul>
-                <li>{{ __('Every general practice within The Netherlands revieces 20 invitation kits 90+ on saturday the 23rd of January (or tuesday the 26th of January) 2021.') }}</li>
+                <li>{{ __('Every general practice within The Netherlands receives 20 invitation kits 90+ on saturday the 23rd of January (or tuesday the 26th of January) 2021.') }}</li>
 
                 <li>{{ __('If you like to invite additional elderly with good mobility to come to a GGD vaccination location for a covid-19 vaccination you can print this pdf:') }}</li>
                 @auth

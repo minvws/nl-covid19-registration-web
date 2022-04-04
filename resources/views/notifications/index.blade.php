@@ -101,7 +101,7 @@
 
                 <p>
                     {{ __('Not all records could be processed from the csv file') }}:
-                    <a href="{{ route(config('routes.vaccinations').'.import') }}" target="_blank">
+                    <a href="{{ route(config('routes.vaccinations').'.import') }}" data-csv-dossier-link="{{ route(config('routes.dossier').'.import') }}" class="import_link" target="_blank">
                         {{ __('Import CSV') }}
                     </a>.
                 </p>

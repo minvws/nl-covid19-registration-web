@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Models\Traits\Encrypted;
@@ -96,9 +98,7 @@ class UserNotification extends Model
      */
     public function getLocalizedRegisteredAt(): string
     {
-        /** @var Carbon $dateTime */
-        $dateTime = Carbon::createFromFormat('Y-m-d H:i:s', $this->registered_at);
-        return ucfirst($dateTime->isoFormat('LLLL'));
+        return ucfirst($this->registered_at->isoFormat('LLLL'));
     }
 
     /**

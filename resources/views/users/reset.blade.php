@@ -1,10 +1,10 @@
 <x-guest-layout>
     <section class="auth">
         <div>
-            <h1>{{ __('Reset password') }}</h1>
+            <h1>{{ __('Reset credentials') }}</h1>
 
             <div class="explanation">
-                <p>{{ __('Do you have an admin account ?') }}</p>
+                <p>{{ __('Do you have an admin account ?', [ 'app_name' => config('app.name') ]) }}</p>
             </div>
 
             

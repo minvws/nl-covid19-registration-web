@@ -1,13 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
-use App\Models\User;
 use App\Services\UziService;
 use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Log;
 use MinVWS\PUZI\Exceptions\UziException;
 use Symfony\Component\HttpFoundation\Response;
 

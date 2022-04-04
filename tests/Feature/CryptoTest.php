@@ -1,18 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature;
 
 use App\Models\Organisation;
 use App\Models\User;
 use App\Models\Vaccination;
-use App\Rules\Base64;
-use gnupg;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Notification;
 use SodiumException;
 use Tests\TestCase;
 
@@ -48,7 +46,7 @@ class CryptoTest extends TestCase
                 'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
                 'vaccine_name' => base64_encode($this->faker->name),
                 'vaccination_number' => base64_encode($this->faker->name),
-                'vaccination_booster' => base64_encode($this->faker->boolean),
+                'vaccination_booster' => base64_encode((string)$this->faker->boolean),
                 'agb_code' => base64_encode($this->faker->bankAccountNumber),
                 'applicator' => base64_encode($this->faker->name),
                 'applicator_function' => base64_encode($this->faker->title),
@@ -58,7 +56,7 @@ class CryptoTest extends TestCase
                 'prefix_surname' => base64_encode($this->faker->name),
                 'island_code' => base64_encode("3001"),
                 'street_name' => base64_encode($this->faker->city),
-                'row_number' => base64_encode($this->faker->randomNumber(3)),
+                'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'filename' => base64_encode('foo.csv'),
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
@@ -108,12 +106,12 @@ class CryptoTest extends TestCase
         $date = base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s'));
         $vaccineName = base64_encode($this->faker->name);
         $vaccinationNumber = base64_encode($this->faker->name);
-        $booster = base64_encode(1);
+        $booster = base64_encode('1');
         $abgCode = base64_encode($this->faker->bankAccountNumber);
         $applicator = base64_encode($this->faker->name);
         $function = base64_encode($this->faker->title);
         $selectionCriterion = base64_encode($this->faker->name);
-        $row_number = base64_encode($this->faker->randomNumber(3));
+        $row_number = base64_encode((string)$this->faker->randomNumber(3));
         $sedula = base64_encode($this->faker->bankAccountNumber);
         $first_name = base64_encode($this->faker->name);
         $prefix_surname = base64_encode($this->faker->name);
@@ -242,12 +240,12 @@ class CryptoTest extends TestCase
         $date = base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s'));
         $vaccineName = base64_encode($this->faker->name);
         $vaccinationNumber = base64_encode($this->faker->name);
-        $booster = base64_encode(1);
+        $booster = base64_encode('1');
         $abgCode = base64_encode($this->faker->bankAccountNumber);
         $applicator = base64_encode($this->faker->name);
         $function = base64_encode($this->faker->title);
         $selectionCriterion = base64_encode($this->faker->name);
-        $row_number = base64_encode($this->faker->randomNumber(3));
+        $row_number = base64_encode((string)$this->faker->randomNumber(3));
         $sedula = base64_encode($this->faker->bankAccountNumber);
         $first_name = base64_encode($this->faker->name);
         $prefix_surname = base64_encode($this->faker->name);

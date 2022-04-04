@@ -1,1 +1,2 @@
 type;bsn;zorgnummer;surname;date_of_birth;date_of_vaccination;lot_number;location;note;vaccine_name;vaccination_number;agb_code;applicator;applicator_function;selection_criterion;vaccination_booster
+bsn;037122009;zorgnummer;Achternaam;2000;01-03-2021;300042698;Den Haag;note;COVID-19 VACCIN MODERNA INJVLST 0,5ML;1;48485816;applicator;applicator_function;1;1

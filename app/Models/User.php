@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Models\Casts\LowerCast;
@@ -18,6 +20,7 @@ use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use Kyslik\ColumnSortable\Sortable;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 
@@ -36,7 +39,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string|null $two_factor_recovery_codes
  * @property bool $is_admin
  * @property bool $onboarded
- * @property string|null $password_updated_at
+ * @property Carbon|string|null $password_updated_at
  * @property int|null $created_by
  * @property bool $active
  * @property Carbon|null $last_login_at
@@ -78,6 +81,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @method static Builder|User whereTwoFactorRecoveryCodes($value)
  * @method static Builder|User whereTwoFactorSecret($value)
  * @method static Builder|User whereUpdatedAt($value)
+ * @method static Builder|User sortable($defaultParameters = null)
  * @mixin Eloquent
  */
 class User extends Authenticatable
@@ -86,6 +90,7 @@ class User extends Authenticatable
     use Notifiable;
     use TwoFactorAuthenticatable;
     use Encrypted;
+    use Sortable;
 
     /**
      * The attributes that are mass assignable.

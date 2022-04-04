@@ -1,18 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature;
 
 use App\Models\Dossier;
 use App\Models\Organisation;
 use Config;
 use Tests\TestCase;
-use App\Models\User;
-use App\Models\Vaccination;
-use MinVWS\PUZI\UziConstants;
-use Illuminate\Support\Carbon;
-use App\Models\UserNotification;
-use App\Providers\DossierServiceProvider;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -100,7 +95,7 @@ class DossierControllerTest extends TestCase
             'date_of_birth' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
             'date_of_vaccination' => base64_encode($this->faker->dateTimeThisMonth->format('Y-m-d H:i:s')),
             'vaccine_name' => base64_encode($this->faker->name),
-            'health_declaration' => base64_encode(1),
+            'health_declaration' => base64_encode('1'),
             'vaccination_number' => base64_encode($this->faker->name),
             'vaccination_booster' => base64_encode($this->faker->name),
             'agb_code' => base64_encode($this->faker->bankAccountNumber),

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature;
 
 use App\Models\Organisation;
@@ -114,7 +116,7 @@ class UserNotificationTest extends TestCase
         $user = $this->setupUser();
         $this->actingAs($user)
             ->get(config('routes.notifications'))
-            ->assertRedirect(config('routes.vaccinations') . '/create');
+            ->assertRedirect('home');
     }
 
     /**
@@ -132,7 +134,7 @@ class UserNotificationTest extends TestCase
         $user = $this->setupUser();
         $this->actingAs($user)
             ->get(config('routes.notifications'))
-            ->assertRedirect(config('routes.vaccinations') . '/create');
+            ->assertRedirect('home');
     }
 
     /**

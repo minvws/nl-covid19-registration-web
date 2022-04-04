@@ -1,4 +1,4 @@
-@import "manon-yellow.css"; /* v3.0.0 */
+@import "manon-yellow.css"; /* v3.0.3 */
 
 /* TODO: remove when specificity is fixed in Manon */
 .hidden,
@@ -168,9 +168,4 @@ form button.action-button {
         height: 5.75rem;
         width: calc(5.75rem * 75 / 97);
     }
-}
-
-/* Hiding home icon within nav because zkvi and brba do not have a home */
-body > header nav ul li:first-child a:before {
-    display: none;
 }

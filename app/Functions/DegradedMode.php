@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\Support\Env;
+declare(strict_types=1);
 
 /**
  * This blade function will return true when the "degraded" file exists.

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     // Time in seconds before system automatically logs you out
     'idle_timeout'   => env('IDLE_TIMEOUT', 7200),

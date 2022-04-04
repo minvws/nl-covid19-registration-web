@@ -1,10 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Unit\Http\Middleware;
 
-use App\Http\Middleware\AdminsOnly;
 use App\Http\Middleware\FeatureFlag;
-use App\Models\User;
 use App\Services\FeatureFlagging\FeatureFlaggingServiceInterface;
 use Illuminate\Http\Request;
 use Mockery;

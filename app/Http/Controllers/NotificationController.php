@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use Notifications;
@@ -33,7 +35,7 @@ class NotificationController extends BaseController
         /** @var User $user */
         $user = Auth::user();
         if (!$user->hasUnresolvedNotifications()) {
-            return redirect()->route(config('routes.vaccinations') . '.create');
+            return redirect()->route('home');
         }
 
         return view('notifications.index');

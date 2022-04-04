@@ -133,7 +133,7 @@ jobs:
         ZKVI_PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
         LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
       run: |
-        python -m robot -d tests/robot_framework/results -x outputxunit.xml -i BRBAORZKVI tests/robot_framework
+        python -m robot -d tests/robot_framework/results -x outputxunit.xml -i CI -v headless:true tests/robot_framework
     - name: Upload RF test results
       uses: actions/upload-artifact@v1
       if: always()

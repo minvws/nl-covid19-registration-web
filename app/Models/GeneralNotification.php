@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -123,6 +125,11 @@ class GeneralNotification extends Model
                         });
                     });
             });
+    }
+
+    public function getPurifiedDescriptionAttribute(): string
+    {
+        return nl2br(htmlentities($this->description, ENT_NOQUOTES | ENT_SUBSTITUTE));
     }
 
     public function getReadableCategoryAttribute(): string

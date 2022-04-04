@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use App\Http\Requests\LookupBsnRequest;
@@ -52,14 +54,14 @@ class DossierService
     }
 
     /**
-     * Import dossiers
+     * Create dossier
      *
      * @param array $data
      * @param User $user
      * @return Dossier|false
      * @throws Exception
      */
-    public function import(array $data, User $user)
+    public function create(array $data, User $user)
     {
         $bsn_external = $data['bsn_external'] ?? null;
 
@@ -96,6 +98,52 @@ class DossierService
         } catch (JsonException $e) {
             return false;
         }
+    }
+
+    /**
+     * Import dossiers
+     *
+     * @param array $dossiers
+     * @param User $user
+     * @return array
+     */
+    public function import(array $dossiers, User $user)
+    {
+        $errors = [];
+        foreach ($dossiers as $idx => $data) {
+            \DB::beginTransaction();
+
+            /** @var Dossier|null $dossier */
+            $dossier = null;
+            if ($data['dossier_id']) {
+                $dossier = Dossier::whereDossierId($data['dossier_id'])->first();
+                if (!$dossier) {
+                    $errors[$idx] = __("Dossier ID not found: :dossierId", ["dossierId" => $data['dossier_id']]);
+                }
+            } else {
+                $response = $this->create($data, $user);
+                if ($response instanceof Dossier) {
+                    $dossier = $response;
+                } else {
+                    $errors[$idx] = __("Dossier import was unsuccessful");
+                }
+            }
+
+            if ($dossier) {
+                $data['dossier_id'] = $dossier->dossier_id;
+                $vaccinationErrors = \Vaccinations::import([$data], $user);
+                if (count($vaccinationErrors)) {
+                    $errors[$idx] = $vaccinationErrors[0];
+                    \DB::rollBack();
+                } else {
+                    // Only save dossier if vaccine is created correctly
+                    \DB::commit();
+                }
+            } else {
+                \DB::rollBack();
+            }
+        }
+        return $errors;
     }
 
     /**

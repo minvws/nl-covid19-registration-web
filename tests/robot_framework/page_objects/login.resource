@@ -1,15 +1,7 @@
-* Variables *
-${url_env}              http://localhost:8000
-${url_login}            ${url_env}/login
-${url_vaccination}      ${url_env}/vaccinations/create
-${url_create_user}      ${url_env}/users/create
-${url_create_dossier}   ${url_env}/dossier/create
-
-
 * Keywords *
 I login as user: ${user_type}
-    Set Test Variable  ${current_user}  ${USER_DICT["${user_type}"]}
-    Go To           ${url_login}
+    Set Suite Variable  ${current_user}  ${USER_DICT["${user_type}"]}
+    Go To           ${base_url}
     Fill Text       id=email        ${current_user["user_email"]}
     Fill Secret     id=password     $current_user["user_password"]
     Click           id=submitLogin

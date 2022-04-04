@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\InspectionRequestController;
 
 return [
     'login' => 'login',
     'logout' => 'logout',
+    'home' => 'home',
     'vaccinations' => 'vaccinations',
     'dossier' => 'dossier',
     'users' => 'users',

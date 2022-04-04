@@ -3,6 +3,10 @@
         <div>
             <h1>{{ __('Create medical dossier') }}</h1>
 
+            <a id="import-link" href="{{ route(config('routes.dossier').'.import') }}" class="ro-tekst-button">
+                {{ __('Import CSV') }}
+            </a>
+
             <form
                 class="horizontal-view help"
                 id="import-dossier"
@@ -305,7 +309,7 @@
                                     name="selection_criterion"
                                     aria-describedby="selection_criterion_error"
                                     value="">
-                                <label for="selection_criterion_0">{{ __('Geen') }}</label>
+                                <label for="selection_criterion_0">{{ __('Nonspecified') }}</label>
                             </div>
 
                             <div>
@@ -315,7 +319,7 @@
                                     name="selection_criterion"
                                     aria-describedby="selection_criterion_error"
                                     value="1">
-                                <label for="selection_criterion_1">{{ __('Medisch') }}</label>
+                                <label for="selection_criterion_1">{{ __('Medical') }}</label>
                             </div>
                             <div>
                                 <input
@@ -325,7 +329,7 @@
                                     aria-describedby="selection_criterion_error"
                                     value="2"
                                     checked>
-                                <label for="selection_criterion_2">{{ __('Beroeps') }}</label>
+                                <label for="selection_criterion_2">{{ __('Occupational') }}</label>
                             </div>
                             <div>
                                 <input
@@ -334,7 +338,7 @@
                                     name="selection_criterion"
                                     aria-describedby="selection_criterion_error"
                                     value="3">
-                                <label for="selection_criterion_3">{{ __('Leeftijd') }}</label>
+                                <label for="selection_criterion_3">{{ __('Age') }}</label>
                             </div>
                             <x-input-error for="selection_criterion" id="selection_criterion_error" />
                         </div>

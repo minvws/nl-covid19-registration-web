@@ -1,15 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature;
 
 use Config;
 use Tests\TestCase;
-use App\Models\User;
 use App\Models\Vaccination;
 use MinVWS\PUZI\UziConstants;
 use Illuminate\Support\Carbon;
 use App\Models\UserNotification;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -116,7 +116,7 @@ class VaccinationApiControllerTest extends TestCase
         $response->assertStatus(200);
         $response->assertJson(['errors' => [], 'data' => []]);
 
-        $this->assertCount(20, vaccination::all());
+        $this->assertCount(20, Vaccination::all());
     }
 
     public function testInvalidUziCertificateUpload(): void
@@ -389,7 +389,7 @@ class VaccinationApiControllerTest extends TestCase
             'pubkey' => config('crypto.pubkey_client'),
             // Random number could return row number 0 which is not valid
             // Adding +1 here as a workaround
-            'row_number' => base64_encode($this->faker->randomNumber(3) + 1),
+            'row_number' => base64_encode((string)($this->faker->randomNumber(3) + 1)),
             'filename' => base64_encode('foo.csv'),
         ];
     }
