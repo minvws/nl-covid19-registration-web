@@ -245,6 +245,12 @@ export const fetchEncryptedNotifications = async () => {
 
     loadingElement.classList.add("hidden");
 
+    if (Object.keys(myDecryptedNotifications).length) {
+        document.getElementById("myNotificationHeader").focus();
+    } else if (Object.keys(decryptedNotifications).length) {
+        document.getElementById("notificationHeader").focus();
+    }
+
     // Add change handler for 'resolved' checkbox
     Array.from(document.forms).forEach(function (form) {
         form.addEventListener("change", function () {

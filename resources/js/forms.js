@@ -347,6 +347,14 @@ export const initForms = async () => {
                 setFieldValidation(event.target, "");
             }
         });
+
+        registerVaccinationForm["allow_agb_code"].addEventListener(
+            "click",
+            function () {
+                // Reset html5 validation so it does not block form submit
+                document.querySelector("#agb_code").setCustomValidity("");
+            }
+        );
     }
 
     // Add submit handler for csv file import
@@ -478,7 +486,7 @@ export const initForms = async () => {
                 setFormMessage(
                     bsnLookupStatus,
                     __(
-                        "In order to submit the form you have to request the name first"
+                        "In order to submit the form you have to retrieve the name first"
                     )
                 );
                 requestDataButton.scrollIntoView();

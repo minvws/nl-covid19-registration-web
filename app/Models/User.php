@@ -243,7 +243,7 @@ class User extends Authenticatable
      */
     public function profileId(): string
     {
-        $sha = hash_hmac('sha256', $this->email, env('PROFILE_PASSPHRASE'));
+        $sha = hash_hmac('sha256', $this->email, env('PROFILE_PASSPHRASE', ''));
 
         return substr($sha, 0, 8);
     }

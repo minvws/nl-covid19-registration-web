@@ -77,7 +77,7 @@
                     </div>
 
                     <x-button type="button" id="requestData">
-                        {{ __('Request name data') }}
+                        {{ __('Retrieve name') }}
                     </x-button>
 
                     {{-- Content provided via JavaScript --}}

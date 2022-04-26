@@ -1,4 +1,4 @@
-# Branie aka harrie-3
+# nl-covid19-registration-web
 
 ![Code Coverage php](https://stinkiewinkie.nl/badges/branie_php_code_coverage.svg)
 ![Code Coverage node](https://stinkiewinkie.nl/badges/branie_node_code_coverage.svg)
@@ -78,7 +78,7 @@ make test
 
 For more specific testing, see [our testing docs](docs/testing.md).
 
-# TLS connectivity between harrie-3 and postgres
+# TLS connectivity between nl-covid19-registration-web and postgres
     
 Add the following to your .env:
 
@@ -90,7 +90,7 @@ Add the following to your .env:
 postgres_ca.crt is the CA certificate from the postgres server.
 postgres-harrie3.* are the key and certificate that is created by the ca certificate.
 
-When using harrie0 for local development, you can copy these files from the /ssl directory from that repository.
+When using nl-covid19-registration-stack for local development, you can copy these files from the /ssl directory from that repository.
 Note that the key file permissions must be 0600 and readable for www-data (33).
 
 To do this, try the following:

@@ -13,7 +13,7 @@
                 <p>{{ __('Notifications loading') }}</p>
             </div>
 
-            <h3>{{ __('My notifications') }}</h3>
+            <h3 id="myNotificationHeader" tabindex="-1">{{ __('My notifications') }}</h3>
             {{-- Content provided via JavaScript --}}
             <div id="myNotificationContainer">
                 <p class="hidden confirmation" role="group">
@@ -21,7 +21,7 @@
                 </p>
             </div>
 
-            <h3>{{ __('Colleague notifications') }}</h3>
+            <h3 id="notificationHeader" tabindex="-1">{{ __('Colleague notifications') }}</h3>
             {{-- Content provided via JavaScript --}}
             <div id="notificationContainer">
                 <p class="hidden confirmation" role="group">
