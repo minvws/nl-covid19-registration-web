@@ -28,7 +28,7 @@ Admin can deactivate user
 
 Deactivated user cannot login
     When I login as user: new_user
-    Then I see error message: Geen toegang
+    Then I see error message: Uw account is gedeactiveerd
 
 Admin can reactivate user
     Given I login as user: admin

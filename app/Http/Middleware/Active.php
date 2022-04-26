@@ -43,6 +43,6 @@ class Active
             'ip_address' => request()->ip()
         ]);
 
-        abort(403, 'Access denied');
+        abort(424, 'Access denied');
     }
 }

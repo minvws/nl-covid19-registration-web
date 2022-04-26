@@ -136,6 +136,15 @@ class UserController extends BaseController
         $user->active = !$user->active;
         $user->save();
 
+        // Deactivate all underlying users if this user is an admin
+        if (!$user->active && $user->is_admin) {
+            foreach ($user->createdUsers()->where('active', true)->get() as $createdUser) {
+                /** @var User $createdUser */
+                $createdUser->active = false;
+                $createdUser->save();
+            }
+        }
+
         $msg = $user->active ? 'User set to active' : 'User set to inactive';
 
         return redirect()->route(config('routes.users') . '.create')
