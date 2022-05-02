@@ -165,11 +165,6 @@ class UserController extends BaseController
         /** @var User $user */
         $user = $loggedInUser->users()->findOrFail($user->id);
 
-        if ($user->onboarded) {
-            return redirect()->route(config('routes.users') . '.create')
-                ->with('success', __('User already onboarded!'));
-        }
-
         return view('users.edit')
             ->with('user', $user);
     }
@@ -188,10 +183,6 @@ class UserController extends BaseController
 
         /** @var User $user */
         $user = $loggedInUser->users()->findOrFail($user->id);
-        if ($user->onboarded) {
-            return redirect()->route(config('routes.users') . '.create')
-                ->with('success', __('User already onboarded!'));
-        }
 
         // Generate new password
         $password = $this->passwordGenerator->generate();

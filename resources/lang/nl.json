@@ -439,5 +439,6 @@
     "Get started": "Direct aan de slag",
     "Related websites": "Gerelateerde websites",
     "BRBA welcome page explanation": "De webapplicatie BRBA biedt een eenvoudige manier om de vaccinaties in het kader van de COVID19-campagne te registreren voor analyse door het RIVM. De registratie wordt gedaan op basis van de <a href='https://lci.rivm.nl/richtlijnen/covid-19-vaccinatie'>Uitvoeringsrichtlijn COVID-19-vaccinatie van het RIVM</a>. Het doel van de webapplicatie BRBA is om het invoeren en registreren van vaccinaties eenvoudig te maken.",
-    "ZKVI welcome page explanation": "ZKVI is een eenvoudig registratiesysteem en datakluis voor het invoeren van vaccinaties. Het is een flexibel systeem dat minimale handelingen nodig heeft. ZKVI wordt als werkend systeem en als open source broncode onder de <a href='https://ec.europa.eu/info/european-union-public-licence_en'>EUPL</a> licentie beschikbaar gemaakt."
+    "ZKVI welcome page explanation": "ZKVI is een eenvoudig registratiesysteem en datakluis voor het invoeren van vaccinaties. Het is een flexibel systeem dat minimale handelingen nodig heeft. ZKVI wordt als werkend systeem en als open source broncode onder de <a href='https://ec.europa.eu/info/european-union-public-licence_en'>EUPL</a> licentie beschikbaar gemaakt.",
+    "Your account is not authorized to perform usermanagement on that particular account": "Uw account is niet geautoriseerd om gebruikersbeheer uit te voeren op dat specifieke account"
 }

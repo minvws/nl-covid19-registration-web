@@ -70,7 +70,7 @@
                         <x-button id="submitRegisterUser">{{ __('Register') }}</x-button>
                     </form>
 
-                    @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->exists() && old('email') != Auth::User()->email)
+                    @if(Auth::User()->users()->whereEmail(old('email'))->exists() && old('email') != Auth::User()->email)
                         <h2>{{ __('Manage existing user') }}</h2>
                         {{-- TODO fix actual regenerate action --}}
                         <form

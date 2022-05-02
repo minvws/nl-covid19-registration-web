@@ -45,6 +45,14 @@ class UserStoreRequest extends FormRequest
         ];
     }
 
+    public function messages()
+    {
+        return [
+            'email.unique' => __('Your account is not authorized to perform usermanagement on that particular account'),
+        ];
+    }
+
+
     /**
      * Prepare the data for validation.
      *

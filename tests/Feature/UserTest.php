@@ -134,7 +134,7 @@ class UserTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->get('/' . config('routes.users') . '/' . $newUser->id . '/edit');
-        $response->assertStatus(302);
+        $response->assertStatus(200);
     }
 
     /**

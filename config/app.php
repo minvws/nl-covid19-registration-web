@@ -251,7 +251,6 @@ return [
         Illuminate\Redis\RedisServiceProvider::class,
         Illuminate\Auth\Passwords\PasswordResetServiceProvider::class,
         Illuminate\Session\SessionServiceProvider::class,
-        Illuminate\Translation\TranslationServiceProvider::class,
         Illuminate\Validation\ValidationServiceProvider::class,
         Illuminate\View\ViewServiceProvider::class,
 
@@ -277,6 +276,7 @@ return [
         App\Providers\GuzzleHttpClientServiceProvider::class,
         App\Providers\UziPhpLaravelConfigurationServiceProvider::class,
         App\Providers\GeneralNotificationServiceProvider::class,
+        App\Providers\TranslationServiceProvider::class,
     ],
 
     /*

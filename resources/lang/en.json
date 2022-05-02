@@ -359,5 +359,6 @@
     "Account close request": "Account close request",
     "I understand that my account will be closed and I will not be able to login afterwards": "I understand that my account will be closed and I will not be able to login afterwards",
     "Close my account": "Close my account",
-    "explanation": "toelichting"
+    "explanation": "toelichting",
+    "Your account is not authorized to perform usermanagement on that particular account": "Your account is not authorized to perform usermanagement on that particular account"
 }
