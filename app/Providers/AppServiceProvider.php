@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Services\VaccinationNumber\VaccinationNumberFormatter;
+use App\Services\VaccinationNumber\VaccinationNumberFormatterInterface;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
 
@@ -39,5 +42,7 @@ class AppServiceProvider extends ServiceProvider
         Validator::extend('commonlist', 'App\Validators\CommonList@check');
         Validator::extend('not_numeric', 'App\Validators\NotNumeric@check');
         Validator::extend('similarity', 'App\Validators\Similarity@check');
+
+        App::singleton(VaccinationNumberFormatterInterface::class, VaccinationNumberFormatter::class);
     }
 }

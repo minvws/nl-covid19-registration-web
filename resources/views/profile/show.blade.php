@@ -86,10 +86,17 @@
         @if(Auth::user()->password_updated_at !== null)
             <div>
                 <h1>{{ __('Account close request') }}</h1>
-                <p class="warning" role="group" aria-label="{{__('warning') }}">
-                    <span>{{__('Warning') }}:</span>
-                    {{ __('Account close info') }}
-                </p>
+                @if($user->hasUnresolvedNotifications())
+                    <p class="explanation" role="group" aria-label="{{__('Explanation') }}">
+                        <span>{{__('Explanation') }}:</span>
+                        {{ __('You cannot close your account until you have resolved all outstanding notifications') }}
+                    </p>
+                @else
+                    <p class="warning" role="group" aria-label="{{__('warning') }}">
+                        <span>{{__('Warning') }}:</span>
+                        {{ __('Account close info') }}
+                    </p>
+                @endif
                 <form
                     class="horizontal-view"
                     method="post"

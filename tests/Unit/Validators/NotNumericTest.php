@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 class NotNumericTest extends TestCase
 {
-    public function correctProvider()
+    public function correctProvider(): array
     {
         return [
             [ 'foo1' ],
@@ -25,7 +25,7 @@ class NotNumericTest extends TestCase
         ];
     }
 
-    public function incorrectProvider()
+    public function incorrectProvider(): array
     {
         return [
             [ '11111' ],
@@ -42,9 +42,9 @@ class NotNumericTest extends TestCase
 
     /**
      * @dataProvider correctProvider
-     * @param $value
+     * @param string $value
      */
-    public function testNotNumericsCorrect($value)
+    public function testNotNumericsCorrect($value): void
     {
         $rule = new NotNumeric();
 
@@ -54,9 +54,9 @@ class NotNumericTest extends TestCase
 
     /**
      * @dataProvider incorrectProvider
-     * @param $value
+     * @param string $value
      */
-    public function testNotNumericsIncorrect($value)
+    public function testNotNumericsIncorrect($value): void
     {
         $rule = new NotNumeric();
 

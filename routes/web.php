@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuditTrailRequestController;
+use App\Http\Controllers\Auth\UziMaxController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DossierController;
 use App\Http\Controllers\GeneralNotificationController;
@@ -276,7 +277,7 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
     }
 
     if (config('uzi.max_enabled')) {
-        Route::get('/uzi-max-login', [\Minvws\UziPhpLaravel\UziController::class, 'get'])
+        Route::get('/uzi-max-login', [UziMaxController::class, 'login'])
             ->middleware(['guest'])
             ->name('uzi-max.login');
     }

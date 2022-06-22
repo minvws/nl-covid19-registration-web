@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 class CommonlistTest extends TestCase
 {
-    public function correctProvider()
+    public function correctProvider(): array
     {
         return [
             [ 'beheer1235252' ],
@@ -19,7 +19,7 @@ class CommonlistTest extends TestCase
         ];
     }
 
-    public function incorrectProvider()
+    public function incorrectProvider(): array
     {
         return [
             [ 'beheer01' ],
@@ -31,9 +31,9 @@ class CommonlistTest extends TestCase
 
     /**
      * @dataProvider correctProvider
-     * @param $value
+     * @param string $value
      */
-    public function testNumericsCorrect($value)
+    public function testNumericsCorrect($value): void
     {
         $rule = new CommonList();
 
@@ -43,9 +43,9 @@ class CommonlistTest extends TestCase
 
     /**
      * @dataProvider incorrectProvider
-     * @param $value
+     * @param string $value
      */
-    public function testNumericsIncorrect($value)
+    public function testNumericsIncorrect($value): void
     {
         $rule = new CommonList();
 

@@ -120,3 +120,65 @@ branie logo in staging, you can click on the logo so it will change into the cor
 ## Running tests in parallel
 It's currently not possible to run tests in parallel.
 
+## Running Robot Framework frontend tests
+### Test types
+The Robot Framework tests are mainly frontend (browser) tests, but are also used to:
+- Call API endpoints and assert the response
+- Query Postgres databases and assert values (rows/columns)
+- Read pdf's (convert to text) and assert values
+- Read QR codes
+- Unzip files
+- Read .cvs files (for example as test input data)
+
+The tests are devided in 2 types, CI and E2E.
+
+**CI tests**
+Are used to build the frontend code, connect to a local PostgreSQL database and run the frontend functionality in a isolated state (de backend dependencies). The CI tests run on with every pull request and are mandatory for merging.
+
+**E2E tests**
+Are used to run on acceptance environment and thus use the "real" backends and databases. There tests can only be run manually from git Github actions.
+### Prerequisites:
+- Python >3, <3.9
+- Build the FE code:
+  - `composer install` for installing php dependencies
+  - `npm run build` for building the frontend code
+- `php artisan serve` for running the frontend on `http://localhost:8000`
+- Install postgreSQL, visit: `https://www.postgresql.org/download/`
+- Add database to your local postgreSQL (see .env for database name)
+
+### Installation
+What we are installing:
+- Robot Framework
+- Robot Framework Browser (for browser automation)
+- Robot Framework Archive (for unpacking .zips)
+- Robot Framework DebugLibrary (for pausing tests in between steps)
+- Robot Framework OTP (for handling 2FA codes)
+- Robot Framework PDF (for reading text from .pdfs)
+- qrcode (python library for reading QR code images)
+
+To install the Robot Framework dependencies, first run:
+`make install-rf`
+
+
+### Run tests local
+Start the tests locally:
+Use `make test-rf` to run all tests (headless).
+Use `make test-rf/<tag>` to run only tests with given tag (headless).
+Use `make test-rf-head` to run only tests with given tag (with browser open for debugging).
+
+In the pipeline we use: `make test-rf/ci` to run all tests tagged `ci`.
+
+### Run tests against acceptance environments
+Prerequisites:
+Add 3 environment variables for every application to run the tests on acceptance environment (use your own credentials). For example:
+**CKVP**
+- USERNAME_CKVP
+- PASSWORD_CKVP
+- OTP_SECRET_CKVP
+
+**HKVI**
+- USERNAME_HKVI
+- PASSWORD_HKVI
+- OTP_SECRET_HKVI
+
+To run the E2E tests on acceptance environment, use: `make test-rf/E2E`.

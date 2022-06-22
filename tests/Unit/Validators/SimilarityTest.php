@@ -13,7 +13,7 @@ use Tests\TestCase;
 
 class SimilarityTest extends TestCase
 {
-    public function correctProvider()
+    public function correctProvider(): array
     {
         return [
             [ 'foobar' ],
@@ -24,7 +24,7 @@ class SimilarityTest extends TestCase
         ];
     }
 
-    public function incorrectProvider()
+    public function incorrectProvider(): array
     {
         return [
             [ 'john3' ],
@@ -41,7 +41,7 @@ class SimilarityTest extends TestCase
 
     /**
      * @dataProvider correctProvider
-     * @param $value
+     * @param string $value
      */
     public function testSimilarityCorrect($value)
     {
@@ -58,9 +58,9 @@ class SimilarityTest extends TestCase
 
     /**
      * @dataProvider incorrectProvider
-     * @param $value
+     * @param string $value
      */
-    public function testSimilarityIncorrect($value)
+    public function testSimilarityIncorrect($value): void
     {
         $rule = new Similarity();
 
@@ -74,7 +74,7 @@ class SimilarityTest extends TestCase
         $this->assertFalse($rule->check('password', $value, null, $validator));
     }
 
-    public function testNoUser()
+    public function testNoUser(): void
     {
         $rule = new Similarity();
         Auth::shouldReceive('user')->andReturnNull();

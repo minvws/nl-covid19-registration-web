@@ -1,5 +1,4 @@
 import { importRows, onCsvUpload, validatedRows } from "./csv";
-import { logout } from "./logout";
 import { getFormData } from "./util";
 import { validateBackend, validateRecord, validTypes } from "./validate";
 import { date, normalizeRecord, vaccinationBatches } from "./normalize";
@@ -60,15 +59,17 @@ function setOldInputs() {
     for (const field of remember) {
         let data = sessionStorage.getItem(field);
         if (!data) continue;
-        let input = document.querySelector("input[name=" + field + "]");
-        if (!input) continue;
-        if (input.type === "radio") {
+        let formElement = document.querySelector(
+            "input[name=" + field + "],select[name=" + field + "]"
+        );
+        if (!formElement) continue;
+        if (formElement.type === "radio") {
             setOldRadioInput(field, data);
             continue;
         }
-        input.value = data;
-        if (input.type === "checkbox") {
-            input.checked = data === "on";
+        formElement.value = data;
+        if (formElement.type === "checkbox") {
+            formElement.checked = data === "on";
         }
     }
 }
@@ -177,19 +178,22 @@ async function submitRegisterVaccination(event) {
 
     // Iterate through fields to remember
     for (const field of remember) {
-        let input = document.querySelector("input[name=" + field + "]");
-        if (!input) continue;
+        let formElement = document.querySelector(
+            "input[name=" + field + "],select[name=" + field + "]"
+        );
 
-        let value = input.value;
-        if (input.type === "radio") {
+        if (!formElement) continue;
+
+        let value = formElement.value;
+        if (formElement.type === "radio") {
             let input = document.querySelector(
                 "input[name=" + field + "]:checked"
             );
             if (!input) continue;
             value = input.value;
         }
-        if (input.type === "checkbox") {
-            value = input.checked ? "on" : null;
+        if (formElement.type === "checkbox") {
+            value = formElement.checked ? "on" : null;
         }
 
         // Update local storage
@@ -529,6 +533,13 @@ export const initForms = async () => {
                 setFieldValidation(event.target, "");
             }
         });
+
+        const vaccineNameField = document.getElementById("vaccine_name");
+        vaccineNameField.addEventListener("change", () => {
+            // Reset the lot number validation
+            const lotNumberField = document.getElementById("lot_number");
+            setFieldValidation(lotNumberField, "");
+        });
     }
 
     // Add audit trail request form
@@ -550,11 +561,6 @@ export const initForms = async () => {
         );
     }
     initAuditTrailFilters();
-
-    const logoutLink = document.querySelector("#logout");
-    if (logoutLink) {
-        logoutLink.addEventListener("click", logout);
-    }
 
     const showTempPassword = document.querySelector("#tempPasswordButton");
     if (showTempPassword) {

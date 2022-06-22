@@ -234,6 +234,31 @@ class UserController extends BaseController
                 ->with("error", __("Close account requested already"));
         }
 
+        if (
+            $user->organisation &&
+            $user->users()
+                ->whereActive(true)
+                ->exists() &&
+            $user->organisation->users()
+                ->whereIsAdmin(true)
+                ->whereActive(true)
+                ->whereNotIn("id", [$user->id])
+                ->doesntExist()
+        ) {
+            return redirect()->route('user-profile-information.update')
+                ->with("error", __("You cannot close your account because you have active registrants"));
+        }
+
+        if (
+            $user->hasUnresolvedNotifications()
+        ) {
+            return redirect()->route('user-profile-information.update')
+                ->with(
+                    "error",
+                    __("You cannot close your account until you have resolved all outstanding notifications")
+                );
+        }
+
         AccountJob::create([
             "email" => $user->email,
             "user_table" => $user->is_admin ? "administrators" : "registrants",

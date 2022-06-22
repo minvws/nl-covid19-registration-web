@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Services;
 
-use App\Services\UziLoginCallbackHandler;
+use App\Services\UziMax\UziMaxLoginCallbackHandler;
+use App\Services\UziMax\UziUser;
 use MinVWS\PUZI\Laravel\Exceptions\UziException;
-use Minvws\UziPhpLaravel\UziUser;
 use Tests\TestCase;
 
 /**
- * Class UziServiceTest.
+ * Class UziMaxLoginCallbackHandlerTest.
  *
  * @author rick@rl-webdiensten.nl
  */
-class UziLoginCallbackHandlerTest extends TestCase
+class UziMaxLoginCallbackHandlerTest extends TestCase
 {
     public function testUziNumberMayNotBeEmpty(): void
     {
@@ -31,7 +31,7 @@ class UziLoginCallbackHandlerTest extends TestCase
             roleCodes: [],
         );
 
-        $uziLoginCallbackHandler = new UziLoginCallbackHandler();
+        $uziLoginCallbackHandler = new UziMaxLoginCallbackHandler();
         $uziLoginCallbackHandler->handleUziLogin($uziUser);
     }
 }

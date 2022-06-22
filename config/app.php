@@ -274,7 +274,7 @@ return [
         App\Providers\DossierServiceProvider::class,
         App\Providers\InspectionRequestProvider::class,
         App\Providers\GuzzleHttpClientServiceProvider::class,
-        App\Providers\UziPhpLaravelConfigurationServiceProvider::class,
+        App\Providers\UziMaxConfigurationServiceProvider::class,
         App\Providers\GeneralNotificationServiceProvider::class,
         App\Providers\TranslationServiceProvider::class,
     ],

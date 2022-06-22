@@ -2,6 +2,7 @@ import { readFileSync } from "fs";
 import { basename, resolve } from "path";
 import { parseCsvFile, ParseError, ValidationError } from "./csv";
 import { createVaccineNameSelect } from "./__test/helpers/vaccine-name-select-helper";
+import { createVaccineNumberElement } from "./__test/helpers/vaccine-number-helper";
 
 describe("Parse Vaccination CSV", () => {
     createVaccineNameSelect();
@@ -191,6 +192,8 @@ describe("Parse Vaccination CSV", () => {
     });
 
     test("ParseError: similarity-columns.csv", async () => {
+        createVaccineNumberElement();
+
         expect.assertions(2);
         try {
             const file = readMockFile("./__test/similarity-columns.csv");

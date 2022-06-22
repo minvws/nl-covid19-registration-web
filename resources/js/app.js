@@ -7,6 +7,7 @@ import { startTimers } from "./timers";
 import { fetchEncryptedNotifications } from "./notifications";
 import { fetchEncryptedInspectionRequests } from "./inspection-requests";
 import { fetchEncryptedAuditRequests } from "./audit-trails";
+import { logout } from "./logout";
 
 /**
  * Start idle timer and if possible pre-fil fields at page load.
@@ -17,12 +18,18 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchEncryptedNotifications();
     fetchEncryptedInspectionRequests();
     fetchEncryptedAuditRequests();
-});
 
-// Add submit handler to show-totp-link if found on page
-const el = document.getElementById("show-totp-token");
-el &&
-    el.addEventListener("click", (evt) => {
-        evt.preventDefault();
-        document.getElementById("totp-token").style.display = "block";
-    });
+    // Add logout handler
+    const logoutLink = document.querySelector("#logout");
+    if (logoutLink) {
+        logoutLink.addEventListener("click", logout);
+    }
+
+    // Add submit handler to show-totp-link if found on page
+    const el = document.getElementById("show-totp-token");
+    el &&
+        el.addEventListener("click", (evt) => {
+            evt.preventDefault();
+            document.getElementById("totp-token").style.display = "block";
+        });
+});

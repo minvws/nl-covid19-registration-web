@@ -28,7 +28,9 @@
                 <strong>{{ __('Never send CSV files with special personal details via e-mail.') }}</strong> {{ __('This leads to data leaks which need to be reported to the Data Protection Authority.') }}
             </p>
 
-            <form class="horizontal-view" id="import-vaccination" method="POST" action="{{ route('vaccinations.import') }}">
+            <form class="horizontal-view" id="import-vaccination" method="POST" action="{{ route('vaccinations.import') }}"
+                  data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
+                  data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}">
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">

@@ -13,7 +13,9 @@
                 name="import-dossier"
                 method="POST"
                 action="{{ route(config('routes.dossier').'.store') }}"
-                autocomplete="off">
+                autocomplete="off"
+                data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
+                data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}">
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="zkviPubKey" id="zkviPubkey" value="{{ config('crypto.zkvi_pubkey_client') }}">
                 <input type="hidden" name="type" id="type" value="dossier">
@@ -348,70 +350,13 @@
                         <legend for="vaccination_number">{{ __('Vaccination') }}</legend>
                         <div>
                             <x-required />
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="vaccination_number_1"
-                                    name="vaccination_number"
-                                    aria-describedby="vaccination_number_error"
-                                    value="1">
-                                <label for="vaccination_number_1">{{ __('First') }} {{ __('Vaccination') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="vaccination_number_2"
-                                    name="vaccination_number"
-                                    aria-describedby="vaccination_number_error"
-                                    value="2">
-                                <label for="vaccination_number_2">{{ __('Second') }} {{ __('Vaccination') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="vaccination_number_3"
-                                    name="vaccination_number"
-                                    aria-describedby="vaccination_number_error"
-                                    value="3">
-                                <label for="vaccination_number_3">{{ __('Third') }} {{ __('Vaccination') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="vaccination_number_4"
-                                    name="vaccination_number"
-                                    aria-describedby="vaccination_number_error"
-                                    value="4">
-                                <label for="vaccination_number_4">{{ __('Fourth') }} {{ __('Vaccination') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="vaccination_number_BS01"
-                                    name="vaccination_number"
-                                    aria-describedby="vaccination_number_error"
-                                    value="BS01">
-                                <label for="vaccination_number_BS01">{{ __('First Booster') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="vaccination_number_BS02"
-                                    name="vaccination_number"
-                                    aria-describedby="vaccination_number_error"
-                                    value="BS02">
-                                <label for="vaccination_number_BS02">{{ __('Second Booster') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="vaccination_number_unknown"
-                                    name="vaccination_number"
-                                    aria-describedby="vaccination_number_error"
-                                    value="0"
-                                    checked>
-                                <label for="vaccination_number_unknown">{{ __('Unknown') }}</label>
-                            </div>
+                            @foreach(range(1, config('vaccination-numbers.available')) as $vaccinationNumber)
+                                <x-vaccination-number-input :number="$vaccinationNumber" />
+                            @endforeach
+                            @foreach(range(1, config('vaccination-numbers.boosters_available')) as $vaccinationNumber)
+                                <x-vaccination-number-input :number="$vaccinationNumber" number-prefix="BS" :text="__('Booster')" />
+                            @endforeach
+                            <x-vaccination-number-input :number="0" :text="__('Unknown')"/>
                             <x-input-error for="vaccination_number" id="vaccination_number_error" />
                         </div>
                     </fieldset>

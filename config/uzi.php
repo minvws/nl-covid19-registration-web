@@ -27,13 +27,7 @@ return [
     ],
 
     'max_enabled' => env('UZI_MAX_ENABLED', false),
-    'response_type' => env('UZI_RESPONSE_TYPE', ''),
-    'client_id' => env('UZI_CLIENT_ID', ''),
-    'redirect_uri' => env('UZI_REDIRECT_URI', ''),
-    'issuer_uri' => env('UZI_ISSUER', ''),
-    'scope' => env('UZI_SCOPE', ''),
     'issuer' => env('UZI_ISSUER', ''),
-    'valid_issuer_certificates' => explode(',', env('UZI_VALID_ISSUER_CERTIFICATES', '')),
+    'client_id' => env('UZI_CLIENT_ID', ''),
     'decryption_key' => env('UZI_DECRYPTION_KEY', ''),
-    'authorization_server_uri' => env('UZI_AUTHORIZATION_SERVER_URI', ''),
 ];

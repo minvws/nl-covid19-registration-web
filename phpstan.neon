@@ -19,6 +19,5 @@ parameters:
         - '#Parameter \#2 \$message of function abort expects string, array\|string\|null given.#'
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Query\\Builder::whereActive\(\).#'
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Query\\Builder::findOrFail\(\).#'
-        - '#Cannot access property \$uri on object\|string.#'
         - '#Constant App\\Services\\FeatureFlagging\\PathFeatureFlaggingService::WILDCARD is unused.#'
         - '#Cannot access offset .* on Illuminate\\Contracts\\Foundation\\Application.#'

@@ -3,6 +3,10 @@ import "@kingshott/iodine";
 import { validateAgbCodes } from "./async-validate";
 import __ from "./translate";
 import { isValidBase32 } from "./base32";
+import {
+    isVaccinationBoosterNumber,
+    isVaccinationNumber,
+} from "./vaccination-numbers";
 
 Iodine.addRule("bsn", (value) => {
     if (!value) return true;
@@ -115,6 +119,8 @@ Iodine.addRule("bescas_location", isBescasLocation);
 Iodine.addRule("island_code", isIslandCode);
 Iodine.addRule("before_future", IsBeforeFuture);
 Iodine.addRule("base32", isValidBase32);
+Iodine.addRule("vaccination_number", isVaccinationNumber);
+Iodine.addRule("vaccination_booster", isVaccinationBoosterNumber);
 
 Iodine.setErrorMessages({
     bsn: __("Please use a valid BSN"),
@@ -153,6 +159,8 @@ Iodine.setErrorMessages({
     empty_inspection_request: __(
         "Enter at least one filter in the inspection request form"
     ),
+    vaccination_number: __("Vaccination number not valid"),
+    vaccination_booster: __("Vaccination booster not valid"),
 });
 
 /**
@@ -405,8 +413,8 @@ const baseRules = {
     lot_number: ["required"],
     location: ["required", "string", "minimum:1", "maximum:128"],
     vaccine_name: ["required"],
-    vaccination_number: ["optional", "in:0,1,2,3,4"],
-    vaccination_booster: ["optional", "in:1,2"],
+    vaccination_number: ["optional", "vaccination_number"],
+    vaccination_booster: ["optional", "vaccination_booster"],
     selection_criterion: ["optional", "in:1,2,3"],
     agb_code: ["optional", "minimum:8", "maximum:8"],
 };
@@ -419,8 +427,8 @@ const dossierRules = {
     health_declaration_notes: ["optional"],
     rivm_opt_in: ["optional"],
     date_of_vaccination: ["required", "date_string"],
-    vaccination_number: ["optional", "in:0,1,2,3,4"],
-    vaccination_booster: ["optional", "in:1,2"],
+    vaccination_number: ["optional", "vaccination_number"],
+    vaccination_booster: ["optional", "vaccination_booster"],
     selection_criterion: ["optional", "in:1,2,3"],
     agb_code: ["optional", "minimum:8", "maximum:8"],
     responsible_physician: ["required", "minimum:8", "maximum:8"],

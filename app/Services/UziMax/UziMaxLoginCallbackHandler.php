@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Services;
+namespace App\Services\UziMax;
 
 use App\Models\User;
 use App\Models\UziWhitelist;
@@ -12,10 +12,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use MinVWS\PUZI\Laravel\Exceptions\UziException;
-use Minvws\UziPhpLaravel\Contracts\UziLoginCallbackHandlerInterface;
-use Minvws\UziPhpLaravel\UziUser;
 
-class UziLoginCallbackHandler implements UziLoginCallbackHandlerInterface
+class UziMaxLoginCallbackHandler implements UziMaxLoginCallbackHandlerInterface
 {
     /**
      * @throws UziException
@@ -45,13 +43,14 @@ class UziLoginCallbackHandler implements UziLoginCallbackHandlerInterface
                 ])
             );
         }
+
         /** @var User $user */
         Auth::login($user);
         return new RedirectResponse(RouteServiceProvider::HOME);
     }
 
     /**
-     * @throws UziException|Exception
+     * @throws Exception
      */
     private function getUserData(UziUser $uziUser, array $override = []): array
     {

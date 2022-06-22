@@ -63,7 +63,9 @@ function generateCsvNotifications(notifications, container) {
             const messageElement = notificationRow.querySelector(".message");
             let messageText = notification.message[key];
             messageElement.innerText = messageText;
-            fieldReason.appendChild(notificationRow);
+            if (messageText !== "") {
+                fieldReason.appendChild(notificationRow);
+            }
         });
 
         // Append new row to table
@@ -108,7 +110,9 @@ function generateNotifications(notifications, container) {
             const messageElement = notificationRow.querySelector(".message");
             let messageText = notification.message[key];
             messageElement.innerText = messageText;
-            fieldReason.appendChild(notificationRow);
+            if (messageText !== "") {
+                fieldReason.appendChild(notificationRow);
+            }
         });
     });
     container.appendChild(newNotification);
