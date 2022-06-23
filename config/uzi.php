@@ -26,8 +26,8 @@ return [
         UziConstants::UZI_ROLE_PHARMACIST,
     ],
 
-    'max_enabled' => env('UZI_MAX_ENABLED', false),
-    'issuer' => env('UZI_ISSUER', ''),
-    'client_id' => env('UZI_CLIENT_ID', ''),
-    'decryption_key' => env('UZI_DECRYPTION_KEY', ''),
+    'max_enabled' => env('MAX_ENABLED', false),
+    'issuer' => env('MAX_ISSUER', ''),
+    'client_id' => env('MAX_CLIENT_ID', ''),
+    'decryption_key' => env('MAX_DECRYPTION_KEY', ''),
 ];
