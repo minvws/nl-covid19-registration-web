@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Models\UziWhitelist;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
-use App\Services\UziService;
+use App\Services\UziPasService;
 use MinVWS\PUZI\Exceptions\UziException;
 use MinVWS\PUZI\UziConstants;
 use MinVWS\PUZI\UziReader;
@@ -276,7 +276,7 @@ class UziServiceTest extends TestCase
         $this->assertFalse($user->is_admin);
     }
 
-    private function getService(bool $strict_ca_check): UziService
+    private function getService(bool $strict_ca_check): UziPasService
     {
         $allowed_types = [
             UziConstants::UZI_TYPE_CARE_PROVIDER,
@@ -291,6 +291,6 @@ class UziServiceTest extends TestCase
         $reader = new UziReader();
         $validator = new UziValidator($strict_ca_check, $allowed_types, $allowed_roles);
 
-        return new UziService($reader, $validator);
+        return new UziPasService($reader, $validator);
     }
 }

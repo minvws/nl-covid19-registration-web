@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Auth;
 
-use App\Services\UziService;
+use App\Http\Controllers\BaseController;
+use App\Services\UziPasService;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -21,17 +22,17 @@ use MinVWS\PUZI\Exceptions\UziException;
  * @package App\Http\Controllers
  * @author annejan@noprotocol.nl
  */
-class UziController extends BaseController
+class UziPasAuthController extends BaseController
 {
-    /** @var UziService */
-    protected $uziService;
+    /** @var UziPasService */
+    protected UziPasService $uziService;
 
     /**
      * UziController constructor.
      *
-     * @param UziService $uziService
+     * @param UziPasService $uziService
      */
-    public function __construct(UziService $uziService)
+    public function __construct(UziPasService $uziService)
     {
         $this->uziService = $uziService;
     }

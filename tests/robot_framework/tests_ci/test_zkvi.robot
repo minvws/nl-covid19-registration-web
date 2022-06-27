@@ -42,7 +42,7 @@ ZKVI vaccination inputs
 
 | Vaccine date invalid when < manufacture date | ZKVI dossier inputs | 999990007 | 2000-01-01   | 2015-01-01  | 12345678   | De toedieningsdatum kan niet vroeger zijn dan vaccinaties werden geïntroduceerd           |
 # | Vaccine date invalid when < birthday         | ZKVI dossier inputs | 999990007 | 2000-01-01   | 1999-01-01  | 12345678   | De toedieningsdatum kan niet vroeger zijn dan het geboortejaar                            |
-| AGB code invalid when length < 8             | ZKVI dossier inputs | 999990007 | 2000-01-01   | 2022-01-01  | 1234567    | Voer minimaal 8 tekens in                                                                 |
-| AGB code invalid when length > 8             | ZKVI dossier inputs | 999990007 | 2000-01-01   | 2022-01-01  | 123456789  | Voer maximaal 8 tekens in                                                                 |
+| AGB code invalid when length < 8             | ZKVI dossier inputs | 999990007 | 2000-01-01   | 2022-01-01  | 1234567    | Voer minimaal 8 cijfers in                                                                 |
+| AGB code invalid when length > 8             | ZKVI dossier inputs | 999990007 | 2000-01-01   | 2022-01-01  | 123456789  | Voer maximaal 8 cijfers in                                                                 |
 
 | Vaccination invalid when dossier id invalid  | ZKVI vaccination inputs | 123456 | Dossier id is niet geldig |

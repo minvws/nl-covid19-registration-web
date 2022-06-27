@@ -48,7 +48,6 @@
     "Dossier ID": "Dossier ID",
     "QR scan or dossier ID": "QR scan of dossier-ID",
     "Needs confirmation": "Kan weggeklikt worden",
-    "Enter at least [PARAM] character": "Voer minimaal [PARAM] tekens in",
     "No": "Nee",
     "Do you have an admin account ?": "Heeft u een beheerder account ? Vul dan hieronder uw email in. Indien u een registrant account heeft: Neem dan contact op met uw lokale :app_name beheerder voor een nieuw wachtwoord.",
     "Close account requested already": "Het accountsluitverzoek is op dit moment nog in behandeling",
@@ -140,6 +139,7 @@
     "First name": "Voorna(a)m(en)",
     "Prefix surname": "Voorvoegsel geslachtsnaam",
     "Login with UZI card": "Inloggen met UZI-pas",
+    "Login with UZI pilot": "Inloggen met UZI pilot",
     "Reason": "Reden voor afwijziging",
     "Yes": "Ja",
     "Forgot your password?": "Wachtwoord vergeten, of 2FA token kwijt?",
@@ -372,7 +372,10 @@
     "Enter the PIN code for the selected certificate and press OK.": "Voer de pincode van het geselecteerde certificaat in en druk op OK.",
     "Please use a valid BSN": "Voer een geldig BSN in",
     "Enter a numeric value": "Voer een numerieke waarde in",
+    "Enter at least [PARAM] character": "Voer minimaal [PARAM] tekens in",
     "Enter at most [PARAM] characters": "Voer maximaal [PARAM] tekens in",
+    "Enter at least [PARAM] numbers": "Voer minimaal [PARAM] cijfers in",
+    "Enter at most [PARAM] numbers": "Voer maximaal [PARAM] cijfers in",
     "Select one of the provided values": "Kies één van de voorgeschreven waarden",
     "Enter a valid date in YYYY-MM-DD or DD-MM-YYYY format": "Voer een geldige datum in, in de vorm JJJJ-MM-DD of DD-MM-JJJJ",
     "Enter a valid date of birth in YYYY format": "Voer een geldig geboortejaar in, in de vorm JJJJ",
@@ -448,5 +451,8 @@
     "ZKVI welcome page explanation": "ZKVI is een eenvoudig registratiesysteem en datakluis voor het invoeren van vaccinaties. Het is een flexibel systeem dat minimale handelingen nodig heeft. ZKVI wordt als werkend systeem en als open source broncode onder de <a href='https://ec.europa.eu/info/european-union-public-licence_en'>EUPL</a> licentie beschikbaar gemaakt.",
     "Your account is not authorized to perform usermanagement on that particular account": "Uw account is niet geautoriseerd om gebruikersbeheer uit te voeren op dat specifieke account",
     "Vaccination number not valid": "Vaccinatienummer ongeldig",
-    "Vaccination booster not valid": "Vaccinatie-booster ongeldig"
+    "Vaccination booster not valid": "Vaccinatie-booster ongeldig",
+    "vaccination_number should be between :min and :max": "vaccination_number moet tussen de :min en :max liggen",
+    "vaccination_booster should be between :min and :max": "vaccination_booster moet tussen de :min en :max liggen",
+    "User does not have an valid UZI number": "Geen valide UZI nummer gevonden voor gebruiker"
 }

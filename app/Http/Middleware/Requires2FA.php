@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Middleware;
 
 use App\Models\User;
-use App\Services\UziService;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,19 +20,6 @@ use Illuminate\Support\Facades\Log;
  */
 class Requires2FA
 {
-    /** @var UziService */
-    protected $uziService;
-
-    /**
-     * UziController constructor.
-     *
-     * @param UziService $uziService
-     */
-    public function __construct(UziService $uziService)
-    {
-        $this->uziService = $uziService;
-    }
-
     /**
      * Handle an incoming request.
      *

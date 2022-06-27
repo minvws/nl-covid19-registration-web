@@ -21,7 +21,7 @@ use MinVWS\PUZI\UziValidator;
  * @author annejan@noprotocol.nl
  * @author jthijssen@noxlogic.nl
  */
-class UziService
+class UziPasService
 {
     /**
      * @var UziReader

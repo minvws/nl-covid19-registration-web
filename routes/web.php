@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuditTrailRequestController;
-use App\Http\Controllers\Auth\UziMaxController;
+use App\Http\Controllers\Auth\UziPasAuthController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DossierController;
 use App\Http\Controllers\GeneralNotificationController;
@@ -12,8 +12,8 @@ use App\Http\Controllers\InspectionRequestController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\UziController;
 use App\Http\Controllers\UziWhitelistController;
+use App\Http\Controllers\VaccinationController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
@@ -22,7 +22,6 @@ use Laravel\Fortify\Http\Controllers\ConfirmedPasswordStatusController;
 use Laravel\Fortify\Http\Controllers\PasswordController;
 use Laravel\Fortify\Http\Controllers\ProfileInformationController;
 use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticatedSessionController;
-use App\Http\Controllers\VaccinationController;
 
 Route::get('/', function () {
     return redirect('/' . config('routes.login'));
@@ -30,7 +29,7 @@ Route::get('/', function () {
 
 Route::get('/privacyverklaring', function () {
     // @phpstan-ignore-next-line
-    return view('privacy-' . strtolower(env('APP_MODE', '')));
+    return view('privacy-' . strtolower(config('app.mode')));
 })->name('privacy');
 
 // Change the language of the page
@@ -164,105 +163,104 @@ Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function
                 ->name('general-notifications.patch');
         });
     });
-});
 
+    Route::middleware(['auditor', 'password.chosen'])->group(function () {
 
-Route::middleware(['auditor', 'password.chosen'])->group(function () {
+        Route::resource(
+            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS),
+            InspectionRequestController::class
+        )->only([
+            'create',
+            'store',
+            'index',
+            'view'
+        ])->middleware('feature-flag');
 
-    Route::resource(
-        config('routes.' . InspectionRequestController::INSPECTION_REQUESTS),
-        InspectionRequestController::class
-    )->only([
-        'create',
-        'store',
-        'index',
-        'view'
-    ])->middleware('feature-flag');
+        Route::get(
+            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/view/{uuid}",
+            [InspectionRequestController::class, 'view']
+        )
+            ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".view");
 
-    Route::get(
-        config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/view/{uuid}",
-        [InspectionRequestController::class, 'view']
-    )
-        ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".view");
+        Route::get(
+            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/fetch/{uuid}",
+            [InspectionRequestController::class, 'fetch']
+        )
+            ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".fetch");
 
-    Route::get(
-        config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/fetch/{uuid}",
-        [InspectionRequestController::class, 'fetch']
-    )
-        ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".fetch");
+        Route::post(
+            config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/mark/{uuid}",
+            [InspectionRequestController::class, 'markRead']
+        )
+            ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".mark");
 
-    Route::post(
-        config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . "/mark/{uuid}",
-        [InspectionRequestController::class, 'markRead']
-    )
-        ->name(config('routes.' . InspectionRequestController::INSPECTION_REQUESTS) . ".mark");
+        Route::resource(
+            'audit-trail-request',
+            AuditTrailRequestController::class
+        )->only([
+            'createPersonRequest',
+            'createRegistrantRequest',
+            'storePersonRequest',
+            'storeRegistrantRequest',
+            'index',
+            'detail',
+            'mark'
+        ]);
 
-    Route::resource(
-        'audit-trail-request',
-        AuditTrailRequestController::class
-    )->only([
-        'createPersonRequest',
-        'createRegistrantRequest',
-        'storePersonRequest',
-        'storeRegistrantRequest',
-        'index',
-        'detail',
-        'mark'
-    ]);
+        Route::get(
+            '/audit-trail-request/create-person-request',
+            [AuditTrailRequestController::class, 'createPersonRequest']
+        )
+            ->name("audit-trail-request.create-person-request");
 
-    Route::get(
-        '/audit-trail-request/create-person-request',
-        [AuditTrailRequestController::class, 'createPersonRequest']
-    )
-        ->name("audit-trail-request.create-person-request");
+        Route::get(
+            '/audit-trail-request/create-registrant-request',
+            [AuditTrailRequestController::class, 'createRegistrantRequest']
+        )
+            ->name("audit-trail-request.create-registrant-request");
 
-    Route::get(
-        '/audit-trail-request/create-registrant-request',
-        [AuditTrailRequestController::class, 'createRegistrantRequest']
-    )
-        ->name("audit-trail-request.create-registrant-request");
+        Route::post(
+            '/audit-trail-request/store-registrant-request',
+            [AuditTrailRequestController::class, 'storeRegistrantRequest']
+        )
+            ->name("audit-trail-request.store-registrant-request");
 
-    Route::post(
-        '/audit-trail-request/store-registrant-request',
-        [AuditTrailRequestController::class, 'storeRegistrantRequest']
-    )
-        ->name("audit-trail-request.store-registrant-request");
+        Route::post(
+            '/audit-trail-request/store-person-request',
+            [AuditTrailRequestController::class, 'storePersonRequest']
+        )
+            ->name("audit-trail-request.store-person-request");
 
-    Route::post(
-        '/audit-trail-request/store-person-request',
-        [AuditTrailRequestController::class, 'storePersonRequest']
-    )
-        ->name("audit-trail-request.store-person-request");
+        Route::post(
+            '/audit-trail-request/store-organisation-request',
+            [AuditTrailRequestController::class, 'storeOrganisationRequest']
+        )
+            ->name("audit-trail-request.store-organisation-request");
 
-    Route::post(
-        '/audit-trail-request/store-organisation-request',
-        [AuditTrailRequestController::class, 'storeOrganisationRequest']
-    )
-        ->name("audit-trail-request.store-organisation-request");
+        Route::post(
+            '/audit-trail-request/mark-read/{uuid}',
+            [AuditTrailRequestController::class, 'markRead']
+        )
+            ->name("audit-trail-request.markRead");
 
-    Route::post(
-        '/audit-trail-request/mark-read/{uuid}',
-        [AuditTrailRequestController::class, 'markRead']
-    )
-        ->name("audit-trail-request.markRead");
+        Route::get(
+            '/audit-trail-request/view/{uuid}',
+            [AuditTrailRequestController::class, 'view']
+        )
+            ->name("audit-trail-request.view");
 
-    Route::get(
-        '/audit-trail-request/view/{uuid}',
-        [AuditTrailRequestController::class, 'view']
-    )
-        ->name("audit-trail-request.view");
+        Route::get(
+            '/audit-trail-request/fetch/{uuid}',
+            [AuditTrailRequestController::class, 'fetch']
+        )
+            ->name("audit-trail-request.fetch");
 
-    Route::get(
-        '/audit-trail-request/fetch/{uuid}',
-        [AuditTrailRequestController::class, 'fetch']
-    )
-        ->name("audit-trail-request.fetch");
-
-    Route::post(
-        '/audit-trail-request/request-page',
-        [AuditTrailRequestController::class, 'requestPage']
-    )
-        ->name("audit-trail-request.request-page");
+        Route::post(
+            '/audit-trail-request/request-page',
+            [AuditTrailRequestController::class, 'requestPage']
+        )
+            ->name("audit-trail-request.request-page");
+    });
 });
 
 // Imported from Fortify
@@ -276,13 +274,13 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
             ->name('login');
     }
 
-    if (config('uzi.max_enabled')) {
-        Route::get('/uzi-max-login', [UziMaxController::class, 'login'])
+    if (config('uzi.pilot.oidc_client.enabled')) {
+        Route::get('/uzi-pilot-login', [\App\Http\Controllers\Auth\UziPilotAuthController::class, 'login'])
             ->middleware(['guest'])
-            ->name('uzi-max.login');
+            ->name('uzi-pilot.login');
     }
 
-    Route::get('/uzi-login', [UziController::class, 'index'])
+    Route::get('/uzi-login', [UziPasAuthController::class, 'index'])
         ->middleware(['guest'])
         ->name('uzi.login');
 
@@ -295,7 +293,7 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
         ->name('password.request.post');
 
     Route::group(['domain' => config('routes.uzi.domain')], function () {
-        Route::get('/uzi/login', [UziController::class, 'login'])
+        Route::get('/uzi/login', [UziPasAuthController::class, 'login'])
         ->middleware(['guest'])
         ->name('uzi.auth');
     });

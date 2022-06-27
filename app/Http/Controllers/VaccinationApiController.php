@@ -7,7 +7,7 @@ namespace App\Http\Controllers;
 use Validator;
 use Vaccinations;
 use Notifications;
-use App\Services\UziService;
+use App\Services\UziPasService;
 use Illuminate\Http\JsonResponse;
 use App\Http\Requests\ApiRequest;
 use App\Rules\VaccinationImportRules;
@@ -21,15 +21,15 @@ use App\Http\Requests\ApiResolveNotificationRequest;
  */
 class VaccinationApiController extends BaseController
 {
-    /** @var UziService */
+    /** @var UziPasService */
     protected $uziService;
 
     /**
      * UziController constructor.
      *
-     * @param UziService $uziService
+     * @param UziPasService $uziService
      */
-    public function __construct(UziService $uziService)
+    public function __construct(UziPasService $uziService)
     {
         $this->uziService = $uziService;
     }

@@ -2,36 +2,26 @@
 
 declare(strict_types=1);
 
-namespace App\Services\UziMax;
+namespace App\Services\UziPilot;
 
 use Exception;
 use Illuminate\Support\Facades\Http;
-use Jose\Component\Core\AlgorithmManager;
 use Jose\Component\Core\JWKSet;
-use Jose\Component\Encryption\Algorithm\ContentEncryption\A128CBCHS256;
-use Jose\Component\Encryption\Algorithm\KeyEncryption\RSAOAEP;
-use Jose\Component\Encryption\Compression\CompressionMethodManager;
-use Jose\Component\Encryption\Compression\Deflate;
-use Jose\Component\Encryption\JWEDecrypter;
-use Jose\Component\Encryption\Serializer\CompactSerializer;
-use Jose\Component\Encryption\Serializer\JWESerializerManager;
-use Jose\Component\KeyManagement\JWKFactory;
 use Jose\Easy\Load;
 use Jose\Easy\Validate;
-use RuntimeException;
 
-class OidcService
+class UziPilotRequestUserInfoService implements UziPilotRequestUserInfoInterface
 {
     protected OpenIdConfiguration $openIdConfiguration;
 
     public function __construct(
         protected string $issuer,
-        protected string $decryptionKey,
+        protected UziPilotJweDecryptInterface $jweDecryptService,
     ) {
         $this->openIdConfiguration = $this->getOpenIdConfiguration();
     }
 
-    public function getOpenIdConfiguration(): OpenIdConfiguration
+    private function getOpenIdConfiguration(): OpenIdConfiguration
     {
         $response = Http::get($this->issuer . '/.well-known/openid-configuration');
 
@@ -64,7 +54,7 @@ class OidcService
     /**
      * @throws Exception
      */
-    public function requestUserInfo(string $accessToken): UziUser
+    public function requestUserInfo(string $accessToken): UziPilotResponse
     {
         // Get user info endpoint
         $jwe = Http::withToken($accessToken)
@@ -72,7 +62,7 @@ class OidcService
             ->body();
 
         // Decrypt jwe to jwt
-        $jwt = $this->decryptJwe($jwe);
+        $jwt = $this->jweDecryptService->decrypt($jwe);
 
         // Verify JWT
         /** @var Validate $jws */
@@ -84,37 +74,7 @@ class OidcService
 
         $jwt = $jws->run();
 
-        return UziUser::getFromParameterBag($jwt->claims);
-    }
-
-    /**
-     * Decrypts the given JWE and returns JWT.
-     * @throws RuntimeException
-     */
-    private function decryptJwe(string $jwe): string
-    {
-        // Decrypt JWE
-        $decryptionKey = JWKFactory::createFromKeyFile($this->decryptionKey);
-        $keyEncryptionAlgorithmManager = new AlgorithmManager([new RSAOAEP()]);
-        $contentEncryptionAlgorithmManager = new AlgorithmManager([new A128CBCHS256()]);
-        $compressionMethodManager = new CompressionMethodManager([new Deflate()]);
-        $jweDecrypter = new JWEDecrypter(
-            $keyEncryptionAlgorithmManager,
-            $contentEncryptionAlgorithmManager,
-            $compressionMethodManager
-        );
-
-        $serializerManager = new JWESerializerManager([new CompactSerializer()]);
-
-        $jwt = $serializerManager->unserialize($jwe);
-
-        // Success of decryption, $jwe is now decrypted
-        $success = $jweDecrypter->decryptUsingKey($jwt, $decryptionKey, 0);
-        if (!$success) {
-            throw new RuntimeException('Failed to decrypt JWE');
-        }
-
-        return $jwt->getPayload();
+        return UziPilotResponse::getFromParameterBag($jwt->claims);
     }
 
     private function getJwkSet(): JWKSet

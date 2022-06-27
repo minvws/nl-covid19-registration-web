@@ -173,6 +173,8 @@
     "Enter a numeric value": "Enter a numeric value",
     "Enter at least [PARAM] character": "Enter at least [PARAM] character",
     "Enter at most [PARAM] characters": "Enter at most [PARAM] characters",
+    "Enter at least [PARAM] numbers": "Enter at least [PARAM] numbers",
+    "Enter at most [PARAM] numbers": "Enter at most [PARAM] numbers",
     "Select one of the provided values": "Select one of the provided values",
     "Enter a valid date in YYYY-MM-DD format": "Enter a valid date in YYYY-MM-DD format",
     "Enter a valid date of birth in YYYY format": "Enter a valid date of birth in YYYY format",

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
-use App\Services\UziService;
+use App\Services\UziPasService;
 use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -22,14 +22,14 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class Api
 {
-    /** @var UziService */
+    /** @var UziPasService */
     protected $uziService;
     /**
      * UziController constructor.
      *
-     * @param UziService $uziService
+     * @param UziPasService $uziService
      */
-    public function __construct(UziService $uziService)
+    public function __construct(UziPasService $uziService)
     {
         $this->uziService = $uziService;
     }

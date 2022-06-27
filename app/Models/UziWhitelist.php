@@ -24,16 +24,17 @@ use Illuminate\Support\Facades\Auth;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read User $createdBy
+ * @method static Builder|UziWhitelist active()
  * @method static Builder|UziWhitelist newModelQuery()
  * @method static Builder|UziWhitelist newQuery()
  * @method static Builder|UziWhitelist query()
  * @method static Builder|UziWhitelist whereActive($value)
+ * @method static Builder|UziWhitelist whereCreatedAt($value)
  * @method static Builder|UziWhitelist whereCreatedBy($value)
  * @method static Builder|UziWhitelist whereId($value)
  * @method static Builder|UziWhitelist whereName($value)
- * @method static Builder|UziWhitelist whereUziNumber($value)
- * @method static Builder|UziWhitelist whereCreatedAt($value)
  * @method static Builder|UziWhitelist whereUpdatedAt($value)
+ * @method static Builder|UziWhitelist whereUziNumber($value)
  * @mixin Eloquent
  */
 class UziWhitelist extends Model
@@ -87,5 +88,10 @@ class UziWhitelist extends Model
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('active', true);
     }
 }

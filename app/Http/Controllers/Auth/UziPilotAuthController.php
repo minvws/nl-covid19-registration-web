@@ -4,34 +4,35 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Auth;
 
-use App\Services\UziMax\OidcService;
-use App\Services\UziMax\UziMaxLoginCallbackHandlerInterface;
+use App\Services\UziPilot\UziPilotRequestUserInfoInterface;
+use App\Services\UziPilot\UziPilotLoginCallbackHandlerInterface;
 use Exception;
 use Illuminate\Http\RedirectResponse;
 use Jumbojett\OpenIDConnectClient;
 use Jumbojett\OpenIDConnectClientException;
 
-class UziMaxController
+class UziPilotAuthController
 {
     public function __construct(
-        protected UziMaxLoginCallbackHandlerInterface $loginHandler,
+        protected UziPilotLoginCallbackHandlerInterface $loginHandler,
+        protected UziPilotRequestUserInfoInterface $userInfoRequestService,
     ) {
     }
 
     public function login(): RedirectResponse
     {
-        $oidc = new OpenIDConnectClient(provider_url: config('uzi.issuer'));
-        $oidc->setClientID(config('uzi.client_id'));
+        $oidc = new OpenIDConnectClient(provider_url: config('uzi.pilot.oidc_client.issuer'));
+        $oidc->setClientID(config('uzi.pilot.oidc_client.id'));
         $oidc->setCodeChallengeMethod('S256');
-        $oidc->setRedirectURL(route('uzi-max.login'));
+        $oidc->setRedirectURL(route('uzi-pilot.login'));
 
-        // Redirect to login at max
+        // Redirect to login at uzi pilot
         try {
             $oidc->authenticate();
         } catch (OpenIDConnectClientException $e) {
             // If the state correct, redirect back to login again.
             if ($e->getMessage() === 'Unable to determine state') {
-                return redirect()->route('uzi.login');
+                return redirect()->route('login');
             }
 
             report($e);
@@ -44,15 +45,9 @@ class UziMaxController
         // Get the access token
         $accessToken = $oidc->getAccessToken();
 
-        // Custom OIDC service to request user info
-        $oidcService = new OidcService(
-            issuer: config('uzi.issuer'),
-            decryptionKey: config('uzi.decryption_key'),
-        );
-
         // Get user information
         try {
-            $userInfo = $oidcService->requestUserInfo($accessToken);
+            $userInfo = $this->userInfoRequestService->requestUserInfo($accessToken);
         } catch (Exception $e) {
             report($e);
             abort(500, __('Something went wrong. Please refresh your page and try again.'));

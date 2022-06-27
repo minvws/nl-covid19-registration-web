@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Services;
 
-use App\Services\UziMax\UziMaxLoginCallbackHandler;
-use App\Services\UziMax\UziUser;
-use MinVWS\PUZI\Laravel\Exceptions\UziException;
+use App\Exceptions\UziPilotAuthException;
+use App\Services\UziPilot\UziPilotLoginCallbackHandler;
+use App\Services\UziPilot\UziPilotResponse;
 use Tests\TestCase;
 
 /**
@@ -14,14 +14,14 @@ use Tests\TestCase;
  *
  * @author rick@rl-webdiensten.nl
  */
-class UziMaxLoginCallbackHandlerTest extends TestCase
+class UziPilotLoginCallbackHandlerTest extends TestCase
 {
     public function testUziNumberMayNotBeEmpty(): void
     {
-        $this->expectException(UziException::class);
-        $this->expectExceptionMessage('User does not have an valid uziNumber');
+        $this->expectException(UziPilotAuthException::class);
+        $this->expectExceptionMessage('User does not have an valid UZI number');
 
-        $uziUser = new UziUser(
+        $uziUser = new UziPilotResponse(
             requestId: 'test',
             iss: '1',
             exp: 2,
@@ -31,7 +31,7 @@ class UziMaxLoginCallbackHandlerTest extends TestCase
             roleCodes: [],
         );
 
-        $uziLoginCallbackHandler = new UziMaxLoginCallbackHandler();
+        $uziLoginCallbackHandler = new UziPilotLoginCallbackHandler();
         $uziLoginCallbackHandler->handleUziLogin($uziUser);
     }
 }

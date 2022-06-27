@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use App\Services\UziService;
+use App\Services\UziPasService;
 use Illuminate\Support\ServiceProvider;
 use MinVWS\PUZI\UziReader;
 use MinVWS\PUZI\UziValidator;
 
-class UziServiceProvider extends ServiceProvider
+class UziPasServiceProvider extends ServiceProvider
 {
     /**
      * Register services.
@@ -28,7 +28,7 @@ class UziServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->app->singleton(UziService::class, function () {
+        $this->app->singleton(UziPasService::class, function () {
             $reader = new UziReader();
             $validator = new UziValidator(
                 config("uzi.strict_ca_check", true),
@@ -36,7 +36,7 @@ class UziServiceProvider extends ServiceProvider
                 config('uzi.allowed_roles', []),
             );
 
-            return new UziService($reader, $validator);
+            return new UziPasService($reader, $validator);
         });
     }
 }

@@ -4,6 +4,10 @@ import { validateAgbCodes } from "./async-validate";
 import __ from "./translate";
 import { isValidBase32 } from "./base32";
 import {
+    getHighestAvailableBoosterNumber,
+    getHighestAvailableNumber,
+    getLowestAvailableBoosterNumber,
+    getLowestAvailableNumber,
     isVaccinationBoosterNumber,
     isVaccinationNumber,
 } from "./vaccination-numbers";
@@ -111,6 +115,18 @@ const isIslandCode = (value) => {
 const isDateOfBirth = (value) =>
     !value || isYOB(value) || (isDateString(value) && isYOB(value.slice(0, 4)));
 
+const isMinimumNumber = (value, limit) => {
+    value = typeof value === "string" ? value.length : value;
+
+    return parseFloat(value) >= limit;
+};
+
+const isMaximumNumber = (value, limit) => {
+    value = typeof value === "string" ? value.length : value;
+
+    return parseFloat(value) <= limit;
+};
+
 Iodine.addRule("year_of_birth", isYOB);
 Iodine.addRule("year_before_future", IsYearBeforeFuture);
 Iodine.addRule("date_string", isDateString);
@@ -121,6 +137,8 @@ Iodine.addRule("before_future", IsBeforeFuture);
 Iodine.addRule("base32", isValidBase32);
 Iodine.addRule("vaccination_number", isVaccinationNumber);
 Iodine.addRule("vaccination_booster", isVaccinationBoosterNumber);
+Iodine.addRule("minimum_number", isMinimumNumber);
+Iodine.addRule("maximum_number", isMaximumNumber);
 
 Iodine.setErrorMessages({
     bsn: __("Please use a valid BSN"),
@@ -129,6 +147,8 @@ Iodine.setErrorMessages({
     numeric: __("Enter a numeric value"),
     minimum: __("Enter at least [PARAM] character"),
     maximum: __("Enter at most [PARAM] characters"),
+    minimum_number: __("Enter at least [PARAM] numbers"),
+    maximum_number: __("Enter at most [PARAM] numbers"),
     selection_criterion: __("Select one of the provided values"),
     date_string: __("Enter a valid date in YYYY-MM-DD or DD-MM-YYYY format"),
     year_of_birth: __("Enter a valid date of birth in YYYY format"),
@@ -159,8 +179,20 @@ Iodine.setErrorMessages({
     empty_inspection_request: __(
         "Enter at least one filter in the inspection request form"
     ),
-    vaccination_number: __("Vaccination number not valid"),
-    vaccination_booster: __("Vaccination booster not valid"),
+    vaccination_number: __(
+        "vaccination_number should be between :min and :max",
+        {
+            min: getLowestAvailableNumber,
+            max: getHighestAvailableNumber,
+        }
+    ),
+    vaccination_booster: __(
+        "vaccination_booster should be between :min and :max",
+        {
+            min: getLowestAvailableBoosterNumber,
+            max: getHighestAvailableBoosterNumber,
+        }
+    ),
 });
 
 /**
@@ -416,7 +448,7 @@ const baseRules = {
     vaccination_number: ["optional", "vaccination_number"],
     vaccination_booster: ["optional", "vaccination_booster"],
     selection_criterion: ["optional", "in:1,2,3"],
-    agb_code: ["optional", "minimum:8", "maximum:8"],
+    agb_code: ["optional", "minimum_number:8", "maximum_number:8"],
 };
 
 const dossierRules = {
@@ -430,8 +462,8 @@ const dossierRules = {
     vaccination_number: ["optional", "vaccination_number"],
     vaccination_booster: ["optional", "vaccination_booster"],
     selection_criterion: ["optional", "in:1,2,3"],
-    agb_code: ["optional", "minimum:8", "maximum:8"],
-    responsible_physician: ["required", "minimum:8", "maximum:8"],
+    agb_code: ["optional", "minimum_number:8", "maximum_number:8"],
+    responsible_physician: ["required", "minimum_number:8", "maximum_number:8"],
 };
 
 // Apply specific rules depending on the selected registration `type`

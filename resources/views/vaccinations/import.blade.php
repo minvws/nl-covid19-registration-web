@@ -37,22 +37,20 @@
                 <input type="hidden" name="validateAgbCodes" id="validateAgbCodes" value="{{ route('vaccinations.validate') }}">
 
                 {{-- Controlled via JavaScript --}}
-                <div class="error hidden" id="csv-error"></div>
+                <div class="error horizontal-scroll hidden" id="csv-error"></div>
                 <p class="explanation hidden" id="csv-explanation"></p>
                 <p class="confirmation hidden" id="csv-confirmation"></p>
                 <template id="error-table-template">
                     <p>{{ __('The selected file contains one or more errors:') }}</p>
-                    <div class="horizontal-scroll">
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <th>{{ __('Row') }}</th>
-                                    <th>{{ __('Field') }}</th>
-                                    <th>{{ __('Reason') }}</th>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <th>{{ __('Row') }}</th>
+                                <th>{{ __('Field') }}</th>
+                                <th>{{ __('Reason') }}</th>
+                            </tr>
+                        </tbody>
+                    </table>
                 </template>
                 <template id="error-row-template">
                     <tr></tr>

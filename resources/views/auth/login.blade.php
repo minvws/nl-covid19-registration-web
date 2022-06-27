@@ -37,8 +37,8 @@
                         <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
                     @endif
 
-                    @if(config('uzi.max_enabled'))
-                        <a href="{{ route('uzi-max.login') }}">{{ __('Login with UZI trial') }}</a>
+                    @if(config('uzi.pilot.oidc_client.enabled'))
+                        <a href="{{ route('uzi-pilot.login') }}">{{ __('Login with UZI pilot') }}</a>
                     @endif
                 </fieldset>
 

@@ -7,6 +7,14 @@ export const getAvailableNumbers = () => {
     return numbers && numbers.split(",");
 };
 
+export const getLowestAvailableNumber = () => {
+    return Math.min.apply(Math, getAvailableNumbers());
+};
+
+export const getHighestAvailableNumber = () => {
+    return Math.max.apply(Math, getAvailableNumbers());
+};
+
 export const getAvailableBoosterNumbers = () => {
     const element = document.querySelector(
         "[data-vaccination-booster-numbers-available]"
@@ -14,6 +22,14 @@ export const getAvailableBoosterNumbers = () => {
     if (!element) return [];
     const numbers = element.dataset.vaccinationBoosterNumbersAvailable;
     return numbers && numbers.split(",");
+};
+
+export const getLowestAvailableBoosterNumber = () => {
+    return Math.min.apply(Math, getAvailableBoosterNumbers());
+};
+
+export const getHighestAvailableBoosterNumber = () => {
+    return Math.max.apply(Math, getAvailableBoosterNumbers());
 };
 
 export const isVaccinationNumber = (value) =>

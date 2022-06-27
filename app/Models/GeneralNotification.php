@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\Auth;
  * @property int $created_by
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property-read string $purified_description
  * @property-read string $readable_category
  * @property-read string $readable_notification_class
  * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\User[] $users

@@ -252,7 +252,7 @@ async function processCsvData(data, filename, form) {
         throw new ParseError();
     }
 
-    const errors = [];
+    let errors = [];
     const rows = data.map((row, i) => {
         // Normalize the input data
         row = normalizeRecord(row);
@@ -299,10 +299,17 @@ async function processCsvData(data, filename, form) {
         return row;
     });
 
+    // Only validate backend if there are no frontend errors
+    const validRows = rows.filter(
+        (row) =>
+            !errors.some(
+                (error) => String(error.row) === String(row.row_number)
+            )
+    );
     // Do extra validation by doing post requests to backend
     const backendErrors = form["unitTest"]
         ? []
-        : await chunked(rows, 0, rows.length, form, validateRows);
+        : await chunked(validRows, 0, rows.length, form, validateRows);
 
     if (backendErrors) {
         for (let index = 0; index < backendErrors.length; index++) {
@@ -323,11 +330,16 @@ async function processCsvData(data, filename, form) {
         }
     }
 
+    // Sort errors ascending
+    if (errors.length) {
+        errors = errors.sort((a, b) => a.row - b.row);
+    }
+
     // Do extra checks that need the entire csv file (all rows)
     const allErrorRows = validateRecords(rows);
     if (allErrorRows.length) {
         allErrorRows.forEach((error) => {
-            errors.push(error);
+            errors.unshift(error);
         });
     }
 

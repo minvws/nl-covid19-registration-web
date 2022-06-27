@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Services\UziMax;
+namespace App\Services\UziPilot;
 
 class OpenIdConfiguration
 {

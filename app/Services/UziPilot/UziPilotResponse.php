@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Services\UziMax;
+namespace App\Services\UziPilot;
 
 use Jose\Easy\ParameterBag;
 
-class UziUser
+class UziPilotResponse
 {
     public function __construct(
         public string $requestId,
@@ -23,7 +23,7 @@ class UziUser
         }
     }
 
-    public static function getFromParameterBag(ParameterBag $data): UziUser
+    public static function getFromParameterBag(ParameterBag $data): UziPilotResponse
     {
         $roleCodes = [];
         if ($data->has('roleCodes') && is_array($data->get('roleCodes'))) {
