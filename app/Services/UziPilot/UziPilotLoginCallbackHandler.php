@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\UziPilot;
 
 use App\Exceptions\UziPilotAuthException;
+use App\Exceptions\UziPilotNoUziNumberException;
 use App\Models\User;
 use App\Models\UziWhitelist;
 use App\Providers\RouteServiceProvider;
@@ -22,7 +23,7 @@ class UziPilotLoginCallbackHandler implements UziPilotLoginCallbackHandlerInterf
     public function handleUziLogin(UziPilotResponse $uziPilotResponse): RedirectResponse
     {
         if (empty($uziPilotResponse->uziNumber)) {
-            throw new UziPilotAuthException('User does not have an valid UZI number');
+            throw new UziPilotNoUziNumberException();
         }
 
         if (
