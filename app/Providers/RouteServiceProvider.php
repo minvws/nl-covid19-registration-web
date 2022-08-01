@@ -35,9 +35,11 @@ class RouteServiceProvider extends ServiceProvider
                 ->namespace($this->namespace)
                 ->group(base_path('routes/web.php'));
 
-            Route::middleware('m2m')
-                ->namespace($this->namespace)
-                ->group(base_path('routes/m2m.php'));
+            if (config('m2m.enabled')) {
+                Route::middleware('m2m')
+                    ->namespace($this->namespace)
+                    ->group(base_path('routes/m2m.php'));
+            }
         });
     }
 

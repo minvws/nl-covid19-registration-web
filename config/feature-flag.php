@@ -8,5 +8,5 @@ return [
     'dossier/create' => env('FEAT_DOSSIER_CREATE') ?? false,
     'dossier' => env('FEAT_DOSSIER_CREATE') ?? false,
     'vaccinations/create' => env('FEAT_VACCINATION_CREATE') ?? false,
-    'vaccinations' => env('FEAT_VACCINATION_CREATE') ?? false
+    'vaccinations' => env('FEAT_VACCINATION_CREATE') ?? false,
 ];

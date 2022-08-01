@@ -197,7 +197,7 @@ export const vaccineCsvHeaderMapping = {
         aliases: ["last_name", "achternaam"],
     },
     date_of_birth: {
-        aliases: ["geboortedatum"],
+        aliases: ["year_of_birth", "geboortedatum", "geboortejaar"],
     },
     date_of_vaccination: {
         aliases: ["vaccinatie_datum", "datum_toediening"],

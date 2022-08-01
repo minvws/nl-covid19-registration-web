@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use Config;
+use Illuminate\Support\Facades\Config;
 use Tests\TestCase;
 use App\Models\Vaccination;
 use MinVWS\PUZI\UziConstants;
@@ -24,13 +24,9 @@ class VaccinationApiControllerTest extends TestCase
 
     protected function setUp(): void
     {
-        parent::setUp();
-        parent::createApplication();
-    }
+        putenv('M2M_ENABLED=true');
 
-    protected function tearDown(): void
-    {
-        parent::tearDown();
+        parent::setUp();
     }
 
     public function testGetPubKey(): void
