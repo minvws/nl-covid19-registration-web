@@ -15,8 +15,11 @@ class TrustHosts extends BaseTrustHosts
      */
     public function hosts()
     {
+        $additionalTrustedHosts = config('app.trusted_hosts', []);
+
         return [
             $this->allSubdomainsOfApplicationUrl(),
+            ...$additionalTrustedHosts,
         ];
     }
 }

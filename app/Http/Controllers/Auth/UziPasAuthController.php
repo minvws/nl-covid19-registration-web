@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\BaseController;
+use App\Models\LoginActivity;
 use App\Services\UziPasService;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use MinVWS\PUZI\Exceptions\UziException;
 
 /**
@@ -56,7 +58,10 @@ class UziPasAuthController extends BaseController
         } catch (UziException $exception) {
             abort(403, __($exception->getMessage()));
         }
-        auth()->login($user);
+
+        Auth::login($user);
+
+        LoginActivity::createForUser($user, LoginActivity::FROM_UZIPAS);
 
         return redirect()->route('home')->with('success', __('Logged in successfully'));
     }

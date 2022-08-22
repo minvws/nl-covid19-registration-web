@@ -6,6 +6,7 @@ namespace App\Services\UziPilot;
 
 use App\Exceptions\UziPilotAuthException;
 use App\Exceptions\UziPilotNoUziNumberException;
+use App\Models\LoginActivity;
 use App\Models\User;
 use App\Models\UziWhitelist;
 use App\Providers\RouteServiceProvider;
@@ -40,6 +41,9 @@ class UziPilotLoginCallbackHandler implements UziPilotLoginCallbackHandlerInterf
 
         /** @var User $user */
         Auth::login($user);
+
+        LoginActivity::createForUser($user, LoginActivity::FROM_UZIPILOT_DIGID);
+
         return new RedirectResponse(RouteServiceProvider::HOME);
     }
 
