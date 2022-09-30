@@ -76,7 +76,7 @@ class GeneralNotification extends Model
     /**
      * The attributes that should be cast to native types.
      *
-     * @var string[]
+     * @var array<string, string>
      */
     protected $casts = [
         'start_date' => 'datetime',
@@ -130,7 +130,7 @@ class GeneralNotification extends Model
 
     public function getPurifiedDescriptionAttribute(): string
     {
-        return nl2br(htmlentities($this->description, ENT_NOQUOTES | ENT_SUBSTITUTE));
+        return nl2br(strip_tags($this->description, '<br><ul><li><u>'));
     }
 
     public function getReadableCategoryAttribute(): string

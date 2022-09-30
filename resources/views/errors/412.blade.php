@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __(412) }}
                 </h1>
-                <p>{{ $exception->getMessage() ?: __('Precondition Failed') }}</p>
+                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Precondition Failed') }}</p>
                 <a href="{{ '/'.config('routes.login') }}">{{ __('Get back to work') }}</a>
             </div>
         </div>

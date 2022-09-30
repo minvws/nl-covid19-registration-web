@@ -36,7 +36,7 @@ class UziPasServiceProvider extends ServiceProvider
                 config('uzi.allowed_roles', []),
             );
 
-            return new UziPasService($reader, $validator);
+            return new UziPasService($reader, $validator, config('uzi.admin_roles', []));
         });
     }
 }

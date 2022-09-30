@@ -39,6 +39,12 @@ class UziPilotLoginCallbackHandler implements UziPilotLoginCallbackHandlerInterf
             $this->getUserFields($uziPilotResponse, $this->getUziWhitelistFields($uziPilotResponse->uziNumber))
         );
 
+        // Always check if the uzi role is an admin role. It will probably never change (otherwise uzi number will
+        // change too and this becomes a complete new user), but just in case of exceptions, we do an extra check
+        $user->is_admin = $uziPilotResponse->hasAnyRole(config('uzi.admin_roles'));
+        $user->save();
+
+
         /** @var User $user */
         Auth::login($user);
 

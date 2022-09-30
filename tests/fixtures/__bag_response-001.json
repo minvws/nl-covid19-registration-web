@@ -1,0 +1,20 @@
+{
+    "_links": {
+        "self": {
+            "href": "https:\/\/api.bag.kadaster.nl\/lvbag\/individuelebevragingen\/v2\/adressen\/zoek?zoek=1111aa%20123"
+        }
+    },
+    "_embedded": {
+        "zoekresultaten": [
+            {
+                "omschrijving": "Eenstraat 123, 1111AA Amsterdam",
+                "identificatie": "adr-11111111111111111111111111111111",
+                "_links": {
+                    "adres": {
+                        "href": "https:\/\/api.bag.kadaster.nl\/lvbag\/individuelebevragingen\/v2\/adressen?zoekresultaatIdentificatie=adr-11111111111111111111111111111111"
+                    }
+                }
+            }
+        ]
+    }
+}

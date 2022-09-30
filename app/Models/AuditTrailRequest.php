@@ -136,7 +136,9 @@ final class AuditTrailRequest extends Model
 
         $decodedResponse = json_decode($decryptedResponse);
         if ($decodedResponse->count > 0) {
-            return collect($decodedResponse->result)->last()->id;
+            /** @var array $v */
+            $v = $decodedResponse->result;
+            return collect($v)->last()->id;
         }
         return 0;
     }

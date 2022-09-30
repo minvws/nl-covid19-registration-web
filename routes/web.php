@@ -9,7 +9,6 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DossierController;
 use App\Http\Controllers\GeneralNotificationController;
 use App\Http\Controllers\InspectionRequestController;
-use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UziWhitelistController;
@@ -27,15 +26,7 @@ Route::get('/', function () {
     return redirect('/' . config('routes.login'));
 });
 
-Route::get('/privacyverklaring', function () {
-    // @phpstan-ignore-next-line
-    return view('privacy-' . strtolower(config('app.mode')));
-})->name('privacy');
-
-// Change the language of the page
-Route::get('ChangeLanguage/{locale}', [LanguageController::class, 'changeLanguage'])->name('changelang');
-
-Route::middleware(['auth:sanctum', 'verified', '2fa', 'active'])->group(function () {
+Route::middleware(['auth', 'verified', '2fa', 'active'])->group(function () {
     Route::get('/js/{file}', [AssetController::class, 'js'])->name('js');
     Route::get('/pdf/{file}', [AssetController::class, 'pdf'])->name('pdf');
 
@@ -322,6 +313,14 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
             ->middleware(['auth'])
             ->name('user-password.update');
     }
+
+    Route::get('/user/profile', function (Request $request) {
+        if (Auth::user() && Auth::user()->canChangePassword()) {
+            return view('profile.show')->with('user', Auth::user());
+        }
+        return redirect("home");
+    })->name('profile.show');
+
 
     Route::post('/' . config('routes.users') . ".change-password", [UserController::class, 'changePassword'])
         ->name(config('routes.users') . ".change-password");

@@ -1,3 +1,4 @@
+@if(Auth::user())
 @unless(request()->routeIs(config('routes.notifications').'.index'))
 <section
     id="notificationWarning"
@@ -15,3 +16,4 @@
     </div>
 </section>
 @endunless
+@endif

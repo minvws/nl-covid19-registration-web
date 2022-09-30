@@ -1,0 +1,10 @@
+{
+    "_links": {
+        "self": {
+            "href": "https:\/\/api.bag.kadaster.nl\/lvbag\/individuelebevragingen\/v2\/adressen\/zoek?zoek=1111aa%20123"
+        }
+    },
+    "_embedded": {
+        "zoekresultaten": []
+    }
+}

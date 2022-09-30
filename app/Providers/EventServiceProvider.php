@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Listeners\CreateMigrationsTableAfterSchemaLoadedListener;
 use App\Listeners\LogFailedLoginAttempt;
 use App\Listeners\SingleSession;
 use App\Listeners\StoreLastLogin;
@@ -11,6 +12,7 @@ use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
+use Illuminate\Database\Events\SchemaLoaded;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 class EventServiceProvider extends ServiceProvider
@@ -21,6 +23,9 @@ class EventServiceProvider extends ServiceProvider
      * @var array
      */
     protected $listen = [
+        SchemaLoaded::class => [
+            CreateMigrationsTableAfterSchemaLoadedListener::class
+        ],
         Registered::class => [
             SendEmailVerificationNotification::class,
         ],

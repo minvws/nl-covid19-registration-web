@@ -1,8 +1,8 @@
 * Settings *
 Resource        ../page_objects/general.resource
 Force Tags      CI  users
-Suite Setup     Suite Setup Steps: BRBA
-Suite Teardown  BRBA Teardown Steps
+Suite Setup     Suite Setup WO Login: BRBA
+Suite Teardown  Suite Teardown Steps
 Test Setup      Setup Browser
 Test Teardown   Close Browser
 

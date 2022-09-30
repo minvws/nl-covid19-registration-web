@@ -113,7 +113,7 @@ class User extends Authenticatable
     /**
      * The attributes that should be hidden for arrays.
      *
-     * @var string[]
+     * @var  array<int, string>
      */
     protected $hidden = [
         'password',
@@ -125,7 +125,7 @@ class User extends Authenticatable
     /**
      * The attributes that should be cast to native types.
      *
-     * @var string[]
+     * @var  array<string, string>
      */
     protected $casts = [
         'last_login_at' => 'datetime',
@@ -287,5 +287,10 @@ class User extends Authenticatable
         }
 
         return $queryBuilder;
+    }
+
+    public function canChangePassword(): bool
+    {
+        return $this->isUziUser() == false;
     }
 }

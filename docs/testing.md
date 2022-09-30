@@ -5,9 +5,9 @@ make test
 ```
 
 # Testing with sail
-If you run this project with laravel sail, run all tests with:
+If you run this project with laravel sail, run all laravel tests with:
 ```
-sail artisan test --env=sail-testing
+make sail-test
 ```
 
 For more specific testing, see below.

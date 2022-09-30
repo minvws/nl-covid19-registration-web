@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'categories' => [
+        '',
+        'Bloedbank',
+        'Gehandicaptenzorg',
+        'GGZ-instelling',
+        'Jeugdhulpaanbieder',
+        'Jeugdzorg',
+        'Privékliniek/zelfstandig behandelcentrum',
+        'Thuiszorg',
+        'Trombosedienst',
+        'Verpleeghuis',
+        'Verzorgingshuis',
+        'Huisartsenpraktijk',
+        'Huisartsenpost',
+        'Kraamzorginstelling',
+        'Praktijk voor Diëtiek',
+        'Praktijk voor Ergotherapie',
+        'Praktijk voor Fysiotherapie',
+        'Praktijk voor GZ-psychologie en Psychotherapie',
+        'Praktijk voor Huidtherapie',
+        'Praktijk voor Logopedie',
+        'Praktijk voor Mondhygiëne',
+        'Praktijk voor oefentherapie Cesar en Mensendieck',
+        'Praktijk voor Optometrie',
+        'Praktijk voor Orthopedagogie',
+        'Praktijk voor Orthoptie',
+        'Praktijk voor Podotherapie',
+        'Praktijk Radiotherapie',
+        'Radiodiagnostisch laboranten',
+        'Tandartsenpraktijk',
+        'Tandprothetische praktijk',
+        'Verloskundige praktijk',
+        'Verzorgende in individuele gezondheidszorg',
+        'Zelfstandig verpleegkundigen eerstelijnszorg',
+        'Anders',
+    ],
+];

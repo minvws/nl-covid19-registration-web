@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __(403) }}
                 </h1>
-                <p>{{ __($exception->getMessage()) ?: __('Forbidden') }}</p>
+                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Forbidden') }}</p>
                 <a href="{{ '/'.config('routes.login') }}">{{ __('Get back to work') }}</a>
                 <div class="logout">
                     <form method="post" action="{{ route('logout') }}" class="line-form">

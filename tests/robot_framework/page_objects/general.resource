@@ -16,9 +16,9 @@ Resource    ${CURDIR}/vaccinations.resource
 
 
 * Variables *
-&{ENV_DICT}        local=http://localhost:8000
-# ...             hkvi_acc=https://web.acc.brba.nl
-# ...             kvtb_acc=https://web.acc.zkvi.nl
+&{ENV_DICT}     local=http://localhost:8000
+...             brba_acc=https://web.acc.brba.nl
+# ...             zkvi_acc=https://web.acc.zkvi.nl
 
 
 * Keywords *
@@ -29,7 +29,18 @@ Suite Setup Steps: ${APP_MODE}
     I create a new user: admin
     Set base url
 
-BRBA Teardown Steps
+Suite Teardown Steps
+    Close And Log Browser Console
+    ${LOG_FILE}  List Directory  storage/logs   *.log  True
+    IF  ${LOG_FILE}
+        ${LARAVEL_LOGS}     Get File    storage/logs/laravel.log
+        Log     ${LARAVEL_LOGS}
+        Copy File           storage/logs/laravel.log    ${OUTPUT DIR}
+    END
+
+Close And Log Browser Console
+    ${BROWSER_LOGS}     Close Page
+    Log     ${BROWSER_LOGS}
     Close Browser
 
 Setup Database
@@ -46,11 +57,24 @@ Setup Browser
     New Page        ${base_url}
     Log All Browser Requests
 
+Setup Browser And Wait
+    Setup Browser
+    Wait Until Network Is Idle
+
 Suite Setup Login
     [Arguments]  ${APP_NAME}  ${USER}
     Suite Setup Steps: ${APP_NAME}
     Setup Browser
     I login as user: ${USER}
+
+Suite Setup E2E Login
+    [Arguments]  ${USER}=brba_acc
+    Set base url    ${USER}
+    Setup Browser
+
+Suite Setup WO Login: ${APP_NAME}
+    Suite Setup Steps: ${APP_NAME}
+    Setup Browser
 
 Set base url
     [Arguments]     ${ENV}=local

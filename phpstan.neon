@@ -10,13 +10,12 @@ parameters:
     level: 8
     inferPrivatePropertyTypeFromConstructor: true
     checkMissingIterableValueType: false
+    checkGenericClassInNonGenericObjectType: false
     excludePaths:
         - public/index.php
         - routes/console.php
     ignoreErrors:
-        - '#Cannot call method name\(\) on array\|Illuminate\\Routing\\Route#'
         - '#PHPDoc tag @return with type Illuminate\\Http\\RedirectResponse\|Illuminate\\Routing\\Redirector is not subtype of native type Illuminate\\Http\\RedirectResponse.#'
-        - '#Parameter \#2 \$message of function abort expects string, array\|string\|null given.#'
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Query\\Builder::whereActive\(\).#'
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Query\\Builder::findOrFail\(\).#'
         - '#Constant App\\Services\\FeatureFlagging\\PathFeatureFlaggingService::WILDCARD is unused.#'

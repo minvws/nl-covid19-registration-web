@@ -27,7 +27,11 @@ trait Encrypted
     public function getAttribute($key)
     {
         $value = parent::getAttribute($key);
-        if (! in_array($key, $this->encrypted)) {
+        if ($value === null) {
+            return null;
+        }
+
+        if (!in_array($key, $this->encrypted, true)) {
             return $value;
         }
 
@@ -50,6 +54,11 @@ trait Encrypted
             throw new DecryptException('Decoding failed.');
         }
 
+        if ($this->isJsonCastable($key)) {
+            $castAsObject = $this->hasCast($key, 'object');
+            $plain = $this->fromJson($plain, $castAsObject);
+        }
+
         return $plain;
     }
 
@@ -69,28 +78,34 @@ trait Encrypted
      */
     public function setAttribute($key, $value)
     {
-        if (in_array($key, $this->encrypted)) {
-            $nonce = random_bytes(
-                SODIUM_CRYPTO_SECRETBOX_NONCEBYTES
-            );
-            $payload = json_encode([
-                'nonce' => sodium_bin2hex($nonce),
-                'value' => sodium_bin2hex(
-                    sodium_crypto_secretbox(
-                        $value,
-                        $nonce,
-                        config('crypto.local_key'),
-                    ),
-                ),
-                'hash' => $this->getKeyHash(),
-            ]);
-            sodium_memzero($value);
-
-            if (json_last_error() !== JSON_ERROR_NONE || $payload === false) {
-                throw new EncryptException('Could not encrypt the data.');
-            }
-            $value = base64_encode($payload);
+        if (!in_array($key, $this->encrypted, true)) {
+            return parent::setAttribute($key, $value);
         }
+
+        if ($this->isJsonCastable($key)) {
+            $value = json_encode($value);
+        }
+
+        $nonce = random_bytes(
+            SODIUM_CRYPTO_SECRETBOX_NONCEBYTES
+        );
+        $payload = json_encode([
+            'nonce' => sodium_bin2hex($nonce),
+            'value' => sodium_bin2hex(
+                sodium_crypto_secretbox(
+                    $value,
+                    $nonce,
+                    config('crypto.local_key'),
+                ),
+            ),
+            'hash' => $this->getKeyHash(),
+        ]);
+        sodium_memzero($value);
+
+        if (json_last_error() !== JSON_ERROR_NONE || $payload === false) {
+            throw new EncryptException('Could not encrypt the data.');
+        }
+        $value = base64_encode($payload);
 
         return parent::setAttribute($key, $value);
     }

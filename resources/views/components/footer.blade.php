@@ -3,14 +3,14 @@
         @if(config('app.mode') === 'ZKVI')
 	    	<span>Ziekenhuizen Kunnen Vaccinaties Invoeren</span>
         @else
-            <span>Voor de registratie van uw vaccinatie</span>
+            <span>@lang('For the registration of your vaccination')</span>
         @endif
 
         @if(config('app.mode') !== 'ZKVI')
         <nav aria-label="Juridische documentatie navigatie">
-	      <ul>
-	        <li><a href="{{ route('privacy') }}">Privacyverklaring</a></li>
-	      </ul>
+            <ul>
+                <li><a href="{{ route('privacy') }}">Privacyverklaring</a></li>
+            </ul>
 	    </nav>
         @endif
 

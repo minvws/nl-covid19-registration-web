@@ -2,7 +2,7 @@
 Resource        ../page_objects/general.resource
 Force Tags      BRBA  CI  vaccinations
 Suite Setup     Suite Setup Login   BRBA  user
-Suite Teardown  Close Browser
+Suite Teardown  Suite Teardown Steps
 
 
 * Test Cases *
@@ -15,8 +15,28 @@ Register new vaccination
 
 # Regster new vaccination using CSV
 
+Vaccination number and booster is as defined in env variables
+    [Tags]  variables
+    Go To  ${base_url}/vaccinations/create
+    ${ENV_INITIAL}      Get File        .env
+    ${DOSE_NUMBER}      Get Element Count    //input[@name="vaccination_number"]  ==  11
+    Append To File      .env    \nVACCINATION_NUMBERS_AVAILABLE=8
+    Append To File      .env    \nVACCINATION_NUMBERS_BOOSTERS_AVAILABLE=4
+    Sleep  2s
+    Reload
+    ${DOSE_NUMBER}      Get Element Count    //input[@name="vaccination_number"]  ==  13
+    Create File         .env    ${ENV_INITIAL}
+    Sleep  2s
+    Reload
+    ${DOSE_NUMBER}      Get Element Count    //input[@name="vaccination_number"]  ==  11
+    [Teardown]          RestoreEnvFile  ${ENV_INITIAL}
 
 * Keywords *
+RestoreEnvFile
+    [Arguments]     ${data}
+    Create File     .env    ${data}
+    Sleep  2s
+
 BRBA validate inputs
     [Arguments]  ${bsn}  ${byear}  ${vacc_date}  ${validation_msg}
     When I register a new vaccination

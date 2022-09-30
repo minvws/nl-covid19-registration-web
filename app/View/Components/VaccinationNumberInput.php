@@ -18,6 +18,7 @@ class VaccinationNumberInput extends Component
         public int $number = 0,
         public string $text = '',
         public string $numberPrefix = '',
+        public bool $checked = false,
     ) {
         $this->formatter = app(VaccinationNumberFormatterInterface::class);
     }

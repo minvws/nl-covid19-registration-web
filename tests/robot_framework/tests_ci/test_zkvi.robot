@@ -2,7 +2,7 @@
 Resource        ../page_objects/general.resource
 Force Tags      ZKVI  CI  vaccinations  dossier
 Suite Setup     Suite Setup Login   ZKVI  user
-Suite Teardown  Close Browser
+Suite Teardown  Suite Teardown Steps
 
 
 * Test Cases *

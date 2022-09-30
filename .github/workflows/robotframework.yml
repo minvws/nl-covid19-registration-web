@@ -80,6 +80,11 @@ jobs:
     - name: Generate keypair (ec)
       run: touch ec.priv ec.pub && python tests/robot_framework/generate_ec.py
 
+    - name: Setup node with caching for FE
+      uses: actions/setup-node@v3
+      with:
+        node-version: 16
+        cache: 'npm'
     - name: Build FE
       run: npm ci && npm run build
     - name: Set EC env
@@ -105,18 +110,22 @@ jobs:
         KEY_YUBI_TEST: ${{ github.workspace }}/yubi.key
         KEY_TEST: ${{ github.workspace }}/ontvanger.key
         LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
+        BAG_MOCK: true
+        KVK_MOCK: true
+        RATE_LIMIT_WEB_ENABLED: false
       run: php artisan serve > /dev/null 2>&1 &
     - name: Set env
       run: |
         sed -i 's/DB_DATABASE=harrie_3/DB_DATABASE=ci_db_test/g' .env
         sed -i 's/DB_USERNAME=/DB_USERNAME=postgres/g' .env
         sed -i 's/DB_PASSWORD=/DB_PASSWORD=postgres/g' .env
-    - name: Mirate and seed database
+    - name: Migrate and seed database
       run: php artisan migrate:fresh --seed
     - name: Set up Python 3.8.5
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v4
       with:
         python-version: "3.8.5"
+        cache: 'pip'
     - name: Install Robot Framework dependencies
       run: |
         sudo apt-get install --reinstall libpq-dev

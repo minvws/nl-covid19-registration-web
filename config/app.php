@@ -288,6 +288,14 @@ return [
         App\Providers\UziPilotConfigurationServiceProvider::class,
         App\Providers\GeneralNotificationServiceProvider::class,
         App\Providers\TranslationServiceProvider::class,
+
+        /*
+         * Signup Service Providers...
+         */
+        App\Providers\DtoServiceProvider::class,
+        App\Providers\BagServiceProvider::class,
+        App\Providers\KvkServiceProvider::class,
+        App\Providers\HmacServiceProvider::class,
     ],
 
     /*

@@ -114,3 +114,96 @@ export function setFormMessage(element, message) {
         element.classList.add("hidden");
     }
 }
+
+// TODO: implement better fix for row index overlap bug
+let rowId = 0;
+
+/**
+ * Adds template with buttons to the view
+ * Used in the physician form (Adding extra organisations) and in
+ * the organisationform (Adding extra contacts)
+ *
+ * @param event
+ * @param element
+ * @param data  Must be array with objects that contain row information:
+ * [{
+ *  data: data array name e.g. contacts,
+ *  class: name of the class of this row e.g. contact_name
+ *  property: the property this value will be saved against .e.g. name
+ *  value: the value this input will have
+ * }]
+ * @param removeClass the class of the remove button
+ * @param parentClass the class of the created row
+ *
+ **/
+export const addDynamicRow = (
+    event,
+    element,
+    data,
+    removeClass,
+    parentClass
+) => {
+    // Get the template
+    const template = event.target.parentElement.querySelector("template");
+
+    if (!template) return console.error("Template not found");
+
+    // Clone the template
+    let cloned = template.content.cloneNode(true);
+
+    // Set the correct name and id of the inputs
+    data = data.forEach((item) => {
+        // Create the name for the input: contact[0][name]
+        const dataItem = item["data"];
+        const propertyItem = item["property"];
+        const label = cloned.querySelector(`label${item["class"]}`);
+        const input = cloned.querySelector(`:not(label)${item["class"]}`);
+        const inputId = `${dataItem}-${rowId}-${propertyItem}`;
+        const inputName = `${dataItem}[${rowId}][${propertyItem}]`;
+        label.for = inputId;
+        input.id = inputId;
+        input.name = inputName;
+        input.required = true;
+        if (item["value"]) input.value = item["value"];
+
+        // Matching the error return from laravel
+        const error = cloned.querySelector(".error");
+        if (error) {
+            error.id = `${dataItem}-${rowId}-${propertyItem}-error`;
+            input.setAttribute("aria-describedby", error.id);
+        }
+    });
+
+    // TODO: implement better fix for row index overlap bug
+    rowId += 1;
+
+    // Add event listener for remove button
+    const removeButton = cloned.querySelector(`button${removeClass}`);
+    if (removeButton) {
+        if (!removeButton) return;
+        removeButton.addEventListener("click", (event) => {
+            // Remove current row
+            event.target.closest(parentClass).remove();
+
+            // Prevent deleting of the only row
+            setDisabledIfOnlyRow(element, removeClass);
+        });
+    }
+
+    // Add the template to the wrapper
+    element.appendChild(cloned);
+
+    // Ensure the delete buttons are enabled if there's more than 1 row
+    setDisabledIfOnlyRow(element, `button${removeClass}`);
+};
+
+/**
+ * @param {HTMLElement} element
+ * @param {string} selector
+ */
+function setDisabledIfOnlyRow(element, selector) {
+    const elements = element.querySelectorAll(selector);
+    elements.forEach((element) => {
+        element.disabled = elements.length == 1;
+    });
+}

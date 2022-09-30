@@ -61,7 +61,7 @@ Pas daarna wordt ook javascript code aan de browser verstrekt.
 
 Zie: `routes/web.php` en `app/Http/Controllers/AssetController.php`.
 
-De routing middleware bevat naast de standaard `auth:sanctum` en `verified` ook twee eigen stukjes middleware, `2fa` en `onboarded`.
+De routing middleware bevat naast de standaard `auth` en `verified` ook twee eigen stukjes middleware, `2fa` en `onboarded`.
 
 `app/Http/Middleware/Requires2FA.php` zorgt er voor dat gebruikers zonder `two_factor_secret` geen toegang hebben.
 `app/Http/Middleware/Onboarded.php` zorgt er voor dat gebruikers zonder `onboarded` vinkje geen toegang hebben.

@@ -42,6 +42,10 @@ class AppServiceProvider extends ServiceProvider
         Validator::extend('commonlist', 'App\Validators\CommonList@check');
         Validator::extend('not_numeric', 'App\Validators\NotNumeric@check');
         Validator::extend('similarity', 'App\Validators\Similarity@check');
+        Validator::extend('bag', 'App\Validators\BagValidator@CheckBag');
+        Validator::extend('kvk', 'App\Validators\KvkValidator@CheckKvk');
+        Validator::extend('bsn', 'App\Validators\BsnValidator@CheckBsn');
+        Validator::extend('otp', 'App\Validators\OtpValidator@CheckOtp');
 
         App::singleton(VaccinationNumberFormatterInterface::class, VaccinationNumberFormatter::class);
     }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\App;
 
 class GenerateKeys extends Command
 {
@@ -15,6 +16,8 @@ class GenerateKeys extends Command
     private const CERTIFICATE_YUBI_TEST = 'CERTIFICATE_YUBI_TEST';
     private const KEY_HSM_TEST = 'KEY_HSM_TEST';
     private const KEY_YUBI_TEST = 'KEY_YUBI_TEST';
+    private const AUDITS_KEY = 'AUDITS_KEY';
+    private const AUDITS_PUBLIC_KEY = 'AUDITS_PUBLIC_KEY';
 
     /**
      * The name and signature of the console command.
@@ -30,10 +33,8 @@ class GenerateKeys extends Command
      */
     protected $description = 'Generate keys to provision your .env file with on your local environment';
 
-    /**
-     * @var string
-     */
-    private $rootDir;
+    private string $rootDir;
+    private string $envFilePath;
 
     /**
      * Create a new command instance.
@@ -43,7 +44,8 @@ class GenerateKeys extends Command
     public function __construct()
     {
         parent::__construct();
-        $this->rootDir = dirname(__FILE__, 4);
+        $this->rootDir = App::basePath();
+        $this->envFilePath = App::environmentFilePath();
     }
 
     /**
@@ -73,6 +75,10 @@ class GenerateKeys extends Command
         file_put_contents($this->rootDir . '/env/ec.pub', $publicKey);
         file_put_contents($this->rootDir . '/env/ec.priv', $privateKey);
 
+        $auditsKeyPair = sodium_crypto_box_keypair();
+        $auditsPublicKey = base64_encode(sodium_crypto_box_publickey($auditsKeyPair));
+        $auditsPrivateKey = base64_encode(sodium_crypto_box_secretkey($auditsKeyPair));
+
         $vars = [
             self::LOCAL_KEY => $privateKey,
             self::PUBKEY_CLIENT => $publicKey,
@@ -81,34 +87,42 @@ class GenerateKeys extends Command
             self::CERTIFICATE_YUBI_TEST => $yubiCertificatePath,
             self::KEY_HSM_TEST => $testHsmKeyPath,
             self::KEY_YUBI_TEST => $testYubiKeyPath,
+            self::AUDITS_KEY => $auditsPublicKey,
+            self::AUDITS_PUBLIC_KEY => $auditsPrivateKey,
         ];
 
         file_put_contents(
-            $this->rootDir . '/.env',
-            $this->addValuesToEnvFile($vars, $this->getDistributedEnvVars())
+            $this->envFilePath,
+            $this->addValuesToEnvFile($vars, $this->getEnvVars())
         );
 
         return 0;
     }
 
-    private function getDistributedEnvVars(): string
+    private function getEnvVars(): string
     {
-        if (!$exampleEnvPath = realpath($this->rootDir . '/.env.example')) {
-            $this->error('Could not find .env.example file. Was it deleted?');
+        $envVars = file_get_contents($this->envFilePath);
+        if ($envVars === false) {
+            $this->error('Could not load .env file. Does it exist?');
             exit;
         }
 
-        $envVars = file_get_contents($exampleEnvPath);
-        return $envVars ? $envVars : '';
+        return $envVars ?: '';
     }
 
-    private function concatenateKey(string $var, string $key, string $env): string
+    private function replaceKeyValueInEnv(string $var, string $key, string $env): string
     {
-        return str_replace(
-            $var . '= ',
+        $newEnv = preg_replace(
+            "/$var=(.*)/",
             sprintf('%s="%s"', $var, $key),
             $env
         );
+
+        if (!is_string($newEnv)) {
+            return '';
+        }
+
+        return $newEnv;
     }
 
     private function addValuesToEnvFile(array $varMap, string $envVars): string
@@ -120,7 +134,7 @@ class GenerateKeys extends Command
         $varName = array_key_first($varMap);
         $value = array_shift($varMap);
 
-        $envVars = $this->concatenateKey((string) $varName, (string)$value, $envVars);
+        $envVars = $this->replaceKeyValueInEnv((string) $varName, (string)$value, $envVars);
         return $this->addValuesToEnvFile($varMap, $envVars);
     }
 }

@@ -281,6 +281,10 @@ class UserController extends BaseController
             return redirect("/");
         }
 
+        if (! $user->canChangePassword()) {
+            return redirect("/");
+        }
+
         $input = $request->all();
         Validator::make($input, [
             'current_password' => ['required', 'string'],

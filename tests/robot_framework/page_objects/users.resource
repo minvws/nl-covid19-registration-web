@@ -11,7 +11,14 @@
 ...             user_email=user3@email.com
 ...             user_roll=registrant
 
-&{USER_DICT}    admin=${ADMIN_USER}  user=${REG_USER}  new_user=${NEW_USER}
+&{ACC_USER}     user_name=Rein van der Vegt
+...             user_email=${NONE}
+...             user_password=${NONE}
+...             user_roll=admin
+...             OTP_CODE=${NONE}
+
+
+&{USER_DICT}    admin=${ADMIN_USER}  user=${REG_USER}  new_user=${NEW_USER}  brba_acc=${ACC_USER}
 
 
 * Keywords *
@@ -55,3 +62,14 @@ I see user in db: ${user_email}
     Sleep  2s
     ${registered_user}      Execute Sql String Mapped   select * from users where email\='${user_email}'
     Should Not Be Empty     ${registered_user}  User with email: ${user_email} not found in db!
+
+I set current user: ${user_type}
+    ${variables}  Get Variables
+    IF  ${variables.get("\@{TEST TAGS}")}
+        IF  "E2E" in @{TEST TAGS}
+            Set To Dictionary  ${USER_DICT["brba_acc"]}     user_email      %{USERNAME_BRBA}
+            Set To Dictionary  ${USER_DICT["brba_acc"]}     user_password   %{PASSWORD_BRBA}
+            Set To Dictionary  ${USER_DICT["brba_acc"]}     OTP_CODE        %{OTP_SECRET_BRBA}
+        END
+    END
+    Set Suite Variable  ${current_user}  ${USER_DICT["${user_type}"]}

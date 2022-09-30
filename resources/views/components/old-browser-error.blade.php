@@ -4,11 +4,11 @@
             <span>{{__('Error') }}:</span>
             <p>{{ __('Javascript not detected') }}</p>
         </div>
-    </div>
+    </section>
 </noscript>
-<section 
-    class="error hidden no-print" 
-    role="group" 
+<section
+    class="error hidden no-print"
+    role="group"
     aria-label="{{__('foutmelding') }}"
     id="browserErrorMessage">
     <div>

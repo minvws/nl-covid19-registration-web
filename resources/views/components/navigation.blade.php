@@ -50,7 +50,7 @@
                         {{ __('Additional documentation') }}
                     </x-nav-item>
                     @endif
-                    @if(Auth::user()->password_updated_at !== null && Auth::user()->two_factor_secret !== null)
+                    @if(Auth::user()->canChangePassword() && Auth::user()->password_updated_at !== null && Auth::user()->two_factor_secret !== null)
                     <x-nav-item href="{{ route('profile.show') }}" :active="request()->routeIs('profile.*')">
                         {{ __('Profile') }}
                     </x-nav-item>

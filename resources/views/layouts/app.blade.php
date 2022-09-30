@@ -15,7 +15,11 @@
         @else
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon"/>
         @endif
+        @if(config('app.mode') === 'BRBA-SIGNUP')
+        <script defer src="{{ url('js/signup/app.js') }}" nonce="{{ csp_nonce() }}" ></script>
+        @else
         <script defer src="{{ url('js/app.js') }}" nonce="{{ csp_nonce() }}" ></script>
+        @endif
     </head>
     <body>
         <x-old-browser-error />
@@ -24,9 +28,16 @@
         @endif
         <x-language />
         <x-header>
-            <x-navigation />
+            @if(config('app.mode') === 'BRBA-SIGNUP')
+                <x-signup-navigation />
+            @else
+                <x-navigation />
+            @endif
         </x-header>
+
+        @if(config('app.mode') !== 'BRBA-SIGNUP')
         <x-notification-warning />
+        @endif
         <x-general-notifications />
         <x-success-notification />
         <x-idle-warning />
@@ -37,6 +48,8 @@
 
         <x-footer />
 
+
+        @if(config('app.mode') !== 'BRBA-SIGNUP')
         <input id="loggedInUserId" type="hidden" value="{{ auth()->user()->id }}">
         <input id="logoutTimeout" type="hidden" value="{{ config('frontend.idle_timeout') }}">
         <input id="logoutCountdown" type="hidden" value="{{ config('frontend.idle_countdown') }}">
@@ -44,5 +57,6 @@
         <input id="idlePolling" type="hidden" value="{{ config('frontend.idle_polling') }}">
         <input id="notificationsRoute" type="hidden" value="{{ route('notifications.poll') }}">
         <input id="logoutRoute" type="hidden" value="{{ route('logout') }}">
+        @endif
     </body>
 </html>

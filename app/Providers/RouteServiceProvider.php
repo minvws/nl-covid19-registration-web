@@ -33,7 +33,20 @@ class RouteServiceProvider extends ServiceProvider
         $this->routes(function () {
             Route::middleware('web')
                 ->namespace($this->namespace)
-                ->group(base_path('routes/web.php'));
+                ->group(base_path('routes/default.php'));
+
+            if (config('app.mode') === 'BRBA-SIGNUP') {
+                Route::middleware('web')
+                    ->namespace($this->namespace)
+                    ->name('signup.')
+                    ->group(base_path('routes/signup.php'));
+            }
+
+            if (config('app.mode') === 'BRBA' || config('app.mode') === 'ZKVI') {
+                Route::middleware('web')
+                    ->namespace($this->namespace)
+                    ->group(base_path('routes/web.php'));
+            }
 
             if (config('m2m.enabled')) {
                 Route::middleware('m2m')
@@ -48,10 +61,14 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @return void
      */
-    protected function configureRateLimiting()
+    protected function configureRateLimiting(): void
     {
         RateLimiter::for('web', function (Request $request) {
-            return Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip());
+            if (config('rate-limit.web.enabled', true) !== true) {
+                return Limit::none();
+            }
+            return Limit::perMinute(config('rate-limit.web.requests_per_minute', 60))
+                ->by(optional($request->user())->id ?: $request->ip());
         });
     }
 }

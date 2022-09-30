@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use MinVWS\PUZI\Exceptions\UziAllowedRoleException;
 use MinVWS\PUZI\Exceptions\UziException;
-use MinVWS\PUZI\UziConstants;
 use MinVWS\PUZI\UziReader;
 use MinVWS\PUZI\UziValidator;
 
@@ -23,36 +22,21 @@ use MinVWS\PUZI\UziValidator;
  */
 class UziPasService
 {
-    /**
-     * @var UziReader
-     */
-    protected $reader;
-    /**
-     * @var UziValidator
-     */
-    protected $validator;
-
-    // These roles are considered admin users
-    protected const ADMIN_UZI_ROLES = [
-        UziConstants::UZI_ROLE_DOCTOR,
-        UziConstants::UZI_ROLE_PHARMACIST,
-    ];
+    protected UziReader $reader;
+    protected UziValidator $validator;
+    protected array $adminRoles;
 
     /**
      * UziService constructor.
-     *
-     * @param UziReader $reader
-     * @param UziValidator $validator
      */
-    public function __construct(UziReader $reader, UziValidator $validator)
+    public function __construct(UziReader $reader, UziValidator $validator, array $adminRoles = [])
     {
         $this->reader = $reader;
         $this->validator = $validator;
+        $this->adminRoles = $adminRoles;
     }
 
     /**
-     * @param Request $request
-     * @return User
      * @throws UziException
      */
     public function getUserFromUzi(Request $request): User
@@ -89,13 +73,18 @@ class UziPasService
                 'name' => $name,
                 'password' => Hash::make(uniqid()),
                 'onboarded' => true,
-                'is_admin' => in_array(substr($uziUser->getRole(), 0, 3), self::ADMIN_UZI_ROLES),
+                'is_admin' => in_array(substr($uziUser->getRole(), 0, 3), $this->adminRoles),
                 'is_auditor' => false,
                 'created_by' => $creator,
             ]);
             $user->password_updated_at = now();
             $user->save();
         }
+
+        // Always check if the uzi role is an admin role. It will probably never change (otherwise uzi number will
+        // change too and this becomes a complete new user), but just in case of exceptions, we do an extra check
+        $user->is_admin = in_array(substr($uziUser->getRole(), 0, 3), $this->adminRoles);
+        $user->save();
 
         return $user;
     }

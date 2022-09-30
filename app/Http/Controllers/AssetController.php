@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class AssetController
@@ -19,9 +20,19 @@ class AssetController extends BaseController
     /**
      * @var string[]
      */
+    protected static array $PUBLIC_JS = [
+        'signup/app.js',
+        'signup/app.js.map',
+    ];
+
+    /**
+     * @var string[]
+     */
     protected static $JS = [
         'app.js',
         'app.js.map',
+        'signup/app.js',
+        'signup/app.js.map',
     ];
 
     /**
@@ -37,7 +48,7 @@ class AssetController extends BaseController
      */
     public function js(string $file)
     {
-        if (!in_array($file, self::$JS)) {
+        if (!in_array($file, (Auth::check()) ? self::$JS : self::$PUBLIC_JS)) {
             abort(404);
         }
 

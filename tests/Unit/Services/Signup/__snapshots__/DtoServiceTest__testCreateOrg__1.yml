@@ -1,0 +1,17 @@
+company: 'foobar bv'
+commerceNumber: '11112222'
+zipcode: 1111AA
+houseNumber: '123'
+expectedVaccinations: bm90IHVzZWQ=
+createdAt: '2020-09-13T14:26:40+02:00'
+kvkInfo: {  }
+bagInfo: {  }
+kvkBusinessName: ''
+bagDescription: ''
+signatoryName: john
+signatoryEmail: john@example.org
+signatoryPhone: '06111111111'
+contacts:
+    - { name: 'John doe', function: foo, id: 2910482dbdad5501cd6492fb3b6fcad596717903 }
+    - { name: 'Jane doe', function: bar, id: b7b53f3a770cf3cb8aac438ac36e392816ea9d72 }
+category: bm90IHVzZWQ=

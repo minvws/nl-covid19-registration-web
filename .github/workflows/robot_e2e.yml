@@ -1,0 +1,36 @@
+name: Robot Framework E2E tests (staging)
+on:
+  workflow_dispatch:
+
+jobs:
+  e2e-robot-tests:
+    runs-on: ubuntu-20.04
+
+    steps:
+    - uses: actions/checkout@v3
+    - name: Install Robot Framework dependencies
+      run: |
+        sudo apt-get install --reinstall libpq-dev
+        python -m pip install --upgrade pip
+        pip install -r tests/robot_framework/requirements.txt
+        rfbrowser init
+    - name: Execute tests (Robot Framework)
+      env:
+        OTP_SECRET_BRBA: ${{ secrets.OTP_SECRET_BRBA }}
+        USERNAME_BRBA: ${{ secrets.USERNAME_BRBA }}
+        PASSWORD_BRBA: ${{ secrets.PASSWORD_BRBA }}
+      run: |
+        python -m robot -d tests/robot_framework/results -x outputxunit.xml -i E2E -v headless:true tests/robot_framework
+    - name: Upload RF test results
+      uses: actions/upload-artifact@v1
+      if: always()
+      with:
+        name: reports
+        path: tests/robot_framework/results
+
+    - name: Publish Robot Framework test results
+      uses: EnricoMi/publish-unit-test-result-action/composite@v1
+      if: always()
+      with:
+        files: tests/robot_framework/results/outputxunit.xml
+        check_name: Robot Framework FE tests

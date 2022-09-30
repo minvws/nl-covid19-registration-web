@@ -288,9 +288,13 @@ class UziServiceTest extends TestCase
             UziConstants::UZI_ROLE_NURSE,
             UziConstants::UZI_ROLE_PHYS_ASSISTANT,
         ];
+        $admin_roles = [
+            UziConstants::UZI_ROLE_DOCTOR,
+            UziConstants::UZI_ROLE_PHARMACIST,
+        ];
         $reader = new UziReader();
         $validator = new UziValidator($strict_ca_check, $allowed_types, $allowed_roles);
 
-        return new UziPasService($reader, $validator);
+        return new UziPasService($reader, $validator, $admin_roles);
     }
 }
