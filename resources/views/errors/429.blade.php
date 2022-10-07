@@ -8,7 +8,7 @@
                     {{ __(429) }}
                 </h1>
                 <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Too Many Requests') }}</p>
-                <a href="{{ '/'.config('routes.login') }}">{{ __('Please wait a while') }}</a>
+                <a href="{{ '/login' }}">{{ __('Please wait a while') }}</a>
             </div>
         </div>
     </section>

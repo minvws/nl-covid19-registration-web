@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Services\DossierService;
+use App\Services\VaccinationService;
 use Illuminate\Support\ServiceProvider;
 
 class DossierServiceProvider extends ServiceProvider
@@ -27,7 +28,7 @@ class DossierServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->app->singleton("dossiers", function ($app) {
-            return new DossierService();
+            return new DossierService($app->make(VaccinationService::class));
         });
     }
 }

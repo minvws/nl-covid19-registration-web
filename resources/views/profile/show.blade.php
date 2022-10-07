@@ -14,7 +14,7 @@
             <form
                 class="horizontal-view help"
                 method="post"
-                action="{{ route(config('routes.users').'.change-password') }}">
+                action="{{ route('users.change-password') }}">
                 <fieldset>
                     <legend>{{__('Password') }}</legend>
                     <div class="required">
@@ -100,7 +100,7 @@
                 <form
                     class="horizontal-view"
                     method="post"
-                    action="{{ route(config('routes.users').'.close-account') }}">
+                    action="{{ route('users.close-account') }}">
                     <fieldset>
                         <legend>{{__('Account details') }}</legend>
                         <div class="required">

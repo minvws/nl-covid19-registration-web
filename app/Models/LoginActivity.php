@@ -4,22 +4,25 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Eloquent;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
 
 /**
  * App\Models\LoginActivity
  *
  * @property int|null $user_id
  * @property string|null $ip_address
- * @property string|null $logged_in_at
+ * @property \Illuminate\Support\Carbon|null $logged_in_at
  * @property string|null $logged_in_from
  * @property string|null $scope
+ * @method static Builder|LoginActivity getCountPerLoggedInFrom()
+ * @method static Builder|LoginActivity getCountPerUserId()
  * @method static Builder|LoginActivity newModelQuery()
  * @method static Builder|LoginActivity newQuery()
  * @method static Builder|LoginActivity query()
+ * @method static Builder|LoginActivity whereBetweenDatesOrLast7Days(?\Carbon\Carbon $from, ?\Carbon\Carbon $to)
  * @method static Builder|LoginActivity whereIpAddress($value)
  * @method static Builder|LoginActivity whereLoggedInAt($value)
  * @method static Builder|LoginActivity whereLoggedInFrom($value)
@@ -54,6 +57,10 @@ class LoginActivity extends Model
 
     // No timestamps
     public $timestamps = false;
+
+    protected $casts = [
+        'logged_in_at' => 'datetime'
+    ];
 
     /**
      * The attributes that are mass assignable.
@@ -91,5 +98,28 @@ class LoginActivity extends Model
             'logged_in_at' => Carbon::now(),
             'logged_in_from' => $from,
         ]);
+    }
+
+    public function scopeGetCountPerLoggedInFrom(Builder $query): Builder
+    {
+        return $query
+            ->selectRaw('logged_in_from, count(logged_in_from) as count')
+            ->groupBy('logged_in_from');
+    }
+
+    public function scopeGetCountPerUserId(Builder $query): Builder
+    {
+        return $query
+            ->selectRaw('user_id, count(user_id) as count')
+            ->groupBy('user_id');
+    }
+
+    public function scopeWhereBetweenDatesOrLast7Days(Builder $query, ?Carbon $from, ?Carbon $to): Builder
+    {
+        if ($from && $to) {
+            return $query->whereBetween('logged_in_at', [$from->startOfDay(), $to->endOfDay()]);
+        }
+
+        return $query->whereBetween('logged_in_at', [now()->subDays(6)->startOfDay(), now()->endOfDay()]);
     }
 }

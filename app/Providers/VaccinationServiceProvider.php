@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Services\VaccinationService;
 use Illuminate\Support\ServiceProvider;
+use MinVWS\Logging\Laravel\LogService;
 
 class VaccinationServiceProvider extends ServiceProvider
 {
@@ -27,7 +28,7 @@ class VaccinationServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->app->singleton("vaccinations", function ($app) {
-            return new VaccinationService();
+            return new VaccinationService($app->make(LogService::class));
         });
     }
 }

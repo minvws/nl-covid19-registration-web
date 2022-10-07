@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Listeners;
 
+use App\Models\User;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use MinVWS\Logging\Laravel\Events\Logging\UserLoginLogEvent;
+use MinVWS\Logging\Laravel\LogService;
 
 /**
  * Class StoreLastLogin
@@ -18,6 +21,14 @@ use Illuminate\Support\Facades\Auth;
  */
 class StoreLastLogin
 {
+    protected LogService $logService;
+
+    public function __construct(LogService $logService)
+    {
+        $this->logService = $logService;
+    }
+
+
     /**
      * Handle the event.
      *
@@ -33,5 +44,19 @@ class StoreLastLogin
 
         $user->last_login_at = Carbon::Now();
         $user->save();
+
+        /** @var User $user */
+        $this->logService->log(new UserLoginLogEvent(
+            actor: $user,
+            data: [
+                'user_id' => $user->id,
+                'user_is_admin' => $user->is_admin,
+                'user_has_inactive_admin' => !$user->hasActiveAdmin(),
+                'user_ip' => request()->ip(),
+                'user_email' => $user->email,
+            ],
+            failed: false,
+            source: config('app.name')
+        ));
     }
 }

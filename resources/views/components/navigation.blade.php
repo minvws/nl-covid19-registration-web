@@ -7,21 +7,21 @@
                 data-media="(min-width: 68rem)"
                 aria-label="{{__('Breadcrumbs') }}">
                 <ul>
-                    <x-nav-item href="{{ route(config('routes.home')) }}" :active="request()->routeIs(config('routes.home'))">
+                    <x-nav-item href="{{ route('home') }}" :active="request()->routeIs('home')">
                         {{ config('app.mode') }}
                     </x-nav-item>
                     @if(config('app.mode') == 'ZKVI' && config('app.feat_dossier_create'))
-                    <x-nav-item href="{{ route(config('routes.dossier').'.create') }}" :active="request()->routeIs(config('routes.dossier').'.*')">
+                    <x-nav-item href="{{ route('dossier.create') }}" :active="request()->routeIs('dossier.*')">
                         {{ __('Dossier') }}
                     </x-nav-item>
                     @endif
                     @if(config('app.feat_vaccination_create'))
-                    <x-nav-item href="{{ route(config('routes.vaccinations').'.create') }}" :active="request()->routeIs(config('routes.vaccinations').'.*')">
+                    <x-nav-item href="{{ route('vaccinations.create') }}" :active="request()->routeIs('vaccinations.*')">
                         {{ __('Vaccinations') }}
                     </x-nav-item>
                     @endif
                     @if(Auth::user()->is_admin)
-                    <x-nav-item href="{{ route(config('routes.users').'.create') }}" :active="request()->routeIs(config('routes.users').'.*')">
+                    <x-nav-item href="{{ route('users.create') }}" :active="request()->routeIs('users.*')">
                         {{ __('Users') }}
                     </x-nav-item>
                     @if(config('app.mode') !== 'ZKVI')
@@ -40,7 +40,7 @@
                             {{ __('Request logdata') }}
                         </x-nav-item>
                         @if(ENV('FEAT_INSPECTION_REQUESTS'))
-                            <x-nav-item href="{{ route(config('routes.inspection-requests').'.index') }}" :active="request()->routeIs('inspection-requests.*')">
+                            <x-nav-item href="{{ route('inspection-requests.index') }}" :active="request()->routeIs('inspection-requests.*')">
                                     {{ __('Inspection requests') }}
                             </x-nav-item>
                         @endif

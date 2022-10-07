@@ -22,7 +22,7 @@ class LowerCast implements CastsAttributes
      */
     public function get($model, string $key, $value, array $attributes)
     {
-        return strtolower($value);
+        return is_string($value) ? strtolower($value) : $value;
     }
 
     /**
@@ -34,6 +34,6 @@ class LowerCast implements CastsAttributes
      */
     public function set($model, string $key, $value, array $attributes)
     {
-        return strtolower($value);
+        return is_string($value) ? strtolower($value) : $value;
     }
 }

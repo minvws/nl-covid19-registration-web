@@ -8,7 +8,7 @@
                     @lang(403)
                 </h1>
                 <p>@lang('U are currently not in the UZI pilot.<br>Do you want to join the UZI pilot? Send an email to') {{ config('app.support_email') }}</p>
-                <a href="{{ '/'.config('routes.login') }}">@lang('Get back to work')</a>
+                <a href="{{ '/login' }}">@lang('Get back to work')</a>
 
                 <div class="logout">
                     <form method="post" action="{{ route('logout') }}" class="line-form">

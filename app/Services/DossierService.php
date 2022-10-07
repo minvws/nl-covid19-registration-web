@@ -22,6 +22,8 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 class DossierService
 {
+    protected VaccinationService $vaccinationService;
+
     protected const ALLOWED_FIELDS = [
         "bsn",
         "first_name",
@@ -41,6 +43,12 @@ class DossierService
         "rivm_opt_in",
         "doctor_opt_in",
     ];
+
+    public function __construct(VaccinationService $vaccinationService)
+    {
+        $this->vaccinationService = $vaccinationService;
+    }
+
 
     /**
      * Find by dossier id
@@ -131,7 +139,7 @@ class DossierService
 
             if ($dossier) {
                 $data['dossier_id'] = $dossier->dossier_id;
-                $vaccinationErrors = \Vaccinations::import([$data], $user);
+                $vaccinationErrors = $this->vaccinationService->import([$data], $user);
                 if (count($vaccinationErrors)) {
                     $errors[$idx] = $vaccinationErrors[0];
                     \DB::rollBack();

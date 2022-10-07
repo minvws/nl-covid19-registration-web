@@ -1,5 +1,5 @@
 @if(Auth::user())
-@unless(request()->routeIs(config('routes.notifications').'.index'))
+@unless(request()->routeIs('notifications.index'))
 <section
     id="notificationWarning"
     role="alert"
@@ -11,7 +11,7 @@
     <div>
         <p>
             <span>{{__('Warning') }}:</span> {{ __('There is an unread notification for you') }} <br />
-            <a href="{{route(config('routes.notifications').'.index') }}">{{ __('Read notifications') }}</a>
+            <a href="{{route('notifications.index') }}">{{ __('Read notifications') }}</a>
         </p>
     </div>
 </section>

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use Dossiers;
+use App\Services\DossierService;
 use Auth;
 use App\Models\User;
 use App\Models\VaccineBatch;
@@ -27,6 +27,13 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class DossierController extends BaseController
 {
+    protected DossierService $dossierService;
+
+    public function __construct(DossierService $dossierService)
+    {
+        $this->dossierService = $dossierService;
+    }
+
     /**
      * Get the medical dossier create page
      *
@@ -57,7 +64,7 @@ class DossierController extends BaseController
         $user = Auth::user();
 
         // Create the medical dossier
-        $dossier = Dossiers::create($request->all(), $user);
+        $dossier = $this->dossierService->create($request->all(), $user);
         if (!$dossier) {
             return response()->json([
                 "errors" => [
@@ -82,7 +89,7 @@ class DossierController extends BaseController
     public function lookup(LookupBsnRequest $request): JsonResponse
     {
         /** @var mixed $result */
-        $result = Dossiers::getNameFromRequest($request);
+        $result = $this->dossierService->getNameFromRequest($request);
         if (!$result) {
             return response()->json([
                 "errors" => "Unable to get name"
@@ -134,7 +141,7 @@ class DossierController extends BaseController
             return new JsonResponse(['errors' => $validator->errors()], Response::HTTP_BAD_REQUEST);
         }
 
-        $errors = Dossiers::import($request->dossiers, $user);
+        $errors = $this->dossierService->import($request->dossiers, $user);
 
         $status = count($errors) ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK;
         return new JsonResponse(['errors' => $errors], $status);

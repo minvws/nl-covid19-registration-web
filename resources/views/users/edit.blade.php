@@ -26,7 +26,7 @@
                 class="horizontal-view"
                 method="POST"
                 data-k6="update-form"
-                action="{{ route(config('routes.users').'.update', $user) }}"
+                action="{{ route('users.update', $user) }}"
                 autocomplete="off"
             >
                 @method('put')

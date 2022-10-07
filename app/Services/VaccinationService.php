@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\LogEvents\VaccinationCreateEvent;
 use App\Models\User;
 use JsonException;
 use App\Models\Vaccination;
+use MinVWS\Logging\Laravel\LogService;
 
 /**
  * Class VaccinationService
@@ -14,6 +16,8 @@ use App\Models\Vaccination;
  */
 class VaccinationService
 {
+    protected LogService $logService;
+
     protected const ALLOWED_FIELDS = [
         "source",
         "type",
@@ -43,6 +47,11 @@ class VaccinationService
         "street_name",
         "dossier_id"
     ];
+
+    public function __construct(LogService $logService)
+    {
+        $this->logService = $logService;
+    }
 
     /**
      * Import vaccinations
@@ -77,7 +86,7 @@ class VaccinationService
                     $adminName = $admin->name;
                 }
 
-                Vaccination::create([
+                $vaccination = Vaccination::create([
                     'registration' => json_encode(array_merge(
                         $data,
                         [
@@ -91,6 +100,18 @@ class VaccinationService
                         ]
                     ), JSON_THROW_ON_ERROR),
                 ]);
+
+                $this->logService->log(
+                    new VaccinationCreateEvent(
+                        actor: $user,
+                        target: $user,
+                        data: [
+                            'organisation_id' => $user->organisation_id,
+                            'user_id' => $user->id,
+                        ],
+                        source: config('app.name')
+                    )
+                );
             } catch (JsonException $e) {
                 $errors[$idx] = "Entry was not correctly imported";
             }

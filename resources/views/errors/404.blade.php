@@ -8,7 +8,7 @@
                     {{ __(404) }}
                 </h1>
                 <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Not Found') }}</p>
-                <a href="{{ '/'.config('routes.login') }}">{{ __('Get back to work') }}</a>
+                <a href="{{ '/login' }}">{{ __('Get back to work') }}</a>
             </div>
         </div>
     </section>

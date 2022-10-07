@@ -37,10 +37,10 @@
 
         @if(config('app.mode') !== 'BRBA-SIGNUP')
         <x-notification-warning />
-        @endif
         <x-general-notifications />
-        <x-success-notification />
         <x-idle-warning />
+        @endif
+        <x-success-notification />
 
         <main id="main">
             {{ $slot }}

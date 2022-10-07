@@ -25,7 +25,7 @@ class LoginActivityTest extends TestCase
     {
         $user = User::factory()->create();
         $response = $this
-            ->post('/' . config('routes.login'), [
+            ->post('/login', [
                 'email'    => $user->email,
                 'password' => 'password',
             ]);

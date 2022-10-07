@@ -3,7 +3,7 @@
         <div>
             <h1>{{ __('Register vaccination') }}</h1>
             @if(config('app.mode') != 'ZKVI')
-            <a href="{{ route(config('routes.vaccinations').'.import') }}" class="ro-tekst-button">
+            <a href="{{ route('vaccinations.import') }}" class="ro-tekst-button">
                 {{ __('Import CSV') }}
             </a>
             @endif
@@ -14,13 +14,13 @@
                 id="import-dossier-vaccination"
                 name="import-dossier-vaccination"
                 method="POST"
-                action="{{ route(config('routes.vaccinations').'.dossier.store') }}"
+                action="{{ route('vaccinations.dossier.store') }}"
                 autocomplete="off"
                 data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
                 data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}"
             >
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
-                <input type="hidden" name="validate_agb_code_route" value="{{ route(config('routes.vaccinations').'.validate') }}">
+                <input type="hidden" name="validate_agb_code_route" value="{{ route('vaccinations.validate') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
                 <input type="hidden" name="source" id="source" value="web">
                 <input type="hidden" name="row_number" id="row_number" value="">
@@ -126,13 +126,13 @@
                 id="register-vaccination"
                 name="register-vaccination"
                 method="POST"
-                action="{{ route(config('routes.vaccinations').'.store') }}"
+                action="{{ route('vaccinations.store') }}"
                 autocomplete="off"
                 data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
                 data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}"
             >
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
-                <input type="hidden" name="validate_agb_code_route" value="{{ route(config('routes.vaccinations').'.validate') }}">
+                <input type="hidden" name="validate_agb_code_route" value="{{ route('vaccinations.validate') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
                 <input type="hidden" name="source" id="source" value="web">
                 <input type="hidden" name="row_number" id="row_number" value="">

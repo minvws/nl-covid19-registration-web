@@ -7,6 +7,8 @@ namespace App\Listeners;
 use App\Models\User;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Support\Facades\Log;
+use MinVWS\Logging\Laravel\Events\Logging\UserLoginLogEvent;
+use MinVWS\Logging\Laravel\LogService;
 
 /**
  * Class LogFailedLoginAttempt
@@ -18,20 +20,53 @@ use Illuminate\Support\Facades\Log;
  */
 class LogFailedLoginAttempt
 {
-    /**
-     * Handle the event.
-     *
-     * @param  Failed  $event
-     * @return void
-     */
-    public function handle(Failed $event)
+    protected LogService $logService;
+
+    public function __construct(LogService $logService)
     {
+        $this->logService = $logService;
+    }
+
+    public function handle(Failed $event): void
+    {
+        // Possible user that is trying to login
+        $user = $this->getLoginUser($event);
+
         /** @var User|null $user */
-        $user = $event->user;
         Log::alert('Failed login attempt', [
-            'user_id' => $user === null ? null : $user->id,
+            'user_id' => $user?->id,
             'email' => $event->credentials['email'],
             'ip_address' => request()->ip()
         ]);
+
+        $this->logService->log(new UserLoginLogEvent(
+            actor: null,
+            target: $user,
+            data: [
+                'user_id' => $user?->id,
+                'user_is_admin' => $user?->is_admin,
+                'user_email' => $user?->email ?? $event->credentials['email'],
+                'user_ip' => request()->ip(),
+                'partial_password_hash' => substr(hash("sha256", $event->credentials['password']), 0, 16),
+            ],
+            failed: true,
+            source: config('app.name')
+        ));
+    }
+
+    protected function getLoginUser(Failed $event): ?User
+    {
+        /** @var User|null $user */
+        $user = $event->user;
+        if (!is_null($user)) {
+            return $user;
+        }
+
+        $user = User::whereEmail($event->credentials['email'])->first();
+        if (!is_null($user)) {
+            return $user;
+        }
+
+        return null;
     }
 }

@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
  *
  * @package App\Http\Middleware
  */
-class Api
+class RequirePubkeyHeaderAndUziCertificate
 {
     /** @var UziPasService */
     protected $uziService;

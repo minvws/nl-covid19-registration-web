@@ -5,7 +5,7 @@
             <form
                 class="bsn"
                 name="inspection_request"
-                method="POST" action="{{ route(config('routes.inspection-requests').'.store') }}"
+                method="POST" action="{{ route('inspection-requests.store') }}"
                 id="inspection_request" autocomplete="off"
             >
                 @csrf

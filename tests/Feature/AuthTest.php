@@ -28,7 +28,7 @@ class AuthTest extends TestCase
     public function testLoginFail(): void
     {
         $response = $this
-            ->post('/' . config('routes.login'), [
+            ->post('/login', [
                 'email'    => 'annejan@noprotocol.nl',
                 'password' => 'badPass',
             ]);
@@ -48,7 +48,7 @@ class AuthTest extends TestCase
         $engine = new Google2FA();
         $user = User::factory()->create();
         $response = $this
-            ->post('/' . config('routes.login'), [
+            ->post('/login', [
                 'email'    => $user->email,
                 'password' => 'password',
             ]);
@@ -59,7 +59,7 @@ class AuthTest extends TestCase
                 'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
             ]);
         $response->assertStatus(302)
-            ->assertRedirect('/' . config('routes.vaccinations') . '/create');
+            ->assertRedirect('/vaccinations/create');
     }
 
     /**
@@ -72,7 +72,7 @@ class AuthTest extends TestCase
             'is_admin' => true,
         ]);
         $response = $this
-            ->post('/' . config('routes.login'), [
+            ->post('/login', [
                 'email'    => $user->email,
                 'password' => 'password',
             ]);
@@ -83,7 +83,7 @@ class AuthTest extends TestCase
                 'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
             ]);
         $response->assertStatus(302)
-            ->assertRedirect('/' . config('routes.users') . '/create');
+            ->assertRedirect('/users/create');
     }
 
     /**
@@ -94,7 +94,7 @@ class AuthTest extends TestCase
         $user = User::factory()->create();
         $response = $this
             ->actingAs($user)
-            ->post('/' . config('routes.logout'));
+            ->post('/logout');
         $response->assertStatus(302)
             ->assertRedirect('');
         $response->assertSessionHas('_token');
@@ -176,7 +176,7 @@ class AuthTest extends TestCase
                     ]
                 ) === [];
             });
-        $this->post('/' . config('routes.login'), [
+        $this->post('/login', [
             'email'    => 'annejan@noprotocol.nl',
             'password' => 'badPass',
         ]);
@@ -200,7 +200,7 @@ class AuthTest extends TestCase
                 ) === [];
             });
         $this->actingAs($user)
-            ->post('/' . config('routes.login'), [
+            ->post('/login', [
             'email'    => 'annejan@noprotocol.nl',
             'password' => 'badPass',
         ]);
@@ -216,7 +216,7 @@ class AuthTest extends TestCase
             'password_updated_at' => null
         ]);
         $response = $this
-            ->post('/' . config('routes.login'), [
+            ->post('/login', [
                 'email'    => $user->email,
                 'password' => 'password',
             ]);
@@ -240,7 +240,7 @@ class AuthTest extends TestCase
             });
         $response = $this
             ->actingAs($user)
-            ->get('/' . config('routes.vaccinations') . '/create');
+            ->get('/vaccinations/create');
         $response->assertStatus(403);
     }
 
@@ -254,7 +254,7 @@ class AuthTest extends TestCase
             'password_updated_at' => null
         ]);
         $response = $this
-            ->post('/' . config('routes.login'), [
+            ->post('/login', [
                 'email'    => $user->email,
                 'password' => 'password',
             ]);
@@ -267,7 +267,7 @@ class AuthTest extends TestCase
         $response->assertStatus(302)
             ->assertRedirect('/user/profile');
         $response = $this
-            ->post('/' . config('routes.users') . '.change-password', [
+            ->post('/users.change-password', [
                 'current_password' => 'password',
                 'password' => 'newpassword1111111',
                 'password_confirmation' => 'newpassword1111111',
@@ -286,7 +286,7 @@ class AuthTest extends TestCase
         $engine = new Google2FA();
         $user = User::factory()->create();
         $response = $this
-            ->post('/' . config('routes.login'), [
+            ->post('/login', [
                 'email'    => $user->email,
                 'password' => 'password',
             ]);
@@ -297,7 +297,7 @@ class AuthTest extends TestCase
                 'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
             ]);
         $response = $this
-            ->post('/' . config('routes.users') . '.change-password', [
+            ->post('/users.change-password', [
                 'current_password' => 'INCORRECT',
                 'password' => 'newpassword',
                 'password_confirmation' => 'newpassword',
@@ -306,7 +306,7 @@ class AuthTest extends TestCase
             'current_password' => __('The provided password does not match your current password.')
         ]);
         $response = $this
-            ->post('/' . config('routes.users') . '.change-password', [
+            ->post('/users.change-password', [
                 'current_password' => 'password',
                 'password' => 'password',
                 'password_confirmation' => 'password',
@@ -315,7 +315,7 @@ class AuthTest extends TestCase
             'password' => __('The chosen password is identical to the current password.')
         ]);
         $response = $this
-            ->post('/' . config('routes.users') . '.change-password', [
+            ->post('/users.change-password', [
                 'current_password' => 'password',
                 'password' => 'newpassword',
                 'password_confirmation' => 'nwepasswrod',
@@ -337,7 +337,7 @@ class AuthTest extends TestCase
             'email' => 'HeNkDeVrIeS@annejan.com'
         ]);
         $response = $this
-            ->post('/' . config('routes.login'), [
+            ->post('/login', [
                 'email'    => 'hEnKdEvRiEs@annejan.com',
                 'password' => 'password',
             ]);
@@ -348,6 +348,6 @@ class AuthTest extends TestCase
                 'code' => $engine->getCurrentOtp(decrypt($user->two_factor_secret))
             ]);
         $response->assertStatus(302)
-            ->assertRedirect('/' . config('routes.vaccinations') . '/create');
+            ->assertRedirect('/vaccinations/create');
     }
 }

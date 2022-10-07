@@ -7,6 +7,7 @@ namespace Tests\Unit\Http\Middleware;
 use App\Http\Middleware\Active;
 use App\Models\User;
 use Illuminate\Http\Request;
+use MinVWS\Logging\Laravel\LogService;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
@@ -20,7 +21,7 @@ class ActiveTest extends TestCase
 
         $this->expectException(HttpException::class);
 
-        $middleware = new Active();
+        $middleware = new Active(new LogService());
         $middleware->handle($request, $next);
     }
 
@@ -36,7 +37,7 @@ class ActiveTest extends TestCase
 
         $this->expectException(HttpException::class);
 
-        $middleware = new Active();
+        $middleware = new Active(new LogService());
         $middleware->handle($request, $next);
     }
 
@@ -53,7 +54,7 @@ class ActiveTest extends TestCase
             $called = true;
         };
 
-        $middleware = new Active();
+        $middleware = new Active(new LogService());
         $middleware->handle($request, $next);
 
         $this->assertTrue($called);

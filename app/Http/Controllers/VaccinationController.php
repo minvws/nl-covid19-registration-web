@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DossierVaccinationRequest;
+use App\Services\DossierService;
+use App\Services\VaccinationService;
 use Illuminate\Contracts\Routing\ResponseFactory;
+use MinVWS\Logging\Laravel\LogService;
 use Validator;
-use Dossiers;
-use Vaccinations;
 use App\Models\User;
 use App\Models\AgbCode;
 use App\Models\VaccineBatch;
@@ -31,6 +32,20 @@ use App\Http\Requests\ValidateVaccinationRequest;
  */
 class VaccinationController extends BaseController
 {
+    protected DossierService $dossierService;
+    protected VaccinationService $vaccinationService;
+    protected LogService $logService;
+
+    public function __construct(
+        DossierService $dossierService,
+        VaccinationService $vaccinationService,
+        LogService $logService
+    ) {
+        $this->dossierService = $dossierService;
+        $this->logService = $logService;
+        $this->vaccinationService = $vaccinationService;
+    }
+
     /**
      * Show the form for creating a new resource.
      *
@@ -53,19 +68,19 @@ class VaccinationController extends BaseController
     public function store(VaccinationStoreRequest $request): RedirectResponse
     {
         if ($request->get('js_detected') !== "1") {
-            return redirect()->route(config('routes.vaccinations') . '.create')
+            return redirect()->route('vaccinations.create')
                 ->withErrors(['bsn' => __('Javascript not detected')]);
         }
 
         /** @var User $user */
         $user = Auth::user();
-        $errors = Vaccinations::import([$request->all()], $user);
+        $errors = $this->vaccinationService->import([$request->all()], $user);
         if ($errors) {
-            return redirect()->route(config('routes.vaccinations') . '.create')
+            return redirect()->route('vaccinations.create')
                 ->withErrors(['bsn' => __('Invalid data received!')]);
         }
 
-        return redirect()->route(config('routes.vaccinations') . '.create')
+        return redirect()->route('vaccinations.create')
             ->with('success', __('Vaccination registered.'));
     }
 
@@ -89,28 +104,28 @@ class VaccinationController extends BaseController
      */
     public function storeDossierVaccination(DossierVaccinationRequest $request)
     {
-        $dossier = Dossiers::findByDossierId($request->dossier_id);
+        $dossier = $this->dossierService->findByDossierId($request->dossier_id);
         if (!$dossier) {
             // TODO: do this check and redirect in the request
-            return redirect()->route(config('routes.vaccinations') . '.create')
+            return redirect()->route('vaccinations.create')
                 ->withErrors(['dossier_id' => __('Dossier id is invalid')]);
         }
 
         if ($dossier->synchronised_at) {
             // The dossier has been synchronised already, don't allow this entry
-            return redirect()->route(config('routes.vaccinations') . '.create')
+            return redirect()->route('vaccinations.create')
                 ->withErrors(['dossier_id' => __('Dossier id has been used before')]);
         }
 
         /** @var User $user */
         $user = Auth::user();
-        $errors = Vaccinations::import([$request->all()], $user);
+        $errors = $this->vaccinationService->import([$request->all()], $user);
         if ($errors) {
-            return redirect()->route(config('routes.vaccinations') . '.create')
+            return redirect()->route('vaccinations.create')
                 ->withErrors(['dossier_id' => __('Invalid data received!')]);
         }
 
-        return redirect()->route(config('routes.vaccinations') . '.create')
+        return redirect()->route('vaccinations.create')
         ->with('success', __('Vaccination registered.'));
     }
 
@@ -174,7 +189,7 @@ class VaccinationController extends BaseController
             return new JsonResponse(['errors' => $validator->errors()], Response::HTTP_BAD_REQUEST);
         }
 
-        $errors = Vaccinations::import($request->vaccinations, $user);
+        $errors = $this->vaccinationService->import($request->vaccinations, $user);
 
         $status = count($errors) ? Response::HTTP_BAD_REQUEST : Response::HTTP_OK;
         return new JsonResponse(['errors' => $errors], $status);

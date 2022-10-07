@@ -3,7 +3,7 @@
         <div>
             <h1 class="flex-auto">{{ __('Inspection requests') }}</h1>
 
-            <a href="{{ route(config('routes.inspection-requests').'.create') }}" class="button no-print">
+            <a href="{{ route('inspection-requests.create') }}" class="button no-print">
                 {{ __('Create inspection request') }}
             </a>
 

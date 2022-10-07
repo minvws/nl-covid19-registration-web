@@ -66,7 +66,7 @@ final class InspectionRequestController extends BaseController
 
         $inspectionRequest = InspectionRequest::where("id", $uuid)->first();
         if (!$inspectionRequest || $user->email != $inspectionRequest->requester) {
-            return redirect()->route(config('routes.inspection-requests') . '.index')
+            return redirect()->route('inspection-requests.index')
             ->with('error', __('Inspection request not found.'));
         }
 
@@ -106,14 +106,14 @@ final class InspectionRequestController extends BaseController
     {
         $inspectionRequest = InspectionRequest::where('id', $uuid)->first();
         if (!$inspectionRequest) {
-            return redirect()->route(config('routes.inspection-requests') . '.index');
+            return redirect()->route('inspection-requests.index');
         }
 
         $inspectionRequest->resolved = true;
         $inspectionRequest->read_at = now();
         $inspectionRequest->save();
 
-        return redirect()->route(config('routes.inspection-requests') . '.index');
+        return redirect()->route('inspection-requests.index');
     }
 
     /**
@@ -132,7 +132,7 @@ final class InspectionRequestController extends BaseController
             throw InspectionRequestCreationException::fromPrevious($e);
         }
 
-        return redirect()->route(config('routes.inspection-requests') . '.index')
+        return redirect()->route('inspection-requests.index')
             ->with('success', __('Inspection request filed.'));
     }
 }

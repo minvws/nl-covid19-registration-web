@@ -67,7 +67,7 @@ final class InspectionRequestTest extends TestCase
             ->actingAs($user)
             ->call(
                 'post',
-                '/' . config('routes.' . InspectionRequestController::INSPECTION_REQUESTS),
+                '/inspection-requests',
                 [
                     'bsn' => base64_encode($this->faker->bankAccountNumber),
                     'lot_number' => base64_encode($this->faker->uuid)
@@ -88,7 +88,7 @@ final class InspectionRequestTest extends TestCase
             ->actingAs($user)
             ->call(
                 'post',
-                '/' . config('routes.' . InspectionRequestController::INSPECTION_REQUESTS),
+                '/inspection-requests',
             );
 
         $response->assertStatus(404);

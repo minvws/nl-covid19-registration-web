@@ -38,7 +38,7 @@ class VaccinationTest extends TestCase
     {
         Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
         $response = $this
-            ->get('/' . config('routes.vaccinations') . '/create');
+            ->get('/vaccinations/create');
         $response->assertStatus(302);
     }
 
@@ -52,7 +52,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->get('/' . config('routes.vaccinations') . '/create');
+            ->get('/vaccinations/create');
         $response->assertStatus(404);
     }
     /**
@@ -65,7 +65,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->get('/' . config('routes.vaccinations') . '/create');
+            ->get('/vaccinations/create');
         $response->assertStatus(200);
     }
 
@@ -79,7 +79,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations'), [
+            ->call('post', '/vaccinations', [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -132,7 +132,7 @@ class VaccinationTest extends TestCase
         ]);
         $response = $this
             ->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations') . '/dossier', [
+            ->call('post', '/vaccinations/dossier', [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -160,7 +160,7 @@ class VaccinationTest extends TestCase
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
             ]);
-        $response->assertRedirect('/' . config('routes.vaccinations') . '/create')->assertSessionHasNoErrors();
+        $response->assertRedirect('/vaccinations/create')->assertSessionHasNoErrors();
         $this->assertCount(1, Vaccination::all());
     }
 
@@ -173,7 +173,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations'));
+            ->call('post', '/vaccinations');
         $response->assertRedirect('')
             ->assertSessionHasErrors('bsn')
             ->assertSessionHasErrors('lot_number')
@@ -190,7 +190,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
                ->actingAs($user)
-               ->call('post', '/' . config('routes.vaccinations'), [
+               ->call('post', '/vaccinations', [
                    'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                    'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                    'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -230,7 +230,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations'), [
+            ->call('post', '/vaccinations', [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => ($this->faker->bankAccountNumber),
@@ -274,7 +274,7 @@ class VaccinationTest extends TestCase
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations'), [
+            ->call('post', '/vaccinations', [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -318,7 +318,7 @@ class VaccinationTest extends TestCase
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $this->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations'), [
+            ->call('post', '/vaccinations', [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -364,7 +364,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations'), [
+            ->call('post', '/vaccinations', [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -414,7 +414,7 @@ class VaccinationTest extends TestCase
             ->actingAs($user)
             ->call(
                 'post',
-                '/' . config('routes.vaccinations') . "/import",
+                '/vaccinations' . "/import",
                 [
                     'vaccinations' => $vaccinations,
                 ]
@@ -443,7 +443,7 @@ class VaccinationTest extends TestCase
 
         $response = $this
             ->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations') . "/import", [
+            ->call('post', '/vaccinations' . "/import", [
                 'vaccinations' => $vaccinations,
             ]);
         $response->assertStatus(400);

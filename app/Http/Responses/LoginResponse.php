@@ -32,8 +32,8 @@ class LoginResponse implements LoginResponseContract
             return Redirect::route('profile.show');
         }
         if ($user->is_admin) {
-            return Redirect::route(config('routes.users') . '.create');
+            return Redirect::route('users.create');
         }
-        return Redirect::route(config('routes.vaccinations') . '.create');
+        return Redirect::route('vaccinations.create');
     }
 }

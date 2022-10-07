@@ -3,7 +3,7 @@
         <div>
             <h1>{{ __('Create medical dossier') }}</h1>
 
-            <a id="import-link" href="{{ route(config('routes.dossier').'.import') }}" class="ro-tekst-button">
+            <a id="import-link" href="{{ route('dossier.import') }}" class="ro-tekst-button">
                 {{ __('Import CSV') }}
             </a>
 
@@ -12,14 +12,14 @@
                 id="import-dossier"
                 name="import-dossier"
                 method="POST"
-                action="{{ route(config('routes.dossier').'.store') }}"
+                action="{{ route('dossier.store') }}"
                 autocomplete="off"
                 data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
                 data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}">
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
                 <input type="hidden" name="zkviPubKey" id="zkviPubkey" value="{{ config('crypto.zkvi_pubkey_client') }}">
                 <input type="hidden" name="type" id="type" value="dossier">
-                <input type="hidden" name="validate_agb_code_route" value="{{ route(config('routes.vaccinations').'.validate') }}">
+                <input type="hidden" name="validate_agb_code_route" value="{{ route('vaccinations.validate') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
                 <input type="hidden" name="source" id="source" value="web">
                 <input type="hidden" name="row_number" id="row_number" value="">
@@ -475,7 +475,7 @@
             <x-button id="executePrint" class="secondary">
                 {{ __('Print') }}
             </x-button>
-            <a href="{{ route(config('routes.dossier').'.create') }}" class="button">
+            <a href="{{ route('dossier.create') }}" class="button">
                 {{ __('Next dossier') }}
             </a>
         </div>

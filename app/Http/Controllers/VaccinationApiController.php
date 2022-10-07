@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Services\NotificationService;
+use App\Services\VaccinationService;
 use Validator;
-use Vaccinations;
-use Notifications;
 use App\Services\UziPasService;
 use Illuminate\Http\JsonResponse;
 use App\Http\Requests\ApiRequest;
@@ -21,17 +21,18 @@ use App\Http\Requests\ApiResolveNotificationRequest;
  */
 class VaccinationApiController extends BaseController
 {
-    /** @var UziPasService */
-    protected $uziService;
+    protected UziPasService $uziService;
+    protected NotificationService $notificationService;
+    protected VaccinationService $vaccinationService;
 
-    /**
-     * UziController constructor.
-     *
-     * @param UziPasService $uziService
-     */
-    public function __construct(UziPasService $uziService)
-    {
+    public function __construct(
+        UziPasService $uziService,
+        NotificationService $notificationService,
+        VaccinationService $vaccinationService
+    ) {
         $this->uziService = $uziService;
+        $this->notificationService = $notificationService;
+        $this->vaccinationService = $vaccinationService;
     }
 
     /**
@@ -60,7 +61,7 @@ class VaccinationApiController extends BaseController
         auth()->login($user);
 
         // Attempt to import the vaccinations
-        $errors = Vaccinations::import($request->vaccinations, $user);
+        $errors = $this->vaccinationService->import($request->vaccinations, $user);
         if ($errors) {
             return new JsonResponse(['data' => [], 'errors' => $errors], Response::HTTP_BAD_REQUEST);
         }
@@ -79,7 +80,7 @@ class VaccinationApiController extends BaseController
         // Fetch all notifications and return them
         /** @var string $pubKey */
         $pubKey = $request->header("X-PUBKEY");
-        $notifications = Notifications::fetch(
+        $notifications = $this->notificationService->fetch(
             $pubKey,
             $this->uziService->getUserFromUzi($request)
         );
@@ -97,7 +98,7 @@ class VaccinationApiController extends BaseController
     public function markNotificationResolved(ApiResolveNotificationRequest $request)
     {
         // Mark notification as resolved
-        Notifications::markResolvedFromRequest($this->uziService->getUserFromUzi($request), $request);
+        $this->notificationService->markResolvedFromRequest($this->uziService->getUserFromUzi($request), $request);
         return new JsonResponse(['data' => [], 'errors' => []], Response::HTTP_OK);
     }
 }

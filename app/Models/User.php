@@ -23,6 +23,7 @@ use Illuminate\Support\Str;
 use Kyslik\ColumnSortable\Sortable;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use MinVWS\Logging\Laravel\Contracts\LoggableUser;
 
 /**
  * App\Models\User
@@ -52,6 +53,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property-read int|null $created_users_count
  * @property-read Collection|\App\Models\GeneralNotification[] $generalNotifications
  * @property-read int|null $general_notifications_count
+ * @property-read string|null $uzi_number
  * @property-read DatabaseNotificationCollection|DatabaseNotification[] $notifications
  * @property-read int|null $notifications_count
  * @property-read \App\Models\Organisation|null $organisation
@@ -84,7 +86,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @method static Builder|User sortable($defaultParameters = null)
  * @mixin Eloquent
  */
-class User extends Authenticatable
+class User extends Authenticatable implements LoggableUser
 {
     use HasFactory;
     use Notifiable;
@@ -292,5 +294,20 @@ class User extends Authenticatable
     public function canChangePassword(): bool
     {
         return $this->isUziUser() == false;
+    }
+
+    public function hasActiveAdmin(): bool
+    {
+        $admin = self::find($this->created_by);
+        return $admin && $admin->active;
+    }
+
+    public function getUziNumberAttribute(): ?string
+    {
+        if ($this->isUziUser() == false) {
+            return null;
+        }
+
+        return Str::before($this->email, '@uzi.pas');
     }
 }

@@ -20,7 +20,7 @@
                     <form
                         class="horizontal-view"
                         method="POST"
-                        action="{{ route(config('routes.users').'.store') }}"
+                        action="{{ route('users.store') }}"
                         autocomplete="off"
                     >
                         @error('email')
@@ -29,7 +29,7 @@
                         </p>
 
                         @if(App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->exists())
-                            <a href="{{ route(config('routes.users').'.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">
+                            <a href="{{ route('users.edit', App\Models\User::whereEmail(old('email'))->whereOnboarded(false)->first()) }}">
                                 {{__('Finish onboarding user') }}
                             </a>
                         @endif
@@ -76,7 +76,7 @@
                         <form
                             class="horizontal-view"
                             method="POST"
-                            action="{{ route(config('routes.users').'.regenerate', App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->first()) }}"
+                            action="{{ route('users.regenerate', App\Models\User::whereEmail(old('email'))->whereOnboarded(true)->first()) }}"
                         >
                             <div>
                                 <label for="email">{{ __('Email') }}</label>
@@ -133,22 +133,22 @@
                                         <tr>
                                             <td>{{ $user->email }}</td>
                                             <td>
-                                                <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
+                                                <form method="POST" action="{{ route('users.toggle-active', $user->id) }}">
                                                     <x-button class="ro-icon ro-icon-on-off action-button submitDeactivateUser">{{ __('Deactivate') }}</x-button>
                                                 </form>
                                             </td>
                                             <td>
-                                                <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
+                                                <form method="POST" action="{{ route('users.reset-2fa', $user->id) }}">
                                                     <x-button class="ro-icon ro-icon-smartphone action-button">{{ __('Reset 2FA') }}</x-button>
                                                 </form>
                                             </td>
                                             <td>
-                                                <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
+                                                <form method="POST" action="{{ route('users.reset-pass', $user->id) }}">
                                                     <x-button class="ro-icon ro-icon-lock-closed action-button">{{ __('Reset password') }}</x-button>
                                                 </form>
                                             </td>
                                             <td>
-                                                <form method="POST" action="{{ route(config('routes.users').'.delete-session', $user->id) }}">
+                                                <form method="POST" action="{{ route('users.delete-session', $user->id) }}">
                                                     <x-button class="ro-icon ro-icon-close action-button">{{ __('Delete session') }}</x-button>
                                                 </form>
                                             </td>
@@ -207,17 +207,17 @@
                                     <tr>
                                         <td>{{ $user->email }}</td>
                                         <td>
-                                            <form method="POST" action="{{ route(config('routes.users').'.toggle-active', $user->id) }}">
+                                            <form method="POST" action="{{ route('users.toggle-active', $user->id) }}">
                                                 <x-button class="ro-icon ro-icon-on-off action-button submitActivateUser">{{ __('Activate') }}</x-button>
                                             </form>
                                         </td>
                                         <td>
-                                            <form method="POST" action="{{ route(config('routes.users').'.reset-2fa', $user->id) }}">
+                                            <form method="POST" action="{{ route('users.reset-2fa', $user->id) }}">
                                                 <x-button class="ro-icon ro-icon-smartphone action-button">{{ __('Reset 2FA') }}</x-button>
                                             </form>
                                         </td>
                                         <td>
-                                            <form method="POST" action="{{ route(config('routes.users').'.reset-pass', $user->id) }}">
+                                            <form method="POST" action="{{ route('users.reset-pass', $user->id) }}">
                                                 <x-button class="ro-icon ro-icon-lock-closed action-button">{{ __('Reset password') }}</x-button>
                                             </form>
                                         </td>

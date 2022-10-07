@@ -9,7 +9,7 @@ use App\Http\Requests\GeneralNotificationRequest;
 use App\Http\Requests\MarkNotificationsResolved;
 use App\Models\GeneralNotification;
 use App\Models\User;
-use GeneralNotifications;
+use App\Services\GeneralNotificationService;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -18,6 +18,13 @@ use Illuminate\Support\Facades\Auth;
 
 class GeneralNotificationController
 {
+    protected GeneralNotificationService $generalNotificationService;
+
+    public function __construct(GeneralNotificationService $generalNotificationService)
+    {
+        $this->generalNotificationService = $generalNotificationService;
+    }
+
     /**
      * @return View|Factory
      */
@@ -83,7 +90,7 @@ class GeneralNotificationController
         /** @var User $user */
         $user = Auth::user();
 
-        GeneralNotifications::markReadFromRequest($user, $request);
+        $this->generalNotificationService->markReadFromRequest($user, $request);
 
         return response()->noContent();
     }

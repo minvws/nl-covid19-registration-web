@@ -9,6 +9,8 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use MinVWS\Logging\Laravel\Events\Logging\UserLoginLogEvent;
+use MinVWS\Logging\Laravel\LogService;
 
 /**
  * Class Active
@@ -20,6 +22,13 @@ use Illuminate\Support\Facades\Log;
  */
 class Active
 {
+    protected LogService $logService;
+
+    public function __construct(LogService $logService)
+    {
+        $this->logService = $logService;
+    }
+
     /**
      * Handle an incoming request.
      *
@@ -37,11 +46,28 @@ class Active
             }
         }
 
+        /** @var User|null $user */
         $user = Auth::user();
         Log::alert('Non-active user attempting usage', [
-            'user_id' => $user === null ? null : $user->id,
+            'user_id' => $user?->id,
             'ip_address' => request()->ip()
         ]);
+
+        $this->logService->log(new UserLoginLogEvent(
+            actor: $user,
+            data: [
+                'user_id' => $user?->id,
+                'created_by' => $user?->created_by,
+                'organisation_id' => $user?->organisation_id,
+            ],
+            piiData: [
+                'user_ip' => request()->ip(),
+                'user_email' => $user?->email,
+            ],
+            failed: true,
+            source: config('app.name'),
+            failedReason: "inactive"
+        ));
 
         abort(424, 'Access denied');
     }

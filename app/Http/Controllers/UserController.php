@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\LogEvents\AccountCreateEvent;
+use App\LogEvents\AccountPasswordChangeEvent;
 use Log;
 use Exception;
 use App\Actions\Fortify\PasswordValidationRules;
@@ -25,6 +27,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Minvws\HorseBattery\PasswordGenerator;
+use MinVWS\Logging\Laravel\Events\Logging\GeneralLogEvent;
+use MinVWS\Logging\Laravel\LogService;
 
 /**
  * Class UserController.
@@ -36,21 +40,17 @@ class UserController extends BaseController
 {
     use PasswordValidationRules;
 
-    /**
-     * The two factor authentication provider.
-     *
-     * @var TwoFactorAuthenticationProvider
-     */
-    protected $provider;
+    protected TwoFactorAuthenticationProvider $provider;
+    protected LogService $logService;
+    protected PasswordGenerator $passwordGenerator;
 
-    /**
-     * @var PasswordGenerator
-     */
-    private $passwordGenerator;
-
-    public function __construct(TwoFactorAuthenticationProvider $provider, PasswordGenerator $passwordGenerator)
-    {
+    public function __construct(
+        TwoFactorAuthenticationProvider $provider,
+        LogService $logService,
+        PasswordGenerator $passwordGenerator
+    ) {
         $this->provider = $provider;
+        $this->logService = $logService;
         $this->passwordGenerator = $passwordGenerator;
     }
 
@@ -115,7 +115,28 @@ class UserController extends BaseController
         $this->set2Fa($user);
         Session::put('fresh2fa', true);
 
-        return redirect()->route(config('routes.users') . '.edit', $user)
+        /** @var User|null $loggedInUser */
+        $loggedInUser = Auth::user();
+
+        /** @var User $user */
+        $this->logService->log(
+            new AccountCreateEvent(
+                actor: $loggedInUser,
+                target: $user,
+                data: [
+                    'user_id' => $user->id,
+                    'organisation_id' => $user->organisation_id,
+                    'created_by' => $user->created_by,
+                ],
+                piiData: [
+                    'email' => $user->email,
+                    'ip' => $request->ip(),
+                ],
+                source: config('app.name')
+            )
+        );
+
+        return redirect()->route('users.edit', $user)
             ->with('password', $password)
             ->with('success', __('User registered.'));
     }
@@ -147,7 +168,7 @@ class UserController extends BaseController
 
         $msg = $user->active ? 'User set to active' : 'User set to inactive';
 
-        return redirect()->route(config('routes.users') . '.create')
+        return redirect()->route('users.create')
             ->with('success', __($msg));
     }
 
@@ -189,7 +210,7 @@ class UserController extends BaseController
         $user->password = Hash::make($password);
         $user->save();
 
-        return redirect()->route(config('routes.users') . '.edit', $user)
+        return redirect()->route('users.edit', $user)
             ->with('password', $password)
             ->with('success', __('Password regenerated'));
     }
@@ -310,6 +331,19 @@ class UserController extends BaseController
             'password_updated_at' => now(),
         ])->save();
 
+        /** @var User $user */
+        $this->logService->log(new AccountPasswordChangeEvent(
+            actor: $user,
+            target: $user,
+            data: [
+                'user_id' => $user->id
+            ],
+            actionCode: GeneralLogEvent::AC_UPDATE,
+            allowedAdminView: false,
+            failed: false,
+            source: config('app.name')
+        ));
+
         return redirect("/");
     }
 
@@ -328,19 +362,19 @@ class UserController extends BaseController
         $user = $loggedInUser->users()->findOrFail($user->id);
         if ($user->two_factor_secret === null) {
             $this->set2Fa($user);
-            return redirect()->route(config('routes.users') . '.create');
+            return redirect()->route('users.create');
         }
 
         if ($this->provider->verify(decrypt($user->two_factor_secret), $request->code)) {
             $user->onboarded = true;
             $user->save();
             Session::remove('fresh2fa');
-            return redirect()->route(config('routes.users') . '.create')
+            return redirect()->route('users.create')
                 ->with('success', __('User onboarded.'));
         }
 
         // given 2fa code is invalid
-        return redirect()->route(config('routes.users') . '.edit', $user)
+        return redirect()->route('users.edit', $user)
             ->withErrors(['code' => __('Code invalid')]);
     }
 
@@ -385,7 +419,7 @@ class UserController extends BaseController
             ->where('user_id', $user->getAuthIdentifier())
             ->delete();
 
-        return redirect()->route(config('routes.users') . '.create')
+        return redirect()->route('users.create')
             ->with('success', __('Session deleted'));
     }
 

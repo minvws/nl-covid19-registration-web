@@ -115,7 +115,7 @@ class UserNotificationTest extends TestCase
     {
         $user = $this->setupUser();
         $this->actingAs($user)
-            ->get(config('routes.notifications'))
+            ->get('notifications')
             ->assertRedirect('home');
     }
 
@@ -133,7 +133,7 @@ class UserNotificationTest extends TestCase
 
         $user = $this->setupUser();
         $this->actingAs($user)
-            ->get(config('routes.notifications'))
+            ->get('notifications')
             ->assertRedirect('home');
     }
 
@@ -173,24 +173,24 @@ class UserNotificationTest extends TestCase
 
         // User cannot mark differentOrganisationUser notification
         $this->actingAs($user)
-            ->post(config('routes.notifications') . '/markResolved', [
+            ->post('notifications/markResolved', [
                 "resolvedIds" => json_encode([$notification3->id])
             ])
             ->assertStatus(403);
 
         // User can mark sameOrganisationUser notification
         $this->actingAs($user)
-            ->post(config('routes.notifications') . '/markResolved', [
+            ->post('notifications/markResolved', [
                 "resolvedIds" => json_encode([$notification2->id])
             ])
-            ->assertRedirect(config('routes.notifications'));
+            ->assertRedirect('notifications');
 
         // Users can mark their own notifications
         $this->actingAs($user)
-            ->post(config('routes.notifications') . '/markResolved', [
+            ->post('notifications/markResolved', [
                 "resolvedIds" => json_encode([$notification1->id])
             ])
-            ->assertRedirect(config('routes.notifications'));
+            ->assertRedirect('notifications');
     }
 
     public function testFetchNotifications()
@@ -209,7 +209,7 @@ class UserNotificationTest extends TestCase
         // Javascript client side code makes a new keypair to encrypt the notifications against
         // Sending the new created public key as hex header
         $keypair = sodium_crypto_box_keypair();
-        $response = $this->actingAs($user)->get(config("routes.notifications") . '/fetch', [
+        $response = $this->actingAs($user)->get('notifications/fetch', [
             "X-PUBKEY" => sodium_bin2hex(sodium_crypto_box_publickey($keypair)),
         ]);
         $response->assertStatus(200);

@@ -39,7 +39,7 @@
     </template>
 
     <template id="notification">
-        <form method="POST" class="line-form" action="{{ route(config('routes.notifications') .'.markResolved') }}">
+        <form method="POST" class="line-form" action="{{ route('notifications.markResolved') }}">
             <div class="warning" role="group" aria-label="{{ __('warning') }}">
                 {{-- Content provided via JavaScript --}}
                 <h2 class="registered_at"></h2>
@@ -49,7 +49,7 @@
 
                 <p>
                     {{ __('Not all records could be processed from the vaccination registration') }}:
-                    <a href="{{ route(config('routes.vaccinations').'.create') }}" target="_blank">
+                    <a href="{{ route('vaccinations.create') }}" target="_blank">
                         {{ __('Register vaccination') }}
                     </a>.
                 </p>
@@ -85,7 +85,7 @@
     </template>
 
     <template id="notificationCsv">
-        <form method="POST" class="line-form" action="{{ route(config('routes.notifications') .'.markResolved') }}">
+        <form method="POST" class="line-form" action="{{ route('notifications.markResolved') }}">
             <div class="warning" role="group" aria-label="{{ __('warning') }}">
                 {{-- Content provided via JavaScript --}}
                 <h2 class="registered_at"></h2>
@@ -101,7 +101,7 @@
 
                 <p>
                     {{ __('Not all records could be processed from the csv file') }}:
-                    <a href="{{ route(config('routes.vaccinations').'.import') }}" data-csv-dossier-link="{{ route(config('routes.dossier').'.import') }}" class="import_link" target="_blank">
+                    <a href="{{ route('vaccinations.import') }}" data-csv-dossier-link="{{ route('dossier.import') }}" class="import_link" target="_blank">
                         {{ __('Import CSV') }}
                     </a>.
                 </p>

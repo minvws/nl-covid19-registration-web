@@ -26,7 +26,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         $this->configureRateLimiting();
 
@@ -48,6 +48,12 @@ class RouteServiceProvider extends ServiceProvider
                     ->group(base_path('routes/web.php'));
             }
 
+            Route::prefix('api')
+                ->name('api.')
+                ->middleware('api')
+                ->namespace($this->namespace)
+                ->group(base_path('routes/api.php'));
+
             if (config('m2m.enabled')) {
                 Route::middleware('m2m')
                     ->namespace($this->namespace)
@@ -63,6 +69,10 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function configureRateLimiting(): void
     {
+        RateLimiter::for('api', function (Request $request) {
+            return Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip());
+        });
+
         RateLimiter::for('web', function (Request $request) {
             if (config('rate-limit.web.enabled', true) !== true) {
                 return Limit::none();

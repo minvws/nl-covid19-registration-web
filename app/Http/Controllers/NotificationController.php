@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use Notifications;
+use App\Services\NotificationService;
 use SodiumException;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -25,6 +25,13 @@ use Illuminate\Auth\Access\AuthorizationException;
  */
 class NotificationController extends BaseController
 {
+    protected NotificationService $notificationService;
+
+    public function __construct(NotificationService $notificationService)
+    {
+        $this->notificationService = $notificationService;
+    }
+
     /**
      * Show a users notifications, or lack there of.
      *
@@ -52,7 +59,7 @@ class NotificationController extends BaseController
         $pubKey = $request->header('X-PUBKEY');
         /** @var User $user */
         $user = Auth::user();
-        $notifications = Notifications::fetch($pubKey, $user);
+        $notifications = $this->notificationService->fetch($pubKey, $user);
         return response()->json(["notifications" => $notifications]);
     }
 
@@ -79,8 +86,8 @@ class NotificationController extends BaseController
         /** @var User $user */
         $user = Auth::user();
 
-        Notifications::markResolvedFromRequest($user, $request);
+        $this->notificationService->markResolvedFromRequest($user, $request);
 
-        return redirect()->route(config('routes.notifications') . '.index');
+        return redirect()->route('notifications.index');
     }
 }

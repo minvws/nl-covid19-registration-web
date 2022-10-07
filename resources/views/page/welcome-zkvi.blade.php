@@ -15,12 +15,12 @@
                 <ul>
                     @if(config('app.mode') == 'ZKVI' && config('app.feat_dossier_create'))
                         <li>
-                            <a href="{{ route(config('routes.dossier').'.create') }}">{{ __('Create medical dossier') }}</a>
+                            <a href="{{ route('dossier.create') }}">{{ __('Create medical dossier') }}</a>
                         </li>
                     @endif
                     @if(config('app.feat_vaccination_create'))
                         <li>
-                            <a href="{{ route(config('routes.vaccinations').'.create') }}">{{ __('Register vaccination') }}</a>
+                            <a href="{{ route('vaccinations.create') }}">{{ __('Register vaccination') }}</a>
                         </li>
                     @endif
                 </ul>
@@ -28,7 +28,7 @@
             @if(auth()->user()->is_admin)
                 <nav aria-label="{{ __('Get started') }} {{ __("User management") }}">
                     <ul>
-                        <li><a href="{{ route(config('routes.users').'.create') }}">{{ __("User management") }}</a></li>
+                        <li><a href="{{ route('users.create') }}">{{ __("User management") }}</a></li>
                     </ul>
                 </nav>
             @endif

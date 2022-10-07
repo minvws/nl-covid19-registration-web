@@ -45,6 +45,11 @@ class Kernel extends HttpKernel
             \Spatie\Csp\AddCspHeaders::class,
         ],
 
+        'api' => [
+            'throttle:api',
+            \Illuminate\Routing\Middleware\SubstituteBindings::class,
+        ],
+
         'm2m' => [
             \App\Http\Middleware\Machine2Machine::class
         ]
@@ -69,7 +74,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'admin' => \App\Http\Middleware\AdminsOnly::class,
         'auditor' => \App\Http\Middleware\AuditorsOnly::class,
-        'api' => \App\Http\Middleware\Api::class,
         '2fa' => \App\Http\Middleware\Requires2FA::class,
         'onboarded' => \App\Http\Middleware\Onboarded::class,
         'active' => \App\Http\Middleware\Active::class,

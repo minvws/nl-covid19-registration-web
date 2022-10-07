@@ -33,7 +33,7 @@ class CryptoTest extends TestCase
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations'), [
+            ->call('post', '/vaccinations', [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -136,7 +136,7 @@ class CryptoTest extends TestCase
         Carbon::setTestNow('2020-01-01 12:34:56');
         $time = now();
         $response = $this->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations'), [
+            ->call('post', '/vaccinations', [
                 'source' => $source,
                 'type' => $type,
                 'bsn' => $bsn,
@@ -270,7 +270,7 @@ class CryptoTest extends TestCase
         Carbon::setTestNow('2020-01-01 12:34:56');
         $time = now();
         $response = $this->actingAs($user)
-            ->call('post', '/' . config('routes.vaccinations'), [
+            ->call('post', '/vaccinations', [
                 'source' => $source,
                 'type' => $type,
                 'bsn' => $bsn,
