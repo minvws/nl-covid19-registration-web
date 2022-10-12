@@ -28,7 +28,7 @@
             @if(auth()->user()->is_admin)
                 <nav aria-label="{{ __('Get started') }} {{ __("User management") }}">
                     <ul>
-                        <li><a href="{{ route('.users.create') }}">{{ __("User management") }}</a></li>
+                        <li><a href="{{ route('users.create') }}">{{ __("User management") }}</a></li>
                     </ul>
                 </nav>
             @endif
