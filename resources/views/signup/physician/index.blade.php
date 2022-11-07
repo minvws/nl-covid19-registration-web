@@ -11,7 +11,7 @@
                 <li>{{ __('The access code will be delivered to you personally if you work at an institution.') }}</li>
                 <li>{{ __('Please add the location of your practice if you are self-employed.') }}</li>
                 <li>{{ __('The courier will contact you about the delivery details.') }}</li>
-                <li>{{ __('With the administrator account you can register or create registrator accounts for your colleagues or employees who will work under your responsibility.') }} {{ __('For more information see:') }} <a target="_blank" href="https://docs.brba.eu/handleidingen">https://docs.brba.eu/handleidingen</a></li>
+                <li>{{ __('With the administrator account you can register or create registrator accounts for your colleagues or employees who will work under your responsibility.') }} {{ __('For more information see:') }} <a target="_blank" href="https://brba.nl/handleidingen/">https://brba.nl/handleidingen/</a></li>
                 <li>{{ __('Would you like to register an institution, use: ') }}<a href="{{ route('signup.organisation.index') }}">{{ __('form for institutions')}}</a>.</li>
             </ul>
 
@@ -111,7 +111,7 @@
                             </div
                             >
                             <div class="required">
-                                <label class="organisation_code">{{ __('Code') }}</label>
+                                <label class="organisation_code">{{ __('Activation code') }}</label>
                                 <div>
                                     <span class="nota-bene">{{ __('This field is required') }}</span>
                                     <div class="line-element">

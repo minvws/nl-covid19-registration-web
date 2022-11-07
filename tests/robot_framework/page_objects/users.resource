@@ -35,6 +35,8 @@ I create a new user: ${user_type}
 
 I add user as admin
     [Documentation]  Creating a new user using admin user in the FE.
+    [Arguments]     ${user_email}=user3@email.com
+    Set To Dictionary  ${USER_DICT["new_user"]}     user_email      ${user_email}
     Go To       ${base_url}/users/create
     Fill Text   id=email    ${USER_DICT["new_user"]["user_email"]}
     Fill Text   id=name     ${USER_DICT["new_user"]["user_name"]}

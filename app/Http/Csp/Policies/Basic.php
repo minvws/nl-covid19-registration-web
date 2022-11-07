@@ -25,19 +25,20 @@ class Basic extends Policy
             ->addDirective(Directive::IMG, Scheme::DATA)
             ->addDirective(Directive::IMG, Keyword::SELF)
             ->addDirective(Directive::OBJECT, Keyword::NONE)
+            ->addDirective(Directive::STYLE, Keyword::SELF)
+            ->addDirective(Directive::FONT, Keyword::SELF)
+            ->addDirective(Directive::WORKER, 'blob:')
+            ->addDirective(Directive::SCRIPT, [Keyword::SELF, Keyword::UNSAFE_EVAL])
         ;
 
         if (config('app.debug')) {
-            $this->addDirective(Directive::SCRIPT, [Keyword::SELF, Keyword::UNSAFE_INLINE])
-                ->addDirective(Directive::STYLE, [Keyword::SELF, Keyword::UNSAFE_INLINE])
+            $this->addDirective(Directive::FONT, 'data:')
+                ->addDirective(Directive::SCRIPT, Keyword::UNSAFE_INLINE)
+                ->addDirective(Directive::STYLE, Keyword::UNSAFE_INLINE)
             ;
         } else {
-            $this->addDirective(Directive::SCRIPT, [Keyword::SELF, Keyword::UNSAFE_EVAL])
-                ->addDirective(Directive::STYLE, Keyword::SELF)
-                ->addDirective(Directive::WORKER, 'blob:')
-                ->addNonceForDirective(Directive::SCRIPT)
-                ->addNonceForDirective(Directive::STYLE)
-            ;
+            $this->addNonceForDirective(Directive::SCRIPT)
+                ->addNonceForDirective(Directive::STYLE);
         }
     }
 }

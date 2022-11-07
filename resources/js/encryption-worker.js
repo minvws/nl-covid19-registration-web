@@ -22,6 +22,10 @@ async function encryptMessage(data) {
             );
         }
         rows[index]["pubkey"] = data.key;
+        postMessage({
+            type: "rowEncrypted",
+            row: rows[index],
+        });
     }
 
     return rows;

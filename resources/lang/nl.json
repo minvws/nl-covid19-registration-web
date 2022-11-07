@@ -29,7 +29,7 @@
     "Import CSV": "Importeer CSV",
     "Import dossiers": "Importeer dossiers",
     "User registered.": "Gebruiker geregistreerd.",
-    "Vaccination registered.": "Vaccinatie geregistreerd.",
+    "Confirmation, your registration has been sent. Beware: we are now checking the details of the registration. If we find any errors, we will show a notification. This could take some time.": "Vaccinatie verzonden. Let op: er vindt nu gegevenscontrole plaats. U ontvangt een melding als een registratie niet verwerkt kan worden.",
     "User onboarded.": "Gebruiker is toegevoegd en geactiveerd",
     "Session deleted": "Sessie gesloten, gebruiker is uitgelogd",
     "The chosen password is identical to the current password.": "Het gekozen wachtwoord is identiek aan het huidige wachtwoord.",
@@ -140,6 +140,8 @@
     "Prefix surname": "Voorvoegsel geslachtsnaam",
     "Login with UZI card": "Inloggen met UZI-pas",
     "Login with UZI pilot": "Inloggen met UZI pilot",
+    "Login with DigiD": "Inloggen met DigiD",
+    "Login with email address": "Inloggen met e-mailadres",
     "Reason": "Reden voor afwijziging",
     "Yes": "Ja",
     "Forgot your password?": "Wachtwoord vergeten, of 2FA token kwijt?",
@@ -372,7 +374,7 @@
     "Enter the PIN code for the selected certificate and press OK.": "Voer de pincode van het geselecteerde certificaat in en druk op OK.",
     "Please use a valid BSN": "Voer een geldig BSN in",
     "Enter a numeric value": "Voer een numerieke waarde in",
-    "Enter at least [PARAM] character": "Voer minimaal [PARAM] tekens in",
+    "Enter at least [PARAM] characters": "Voer minimaal [PARAM] tekens in",
     "Enter at most [PARAM] characters": "Voer maximaal [PARAM] tekens in",
     "Enter at least [PARAM] numbers": "Voer minimaal [PARAM] cijfers in",
     "Enter at most [PARAM] numbers": "Voer maximaal [PARAM] cijfers in",
@@ -564,5 +566,9 @@
     "This is your access code. Give this to the medical officer responsible for registering the vaccinations. With this an account can be requested on https://aanmelden.brba.nl/arts": "Dit is uw uitnodigingscode, geef deze aan de medische verantwoordelijke voor het invoeren van de vaccinaties. Hiermee kan een account aangevraagd worden op https://aanmelden.brba.nl/arts",
     "These are your access codes. Give these to the medical officer responsible for registering the vaccinations. they can request an account on https://aanmelden.brba.nl/arts":"Dit zijn uw uitnodigingscodes, geef deze aan de medische verantwoordelijken voor het invoeren van de vaccinaties. Zij kunnen hiermee een account aanvragen op https://aanmelden.brba.nl/arts",
     "For the registration of your vaccination":"Voor de registratie van uw vaccinatie",
-    "You have now completed the registration for your organisation. Hand out the OTP-code('s) to the responsible physicians. This will allow them to sign up at aanmelden.brba.nl.": "U heeft de instelling aangemeld. Geef de uitnodigingscode(s) aan de verantwoordelijke artsen zodat deze de accountaanvraag kunnen doen via aanmelden.brba.nl."
+    "You have now completed the registration for your organisation. Hand out the OTP-code('s) to the responsible physicians. This will allow them to sign up at aanmelden.brba.nl.": "U heeft de instelling aangemeld. Geef de uitnodigingscode(s) aan de verantwoordelijke artsen zodat deze de accountaanvraag kunnen doen via aanmelden.brba.nl.",
+    "Do you want to help us by logging in with DigiD?": "Wilt u ons helpen door in te loggen met DigiD?",
+    "If you participate in the pilot, you are part of a select group of healthcare professionals who provide feedback to the Ministry of Health, Welfare and Sport. This input is crucial for the modernization of identification and authentication in healthcare. An UZI-registration is required to participate. Do you have a UZI-number? Register quickly via the sign up button or send an email to <a href=\"mailto:info-uzi@minvws.nl\">info-uzi@minvws.nl</a>. You will soon be able to register your vaccinations easily via DigiD.": "Als u meedoet met de pilot maakt u onderdeel uit van een selecte groep zorgprofessionals die feedback geeft aan het ministerie van VWS. Deze input is cruciaal voor de modernisering van identificatie en authenticatie in de zorg. Om mee te doen is een UZI-registratie noodzakelijk. Heeft u een UZI-nummer? Meldt u dan snel aan via de aanmeldknop of mail naar <a href=\"mailto:info-uzi@minvws.nl\">info-uzi@minvws.nl</a>. Zo registreert u straks uw vaccinaties gemakkelijk via DigiD.",
+    "Sign up": "Aanmelden",
+    "repeat vaccination after basic series": "herhaalprik na basisserie"
 }

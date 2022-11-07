@@ -4,17 +4,11 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Http\Requests\LookupBsnRequest;
 use Illuminate\Support\Arr;
 use JsonException;
 use App\Models\User;
 use App\Models\Dossier;
-use Config;
 use Exception;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Class DossierService
@@ -187,7 +181,6 @@ class DossierService
         return $dossierId;
     }
 
-
     /**
      * @return string
      * @throws Exception
@@ -199,90 +192,5 @@ class DossierService
             $code = $this->generateCode();
         }
         return $code;
-    }
-
-    /**
-     * Gets name from BSN
-     *
-     * Uses external API to request name from the bsn
-     *
-     * @param LookupBsnRequest $request
-     * @return mixed|false
-     * @throws Exception
-     */
-    public function getNameFromRequest(LookupBsnRequest $request)
-    {
-        $zkviHost = Config::get("app.zkvi_bsn_endpoint");
-        if (!$zkviHost) {
-            throw new Exception("Zkvi host is not set");
-        }
-
-        $token = Config::get("crypto.zkvi_bsn_token");
-        if (!$token) {
-            throw new Exception("Zkvi bsn  api token is not set");
-        }
-
-        $cert = Config::get("crypto.zkvi_bsn_certificate");
-        if (!$cert) {
-            throw new Exception("Zkvi bsn certificate not set");
-        }
-
-        $sslKey = Config::get("crypto.zkvi_bsn_ssl");
-        if (!$sslKey) {
-            throw new Exception("Zkvi bsn ssl key not set");
-        }
-
-        $caCert = Config::get("crypto.zkvi_bsn_ca");
-        if (!$caCert) {
-            throw new Exception("Zkvi bsn CA key not set");
-        }
-
-        /** @var User $user */
-        $user = Auth::user();
-        $adminEmail = $user->email;
-        $adminName = $user->name;
-
-        /** @var User|null $admin */
-        $admin = $user->createdBy;
-        if (!is_null($admin)) {
-            $adminEmail = $admin->email;
-            $adminName = $admin->name;
-        }
-
-        $response = Http::withOptions([
-            'cert' => $cert,
-            'ssl_key' => $sslKey,
-            'verify' => $caCert,
-        ])->post($zkviHost . "/lookup", [
-            'bsn' => $request->bsn,
-            'date_of_birth' => $request->date_of_birth,
-            'access_token' => $token,
-            'public_key' => $request->pubkey,
-            'user_email' => $user->email,
-            "user_name" => $user->name,
-            "user_role" => $user->is_admin ? "admin" : "registrant",
-            "organisation" => $user->organisation ? $user->organisation->agb_code : 'Onbekend',
-            "admin_email" => $adminEmail,
-            "admin_name" => $adminName
-        ]);
-
-        if ($response->status() == 500) {
-            throw new Exception("Server failure on BSN endpoint");
-        }
-
-        if ($response->status() == 400) {
-            throw new BadRequestHttpException("BSN doesn't match with date of birth");
-        }
-
-        if ($response->status() == 404) {
-            throw new NotFoundHttpException("BSN was not found");
-        }
-
-        $result = $response->json();
-        if (isset($result['errors']) && $result['errors']) {
-            return false;
-        }
-
-        return $result['data'];
     }
 }

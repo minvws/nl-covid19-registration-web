@@ -22,15 +22,15 @@ jobs:
       run: |
         python -m robot -d tests/robot_framework/results -x outputxunit.xml -i E2E -v headless:true tests/robot_framework
     - name: Upload RF test results
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v3
       if: always()
       with:
         name: reports
         path: tests/robot_framework/results
 
     - name: Publish Robot Framework test results
-      uses: EnricoMi/publish-unit-test-result-action/composite@v1
+      uses: EnricoMi/publish-unit-test-result-action/composite@v2
       if: always()
       with:
-        files: tests/robot_framework/results/outputxunit.xml
+        junit_files: tests/robot_framework/results/outputxunit.xml
         check_name: Robot Framework FE tests

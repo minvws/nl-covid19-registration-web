@@ -81,7 +81,7 @@ class VaccinationController extends BaseController
         }
 
         return redirect()->route('vaccinations.create')
-            ->with('success', __('Vaccination registered.'));
+            ->with('success', __('Confirmation, your registration has been sent. Beware: we are now checking the details of the registration. If we find any errors, we will show a notification. This could take some time.')); //phpcs:ignore
     }
 
     /**
@@ -126,7 +126,7 @@ class VaccinationController extends BaseController
         }
 
         return redirect()->route('vaccinations.create')
-        ->with('success', __('Vaccination registered.'));
+            ->with('success', __('Confirmation, your registration has been sent. Beware: we are now checking the details of the registration. If we find any errors, we will show a notification. This could take some time.')); //phpcs:ignore
     }
 
     /**

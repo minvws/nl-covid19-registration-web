@@ -1,5 +1,5 @@
 /* global Iodine */
-import "@kingshott/iodine";
+import "@kingshott/iodine/dist/iodine.min.modern";
 import { validateAgbCodes } from "./async-validate";
 import __ from "./translate";
 import { isValidBase32 } from "./base32";
@@ -12,7 +12,7 @@ import {
     isVaccinationNumber,
 } from "./vaccination-numbers";
 
-Iodine.addRule("bsn", (value) => {
+Iodine.rule("bsn", (value) => {
     if (!value) return true;
 
     let max_bsn_length = 9;
@@ -127,29 +127,30 @@ const isMaximumNumber = (value, limit) => {
     return parseFloat(value) <= limit;
 };
 
-Iodine.addRule("year_of_birth", isYOB);
-Iodine.addRule("year_before_future", IsYearBeforeFuture);
-Iodine.addRule("date_string", isDateString);
-Iodine.addRule("date_of_birth", isDateOfBirth);
-Iodine.addRule("bescas_location", isBescasLocation);
-Iodine.addRule("island_code", isIslandCode);
-Iodine.addRule("before_future", IsBeforeFuture);
-Iodine.addRule("base32", isValidBase32);
-Iodine.addRule("vaccination_number", isVaccinationNumber);
-Iodine.addRule("vaccination_booster", isVaccinationBoosterNumber);
-Iodine.addRule("minimum_number", isMinimumNumber);
-Iodine.addRule("maximum_number", isMaximumNumber);
+Iodine.rule("year_of_birth", isYOB);
+Iodine.rule("year_before_future", IsYearBeforeFuture);
+Iodine.rule("date_string", isDateString);
+Iodine.rule("date_of_birth", isDateOfBirth);
+Iodine.rule("bescas_location", isBescasLocation);
+Iodine.rule("island_code", isIslandCode);
+Iodine.rule("before_future", IsBeforeFuture);
+Iodine.rule("base32", isValidBase32);
+Iodine.rule("vaccination_number", isVaccinationNumber);
+Iodine.rule("vaccination_booster", isVaccinationBoosterNumber);
+Iodine.rule("minimum_number", isMinimumNumber);
+Iodine.rule("maximum_number", isMaximumNumber);
 
-Iodine.setErrorMessages({
+const messages = {
     bsn: __("Please use a valid BSN"),
     island_code: __("Enter a known island code"),
     required: __("This is a required field"),
     numeric: __("Enter a numeric value"),
-    minimum: __("Enter at least [PARAM] character"),
-    maximum: __("Enter at most [PARAM] characters"),
+    minLength: __("Enter at least [PARAM] characters"),
+    maxLength: __("Enter at most [PARAM] characters"),
     minimum_number: __("Enter at least [PARAM] numbers"),
     maximum_number: __("Enter at most [PARAM] numbers"),
     selection_criterion: __("Select one of the provided values"),
+    in: __("Select one of the provided values"),
     date_string: __("Enter a valid date in YYYY-MM-DD or DD-MM-YYYY format"),
     year_of_birth: __("Enter a valid date of birth in YYYY format"),
     year_before_future: __("Year cannot be in the future"),
@@ -193,7 +194,11 @@ Iodine.setErrorMessages({
             max: getHighestAvailableBoosterNumber,
         }
     ),
-});
+};
+
+for (const key in messages) {
+    Iodine.setErrorMessage(key, messages[key]);
+}
 
 /**
  * @param {unknown} value
@@ -201,18 +206,11 @@ Iodine.setErrorMessages({
  * @return {false|string}
  */
 export const validateOne = (value, rules) => {
-    const result = Iodine.is(value, rules);
-    if (typeof result === "string") {
-        try {
-            return Iodine.getErrorMessage(result);
-        } catch (error) {
-            if (result.includes("in")) {
-                return Iodine.getErrorMessage("selection_criterion");
-            }
-            return "Field is invalid";
-        }
+    const result = Iodine.assert(value, rules);
+    if (result.valid) {
+        return false; // as in "no errors", allows for simple truthyness check
     }
-    return false; // as in "no errors", allows for simple truthyness check
+    return result.error;
 };
 
 /**
@@ -224,7 +222,6 @@ export const validateOne = (value, rules) => {
  * @param rules
  * @param vaccineProductNames
  * @param vaccinationBatches
- * @param type
  * @return array|false
  */
 export const validateMulti = (
@@ -255,8 +252,8 @@ export const validateMulti = (
 
     if ("vaccine_name" in rules) {
         if (
-            rules["vaccine_name"][0] != "optional" ||
-            values["vaccine_name"] != ""
+            rules["vaccine_name"][0] !== "optional" ||
+            values["vaccine_name"] !== ""
         ) {
             const vaccineNameError = validateVaccineName(
                 values["vaccine_name"],
@@ -272,8 +269,8 @@ export const validateMulti = (
     }
     if ("lot_number" in rules) {
         if (
-            rules["lot_number"][0] != "optional" &&
-            values["lot_number"] != ""
+            rules["lot_number"][0] !== "optional" &&
+            values["lot_number"] !== ""
         ) {
             if (
                 !lotNumberMatchesVaccineName(
@@ -284,7 +281,7 @@ export const validateMulti = (
             ) {
                 errors.push({
                     key: "lot_number",
-                    error: Iodine.getErrorMessage("lot_number_mismatch"),
+                    error: messages["lot_number_mismatch"],
                 });
             } else if (
                 !lotNumberEntryDateIsValid(
@@ -295,7 +292,7 @@ export const validateMulti = (
             ) {
                 errors.push({
                     key: "date_of_vaccination",
-                    error: Iodine.getErrorMessage("lot_number_date_mismatch"),
+                    error: messages["lot_number_date_mismatch"],
                 });
             }
         }
@@ -313,8 +310,8 @@ export const validateMulti = (
  * @return string|false
  */
 export const validateVaccineName = (vaccine_name, vaccine_product_names) => {
-    const state = vaccine_product_names.indexOf(vaccine_name) != -1;
-    if (!state) return Iodine.getErrorMessage("vaccine_name");
+    const state = vaccine_product_names.indexOf(vaccine_name) !== -1;
+    if (!state) return messages["vaccine_name"];
     return false;
 };
 
@@ -330,10 +327,9 @@ const lotNumberMatchesVaccineName = (lotNumber, batches, vaccineName) => {
 
 const lotNumberEntryDateIsValid = (lotNumber, batches, date) => {
     const result = batches.filter((batch) => {
-        const state =
-            date >= new Date(batch.entry_date) &&
-            lotNumber === batch.lot_number;
-        return state;
+        return (
+            date >= new Date(batch.entry_date) && lotNumber === batch.lot_number
+        );
     });
     return result.length > 0;
 };
@@ -350,24 +346,24 @@ const lotNumberEntryDateIsValid = (lotNumber, batches, date) => {
 export const validateVaccinationDate = (date_of_vaccination, year_of_birth) => {
     const now = Date.now();
     // Date when the vaccination started in NL
-    const nl_vaccination_date = new Date("2020", "8", "1");
+    const nl_vaccination_date = new Date(2020, 8, 1);
     // Convert to dates
     date_of_vaccination = new Date(date_of_vaccination);
     const year_of_vaccination = date_of_vaccination.getFullYear();
     // date_of_vaccination must be before system date
     if (date_of_vaccination > now) {
-        return Iodine.getErrorMessage("date_of_vaccination_future");
+        return messages["date_of_vaccination_future"];
     }
     // date_of_vaccination must be after year of birth if provided
     if (
         typeof year_of_birth !== "undefined" &&
         year_of_vaccination < year_of_birth
     ) {
-        return Iodine.getErrorMessage("date_of_vaccination_year_of_birth");
+        return messages["date_of_vaccination_year_of_birth"];
     }
     // date_of_vaccination must be after the introduction date of all NL vaccines
     if (date_of_vaccination < nl_vaccination_date) {
-        return Iodine.getErrorMessage("date_of_vaccination_past");
+        return messages["date_of_vaccination_past"];
     }
     return false;
 };
@@ -429,7 +425,7 @@ function validateAgbIncremental(records) {
                     // Report incremental row range to the user (e.g. 5 - 10)
                     row: `${index - currentIncrementals} - ${index}`,
                     key: "agb_code",
-                    error: Iodine.getErrorMessage("agb_code_incremental"),
+                    error: messages["agb_code_incremental"],
                 };
             }
         }
@@ -443,12 +439,12 @@ const baseRules = {
     type: ["required", "in:" + validTypes.join(",")],
     date_of_vaccination: ["required", "date_string"],
     lot_number: ["required"],
-    location: ["required", "string", "minimum:1", "maximum:128"],
+    location: ["required", "string", "minLength:1", "maxLength:128"],
     vaccine_name: ["required"],
     vaccination_number: ["optional", "vaccination_number"],
     vaccination_booster: ["optional", "vaccination_booster"],
     selection_criterion: ["optional", "in:1,2,3"],
-    agb_code: ["optional", "minimum_number:8", "maximum_number:8"],
+    agb_code: ["optional", "minLength:8", "maxLength:8"],
 };
 
 const dossierRules = {
@@ -462,8 +458,8 @@ const dossierRules = {
     vaccination_number: ["optional", "vaccination_number"],
     vaccination_booster: ["optional", "vaccination_booster"],
     selection_criterion: ["optional", "in:1,2,3"],
-    agb_code: ["optional", "minimum_number:8", "maximum_number:8"],
-    responsible_physician: ["required", "minimum_number:8", "maximum_number:8"],
+    agb_code: ["optional", "minLength:8", "maxLength:8"],
+    responsible_physician: ["required", "minLength:8", "maxLength:8"],
 };
 
 // Apply specific rules depending on the selected registration `type`
@@ -472,7 +468,7 @@ const rulesByType = {
         bsn: ["required", "numeric", "bsn"],
         surname: ["required", "string"],
         date_of_birth: ["required", "year_of_birth", "year_before_future"],
-        location: ["optional", "string", "minimum:1", "maximum:128"],
+        location: ["optional", "string", "minLength:1", "maxLength:128"],
     }),
     zorgnummer: Object.assign({}, baseRules, {
         zorgnummer: ["required"],
@@ -487,7 +483,7 @@ const rulesByType = {
         date_of_birth: ["optional", "year_of_birth", "year_before_future"],
     }),
     dossier_vaccination: {
-        dossier_id: ["required", "base32", "minimum:6"],
+        dossier_id: ["required", "base32", "minLength:6"],
         vaccine_name: ["required"],
         lot_number: ["required"],
         date_of_vaccination: ["required", "date_string"],
@@ -498,7 +494,7 @@ const rulesByType = {
     }),
     "dossier-manual-input": Object.assign({}, dossierRules, {
         surname: ["required", "string"],
-        location: ["required", "string", "minimum:1", "maximum:128"],
+        location: ["required", "string", "minLength:1", "maxLength:128"],
     }),
     audit_trail_person: Object.assign(
         {},
@@ -515,7 +511,7 @@ const rulesByType = {
         }
     ),
     sedula: Object.assign({}, baseRules, {
-        sedula: ["required", "minimum:9", "maximum:9"],
+        sedula: ["required", "minLength:9", "maxLength:9"],
         date_of_birth: ["required", "year_before_future"],
         first_name: ["required"],
         prefix_surname: ["optional"],

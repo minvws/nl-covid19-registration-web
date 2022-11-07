@@ -1,10 +1,10 @@
 <div>
     <input
         type="radio"
-        id="vaccination_number_{{ $numberPrefix . $number }}"
+        id="vaccination_number_{{ $value }}"
         name="vaccination_number"
         aria-describedby="vaccination_number_error"
-        value="{{ $numberPrefix . $number }}"
+        value="{{ $value }}"
         @checked($checked)>
-    <label for="vaccination_number_{{ $numberPrefix . $number }}">{{ $formattedNumber }}{{ $text ? ' ' . $text : '' }}</label>
+    <label for="vaccination_number_{{ $value }}">{{ $label }}</label>
 </div>

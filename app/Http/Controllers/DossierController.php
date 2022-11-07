@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Services\BsnLookup\BsnLookupInterface;
 use App\Services\DossierService;
 use Auth;
 use App\Models\User;
@@ -28,10 +29,12 @@ use Symfony\Component\HttpFoundation\Response;
 class DossierController extends BaseController
 {
     protected DossierService $dossierService;
+    protected BsnLookupInterface $bsnLookup;
 
-    public function __construct(DossierService $dossierService)
+    public function __construct(DossierService $dossierService, BsnLookupInterface $bsnLookup)
     {
         $this->dossierService = $dossierService;
+        $this->bsnLookup = $bsnLookup;
     }
 
     /**
@@ -89,7 +92,7 @@ class DossierController extends BaseController
     public function lookup(LookupBsnRequest $request): JsonResponse
     {
         /** @var mixed $result */
-        $result = $this->dossierService->getNameFromRequest($request);
+        $result = $this->bsnLookup->lookup($request);
         if (!$result) {
             return response()->json([
                 "errors" => "Unable to get name"

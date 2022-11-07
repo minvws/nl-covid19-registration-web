@@ -26,7 +26,7 @@ I register a new vaccination
     Take Screenshot     fullPage=True
 
 I see a confirmation message
-    Get Text    //html  *=  Vaccinatie geregistreerd
+    Get Text    //html  *=  Vaccinatie verzonden. Let op: er vindt nu gegevenscontrole plaats. U ontvangt een melding als een registratie niet verwerkt kan worden.
     ...  No confirmation found for registered vaccination!
     Take Screenshot   fullPage=True
 
@@ -37,6 +37,7 @@ I see validation error: ${ERR_MSG}
 I see a vaccination in db
     ${vaccinations}         Execute Sql String Mapped   select * from vaccinations
     Should Not Be Empty     ${vaccinations}
+    Should Not Be Empty     ${vaccinations[0]["registration"]}  registration field in vaccination is empty
     Log Dictionary          ${vaccinations[0]}
     Set Suite Variable      ${ENCRYPTED_CMS}   ${vaccinations[0]["registration"]}
 
@@ -77,8 +78,7 @@ I register vaccination and link to dossier
     Click           id=submitVaccination
 
 I add dossiers by uploading csv
-    Go To  ${base_url}/dossier/create
-    Click  xpath=//a[@id="import-link"]
+    Go To  ${base_url}/dossier/import
     Wait Until Network Is Idle
     Upload File By Selector   id=csvfile   ${EXECDIR}/public/examples/voorbeeld-dossiers.csv
     Wait Until Network Is Idle

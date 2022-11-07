@@ -123,7 +123,7 @@ test-js:
 
 install-rf:
 	python3 -m venv env
-	env/bin/python -m pip install -r tests/robot_framework/requirements.txt
+	env/bin/python -m pip install -r tests/robot_framework/requirements.txt --use-deprecated=legacy-resolver
 	env/bin/python -m pip install --no-deps robotframework-postgresqldb
 	env/bin/rfbrowser init
 

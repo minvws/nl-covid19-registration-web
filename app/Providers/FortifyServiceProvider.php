@@ -44,6 +44,11 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        Fortify::loginView('auth.login');
+        if (config('app.mode') === 'ZKVI') {
+            Fortify::loginView('auth.login-zkvi');
+        }
+
         $this->app->singleton(
             TwoFactorAuthenticationProviderContract::class,
             TwoFactorAuthenticationProvider::class

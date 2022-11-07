@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UziWhitelistRequest;
 use App\Models\User;
 use App\Models\UziWhitelist;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class UziWhitelistController extends BaseController
@@ -38,10 +38,10 @@ class UziWhitelistController extends BaseController
     /**
      * Store a newly created resource in storage.
      *
-     * @param Request $request
+     * @param UziWhitelistRequest $request
      * @return RedirectResponse
      */
-    public function store(Request $request)
+    public function store(UziWhitelistRequest $request)
     {
         UziWhitelist::create([
             'name' => $request->name,

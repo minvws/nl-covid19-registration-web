@@ -429,7 +429,7 @@
                             <x-vaccination-number-input :number="$vaccinationNumber" />
                         @endforeach
                         @foreach(range(1, config('vaccination-numbers.boosters_available')) as $vaccinationNumber)
-                            <x-vaccination-number-input :number="$vaccinationNumber" number-prefix="BS" :text="__('Booster')" />
+                            <x-vaccination-number-input :number="$vaccinationNumber" number-prefix="BS" :text="__('repeat vaccination after basic series')" :append-number-in-label="true" />
                         @endforeach
                         <x-vaccination-number-input :number="0" :text="__('Unknown')" :checked="true" />
                         <x-input-error for="vaccination_number" id="vaccination_number_error" />

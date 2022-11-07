@@ -19,7 +19,7 @@ return [
 
     'default' => env('RABBITEVENTS_CONNECTION', 'rabbitmq'),
     'enabled' => env('RABBITEVENTS_ENABLED', false),
-    'prefix' => env('RABBITEVENTS_PREFIX', 'zkvi'),
+    'prefix' => env('RABBITEVENTS_PREFIX', 'brba'),
     'connections' => [
         'rabbitmq' => [
             'driver' => 'rabbitmq',

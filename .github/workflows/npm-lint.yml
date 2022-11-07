@@ -11,15 +11,14 @@ jobs:
     runs-on: ubuntu-20.04
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
-          node-version: '16'
+          node-version: 16
           cache: 'npm'
       - run: npm ci
       - run: npm run build
       - run: npm run lint
-      - run: npm run test:badges output branie
       - run: npm run check-browser-compat
       - run: npm run audit
 

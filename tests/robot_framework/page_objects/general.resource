@@ -13,6 +13,7 @@ Resource    ${CURDIR}/crypto.resource
 Resource    ${CURDIR}/login.resource
 Resource    ${CURDIR}/users.resource
 Resource    ${CURDIR}/vaccinations.resource
+Resource    ${CURDIR}/rabbitmq.resource
 
 
 * Variables *
@@ -52,7 +53,7 @@ Setup Database
     Execute Plpgsql Script     tests/robot_framework/sql/insert_agb.sql
 
 Setup Browser
-    New Browser     chromium    headless=${headless}
+    New Browser     chromium    headless=${headless}     args=["--ignore-certificate-errors"]
     New Context     acceptDownloads=True
     New Page        ${base_url}
     Log All Browser Requests
@@ -93,3 +94,8 @@ I set app_mode to: ${APP_NAME}
     Run Process     ${command}      shell=True          alias=change_app_name
     Run Process     ${command2}     shell=True          alias=change_app_mode
     Sleep  1s
+
+RabbitMQ Setup Steps
+    Suite Setup Steps: BRBA
+    Setup Browser
+    Connect To RabbitMQ

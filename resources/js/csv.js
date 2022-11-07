@@ -76,12 +76,6 @@ function setError(form, message) {
     errorElement.classList.remove("hidden");
 }
 
-function setExplanation(form, message) {
-    const explanationElement = form.querySelector("#csv-explanation");
-    explanationElement.innerText = message;
-    explanationElement.classList.remove("hidden");
-}
-
 function setConfirmation(form, message) {
     const confirmationElement = form.querySelector("#csv-confirmation");
     confirmationElement.innerText = message;
@@ -119,6 +113,7 @@ function setLoading(form, message, value) {
 
 export let originalRows = [];
 export let validatedRows = [];
+export let encryptedRows = [];
 
 /**
  * Adds event listeners for csv file upload
@@ -136,7 +131,16 @@ export const onCsvUpload = async (event, formData) => {
     resetMessages(form);
 
     try {
-        setExplanation(form, __("Validation in progress"));
+        setLoading(form, __("Validation in progress"));
+        window.addEventListener("chunkValidated", function (event) {
+            setLoading(
+                form,
+                __("Validation in progress"),
+                Math.round(
+                    (event.detail.currentChunks / event.detail.total) * 100
+                )
+            );
+        });
         validatedRows = await parseCsvFile(file, formData);
         importButton.disabled = false;
         resetMessages(form);
@@ -349,7 +353,14 @@ async function processCsvData(data, filename, form) {
     return rows;
 }
 
-async function validateRows(rows, form) {
+const chunkValidatedEvent = new CustomEvent("chunkValidated", {
+    detail: {},
+});
+async function validateRows(rows, form, currentChunks, total) {
+    chunkValidatedEvent.detail.currentChunks = currentChunks;
+    chunkValidatedEvent.detail.total = total;
+    window.dispatchEvent(chunkValidatedEvent);
+
     return await validateBackend(
         rows,
         {
@@ -376,6 +387,15 @@ async function importChunk(rows, form, currentChunks) {
             // @TODO: handle error
             resetMessages(form);
             setError(form, __("Import failed"));
+            return;
+        }
+        if (event.data.type === "rowEncrypted") {
+            encryptedRows.push(event.data.row);
+            setLoading(
+                form,
+                __("Importing in progress"),
+                Math.round((encryptedRows.length / validatedRows.length) * 100)
+            );
             return;
         }
 
@@ -468,7 +488,7 @@ async function chunked(rows, currentChunks, total, form, callback) {
     if (!chunkedRows.length) return;
 
     // Send the chunked rows to the backend
-    const errors = await callback(chunkedRows, form, currentChunks);
+    const errors = await callback(chunkedRows, form, currentChunks, total);
     if (errors !== undefined && errors.length) {
         errors.forEach((error) => {
             // Correct the row number, offset it for the current chunk
@@ -532,13 +552,6 @@ export const importRows = async (event, rows) => {
         }
 
         currentImportJobs += 1;
-
-        // Set the progress value
-        setLoading(
-            form,
-            __("Importing in progress"),
-            Math.round((currentImportJobs / importJobs) * 100)
-        );
 
         // Check if all jobs have been processed
         if (currentImportJobs === importJobs) {

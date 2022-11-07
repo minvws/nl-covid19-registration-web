@@ -90,7 +90,7 @@ describe("validateMulti", () => {
         };
         const rules = {
             bsn: ["required", "numeric", "bsn"],
-            more: ["required", "minimum:4"],
+            more: ["required", "minLength:4"],
         };
 
         expect(validateMulti(values, rules, [], [])).toBe(false);
@@ -131,7 +131,7 @@ describe("validateMulti", () => {
         };
         const rules = {
             bsn: ["required", "numeric", "bsn"],
-            more: ["required", "minimum:4"],
+            more: ["required", "minLength:4"],
         };
 
         expect(validateMulti(values, rules, [], [])).toEqual([
@@ -147,7 +147,7 @@ describe("validateMulti", () => {
         };
         const rules = {
             bsn: ["required", "numeric", "bsn"],
-            tooMany: ["required", "maximum:4"],
+            tooMany: ["required", "maxLength:4"],
         };
 
         expect(validateMulti(values, rules, [], [])).toEqual([

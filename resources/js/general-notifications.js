@@ -54,7 +54,6 @@ const postReadGeneralNotification = async (form, formData) => {
         body: JSON.stringify(formData),
     });
 
-    console.log(response, response.status);
     if (response.status !== 204) {
         console.error("Request failed");
         // TODO handle server failure

@@ -1,8 +1,5 @@
 # nl-covid19-registration-web
 
-![Code Coverage php](https://stinkiewinkie.nl/badges/branie_php_code_coverage.svg)
-![Code Coverage node](https://stinkiewinkie.nl/badges/branie_node_code_coverage.svg)
-
 Use: Registering vaccinations and adding registrants.
 
 Specific documentation (might be in Dutch):
@@ -17,7 +14,7 @@ Based on Laravel 8
 
 ## Requirements
 
-* PHP >= 7.3
+* PHP >= 8.0
   * pgsql driver
   * ext-fileinfo
   * ext-mbstring
@@ -182,3 +179,15 @@ Add 3 environment variables for every application to run the tests on acceptance
 - OTP_SECRET_HKVI
 
 To run the E2E tests on acceptance environment, use: `make test-rf/E2E`.
+
+
+### BSN mock service
+
+Instead of connecting to the monster service, you can use the mock bsn lookup service on local development.
+
+- Set `BSN_MOCK` to `true`,
+- Create a ed25519 keypair and add the public key to `ZKVI_PUBKEY_CLIENT` in your `.env` file (base64 encoded).
+- Set the private key in `BSN_MOCK_PRIVKEY` in your `.env` file (base64 encoded).
+
+During BSN lookup in the /dossier functionality, use the BSN `00000012` or `00000014` to get a positive result.
+Any other (valid) BSN will result in a negative result.

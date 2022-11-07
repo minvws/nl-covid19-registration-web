@@ -19,6 +19,7 @@ class VaccinationNumberInput extends Component
         public string $text = '',
         public string $numberPrefix = '',
         public bool $checked = false,
+        public bool $appendNumberInLabel = false,
     ) {
         $this->formatter = app(VaccinationNumberFormatterInterface::class);
     }
@@ -40,5 +41,22 @@ class VaccinationNumberInput extends Component
         }
 
         return ucfirst($this->formatter->format($this->number));
+    }
+
+    public function value(): string
+    {
+        return $this->numberPrefix . $this->number;
+    }
+
+    public function paddedNumber(): string
+    {
+        return sprintf('%02d', $this->number);
+    }
+
+    public function label(): string
+    {
+        return $this->formattedNumber()
+            . ($this->text ? ' ' . $this->text : '')
+            . ($this->appendNumberInLabel ? ' (' . $this->numberPrefix . $this->paddedNumber() . ')' : '');
     }
 }

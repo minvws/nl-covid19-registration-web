@@ -59,7 +59,9 @@ export function k6_vaccinate() {
         check(res, { "is status 200": (r) => r.status === 200 });
         check(res, {
             "finding registered vaccination": (r) =>
-                r.body.includes("Vaccinatie geregistreerd."),
+                r.body.includes(
+                    "Vaccinatie verzonden. Let op: er vindt nu gegevenscontrole plaats. U ontvangt een melding als een registratie niet verwerkt kan worden."
+                ),
         });
     });
 }

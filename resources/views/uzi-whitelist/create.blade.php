@@ -37,6 +37,8 @@
                                 id="uzi_number"
                                 name="uzi_number"
                                 type="text"
+                                minlength="8"
+                                maxlength="8"
                                 required
                                 aria-describedby="uzi_number_error"
                             />

@@ -15,14 +15,14 @@ jobs:
       matrix:
         php-versions: [ '8.0' ]
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/cache@v2
+      - uses: actions/checkout@v3
+      - uses: actions/cache@v3
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
       - name: Install PHP
-        uses: shivammathur/setup-php@master
+        uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
           extensions: zip
@@ -50,21 +50,30 @@ jobs:
         ports:
           - 5432:5432
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+      rabbitmq:
+        image: rabbitmq:3.10.7-management
+        env:
+          RABBITMQ_DEFAULT_USER: guest
+          RABBITMQ_DEFAULT_PASS: guest
+          RABBITMQ_DEFAULT_VHOST: '/'
+        ports:
+          - 5672:5672
+          - 15672:15672
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v3
     - name: Install PHP
-      uses: shivammathur/setup-php@master
+      uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php-versions }}
         extensions: xdebug, pgsql
-    - uses: actions/cache@v2
+    - uses: actions/cache@v3
       with:
         path: vendor/
         key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
         restore-keys: ${{ runner.os }}-composer-
     - name: Copy .env
-      run: cp -n .env.example .env
+      run: cp -n .env.robot .env
     - name: Generate key
       run: php artisan key:generate
     - name: Directory Permissions
@@ -79,7 +88,6 @@ jobs:
       run: openssl req -new -x509 -subj /CN=Ontvanger -keyout yubi.key -out yubi.pem -nodes
     - name: Generate keypair (ec)
       run: touch ec.priv ec.pub && python tests/robot_framework/generate_ec.py
-
     - name: Setup node with caching for FE
       uses: actions/setup-node@v3
       with:
@@ -130,6 +138,8 @@ jobs:
       run: |
         sudo apt-get install --reinstall libpq-dev
         python -m pip install --upgrade pip
+        python -m venv ci_venv
+        source ci_venv/bin/activate
         pip install -r tests/robot_framework/requirements.txt
         rfbrowser init
     - name: Execute tests (Robot Framework)
@@ -142,17 +152,18 @@ jobs:
         ZKVI_PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
         LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
       run: |
+        source ci_venv/bin/activate
         python -m robot -d tests/robot_framework/results -x outputxunit.xml -i CI -v headless:true tests/robot_framework
     - name: Upload RF test results
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v3
       if: always()
       with:
         name: reports
         path: tests/robot_framework/results
 
     - name: Publish Robot Framework test results
-      uses: EnricoMi/publish-unit-test-result-action/composite@v1
+      uses: EnricoMi/publish-unit-test-result-action/composite@v2
       if: always()
       with:
-        files: tests/robot_framework/results/outputxunit.xml
+        junit_files: tests/robot_framework/results/outputxunit.xml
         check_name: Robot Framework FE tests

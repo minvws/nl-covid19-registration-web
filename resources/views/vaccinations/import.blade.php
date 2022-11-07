@@ -38,8 +38,8 @@
 
                 {{-- Controlled via JavaScript --}}
                 <div class="error horizontal-scroll hidden" id="csv-error"></div>
-                <p class="explanation hidden" id="csv-explanation"></p>
-                <p class="confirmation hidden" id="csv-confirmation"></p>
+                <div class="explanation hidden" id="csv-explanation"></div>
+                <div class="confirmation hidden" id="csv-confirmation"></div>
                 <template id="error-table-template">
                     <p>{{ __('The selected file contains one or more errors:') }}</p>
                     <table>

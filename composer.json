@@ -26,6 +26,7 @@
         "laravel/jetstream": "^1.6",
         "laravel/tinker": "^2.5",
         "minvws/horsebattery-laravel": "^1.0",
+        "minvws/laravel-crypto": "^3.0",
         "minvws/laravel-logging": "^1.1",
         "minvws/puzi-laravel": "^1.0.0",
         "minvws/puzi-php": "^0.5",
@@ -44,7 +45,6 @@
         "barryvdh/laravel-debugbar": "^3.6",
         "barryvdh/laravel-ide-helper": "^2.8",
         "fakerphp/faker": "^1.13",
-        "jaschilz/php-coverage-badger": "^2.0",
         "jorijn/laravel-security-checker": "^2.2",
         "laravel/sail": "^1.13",
         "mockery/mockery": "^1.4",
@@ -103,7 +103,7 @@
     },
     "repositories": [
         {
-            "type": "vcs",
+            "type": "git",
             "url":  "git@github.com:minvws/nl-rdo-laravel-logging.git"
         }
     ]

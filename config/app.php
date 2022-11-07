@@ -96,6 +96,8 @@ return [
     */
 
     'zkvi_bsn_endpoint' => env('BSN_ENDPOINT'),
+    'zkvi_bsn_mock' => env('BSN_MOCK', false),
+    'zkvi_bsn_mock_privkey' => env('BSN_MOCK_PRIVKEY', ''),
 
     /*
     |--------------------------------------------------------------------------

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Rules\Base64;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
@@ -30,8 +31,8 @@ class LookupBsnRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // 'bsn' => ['required', new Base64()],
-            // 'date_of_birth' => ['required', new Base64()],
+            'bsn' => ['required', new Base64()],
+            'date_of_birth' => ['required', new Base64()],
         ];
     }
 }

@@ -32,7 +32,7 @@ export const parseQrCodeOrDossierId = (event) => {
 
     if (!maybeJson) {
         dossierIdElement.value = data;
-        const error = validateOne(data, ["required", "base32", "minimum:6"]);
+        const error = validateOne(data, ["required", "base32", "minLength:6"]);
         if (error) {
             setFormMessage(errorElement, error);
         }

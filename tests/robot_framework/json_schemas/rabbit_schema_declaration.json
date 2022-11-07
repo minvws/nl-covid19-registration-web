@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "routing_key": {
+      "type": "string",
+      "minLength":1
+    },
+    "event_code": {
+      "type": "string"
+    },
+    "action_code": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "integer"
+    },
+    "result": {
+      "type": "integer"
+    },
+    "source": {
+      "type": "string"
+    },
+    "user": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "integer"
+        },
+        "uzi_number": {
+          "type": "string"
+        },
+        "organisation_id": {
+          "type": "string"
+        },
+        "created_by": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "items": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "ip": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id",
+        "uzi_number",
+        "organisation_id",
+        "created_by",
+        "roles",
+        "ip"
+      ]
+    },
+    "object": {
+      "type": "object",
+      "properties": {
+        "certificate_type": {
+          "type": "string"
+        },
+        "request_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "certificate_type",
+        "request_type"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "routing_key",
+    "event_code",
+    "action_code",
+    "timestamp",
+    "result",
+    "source",
+    "user",
+    "object"
+  ]
+}
