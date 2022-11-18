@@ -69,9 +69,6 @@
           "user_email": {
             "type": "string"
           },
-          "user_ip": {
-            "type": "string"
-          },
           "user_is_admin": {
             "type": "boolean"
           },
@@ -83,7 +80,6 @@
         "required": [
           "user_id",
           "user_email",
-          "user_ip",
           "user_is_admin",
           "user_has_inactive_admin"
         ]
@@ -101,4 +97,3 @@
       "object"
     ]
   }
-  

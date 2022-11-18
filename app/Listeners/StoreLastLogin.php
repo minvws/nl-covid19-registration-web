@@ -52,7 +52,6 @@ class StoreLastLogin
                 'user_id' => $user->id,
                 'user_is_admin' => $user->is_admin,
                 'user_has_inactive_admin' => !$user->hasActiveAdmin(),
-                'user_ip' => request()->ip(),
                 'user_email' => $user->email,
             ],
             failed: false,

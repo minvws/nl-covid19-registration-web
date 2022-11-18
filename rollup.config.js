@@ -6,7 +6,7 @@ import webWorkerLoader from "rollup-plugin-web-worker-loader";
 import analyze from "rollup-plugin-analyzer";
 import { terser } from "rollup-plugin-terser";
 
-const production = process.env.NODE_ENV !== "development";
+const production = process.env.NODE_ENV === "production";
 
 const polyfills = {
     path: "path-browserify",

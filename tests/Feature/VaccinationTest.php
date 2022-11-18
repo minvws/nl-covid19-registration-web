@@ -9,6 +9,7 @@ use Config;
 use App\Models\Vaccination;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 /**
@@ -23,11 +24,17 @@ class VaccinationTest extends TestCase
 
     private const FEATURE_FLAG_ENABLED = [
         'vaccinations/create' => true,
+        'vaccinations/import' => true,
+        'vaccinations/validate' => true,
+        'vaccinations/dossier' => true,
         'vaccinations' => true
     ];
 
     private const FEATURE_FLAG_DISABLED = [
         'vaccinations/create' => false,
+        'vaccinations/import' => false,
+        'vaccinations/validate' => false,
+        'vaccinations/dossier' => false,
         'vaccinations' => false
     ];
 
@@ -36,9 +43,9 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationCreateNotAuthenticated(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_ENABLED);
         $response = $this
-            ->get('/vaccinations/create');
+            ->get(route('vaccinations.create'));
         $response->assertStatus(302);
     }
 
@@ -47,12 +54,12 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationCreateWithFeatureFlagDisabled(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_DISABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_DISABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->get('/vaccinations/create');
+            ->get(route('vaccinations.create'));
         $response->assertStatus(404);
     }
     /**
@@ -60,12 +67,12 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationCreate(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->get('/vaccinations/create');
+            ->get(route('vaccinations.create'));
         $response->assertStatus(200);
     }
 
@@ -74,12 +81,12 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationStore(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_DISABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_DISABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/vaccinations', [
+            ->call('post', route('vaccinations.store'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -114,7 +121,7 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationZkviStore(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
 
         $user = $this->setupUser();
@@ -132,7 +139,7 @@ class VaccinationTest extends TestCase
         ]);
         $response = $this
             ->actingAs($user)
-            ->call('post', '/vaccinations/dossier', [
+            ->call('post', route('vaccinations.dossier.store'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -160,7 +167,7 @@ class VaccinationTest extends TestCase
                 'pubkey' => config('crypto.pubkey_client'),
                 'js_detected' => "1",
             ]);
-        $response->assertRedirect('/vaccinations/create')->assertSessionHasNoErrors();
+        $response->assertRedirect(route('vaccinations.dossier.create'))->assertSessionHasNoErrors();
         $this->assertCount(1, Vaccination::all());
     }
 
@@ -173,7 +180,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/vaccinations');
+            ->call('post', route('vaccinations.store'));
         $response->assertRedirect('')
             ->assertSessionHasErrors('bsn')
             ->assertSessionHasErrors('lot_number')
@@ -190,7 +197,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
                ->actingAs($user)
-               ->call('post', '/vaccinations', [
+               ->call('post', route('vaccinations.store'), [
                    'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                    'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                    'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -230,7 +237,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/vaccinations', [
+            ->call('post', route('vaccinations.store'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => ($this->faker->bankAccountNumber),
@@ -270,11 +277,11 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationStoreCheckForSmimeEnvelope(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this->actingAs($user)
-            ->call('post', '/vaccinations', [
+            ->call('post', route('vaccinations.store'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -314,11 +321,11 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationStoreKeyIds(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $this->actingAs($user)
-            ->call('post', '/vaccinations', [
+            ->call('post', route('vaccinations.store'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -364,7 +371,7 @@ class VaccinationTest extends TestCase
         $user = $this->setupUser();
         $response = $this
             ->actingAs($user)
-            ->call('post', '/vaccinations', [
+            ->call('post', route('vaccinations.store'), [
                 'source' => base64_encode($this->faker->randomElement(['web', 'csv'])),
                 'type' => base64_encode($this->faker->randomElement(['bsn', 'zorgnummer'])),
                 'bsn' => base64_encode($this->faker->bankAccountNumber),
@@ -400,7 +407,7 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationImport(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
 
         $user = $this->setupUser();
@@ -414,7 +421,7 @@ class VaccinationTest extends TestCase
             ->actingAs($user)
             ->call(
                 'post',
-                '/vaccinations' . "/import",
+                route('vaccinations.import'),
                 [
                     'vaccinations' => $vaccinations,
                 ]
@@ -428,7 +435,7 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationImportFailures(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_ENABLED);
         Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
 
@@ -443,7 +450,7 @@ class VaccinationTest extends TestCase
 
         $response = $this
             ->actingAs($user)
-            ->call('post', '/vaccinations' . "/import", [
+            ->call('post', route('vaccinations.import'), [
                 'vaccinations' => $vaccinations,
             ]);
         $response->assertStatus(400);
@@ -491,5 +498,20 @@ class VaccinationTest extends TestCase
             'row_number' => base64_encode((string)($this->faker->randomNumber(3) + 1)),
             'filename' => base64_encode('foo.csv'),
         ];
+    }
+
+    private function reregisterVaccinationRoutes(): void
+    {
+        Route::middleware(['logged-in', 'feature-flag'])
+            ->group(base_path('routes/web/vaccinations.php'));
+
+        Route::getRoutes()->refreshNameLookups();
+        Route::getRoutes()->refreshActionLookups();
+    }
+
+    private function setFeatureFlags(array $flags): void
+    {
+        Config::set('feature-flag', $flags);
+        $this->reregisterVaccinationRoutes();
     }
 }

@@ -46,6 +46,14 @@ class RouteServiceProvider extends ServiceProvider
                 Route::middleware('web')
                     ->namespace($this->namespace)
                     ->group(base_path('routes/web.php'));
+
+                Route::middleware(['logged-in', 'feature-flag'])
+                    ->namespace($this->namespace)
+                    ->group(base_path('routes/web/vaccinations.php'));
+
+                Route::middleware(['logged-in', 'feature-flag'])
+                    ->namespace($this->namespace)
+                    ->group(base_path('routes/web/dossier.php'));
             }
 
             Route::prefix('api')

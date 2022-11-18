@@ -150,13 +150,11 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
         return;
     }
 
-    if (response.status != 200) {
+    if (response.status == 500) {
         setFormMessage(
             manualInputRequired,
             __(
-                response.status >= 500
-                    ? "We failed to retrieve name details due to a technical error. Please try again or provide the details manually."
-                    : "The date of birth does not match the one on record. Please check it and try again. If the problem persists, please provide the details manually."
+                "We failed to retrieve name details due to a technical error. Please try again or provide the details manually."
             )
         );
         setManualInputEnabled(form, true);
@@ -164,6 +162,13 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
     }
 
     const content = await response.json();
+
+    if (response.status == 400) {
+        setFormMessage(manualInputRequired, __(content.message));
+        setManualInputEnabled(form, true);
+        return;
+    }
+
     if (content.errors) {
         if (content.message) {
             console.error(content.message);

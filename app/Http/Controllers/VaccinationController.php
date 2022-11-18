@@ -60,6 +60,19 @@ class VaccinationController extends BaseController
     }
 
     /**
+     * Show the form for creating a new resource.
+     *
+     * @return View|Factory
+     */
+    public function createOld()
+    {
+        return view('vaccinations.create-old', [
+            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
+            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values()
+        ]);
+    }
+
+    /**
      * Store a newly created resource in storage.
      *
      * @param VaccinationStoreRequest $request
@@ -68,7 +81,8 @@ class VaccinationController extends BaseController
     public function store(VaccinationStoreRequest $request): RedirectResponse
     {
         if ($request->get('js_detected') !== "1") {
-            return redirect()->route('vaccinations.create')
+            return redirect()
+                ->back()
                 ->withErrors(['bsn' => __('Javascript not detected')]);
         }
 
@@ -76,11 +90,13 @@ class VaccinationController extends BaseController
         $user = Auth::user();
         $errors = $this->vaccinationService->import([$request->all()], $user);
         if ($errors) {
-            return redirect()->route('vaccinations.create')
+            return redirect()
+                ->back()
                 ->withErrors(['bsn' => __('Invalid data received!')]);
         }
 
-        return redirect()->route('vaccinations.create')
+        return redirect()
+            ->route('vaccinations.create')
             ->with('success', __('Confirmation, your registration has been sent. Beware: we are now checking the details of the registration. If we find any errors, we will show a notification. This could take some time.')); //phpcs:ignore
     }
 
@@ -98,6 +114,19 @@ class VaccinationController extends BaseController
     }
 
     /**
+     * Show the form for creating a new resource.
+     *
+     * @return View|Factory
+     */
+    public function createDossierVaccination()
+    {
+        return view('vaccinations.create-dossier-vaccination', [
+            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
+            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values()
+        ]);
+    }
+
+    /**
      * Store dossier vaccination
      *
      * @return View|Factory|RedirectResponse
@@ -107,13 +136,13 @@ class VaccinationController extends BaseController
         $dossier = $this->dossierService->findByDossierId($request->dossier_id);
         if (!$dossier) {
             // TODO: do this check and redirect in the request
-            return redirect()->route('vaccinations.create')
+            return redirect()->route('vaccinations.dossier.create')
                 ->withErrors(['dossier_id' => __('Dossier id is invalid')]);
         }
 
         if ($dossier->synchronised_at) {
             // The dossier has been synchronised already, don't allow this entry
-            return redirect()->route('vaccinations.create')
+            return redirect()->route('vaccinations.dossier.create')
                 ->withErrors(['dossier_id' => __('Dossier id has been used before')]);
         }
 
@@ -121,11 +150,11 @@ class VaccinationController extends BaseController
         $user = Auth::user();
         $errors = $this->vaccinationService->import([$request->all()], $user);
         if ($errors) {
-            return redirect()->route('vaccinations.create')
+            return redirect()->route('vaccinations.dossier.create')
                 ->withErrors(['dossier_id' => __('Invalid data received!')]);
         }
 
-        return redirect()->route('vaccinations.create')
+        return redirect()->route('vaccinations.dossier.create')
             ->with('success', __('Confirmation, your registration has been sent. Beware: we are now checking the details of the registration. If we find any errors, we will show a notification. This could take some time.')); //phpcs:ignore
     }
 

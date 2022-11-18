@@ -3,9 +3,11 @@
         <div>
             <h1>{{ __('Create medical dossier') }}</h1>
 
+            @if(config('app.feat_dossier_import'))
             <a id="import-link" href="{{ route('dossier.import') }}" class="ro-tekst-button">
                 {{ __('Import CSV') }}
             </a>
+            @endif
 
             <form
                 class="horizontal-view help"

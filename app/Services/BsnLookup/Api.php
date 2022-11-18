@@ -65,7 +65,12 @@ class Api implements BsnLookupInterface
         }
 
         if ($response->status() == 400) {
-            throw new BadRequestHttpException("BSN doesn't match with date of birth");
+            $result = $response->json();
+            if (isset($result['errors']) && $result['errors']) {
+                throw new BadRequestHttpException($result['errors'][0]);
+            } else {
+                throw new BadRequestHttpException("Unknown error");
+            }
         }
 
         if ($response->status() == 404) {

@@ -14,12 +14,12 @@
         <legend>{{ __('Login with email address') }}</legend>
         <div>
             <label for="email">{{ __('Email') }}</label>
-            <input id="email" type="email" name="email" :value="old('email')" required @if(config('app.mode') == 'ZKVI') autocomplete="off" @else autocomplete="email" @endif autofocus>
+            <input id="email" type="email" name="email" :value="old('email')" required @if(config('app.mode') === 'ZKVI') autocomplete="off" @else autocomplete="email" @endif autofocus>
         </div>
 
         <div>
             <label for="password">{{ __('Password') }}</label>
-            <input id="password" type="password" name="password" required @if(config('app.mode') == 'ZKVI') autocomplete="off" @else autocomplete="current-password" @endif>
+            <input id="password" type="password" name="password" required @if(config('app.mode') === 'ZKVI') autocomplete="off" @else autocomplete="current-password" @endif>
         </div>
 
         @if (Route::has('password.request'))
@@ -30,12 +30,12 @@
 
         <x-button id="submitLogin">{{ __('Login') }}</x-button>
 
-        @if(config('app.mode') !== 'ZKVI')
+        @if(config('app.mode') === 'BRBA')
             <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
-        @endif
 
-        @if(config('uzi.pilot.oidc_client.enabled'))
-            <a href="{{ route('uzi-pilot.login') }}">{{ __('Login with DigiD') }}</a>
+            @if(config('uzi.pilot.oidc_client.enabled'))
+                <a href="{{ route('uzi-pilot.login', ['scope' => 'digid']) }}">{{ __('Login with DigiD') }}</a>
+            @endif
         @endif
     </fieldset>
 </form>

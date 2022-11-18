@@ -99,12 +99,16 @@
                 {{-- Content provided via JavaScript --}}
                 <p>{{ __('Submitted at') }}: <strong class="source_submitted_at"></strong></p>
 
+                @if(config('app.feat_vaccination_import') || config('app.feat_dossier_import'))
                 <p>
                     {{ __('Not all records could be processed from the csv file') }}:
-                    <a href="{{ route('vaccinations.import') }}" data-csv-dossier-link="{{ route('dossier.import') }}" class="import_link" target="_blank">
+                    <a href="{{ route('vaccinations.import') }}"
+                       @if(config('app.feat_dossier_import')) data-csv-dossier-link="{{ route('dossier.import') }}" @endif
+                       class="import_link" target="_blank">
                         {{ __('Import CSV') }}
                     </a>.
                 </p>
+                @endif
 
                 <div class="horizontal-scroll">
                     <table>

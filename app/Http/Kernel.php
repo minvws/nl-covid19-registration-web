@@ -52,6 +52,15 @@ class Kernel extends HttpKernel
 
         'm2m' => [
             \App\Http\Middleware\Machine2Machine::class
+        ],
+
+        'logged-in' => [
+            'web',
+            'auth',
+            '2fa',
+            'active',
+            'password.chosen',
+            'verified',
         ]
     ];
 

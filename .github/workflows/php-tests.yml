@@ -88,7 +88,6 @@ jobs:
         DB_PASSWORD: postgres
         DB_SSLMODE: prefer
         PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
-        CERTIFICATE_RECIPIENT: ${{ github.workspace }}/ontvanger.pem
         CERTIFICATE_TEST: ${{ github.workspace }}/ontvanger.pem
         CERTIFICATE_HSM_TEST: ${{ github.workspace }}/hsm.pem
         CERTIFICATE_YUBI_TEST: ${{ github.workspace }}/yubi.pem

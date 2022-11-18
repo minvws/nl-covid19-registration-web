@@ -57,11 +57,7 @@ class Active
             actor: $user,
             data: [
                 'user_id' => $user?->id,
-                'created_by' => $user?->created_by,
-                'organisation_id' => $user?->organisation_id,
-            ],
-            piiData: [
-                'user_ip' => request()->ip(),
+                'user_is_admin' => $user?->is_admin,
                 'user_email' => $user?->email,
             ],
             failed: true,

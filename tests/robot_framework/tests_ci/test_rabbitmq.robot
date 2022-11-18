@@ -25,10 +25,8 @@ Test Teardown   Close Browser
     And I see active user: True
     When I deactivate user
     Then I see active user: False
-    Sleep  2s
+    Then I add queue to RabbitMQ         user_login
     And I login as user: new_user
-    And I add queue to RabbitMQ         user_login
-    And I change my initial password
     Then I see messages in RabbitMQ     user_login  2
     And I validate RabbitMQ Message     rabbit_schema_inactive_user.json
 

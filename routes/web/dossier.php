@@ -9,7 +9,7 @@ Route::resource('dossier', DossierController::class)->only([
     'store',
 ])->parameters([
     'dossier' => 'dossier'
-])->middleware('feature-flag');
+]);
 
 Route::get('/dossier/import', [
     DossierController::class,
@@ -19,7 +19,7 @@ Route::get('/dossier/import', [
 Route::post('/dossier/import', [
     DossierController::class,
     'import'
-])->name('dossier.import');
+]);
 
 Route::post('/dossier/lookup', [
     DossierController::class,

@@ -59,6 +59,7 @@ class UziPilotRequestUserInfoService implements UziPilotRequestUserInfoInterface
         // Get user info endpoint
         $jwe = Http::withToken($accessToken)
             ->get($this->openIdConfiguration->userinfoEndpoint . '?schema=openid')
+            ->throw()
             ->body();
 
         // Decrypt jwe to jwt

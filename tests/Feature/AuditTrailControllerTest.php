@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\AuditTrailRequest;
 use App\Models\Organisation;
 use Config;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -27,6 +28,8 @@ class AuditTrailControllerTest extends TestCase
         $keypair = sodium_crypto_box_keypair();
         Config::set("crypto.audits_key", sodium_crypto_box_secretkey($keypair));
         Config::set("crypto.audits_public_key", sodium_crypto_box_publickey($keypair));
+
+        $this->registerRoutes();
     }
 
     protected function tearDown(): void
@@ -484,5 +487,14 @@ class AuditTrailControllerTest extends TestCase
         $this->assertEquals(json_encode([
             "030001" => "Inzage eerdere vaccinatie"
             ]), $decryptedEventCodeLegend);
+    }
+
+    private function registerRoutes(): void
+    {
+        Route::middleware(['logged-in', 'auditor'])
+            ->group(base_path('routes/web/audit-trail.php'));
+
+        Route::getRoutes()->refreshNameLookups();
+        Route::getRoutes()->refreshActionLookups();
     }
 }

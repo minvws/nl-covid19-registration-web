@@ -77,16 +77,89 @@ export const dismissFormNotifications = (form) => {
  * @param {HTMLElement} field
  * @param {boolean | undefined} required
  */
-const setFieldRequired = (field, required) => {
-    const message = field.parentNode.querySelector(".nota-bene");
+export const setFieldRequired = (field, required) => {
+    if (!field) {
+        return;
+    }
+
+    if (field instanceof RadioNodeList) {
+        field.forEach((field) => setFieldRequired(field, required));
+        return;
+    }
+
+    if (!(field instanceof HTMLElement)) {
+        return;
+    }
+
     if (required) {
         field.setAttribute("required", "");
-        message && message.classList.remove("hidden");
     } else {
         field.removeAttribute("required");
-        message && message.classList.add("hidden");
     }
+
+    showFieldMessage(field, required);
+    setRowRequired(field, required);
     field.setCustomValidity("");
+};
+
+export const removeRequiredFromInputIfHidden = (field) => {
+    if (!field) {
+        return;
+    }
+
+    if (field.offsetParent) {
+        return;
+    }
+
+    field.removeAttribute("required");
+};
+
+const showFieldMessage = (field, show) => {
+    if (!field) {
+        return;
+    }
+
+    const parent = field.parentNode;
+    if (!parent) {
+        return;
+    }
+
+    const message = field.parentNode.querySelector(".nota-bene");
+    if (!message) {
+        return;
+    }
+
+    if (show) {
+        message.classList.remove("hidden");
+    } else {
+        message.classList.add("hidden");
+    }
+};
+
+/**
+ * Toggle the required class on row of a form field.
+ * @param {HTMLElement} field
+ * @param {boolean | undefined} required
+ */
+const setRowRequired = (field, required) => {
+    if (!field) {
+        return;
+    }
+
+    let row = field.parentNode;
+    if (!row) {
+        return;
+    }
+
+    if (row && row.parentNode) {
+        row = row.parentNode;
+    }
+
+    if (required) {
+        row.classList.add("required");
+    } else {
+        row.classList.remove("required");
+    }
 };
 
 /**
@@ -95,8 +168,22 @@ const setFieldRequired = (field, required) => {
  */
 export const updateFormFieldRequiredStates = (form) => {
     const type = form.elements.type.value;
-    for (const field of form.elements) {
+    forEachFormElement(form, (field) => {
         setFieldRequired(field, isRequiredField(field.name, type));
+    });
+};
+
+export const forEachFormElement = (form, callback) => {
+    if (!form || !form.elements) {
+        return;
+    }
+
+    for (const field of form.elements) {
+        if (!field.name) {
+            continue;
+        }
+
+        callback(field);
     }
 };
 

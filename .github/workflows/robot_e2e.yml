@@ -12,6 +12,8 @@ jobs:
       run: |
         sudo apt-get install --reinstall libpq-dev
         python -m pip install --upgrade pip
+        python -m venv ci_venv
+        source ci_venv/bin/activate
         pip install -r tests/robot_framework/requirements.txt
         rfbrowser init
     - name: Execute tests (Robot Framework)
@@ -20,6 +22,7 @@ jobs:
         USERNAME_BRBA: ${{ secrets.USERNAME_BRBA }}
         PASSWORD_BRBA: ${{ secrets.PASSWORD_BRBA }}
       run: |
+        source ci_venv/bin/activate
         python -m robot -d tests/robot_framework/results -x outputxunit.xml -i E2E -v headless:true tests/robot_framework
     - name: Upload RF test results
       uses: actions/upload-artifact@v3

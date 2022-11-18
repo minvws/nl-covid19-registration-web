@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\Dossier;
 use App\Models\Organisation;
 use Config;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -22,17 +23,21 @@ class DossierControllerTest extends TestCase
 
     private const FEATURE_FLAG_ENABLED = [
         'dossier/create' => true,
+        'dossier/lookup' => true,
+        'dossier/import' => true,
         'dossier' => true
     ];
 
     private const FEATURE_FLAG_DISABLED = [
         'dossier/create' => false,
+        'dossier/lookup' => false,
+        'dossier/import' => false,
         'dossier' => false
     ];
 
     public function testCreateDossierWhenFeatureFlagDisabled(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_DISABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_DISABLED);
 
         $user = $this->setupUser();
         $response = $this->actingAs($user)->get("/dossier/create");
@@ -44,7 +49,7 @@ class DossierControllerTest extends TestCase
     // TODO: improve these tests
     public function testCreateDossier(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_ENABLED);
 
         $user = $this->setupUser([
             'organisation_id' => Organisation::factory(),
@@ -55,7 +60,7 @@ class DossierControllerTest extends TestCase
 
     public function testStoreDossier(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_ENABLED);
 
         $user = $this->setupUser();
         $this->assertCount(0, Dossier::all());
@@ -67,7 +72,7 @@ class DossierControllerTest extends TestCase
 
     public function testStoreDossierMissingEncryption(): void
     {
-        Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
+        $this->setFeatureFlags(self::FEATURE_FLAG_ENABLED);
 
         $user = $this->setupUser();
         $this->assertCount(0, Dossier::all());
@@ -84,7 +89,7 @@ class DossierControllerTest extends TestCase
      *
      * @return array
      */
-    protected function generateFakeDossier()
+    protected function generateFakeDossier(): array
     {
         return [
             'js_detected' => '1',
@@ -105,5 +110,20 @@ class DossierControllerTest extends TestCase
             'selection_criterion' => base64_encode($this->faker->name),
             'pubkey' => config('crypto.pubkey_client'),
         ];
+    }
+
+    private function reregisterDossierRoutes(): void
+    {
+        Route::middleware(['logged-in', 'feature-flag'])
+            ->group(base_path('routes/web/dossier.php'));
+
+        Route::getRoutes()->refreshNameLookups();
+        Route::getRoutes()->refreshActionLookups();
+    }
+
+    private function setFeatureFlags(array $flags): void
+    {
+        Config::set('feature-flag', $flags);
+        $this->reregisterDossierRoutes();
     }
 }

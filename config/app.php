@@ -40,6 +40,7 @@ return [
     */
 
     'feat_dossier_create' => env('FEAT_DOSSIER_CREATE', false),
+    'feat_dossier_import' => env('FEAT_DOSSIER_IMPORT', env('FEAT_DOSSIER_CREATE', false)),
 
     /*
     |--------------------------------------------------------------------------
@@ -52,6 +53,9 @@ return [
     */
 
     'feat_vaccination_create' => env('FEAT_VACCINATION_CREATE', false),
+    'feat_vaccination_import' => env('FEAT_VACCINATION_IMPORT', env('FEAT_VACCINATION_CREATE', false)),
+
+    'feat_inspection_requests' => env('FEAT_INSPECTION_REQUESTS', false),
 
     /*
     |--------------------------------------------------------------------------
@@ -291,6 +295,7 @@ return [
         App\Providers\UziPilotConfigurationServiceProvider::class,
         App\Providers\GeneralNotificationServiceProvider::class,
         App\Providers\TranslationServiceProvider::class,
+        App\Providers\BladeServiceProvider::class,
 
         /*
          * Signup Service Providers...

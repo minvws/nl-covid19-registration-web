@@ -41,16 +41,15 @@ class LogFailedLoginAttempt
 
         $this->logService->log(new UserLoginLogEvent(
             actor: null,
-            target: $user,
             data: [
                 'user_id' => $user?->id,
                 'user_is_admin' => $user?->is_admin,
                 'user_email' => $user?->email ?? $event->credentials['email'],
-                'user_ip' => request()->ip(),
                 'partial_password_hash' => substr(hash("sha256", $event->credentials['password']), 0, 16),
             ],
             failed: true,
-            source: config('app.name')
+            source: config('app.name'),
+            failedReason: $user?->id ? 'invalid_password' : 'invalid_email',
         ));
     }
 

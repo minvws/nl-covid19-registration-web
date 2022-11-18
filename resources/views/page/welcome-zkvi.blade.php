@@ -13,14 +13,17 @@
         <div class="column-2">
             <nav aria-label="{{ __('Get started') }} {{ __('Vaccinations') }}">
                 <ul>
-                    @if(config('app.mode') == 'ZKVI' && config('app.feat_dossier_create'))
+                    @if(config('app.feat_dossier_create'))
                         <li>
                             <a href="{{ route('dossier.create') }}">{{ __('Create medical dossier') }}</a>
                         </li>
-                    @endif
-                    @if(config('app.feat_vaccination_create'))
                         <li>
-                            <a href="{{ route('vaccinations.create') }}">{{ __('Register vaccination') }}</a>
+                            <a href="{{ route('vaccinations.dossier.create') }}">{{ __('Register vaccination') }}</a>
+                        </li>
+                    @endif
+                    @if(config('app.feat_dossier_import'))
+                        <li>
+                            <a href="{{ route('dossier.import') }}">{{ __('Import dossiers') }}</a>
                         </li>
                     @endif
                 </ul>
@@ -36,16 +39,4 @@
     </div>
 </section>
 
-<section>
-    <div>
-        <h1>{{ __('Related websites')}}</h1>
-        <div>
-            <nav aria-label="{{ __('Related websites') }}">
-                <ul>
-                    <li><a href="https://coronacheck.nl/" rel="external">CoronaCheck.nl</a></li>
-                    <li><a href="https://wijsopreis.nl/" rel="external">WijsOpReis.nl</a></li>
-                </ul>
-            </nav>
-        </div>
-    </div>
-</section>
+@include('components.section-related-websites')

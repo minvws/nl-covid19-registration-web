@@ -13,6 +13,26 @@ I register a new vaccination
     ...                 ${bsn}=${INPUT_BSN}
     ...           ${vacc_date}=${INPUT_VACC_DATE}
     Go To               ${base_url}/vaccinations/create
+    Click               id=share-with-rivm-type-yes
+    Click               id=type_bsn
+    Fill Text           id=bsn                  ${bsn}
+    Fill Text           id=date_of_birth        ${birth_date}
+    Fill Text           id=surname              ${INPUT_NAME}
+    Fill Text           id=date_of_vaccination  ${vacc_date}
+    Select Options By   id=vaccine_name  value  ${INPUT_VACC_NAME}
+    Type Text           id=lot_number           ${INPUT_LOT_NR}
+    Click               id=repeat-vaccination-no
+    Click               id=vaccination_number_1
+    Take Screenshot     fullPage=True
+    Click               id=submitVaccination
+    Sleep  3s
+    Take Screenshot     fullPage=True
+
+I register a new vaccination at create-old
+    [Arguments]  ${birth_date}=${INPUT_BIRTHYEAR}
+    ...                 ${bsn}=${INPUT_BSN}
+    ...           ${vacc_date}=${INPUT_VACC_DATE}
+    Go To               ${base_url}/vaccinations/create-old
     Fill Text           id=date_of_birth        ${birth_date}
     Fill Text           id=bsn                  ${bsn}
     Fill Text           id=surname              ${INPUT_NAME}
@@ -24,6 +44,7 @@ I register a new vaccination
     Click               id=submitVaccination
     Sleep  3s
     Take Screenshot     fullPage=True
+
 
 I see a confirmation message
     Get Text    //html  *=  Vaccinatie verzonden. Let op: er vindt nu gegevenscontrole plaats. U ontvangt een melding als een registratie niet verwerkt kan worden.
@@ -69,7 +90,7 @@ I see the dossier_id
 
 I register vaccination and link to dossier
     [Arguments]  ${dossier}=${DOSSIER_ID}
-    Go To           ${base_url}/vaccinations/create
+    Go To           ${base_url}/vaccinations/dossier
     Fill Text       id=qr_code_or_dossier_id    ${dossier}
     Fill Text       id=lot_number               EJ6795
     ${DATE_TODAY}   Get Current Date            result_format=%Y-%m-%d

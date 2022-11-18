@@ -13,22 +13,29 @@ Register new vaccination
     When I decrypt the CMS message
     Then I decrypt and validate all CMS values
 
+Register new vaccination at create-old
+    When I register a new vaccination at create-old
+    Then I see a confirmation message
+    And I see a vaccination in db
+    When I decrypt the CMS message
+    Then I decrypt and validate all CMS values
+
 # Regster new vaccination using CSV
 
 Vaccination number and booster is as defined in env variables
     [Tags]  variables
     Go To  ${base_url}/vaccinations/create
     ${ENV_INITIAL}      Get File        .env
-    ${DOSE_NUMBER}      Get Element Count    //input[@name="vaccination_number"]  ==  11
+    ${DOSE_NUMBER}      Get Element Count    //input[@name="vaccination_number"]  ==  12
     Append To File      .env    \nVACCINATION_NUMBERS_AVAILABLE=8
     Append To File      .env    \nVACCINATION_NUMBERS_BOOSTERS_AVAILABLE=4
     Sleep  2s
     Reload
-    ${DOSE_NUMBER}      Get Element Count    //input[@name="vaccination_number"]  ==  13
+    ${DOSE_NUMBER}      Get Element Count    //input[@name="vaccination_number"]  ==  14
     Create File         .env    ${ENV_INITIAL}
     Sleep  2s
     Reload
-    ${DOSE_NUMBER}      Get Element Count    //input[@name="vaccination_number"]  ==  11
+    ${DOSE_NUMBER}      Get Element Count    //input[@name="vaccination_number"]  ==  12
     [Teardown]          RestoreEnvFile  ${ENV_INITIAL}
 
 * Keywords *

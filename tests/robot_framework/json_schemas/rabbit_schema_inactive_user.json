@@ -66,17 +66,17 @@
           "user_id": {
             "type": "integer"
           },
-          "created_by": {
-            "type": "integer"
+          "user_is_admin": {
+              "type": "boolean"
           },
-          "organisation_id": {
-            "type": "null"
+          "user_email": {
+            "type": "string"
           }
         },
         "required": [
           "user_id",
-          "created_by",
-          "organisation_id"
+          "user_is_admin",
+          "user_email"
         ]
       },
       "failed_reason": {
@@ -96,4 +96,3 @@
       "object"
     ]
   }
-  

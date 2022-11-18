@@ -13,9 +13,12 @@ import __ from "./translate";
 import {
     setFieldValidation,
     clearFormValidation,
+    setFieldRequired,
     updateFormFieldRequiredStates,
     dismissFormNotifications,
     setFormMessage,
+    forEachFormElement,
+    removeRequiredFromInputIfHidden,
 } from "./forms-util";
 import { initAuditTrailFilters } from "./audit-trails";
 import { initializeInspectionRequestForm } from "./inspection-requests";
@@ -361,6 +364,157 @@ export const initForms = async () => {
         );
     }
 
+    // Add submit handler for register vaccination form
+    let registerVaccinationFormNew = document.forms["register-vaccination-new"];
+    if (registerVaccinationFormNew) {
+        const personalInformationFieldset =
+            registerVaccinationFormNew.querySelector(
+                "#personal-information-fieldset"
+            );
+        const vaccinationFieldset = registerVaccinationFormNew.querySelector(
+            "#vaccination-fieldset"
+        );
+
+        // Fieldsets
+        const repeatVaccinationQuestionFieldset =
+            registerVaccinationFormNew.querySelector(
+                "#repeat-vaccination-question-fieldset"
+            );
+
+        const vaccinationNumberFieldset =
+            registerVaccinationFormNew.querySelector(
+                "#vaccination-number-fieldset"
+            );
+        const boosterNumberFieldset = registerVaccinationFormNew.querySelector(
+            "#booster-number-fieldset"
+        );
+        const selectionCriterionFieldset =
+            registerVaccinationFormNew.querySelector(
+                "#selection-criterion-fieldset"
+            );
+        const applicatorFieldset = registerVaccinationFormNew.querySelector(
+            "#applicator-fieldset"
+        );
+        const noteFieldset =
+            registerVaccinationFormNew.querySelector("#note-fieldset");
+        //
+
+        // Add event handlers for the type switch
+        const typeElement =
+            registerVaccinationFormNew.querySelector("#type-switcher");
+
+        typeElement.addEventListener("input", (event) => {
+            vaccinationRegistrationShowFieldsBasedOnType(
+                registerVaccinationFormNew,
+                event.target.value
+            );
+            personalInformationFieldset.classList.remove("hidden");
+            vaccinationFieldset.classList.remove("hidden");
+        });
+
+        // Share with RIVM
+        const shareWithRivmField = registerVaccinationFormNew.querySelector(
+            "#type-share-with-rivm-switcher"
+        );
+        shareWithRivmField.addEventListener("input", function (event) {
+            const selectedType = event.target.value;
+            let type = "";
+            if (selectedType === "bescas") {
+                type = "bescas";
+            }
+            if (selectedType === "no-opt-in") {
+                type = "no-opt-in";
+            }
+
+            setOldRadioInput("type", type);
+            vaccinationRegistrationShowFieldsBasedOnType(
+                registerVaccinationFormNew,
+                type
+            );
+
+            // Show or hide type switcher
+            if (selectedType === "yes") {
+                typeElement.classList.remove("hidden");
+                personalInformationFieldset.classList.add("hidden");
+                vaccinationFieldset.classList.add("hidden");
+                applicatorFieldset.classList.add("hidden");
+                noteFieldset.classList.add("hidden");
+            } else {
+                typeElement.classList.add("hidden");
+                personalInformationFieldset.classList.remove("hidden");
+                vaccinationFieldset.classList.remove("hidden");
+            }
+
+            forEachFormElement(registerVaccinationFormNew, (field) => {
+                removeRequiredFromInputIfHidden(field);
+            });
+        });
+
+        repeatVaccinationQuestionFieldset.addEventListener(
+            "input",
+            function (event) {
+                setOldRadioInput("vaccination_number", "");
+
+                const selectedType = event.target.value;
+                if (selectedType === "yes") {
+                    vaccinationNumberFieldset.classList.add("hidden");
+                    boosterNumberFieldset.classList.remove("hidden");
+                }
+                if (selectedType === "no") {
+                    vaccinationNumberFieldset.classList.remove("hidden");
+                    boosterNumberFieldset.classList.add("hidden");
+                }
+                if (selectedType === "unknown") {
+                    setOldRadioInput("vaccination_number", 0);
+                    vaccinationNumberFieldset.classList.add("hidden");
+                    boosterNumberFieldset.classList.add("hidden");
+                }
+                selectionCriterionFieldset.classList.remove("hidden");
+                applicatorFieldset.classList.remove("hidden");
+                noteFieldset.classList.remove("hidden");
+            }
+        );
+
+        vaccinationRegistrationShowFieldsBasedOnType(
+            registerVaccinationFormNew,
+            ""
+        );
+
+        forEachFormElement(registerVaccinationFormNew, (field) => {
+            removeRequiredFromInputIfHidden(field);
+        });
+
+        // Dismiss previous success and errors upon changing values in form
+        dismissFormNotifications(registerVaccinationFormNew);
+
+        // Submit handler
+        registerVaccinationFormNew.addEventListener(
+            "submit",
+            submitRegisterVaccination
+        );
+
+        suggestSimilarLotNumber(registerVaccinationFormNew);
+
+        registerVaccinationFormNew.addEventListener("input", function (event) {
+            // Clear validation message on field when user changes it
+            if (vaccineBatchFields.indexOf(event.target.name) !== -1) {
+                vaccineBatchFields.forEach((field) => {
+                    setFieldValidation(registerVaccinationFormNew[field], "");
+                });
+            } else {
+                setFieldValidation(event.target, "");
+            }
+        });
+
+        registerVaccinationFormNew["allow_agb_code"].addEventListener(
+            "click",
+            function () {
+                // Reset html5 validation so it does not block form submit
+                document.querySelector("#agb_code").setCustomValidity("");
+            }
+        );
+    }
+
     // Add submit handler for csv file import
     let importVaccinationForm = document.querySelector("#import-vaccination");
     if (importVaccinationForm) {
@@ -572,6 +726,51 @@ export const initForms = async () => {
 
     // Initialize general notifications
     initGeneralNotifications();
+};
+
+const vaccinationRegistrationShowFieldsBasedOnType = function (
+    form,
+    selectedType
+) {
+    form.classList.remove.apply(form.classList, validTypes);
+    if (selectedType && selectedType.length > 0) {
+        form.classList.add(selectedType);
+    }
+
+    // Reset values from other 'hidden/switchable' fields after
+    // changing the type, prevent validation from getting stuck
+    for (const field of switchableFields) {
+        if (form[field] && selectedType !== field) {
+            form[field].value = "";
+        }
+    }
+
+    // Clear existing customValidation after switching types
+    clearFormValidation(form);
+
+    // Update field required states
+    updateFormFieldRequiredStates(form);
+
+    // Set extra required fields
+    setFieldRequired(form["type"], true);
+    setFieldRequired(form["share_with_rivm"], true);
+    setFieldRequired(form["repeat_vaccination"], true);
+    setFieldRequired(form["vaccination_number"], true);
+
+    // Manually overwrite required states
+    if (selectedType === "bescas") {
+        // Manually set required to get an html5 error when empty, but dont validate in js
+        setFieldRequired(form["location_bescas"], true);
+        // Disable form validation because field is not visible, and will be manually set later
+        setFieldRequired(form["location"], false);
+    }
+
+    if (selectedType === "sedula") {
+        // Manually set required to get an html5 error when empty, but dont validate in js
+        setFieldRequired(form["date_of_birth_sedula"], true);
+        // Disable form validation because field is not visible, and will be manually set later
+        setFieldRequired(form["date_of_birth"], false);
+    }
 };
 
 const warnOldDateOfVaccination = function (form) {

@@ -21,7 +21,7 @@
     "required": "required",
     "Lot number": "Lot number",
     "Lot number incorrect. Did you mean: :lotNumber?": "Lot number incorrect. Did you mean: :lotNumber?",
-    "BSN": "Dutch citizen service number",
+    "BSN": "Dutch citizen service number (BSN)",
     "Location": "Residence",
     "Create medical dossier": "Create medical dossier",
     "Note": "Note",
@@ -365,5 +365,6 @@
     "I understand that my account will be closed and I will not be able to login afterwards": "I understand that my account will be closed and I will not be able to login afterwards",
     "Close my account": "Close my account",
     "explanation": "toelichting",
-    "Your account is not authorized to perform usermanagement on that particular account": "Your account is not authorized to perform usermanagement on that particular account"
+    "Your account is not authorized to perform usermanagement on that particular account": "Your account is not authorized to perform usermanagement on that particular account",
+    "BSN does not match format": "BSN does not match format"
 }

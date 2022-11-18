@@ -69,9 +69,6 @@
           "user_email": {
             "type": "string"
           },
-          "user_ip": {
-            "type": "string"
-          },
           "user_is_admin": {
             "type": "boolean"
           },
@@ -82,10 +79,13 @@
         "required": [
           "user_id",
           "user_email",
-          "user_ip",
           "user_is_admin",
           "partial_password_hash"
         ]
+      },
+      "failed_reason": {
+        "type": "string",
+        "value": "invalid_password"
       }
     },
     "additionalProperties": false,
@@ -97,7 +97,7 @@
       "result",
       "source",
       "user",
-      "object"
+      "object",
+      "failed_reason"
     ]
   }
-  

@@ -8,6 +8,7 @@ use App\Http\Controllers\InspectionRequestController;
 use App\Models\InspectionRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 use Config;
 
@@ -20,6 +21,13 @@ final class InspectionRequestTest extends TestCase
         InspectionRequestController::INSPECTION_REQUESTS => true,
         InspectionRequestController::INSPECTION_REQUESTS . '/*' => true,
     ];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->registerRoutes();
+    }
 
     /**
      * @test
@@ -92,5 +100,14 @@ final class InspectionRequestTest extends TestCase
             );
 
         $response->assertStatus(404);
+    }
+
+    private function registerRoutes(): void
+    {
+        Route::middleware(['logged-in', 'auditor'])
+            ->group(base_path('routes/web/inspection-requests.php'));
+
+        Route::getRoutes()->refreshNameLookups();
+        Route::getRoutes()->refreshActionLookups();
     }
 }

@@ -1,5 +1,5 @@
 {
-    "Other": "Anders",
+    "Other": "Overig",
     "Notification updated": "Notificatie bijgewerkt",
     "Mismatching organisation for requester and person": "De organisatie van de aanvrager en de persoon komen niet overeen",
     "Yes, I want to request more pages and I understand this will create another inspection request": "Ja, ik wil nog meer paginas opvragen en ik begrijp dat dit zal resulteren in een nieuw inzageverzoek",
@@ -90,6 +90,7 @@
     "Lot number incorrect. Did you mean: :lotNumber?": "Batchnummer is incorrect. Bedoelt u: :lotNumber?",
     "BSN": "Burgerservicenummer",
     "Location": "Woonplaats",
+    "Current residence": "Huidige woonplaats",
     "Note": "Notitie",
     "Register": "Registreer",
     "Register user": "Registreer gebruiker",
@@ -113,6 +114,7 @@
     "Vaccination": "Vaccinatie",
     "AGB": "AGB-code verantwoordelijke praktijk",
     "Applicator": "Toediener",
+    "Applicator name": "Naam toediener",
     "Applicator function": "Functie toediener",
     "Selection criterion": "Selectiecriterium",
     "Nonspecified": "Geen / Niet gespecificeerd",
@@ -322,7 +324,7 @@
     "Please confirm access to your account by entering the authentication code provided by your authenticator application.": "Bevestig toegang tot uw account door de authenticatiecode in te voeren die door uw authenticator-toepassing is verstrekt.",
     "Vaccinations": "Vaccinaties",
     "Dossier": "Dossier",
-    "Register vaccination": "Registreer vaccinatie",
+    "Register vaccination": "Vaccinatie registreren",
     "required fields": "verplichte velden",
     "required": "verplicht",
     "Print": "Afdrukken",
@@ -570,5 +572,14 @@
     "Do you want to help us by logging in with DigiD?": "Wilt u ons helpen door in te loggen met DigiD?",
     "If you participate in the pilot, you are part of a select group of healthcare professionals who provide feedback to the Ministry of Health, Welfare and Sport. This input is crucial for the modernization of identification and authentication in healthcare. An UZI-registration is required to participate. Do you have a UZI-number? Register quickly via the sign up button or send an email to <a href=\"mailto:info-uzi@minvws.nl\">info-uzi@minvws.nl</a>. You will soon be able to register your vaccinations easily via DigiD.": "Als u meedoet met de pilot maakt u onderdeel uit van een selecte groep zorgprofessionals die feedback geeft aan het ministerie van VWS. Deze input is cruciaal voor de modernisering van identificatie en authenticatie in de zorg. Om mee te doen is een UZI-registratie noodzakelijk. Heeft u een UZI-nummer? Meldt u dan snel aan via de aanmeldknop of mail naar <a href=\"mailto:info-uzi@minvws.nl\">info-uzi@minvws.nl</a>. Zo registreert u straks uw vaccinaties gemakkelijk via DigiD.",
     "Sign up": "Aanmelden",
-    "repeat vaccination after basic series": "herhaalprik na basisserie"
+    "repeat vaccination after basic series": "herhaalprik na basisserie",
+    "BSN does not match format": "BSN voldoet niet aan het formaat",
+    "Permission to share data with RIVM": "Toestemming om gegevens te delen met het RIVM",
+    "Repeat vaccination": "Herhaalprik",
+    "vaccination is part of basic series": "prik is onderdeel van de basisserie",
+    "Repeat vaccination number": "Hoeveelste herhaalprik",
+    "Vaccination number": "Hoeveelste vaccinatie",
+    "Birth name": "Geboortenaam",
+    "We have updated the registration form. If you want to use the old form,": "We hebben het registratieformulier geüpdatet. Wilt u het oude formulier wilt gebruiken,",
+    "click here": "klikt hier"
 }

@@ -18,19 +18,19 @@ form div.explanation {
 }
 
 /* Hiding form fields that are specific to a state on the form */
-form.horizontal-view > .no-opt-in-field,
-form.horizontal-view > .bescas-field,
-form.horizontal-view > .bsn-field,
-form.horizontal-view > .coa-number-field,
-form.horizontal-view > .sedula-field {
+form.horizontal-view .no-opt-in-field,
+form.horizontal-view .bescas-field,
+form.horizontal-view .bsn-field,
+form.horizontal-view .coa-number-field,
+form.horizontal-view .sedula-field {
     display: none;
 }
 
-form.horizontal-view.no-opt-in > .no-opt-in-field,
-form.horizontal-view.bescas > .bescas-field,
-form.horizontal-view.bsn > .bsn-field,
-form.horizontal-view.zorgnummer > .coa-number-field,
-form.horizontal-view.sedula > .sedula-field {
+form.horizontal-view.no-opt-in .no-opt-in-field,
+form.horizontal-view.bescas .bescas-field,
+form.horizontal-view.bsn .bsn-field,
+form.horizontal-view.zorgnummer .coa-number-field,
+form.horizontal-view.sedula .sedula-field {
     display: flex;
 }
 

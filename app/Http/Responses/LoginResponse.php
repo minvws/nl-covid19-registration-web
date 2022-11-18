@@ -34,6 +34,9 @@ class LoginResponse implements LoginResponseContract
         if ($user->is_admin) {
             return Redirect::route('users.create');
         }
+        if (config('app.mode') === 'ZKVI') {
+            return Redirect::route('vaccinations.dossier.create');
+        }
         return Redirect::route('vaccinations.create');
     }
 }

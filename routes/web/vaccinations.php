@@ -9,7 +9,10 @@ Route::resource('vaccinations', VaccinationController::class)->only([
     'store'
 ])->parameters([
     'vaccinations' => 'vaccination'
-])->middleware('feature-flag');
+]);
+
+Route::get('/vaccinations/create-old', [VaccinationController::class, 'createOld'])
+->name('vaccinations.create-old');
 
 Route::get('/vaccinations/import', [
     VaccinationController::class,
@@ -19,12 +22,17 @@ Route::get('/vaccinations/import', [
 Route::post('/vaccinations/import', [
     VaccinationController::class,
     'import'
-])->name('vaccinations.import');
+]);
 
 Route::post('/vaccinations/validate', [
     VaccinationController::class,
     'validateVaccinations'
 ])->name('vaccinations.validate');
+
+Route::get('/vaccinations/dossier', [
+    VaccinationController::class,
+    'createDossierVaccination'
+])->name('vaccinations.dossier.create');
 
 Route::post('/vaccinations/dossier', [
     VaccinationController::class,

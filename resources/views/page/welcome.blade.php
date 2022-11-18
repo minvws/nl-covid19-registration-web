@@ -14,7 +14,7 @@
             <nav aria-label="{{ __('Related websites') }}">
                 <ul>
                     <li><a href="https://coronacheck.nl/" rel="external">CoronaCheck.nl</a></li>
-                    <li><a href="https://wijsopreis.nl/" rel="external">WijsOpReis.nl</a></li>
+                    <li><a href="https://coronacheck.nl/reizen" rel="external">CoronaCheck.nl/reizen</a></li>
                 </ul>
             </nav>
         </div>
