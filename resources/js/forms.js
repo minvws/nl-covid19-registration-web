@@ -110,14 +110,8 @@ async function submitRegisterVaccination(event) {
         formData["location"] = formData["location_bescas"];
     }
 
-    // Swap out the date of birth in case of sedula
-    if (formData["type"] === "sedula") {
-        formData["date_of_birth"] = formData["date_of_birth_sedula"];
-    }
-
     // Ignore dropdown data for bescas
     delete formData["location_bescas"];
-    delete formData["date_of_birth_sedula"];
 
     // Validate the formData
     let errors = validateRecord(
@@ -163,9 +157,6 @@ async function submitRegisterVaccination(event) {
         errors.forEach(({ key, error }) => {
             if (key === "location" && formData["type"] === "bescas") {
                 key = "location_bescas";
-            }
-            if (key === "date_of_birth" && formData["type"] === "sedula") {
-                key = "date_of_birth_sedula";
             }
             setFieldValidation(form[key], error);
         });
@@ -323,17 +314,6 @@ export const initForms = async () => {
                 // Disable form validation because field is not visible, and will be manually set later
                 document.querySelector("#location").removeAttribute("required");
             }
-
-            if (selectedType === "sedula") {
-                // Manually set required to get an html5 error when empty, but dont validate in js
-                document
-                    .querySelector("#date_of_birth_sedula")
-                    .setAttribute("required", "");
-                // Disable form validation because field is not visible, and will be manually set later
-                document
-                    .querySelector("#date_of_birth")
-                    .removeAttribute("required");
-            }
         });
 
         // Submit handler
@@ -388,10 +368,6 @@ export const initForms = async () => {
         const boosterNumberFieldset = registerVaccinationFormNew.querySelector(
             "#booster-number-fieldset"
         );
-        const selectionCriterionFieldset =
-            registerVaccinationFormNew.querySelector(
-                "#selection-criterion-fieldset"
-            );
         const applicatorFieldset = registerVaccinationFormNew.querySelector(
             "#applicator-fieldset"
         );
@@ -413,10 +389,10 @@ export const initForms = async () => {
         });
 
         // Share with RIVM
-        const shareWithRivmField = registerVaccinationFormNew.querySelector(
+        const shareWithRivmFieldset = registerVaccinationFormNew.querySelector(
             "#type-share-with-rivm-switcher"
         );
-        shareWithRivmField.addEventListener("input", function (event) {
+        shareWithRivmFieldset.addEventListener("input", function (event) {
             const selectedType = event.target.value;
             let type = "";
             if (selectedType === "bescas") {
@@ -427,6 +403,7 @@ export const initForms = async () => {
             }
 
             setOldRadioInput("type", type);
+            setOldRadioInput("repeat_vaccination", "");
             vaccinationRegistrationShowFieldsBasedOnType(
                 registerVaccinationFormNew,
                 type
@@ -437,13 +414,16 @@ export const initForms = async () => {
                 typeElement.classList.remove("hidden");
                 personalInformationFieldset.classList.add("hidden");
                 vaccinationFieldset.classList.add("hidden");
-                applicatorFieldset.classList.add("hidden");
-                noteFieldset.classList.add("hidden");
             } else {
                 typeElement.classList.add("hidden");
                 personalInformationFieldset.classList.remove("hidden");
                 vaccinationFieldset.classList.remove("hidden");
             }
+
+            vaccinationNumberFieldset.classList.add("hidden");
+            boosterNumberFieldset.classList.add("hidden");
+            applicatorFieldset.classList.add("hidden");
+            noteFieldset.classList.add("hidden");
 
             forEachFormElement(registerVaccinationFormNew, (field) => {
                 removeRequiredFromInputIfHidden(field);
@@ -469,9 +449,16 @@ export const initForms = async () => {
                     vaccinationNumberFieldset.classList.add("hidden");
                     boosterNumberFieldset.classList.add("hidden");
                 }
-                selectionCriterionFieldset.classList.remove("hidden");
-                applicatorFieldset.classList.remove("hidden");
                 noteFieldset.classList.remove("hidden");
+
+                if (
+                    registerVaccinationFormNew["share_with_rivm"].value ===
+                    "yes"
+                ) {
+                    applicatorFieldset.classList.remove("hidden");
+                } else {
+                    applicatorFieldset.classList.add("hidden");
+                }
             }
         );
 
@@ -763,13 +750,6 @@ const vaccinationRegistrationShowFieldsBasedOnType = function (
         setFieldRequired(form["location_bescas"], true);
         // Disable form validation because field is not visible, and will be manually set later
         setFieldRequired(form["location"], false);
-    }
-
-    if (selectedType === "sedula") {
-        // Manually set required to get an html5 error when empty, but dont validate in js
-        setFieldRequired(form["date_of_birth_sedula"], true);
-        // Disable form validation because field is not visible, and will be manually set later
-        setFieldRequired(form["date_of_birth"], false);
     }
 };
 

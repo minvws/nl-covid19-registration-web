@@ -19,7 +19,6 @@ use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Validation\ValidatesRequests;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Support\Facades\Session;
 use Minvws\HorseBattery\PasswordGenerator;
@@ -48,8 +47,9 @@ class OrganisationController extends BaseController
     public function index()
     {
         // In case we have a request in the session, use that data
-        $oldFormData = Session::get('request', []);
-        return view('signup.organisation/index', $oldFormData);
+        Session::flash('_old_input', Session::get('_old_input', Session::get('request', [])));
+
+        return view('signup.organisation.index');
     }
 
     /**
@@ -75,17 +75,16 @@ class OrganisationController extends BaseController
         Session::put('organisation_uuid', $model->id);
 
         $dto = $this->dtoService->createOrganisationFromModel($model);
-        return view('signup.organisation/confirm')
+        return view('signup.organisation.confirm')
             ->with('uuid', $model->id)
             ->with('organisation', $dto);
     }
 
     /**
-     * @param Request $request
      * @return Application|Factory|View
      * @throws Exception
      */
-    public function store(Request $request)
+    public function store()
     {
         $uuid = Session::get('organisation_uuid');
 
@@ -100,7 +99,7 @@ class OrganisationController extends BaseController
         // Remove request data since we don't want to show it anymore when we go back to the main page
         Session::remove('request');
 
-        return view('signup.organisation/confirmed')
+        return view('signup.organisation.confirmed')
             ->with('organisation', $organisationDto);
     }
 
@@ -114,7 +113,7 @@ class OrganisationController extends BaseController
         $organisation = H7Organisation::where('id', $uuid)->firstOrFail();
         $organisationDto = $this->dtoService->createOrganisationFromModel($organisation);
 
-        return view('signup.organisation/print')
+        return view('signup.organisation.print')
             ->with('organisation', $organisationDto);
     }
 

@@ -26,6 +26,7 @@
                 <input type="hidden" name="filename" id="filename" value="">
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
+                <input type="hidden" name="selection_criterion" id="selection_criterion" value="">
                 @error('pubkey') <p class="error">{{ $message }}</p>@enderror
 
                 <p class="error hidden" id="submitError">
@@ -62,11 +63,6 @@
                                 <input type="radio" name="type" id="type-zorgnummer" value="zorgnummer">
                                 <label for="type-zorgnummer">{{ __('COA healtcare number') }}</label>
                             </div>
-
-                            <div>
-                                <input type="radio" name="type" id="type-sedula" value="sedula">
-                                <label for="type-sedula">{{ __('Sedula') }}</label>
-                            </div>
                         </div>
                     </fieldset>
 
@@ -76,194 +72,101 @@
                     </div>
                 </fieldset>
 
-                <div class="sedula-field" id="sedula-field">
-                    <label for="sedula">{{ __('Sedula field') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="sedula"
-                            name="sedula"
-                            type="text"
-                            inputmode="numeric"
-                            minlength="8"
-                            maxlength="9"
-                            pattern="[0-9]{8,9}"
-                            title="{{ __('Numeric sedula 9 digits') }}"
-                            autofocus
-                            aria-describedby="sedula_error"
-                        />
-                        <x-input-error for="sedula" id="sedula_error" />
+                <fieldset>
+                    <div class="bsn-field required" id="bsn-field">
+                        <label for="bsn">{{ __('BSN') }}</label>
+                        <div>
+                            <x-required />{{-- Hidden by JS when not applicable --}}
+                            <input
+                                id="bsn"
+                                name="bsn"
+                                type="text"
+                                inputmode="numeric"
+                                minlength="8"
+                                maxlength="9"
+                                pattern="[0-9]{8,9}"
+                                title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
+                                autofocus
+                                aria-describedby="bsn_error"
+                            />
+                            <x-input-error for="bsn" id="bsn_error" />
+                        </div>
                     </div>
-                </div>
 
-                <div class="bsn-field required" id="bsn-field">
-                    <label for="bsn">{{ __('BSN') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="bsn"
-                            name="bsn"
-                            type="text"
-                            inputmode="numeric"
-                            minlength="8"
-                            maxlength="9"
-                            pattern="[0-9]{8,9}"
-                            title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
-                            autofocus
-                            aria-describedby="bsn_error"
-                        />
-                        <x-input-error for="bsn" id="bsn_error" />
+                    <div class="coa-number-field required" id="zorgnummer-field">
+                        <label for="zorgnummer">{{ __('COA healtcare number') }}</label>
+                        <div>
+                            <x-required />{{-- Hidden by JS when not applicable --}}
+                            <input
+                                id="zorgnummer"
+                                name="zorgnummer"
+                                type="text"
+                                aria-describedby="zorgnummer_error"
+                            />
+                            <x-input-error for="zorgnummer" id="zorgnummer_error" />
+                        </div>
                     </div>
-                </div>
 
-                <div class="coa-number-field required" id="zorgnummer-field">
-                    <label for="zorgnummer">{{ __('COA healtcare number') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="zorgnummer"
-                            name="zorgnummer"
-                            type="text"
-                            aria-describedby="zorgnummer_error"
-                        />
-                        <x-input-error for="zorgnummer" id="zorgnummer_error" />
+                    <div class="no-opt-in-field bescas-field bsn-field coa-number-field required">
+                        <label for="date_of_birth">{{ __('Year of birth') }}</label>
+                        <div>
+                            <x-required />{{-- Hidden by JS when not applicable --}}
+                            <input
+                                id="date_of_birth"
+                                name="date_of_birth"
+                                pattern="^(19|20)[0-9]{2}$"
+                                title="{{ __('Year of Birth, between 1900 and current year. YYYY format.') }}"
+                                aria-describedby="date_of_birth_error"
+                            />
+                            <x-input-error for="date_of_birth" id="date_of_birth_error" />
+                        </div>
                     </div>
-                </div>
 
-                <div class="sedula-field">
-                    <label for="date_of_birth_sedula" >{{ __('Date of birth') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="date_of_birth_sedula"
-                            name="date_of_birth_sedula"
-                            type="date"
-                            pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
-                            aria-describedby="date_of_birth_sedula_error"
-                        />
-                        <x-input-error for="date_of_birth_sedula" id="date_of_birth_sedula_error" />
+                    <div class="bsn-field coa-number-field required">
+                        <label for="surname">{{ __('Birth name') }}</label>
+                        <div>
+                            <x-required />{{-- Hidden by JS when not applicable --}}
+                            <input
+                                id="surname"
+                                name="surname"
+                                type="text"
+                                aria-describedby="surname_error"
+                            />
+                            <x-input-error for="surname" id="surname_error" />
+                        </div>
                     </div>
-                </div>
 
-                <div class="no-opt-in-field bescas-field bsn-field coa-number-field required">
-                    <label for="date_of_birth">{{ __('Year of birth') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="date_of_birth"
-                            name="date_of_birth"
-                            pattern="^(19|20)[0-9]{2}$"
-                            title="{{ __('Year of Birth, between 1900 and current year. YYYY format.') }}"
-                            aria-describedby="date_of_birth_error"
-                        />
-                        <x-input-error for="date_of_birth" id="date_of_birth_error" />
+                    <div class="no-opt-in-field bsn-field coa-number-field required">
+                        <label for="location">{{  __('Current residence') }}</label>
+                        <div>
+                            <x-required />{{-- Hidden by JS when not applicable --}}
+                            <input
+                                id="location"
+                                name="location"
+                                type="text"
+                                aria-describedby="location_error"
+                            />
+                            <x-input-error for="location" id="location_error" />
+                        </div>
                     </div>
-                </div>
 
-                <div class="sedula-field required">
-                    <label for="first_name">{{ __('First name') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="first_name"
-                            name="first_name"
-                            type="text"
-                            aria-describedby="first_name_error"
-                        />
-                        <x-input-error for="first_name" id="first_name_error" />
+                    <div class="bescas-field">
+                        <label for="location_bescas">{{  __('Location') }}</label>
+                        <div>
+                            <x-required />{{-- Hidden by JS when not applicable --}}
+                            <select id="location_bescas" name="location_bescas" aria-describedby="location_bescas_error">
+                                <option value=""></option>
+                                <option value="AR">Aruba</option>
+                                <option value="BO">Bonaire</option>
+                                <option value="CU">Curaçao</option>
+                                <option value="SA">Saba</option>
+                                <option value="SE">St. Eustatius</option>
+                                <option value="SM">St. Maarten</option>
+                            </select>
+                            <x-input-error for="location_bescas" id="location_bescas_error" />
+                        </div>
                     </div>
-                </div>
-
-                <div class="sedula-field">
-                    <label for="prefix_surname">{{ __('Prefix surname') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="prefix_surname"
-                            name="prefix_surname"
-                            type="text"
-                            aria-describedby="prefix_surname_error"
-                        />
-                        <x-input-error for="prefix_surname" id="prefix_surname_error" />
-                    </div>
-                </div>
-
-                <div class="bsn-field coa-number-field sedula-field required">
-                    <label for="surname">{{ __('Birth name') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="surname"
-                            name="surname"
-                            type="text"
-                            aria-describedby="surname_error"
-                        />
-                        <x-input-error for="surname" id="surname_error" />
-                    </div>
-                </div>
-
-                <div class="sedula-field required">
-                    <label for="island_code">{{  __('Island code') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <select name="island_code" aria-describedby="island_code_error">
-                            <option value=""></option>
-                            <option value="3001">Aruba</option>
-                            <option value="3002">Bonaire</option>
-                            <option value="3003">Curaçao</option>
-                            <option value="3004">Saba</option>
-                            <option value="3005">St. Eustatius</option>
-                            <option value="3006">St. Maarten</option>
-                            <option value="0000">Onbekend</option>
-                        </select>
-                        <x-input-error for="island_code" id="island_code_error" />
-                    </div>
-                </div>
-
-                <div class="no-opt-in-field bsn-field coa-number-field sedula-field required">
-                    <label for="location">{{  __('Current residence') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="location"
-                            name="location"
-                            type="text"
-                            aria-describedby="location_error"
-                        />
-                        <x-input-error for="location" id="location_error" />
-                    </div>
-                </div>
-
-                <div class="bescas-field">
-                    <label for="location_bescas">{{  __('Location') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <select id="location_bescas" name="location_bescas" aria-describedby="location_bescas_error">
-                            <option value=""></option>
-                            <option value="AR">Aruba</option>
-                            <option value="BO">Bonaire</option>
-                            <option value="CU">Curaçao</option>
-                            <option value="SA">Saba</option>
-                            <option value="SE">St. Eustatius</option>
-                            <option value="SM">St. Maarten</option>
-                        </select>
-                        <x-input-error for="location_bescas" id="location_bescas_error" />
-                    </div>
-                </div>
-
-                <div class="sedula-field required">
-                    <label for="street_name">{{  __('Streetname') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="street_name"
-                            name="street_name"
-                            type="text"
-                            aria-describedby="street_name_error"
-                        />
-                        <x-input-error for="street_name" id="street_name_error" />
-                    </div>
-                </div>
+                </fieldset>
 
                 <div class="required">
                     <label for="date_of_vaccination" >{{ __('Date of vaccination') }}</label>
@@ -324,104 +227,36 @@
                     </div>
                 </fieldset>
 
-                <div>
-                    <label for="agb_code">{{ __('AGB') }}</label>
-                    <div>
-                        <input
-                            id="agb_code"
-                            name="agb_code"
-                            maxlength="8"
-                            type="number"
-                            min="0"
-                            aria-describedby="agb_code_error"
-                        />
-                        <x-input-error for="agb_code" id="agb_code_error" />
+                <fieldset>
+                    <div class="bsn-field coa-number-field">
+                        <label for="agb_code">{{ __('AGB') }}</label>
+                        <div>
+                            <input
+                                id="agb_code"
+                                name="agb_code"
+                                maxlength="8"
+                                type="number"
+                                min="0"
+                                aria-describedby="agb_code_error"
+                            />
+                            <x-input-error for="agb_code" id="agb_code_error" />
+                        </div>
                     </div>
-                </div>
-
-                <div>
-                    <input type="checkbox" id="allow_agb_code" name="allow_agb_code">
-                    <label for="allow_agb_code">{{ __('Yes, enter this AGB code') }} {{ config('app.name') }}</label>
-                </div>
-
-                <div>
-                    <label for="applicator">{{ __('Applicator name') }}</label>
                     <div>
-                        <input
-                            id="applicator"
-                            name="applicator"
-                            type="text"
-                            aria-describedby="applicator_error"
-                        />
-                        <x-input-error for="applicator" id="applicator_error" />
-                    </div>
-                </div>
-
-                <div>
-                    <label for="applicator_function">{{ __('Applicator function') }}</label>
-                    <div>
-                        <input
-                            id="applicator_function"
-                            name="applicator_function"
-                            type="text"
-                            aria-describedby="applicator_function_error"
-                        />
-                        <x-input-error for="applicator_function" id="applicator_function_error" />
-                    </div>
-                </div>
-
-                <fieldset class="grouped-choice-list">
-                    <legend for="selection_criterion">{{ __('Selection criterion') }}</legend>
-                    <div>
-                        <div>
-                            <input
-                                type="radio"
-                                id="selection_criterion_0"
-                                name="selection_criterion"
-                                aria-describedby="selection_criterion_error"
-                                value=""
-                                checked>
-                            <label for="selection_criterion_0">{{ __('Nonspecified') }}</label>
-                        </div>
-
-                        <div>
-                            <input
-                                type="radio"
-                                id="selection_criterion_1"
-                                name="selection_criterion"
-                                aria-describedby="selection_criterion_error"
-                                value="1">
-                            <label for="selection_criterion_1">{{ __('Medical') }}</label>
-                        </div>
-                        <div>
-                            <input
-                                type="radio"
-                                id="selection_criterion_2"
-                                name="selection_criterion"
-                                aria-describedby="selection_criterion_error"
-                                value="2">
-                            <label for="selection_criterion_2">{{ __('Occupational') }}</label>
-                        </div>
-                        <div>
-                            <input
-                                type="radio"
-                                id="selection_criterion_3"
-                                name="selection_criterion"
-                                aria-describedby="selection_criterion_error"
-                                value="3">
-                            <label for="selection_criterion_3">{{ __('Age') }}</label>
-                        </div>
-                        <x-input-error for="selection_criterion" id="selection_criterion_error" />
+                        <input type="checkbox" id="allow_agb_code" name="allow_agb_code">
+                        <label for="allow_agb_code">{{ __('Yes, enter this AGB code') }} {{ config('app.name') }}</label>
                     </div>
                 </fieldset>
 
-                <div>
-                    <label for="note">{{ __('Note') }}</label>
+                <fieldset>
                     <div>
-                        <textarea id="note" name="note" aria-describedby="note_error"></textarea>
-                        <x-input-error for="note" id="note_error" />
+                        <label for="note">{{ __('Note') }}</label>
+                        <div>
+                            <textarea id="note" name="note" aria-describedby="note_error"></textarea>
+                            <x-input-error for="note" id="note_error" />
+                        </div>
                     </div>
-                </div>
+                </fieldset>
 
                 <x-button type="submit" id="submitVaccination">{{ __('Register') }}</x-button>
             </form>

@@ -34,7 +34,9 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register()
     {
-//        Fortify::ignoreRoutes();
+        if (config('app.mode') === 'BRBA-SIGNUP') {
+            Fortify::ignoreRoutes();
+        }
     }
 
     /**

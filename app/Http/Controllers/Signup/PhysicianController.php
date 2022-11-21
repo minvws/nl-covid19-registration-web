@@ -24,21 +24,16 @@ class PhysicianController extends BaseController
 {
     use ValidatesRequests;
 
-    /** @var DtoService */
-    protected $dtoService;
-    /** @var HmacService */
-    protected $hmacService;
-
     /**
      * RequestController constructor.
      *
      * @param DtoService $dtoService
      * @param HmacService $hmacService
      */
-    public function __construct(DtoService $dtoService, HmacService $hmacService)
-    {
-        $this->dtoService = $dtoService;
-        $this->hmacService = $hmacService;
+    public function __construct(
+        protected DtoService $dtoService,
+        protected HmacService $hmacService
+    ) {
     }
 
     /**
@@ -47,9 +42,9 @@ class PhysicianController extends BaseController
     public function index()
     {
         // In case we have a request in the session, use that data
-        $oldFormData = Session::get('request', []);
+        Session::flash('_old_input', Session::get('_old_input', Session::get('request', [])));
 
-        return view('signup.physician/index', $oldFormData);
+        return view('signup.physician.index');
     }
 
     /**

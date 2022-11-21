@@ -6,45 +6,6 @@ import { getFormData } from "../util";
 // Form fields to be encrypted
 const encryptedFields = ["bsn", "expected_vaccinations"];
 
-// Fields to remember and pre-fill
-const remember = [
-    "name",
-    "email",
-    "company",
-    "category",
-    "commerce_number",
-    "zipcode",
-    "house_number",
-    "phone",
-    "signatory_name",
-    "signatory_email",
-    "signatory_phone",
-    "has_otp",
-    "practice_name",
-    "practice_phone",
-    "delivery_name",
-    "delivery_zipcode",
-    "delivery_house_number",
-];
-
-/**
- * Set old / previous input data on the inputs in the current active form
- */
-function setOldInputs(form) {
-    for (const field of remember) {
-        let data = localStorage.getItem(field);
-        if (!data) continue;
-        let input = document.getElementById(field);
-        input = input ? input : form[field];
-        if (!input) continue;
-        input.value = data;
-        if (field === "has_otp") input[data].click();
-        if (input.type == "checkbox") {
-            input.checked = data == "on" ? true : false;
-        }
-    }
-}
-
 /**
  * Actually submits the form data.
  * @param originalForm
@@ -86,20 +47,6 @@ function submitAccountRequest(event) {
             formData[field] = await encryptValue(formData[field], pubkey);
         }
     });
-
-    // Iterate through fields to remember
-    for (const field of remember) {
-        let input = document.getElementById(field);
-        input = input ? input : form[field];
-        if (input) {
-            // Update local storage
-            let value = input.value;
-            if (input.type == "checkbox" || input.type == "radio") {
-                value = input.checked ? "on" : null;
-            }
-            localStorage.setItem(field, value);
-        }
-    }
 
     Promise.all(promises)
         .then(() => {
@@ -166,8 +113,5 @@ export const initForms = async () => {
                 }
             });
         }
-
-        // Set inputs from local storage
-        setOldInputs(form);
     }
 };

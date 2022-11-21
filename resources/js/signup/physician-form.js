@@ -1,11 +1,10 @@
-import { addDynamicRow } from "../forms-util";
+import { addDynamicRow, setFieldRequired } from "../forms-util";
 
 const otpClasses = { 0: "no-otp", 1: "has-otp" };
 
 /**
  * Switches between 'default', 'has-otp' and 'no-otp' form states
  * @param {HTMLFormElement} form
- * @param {boolean} hasOtp
  **/
 function updateHasOtp(form) {
     const otpClass = otpClasses[form.has_otp.value] || "default";
@@ -13,13 +12,13 @@ function updateHasOtp(form) {
     form.classList.add(otpClass);
 
     // Set the fields' required state
-    const hasOtp = otpClass == "has-otp";
-    const noOtp = otpClass == "no-otp";
+    const hasOtp = otpClass === "has-otp";
+    const noOtp = otpClass === "no-otp";
     form.querySelectorAll(".visible-when-has-otp input").forEach((input) => {
-        input.required = hasOtp;
+        setFieldRequired(input, hasOtp);
     });
     form.querySelectorAll(".visible-when-no-otp input").forEach((input) => {
-        input.required = noOtp;
+        setFieldRequired(input, noOtp);
     });
 
     // Enable the submit button
@@ -37,29 +36,17 @@ export const initPhysicianForm = (form) => {
 
     // Add event listeners for adding extra organisations
     if (!organisations) return;
-    // Create the data for every new dynamically added row
-    const rowData = [
-        {
-            data: "organisation",
-            class: ".organisation_name",
-            property: "name",
-        },
-        {
-            data: "organisation",
-            class: ".organisation_code",
-            property: "code",
-        },
-    ];
 
     // Add event listener for the add extra organisation button
     addOrganisationButton.addEventListener("click", function (event) {
         addDynamicRow(
             event,
             organisations,
-            rowData,
+            getOrganisationRowFields(),
             ".remove",
             ".organisation"
         );
+        updateHasOtp(form);
     });
 
     // Add existing rows (From previous input)
@@ -72,19 +59,16 @@ export const initPhysicianForm = (form) => {
         addDynamicRow(
             { target: addOrganisationButton },
             organisations,
-            rowData,
+            getOrganisationRowFields(),
             ".remove",
             ".organisation"
         );
     } else {
         oldOrganisations.forEach((element) => {
-            const oldRowData = rowData;
-            rowData[0]["value"] = element["name"];
-            rowData[1]["value"] = element["code"];
             addDynamicRow(
                 { target: addOrganisationButton },
                 organisations,
-                oldRowData,
+                getOrganisationRowFields(element["name"], element["code"]),
                 ".remove",
                 ".organisation"
             );
@@ -92,3 +76,21 @@ export const initPhysicianForm = (form) => {
     }
     updateHasOtp(form);
 };
+
+function getOrganisationRowFields(name = "", code = "") {
+    const nameField = {
+        data: "organisation",
+        class: ".organisation_name",
+        property: "name",
+        value: name,
+    };
+
+    const codeField = {
+        data: "organisation",
+        class: ".organisation_code",
+        property: "code",
+        value: code,
+    };
+
+    return [nameField, codeField];
+}

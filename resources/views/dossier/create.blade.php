@@ -30,6 +30,7 @@
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
                 <input type="hidden" name="date_of_vaccination_max_days_old" id="date_of_vaccination_max_days_old" value="{{ env('ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD', App\Models\Vaccination::ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD) }}">
                 <input type="hidden" name="bsn_external" id="bsn_external" value="">
+                <input type="hidden" name="selection_criterion" id="selection_criterion" value="">
                 @error('pubkey')<p class="error">{{ $message }}</p>@enderror
 
                 <p id="submitError" class="error hidden" role="alert" aria-label="{{__('error') }}">
@@ -302,51 +303,6 @@
                             <x-input-error for="responsible_physician" id="responsible_physician_error" />
                         </div>
                     </div>
-
-                    <fieldset class="grouped-choice-list">
-                        <legend for="selection_criterion">{{ __('Selection criterion') }}</legend>
-                        <div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="selection_criterion_0"
-                                    name="selection_criterion"
-                                    aria-describedby="selection_criterion_error"
-                                    value="">
-                                <label for="selection_criterion_0">{{ __('Nonspecified') }}</label>
-                            </div>
-
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="selection_criterion_1"
-                                    name="selection_criterion"
-                                    aria-describedby="selection_criterion_error"
-                                    value="1">
-                                <label for="selection_criterion_1">{{ __('Medical') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="selection_criterion_2"
-                                    name="selection_criterion"
-                                    aria-describedby="selection_criterion_error"
-                                    value="2"
-                                    checked>
-                                <label for="selection_criterion_2">{{ __('Occupational') }}</label>
-                            </div>
-                            <div>
-                                <input
-                                    type="radio"
-                                    id="selection_criterion_3"
-                                    name="selection_criterion"
-                                    aria-describedby="selection_criterion_error"
-                                    value="3">
-                                <label for="selection_criterion_3">{{ __('Age') }}</label>
-                            </div>
-                            <x-input-error for="selection_criterion" id="selection_criterion_error" />
-                        </div>
-                    </fieldset>
 
                     <fieldset class="required grouped-choice-list">
                         <legend for="vaccination_number">{{ __('Vaccination') }}</legend>

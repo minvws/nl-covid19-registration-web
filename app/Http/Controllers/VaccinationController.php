@@ -88,7 +88,7 @@ class VaccinationController extends BaseController
 
         /** @var User $user */
         $user = Auth::user();
-        $errors = $this->vaccinationService->import([$request->all()], $user);
+        $errors = $this->vaccinationService->import([$request->validated()], $user);
         if ($errors) {
             return redirect()
                 ->back()

@@ -23,8 +23,8 @@
                     <div class="required">
                         <label for="company">{{ __('Company') }}</label>
                         <div>
-                            <span class="nota-bene">{{ __('This field is required') }}</span>
-                            <input id="company" name="company" type="text" autofocus autocomplete="off" required/>
+                            <x-required />
+                            <input id="company" name="company" type="text" autofocus autocomplete="off" value="{{ old('company') }}" required/>
                             <x-error for="company" />
                         </div>
                     </div>
@@ -32,11 +32,10 @@
                     <div class="required">
                         <label for="category">{{ __('Category') }}</label>
                         <div>
-                            <span class="nota-bene">{{ __('This field is required') }}</span>
+                            <x-required />
                             <select id="category" name="category" autocomplete="off" required>
                                 @foreach (config('organisation.categories') as $org)
-                                    <option value="{{ $org }}">{{ $org }}</option>
-                                    {{ $org }}
+                                    <option value="{{ $org }}" @selected(old('category') === $org)>{{ $org }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -46,8 +45,8 @@
                     <div class="required">
                         <label for="commerce_number">{{ __('Commerce Number') }}</label>
                         <div>
-                            <span class="nota-bene">{{ __('This field is required') }}</span>
-                            <input id="commerce_number" name="commerce_number" type="text" autocomplete="off" required/>
+                            <x-required />
+                            <input id="commerce_number" name="commerce_number" type="text" autocomplete="off" value="{{ old('commerce_number') }}" required/>
                             <x-error for="commerce_number" />
                         </div>
                     </div>
@@ -55,8 +54,8 @@
                     <div class="required">
                         <label for="zipcode">{{ __('Zipcode') }}</label>
                         <div>
-                            <span class="nota-bene">{{ __('This field is required') }}</span>
-                            <input id="zipcode" name="zipcode" type="text" minlength="6" maxlength="7" pattern="\s*[1-9][0-9]{3}\s?[a-zA-Z]{2}\s*" title="{{ __('Zipcode in 1000AA format') }}" autocomplete="off" required />
+                            <x-required />
+                            <input id="zipcode" name="zipcode" type="text" minlength="6" maxlength="7" pattern="\s*[1-9][0-9]{3}\s?[a-zA-Z]{2}\s*" title="{{ __('Zipcode in 1000AA format') }}" autocomplete="off" value="{{ old('zipcode') }}" required />
                             <x-error for="zipcode" />
                         </div>
                     </div>
@@ -64,8 +63,8 @@
                     <div class="required">
                         <label for="house_number">{{ __('House number') }}</label>
                         <div>
-                            <span class="nota-bene">{{ __('This field is required') }}</span>
-                            <input id="house_number" name="house_number" type="text" autocomplete="off" required />
+                            <x-required />
+                            <input id="house_number" name="house_number" type="text" autocomplete="off" value="{{ old('house_number') }}" required />
                             <x-error for="house_number" />
                         </div>
                     </div>
@@ -73,8 +72,8 @@
                     <div class="required">
                         <label for="phone">{{ __('Phone') }}</label>
                         <div>
-                            <span class="nota-bene">{{ __('This field is required') }}</span>
-                            <input id="phone" name="phone" type="tel" autocomplete="off" title="{{ __('Valid Dutch phone number, starts with (06, +31 of 0031)') }}" pattern="\s*(((\\+31|0|0031)6){1}[1-9]{1}[0-9]{7})$\s*" required />
+                            <x-required />
+                            <input id="phone" name="phone" type="tel" autocomplete="off" title="{{ __('Valid Dutch phone number, starts with (06, +31 of 0031)') }}" pattern="\s*(((\\+31|0|0031)6){1}[1-9]{1}[0-9]{7})$\s*" value="{{ old('phone') }}" required />
                             <x-error for="phone" />
                         </div>
                     </div>
@@ -87,8 +86,8 @@
                     <div class="required">
                         <label for="signatory_name">{{ __('Name signatory') }}</label>
                         <div>
-                            <span class="nota-bene">{{ __('This field is required') }}</span>
-                            <input id="signatory_name" name="signatory_name" type="text" autocomplete="off" required />
+                            <x-required />
+                            <input id="signatory_name" name="signatory_name" type="text" autocomplete="off" value="{{ old('signatory_name') }}" required />
                             <x-error for="signatory_name" />
                         </div>
                     </div>
@@ -96,8 +95,8 @@
                     <div class="required">
                         <label for="signatory_email">{{ __('Email signatory') }}</label>
                         <div>
-                            <span class="nota-bene">{{ __('This field is required') }}</span>
-                            <input id="signatory_email" name="signatory_email" type="email" autocomplete="off" required />
+                            <x-required />
+                            <input id="signatory_email" name="signatory_email" type="email" autocomplete="off" value="{{ old('signatory_email') }}" required />
                             <x-error for="signatory_email" />
                         </div>
                     </div>
@@ -105,8 +104,8 @@
                     <div class="required">
                         <label for="signatory_phone">{{ __('Phone signatory') }}</label>
                         <div>
-                            <span class="nota-bene">{{ __('This field is required') }}</span>
-                            <input id="signatory_phone" name="signatory_phone" type="tel" autocomplete="off" title="{{ __('Valid Dutch phone number, starts with (06, +31 of 0031)') }}" pattern="\s*(((\\+31|0|0031)6){1}[1-9]{1}[0-9]{7})$\s*" required />
+                            <x-required />
+                            <input id="signatory_phone" name="signatory_phone" type="tel" autocomplete="off" title="{{ __('Valid Dutch phone number, starts with (06, +31 of 0031)') }}" pattern="\s*(((\\+31|0|0031)6){1}[1-9]{1}[0-9]{7})$\s*" value="{{ old('signatory_phone') }}" required />
                             <x-error for="signatory_phone" />
                         </div>
                     </div>
@@ -128,7 +127,7 @@
                             <div class="required">
                                 <label class="contact_name">{{ __('Name') }}</label>
                                 <div>
-                                    <span class="nota-bene">{{ __('This field is required') }}</span>
+                                    <x-required />
                                     <input name="contact_name" class="contact_name" autocomplete="off" required />
                                     <p class="error hidden"></p>
                                 </div>
@@ -137,7 +136,7 @@
                             <div class="required">
                                 <label class="contact_function">{{ __('Function') }}</label>
                                 <div>
-                                    <span class="nota-bene">{{ __('This field is required') }}</span>
+                                    <x-required />
                                     <div class="line-element">
                                         <input name="contact_function" class="contact_function" autocomplete="off" required />
                                         <button type="button" class="secondary ro-icon ro-icon-close remove">
@@ -157,7 +156,7 @@
                     <div class="required">
                         <label for="expected_vaccinations">{{ __('Expected number of vaccinations') }}</label>
                         <div>
-                            <span class="nota-bene">{{ __('This field is required') }}</span>
+                            <x-required />
                             <input id="expected_vaccinations" name="expected_vaccinations" type="number" min=0 max=99999999 autocomplete="off" required />
                             <x-error for="expected_vaccinations" />
                         </div>

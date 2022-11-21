@@ -31,7 +31,7 @@ form.horizontal-view.bescas .bescas-field,
 form.horizontal-view.bsn .bsn-field,
 form.horizontal-view.zorgnummer .coa-number-field,
 form.horizontal-view.sedula .sedula-field {
-    display: flex;
+    display: block;
 }
 
 .left-margin {

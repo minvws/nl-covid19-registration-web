@@ -114,17 +114,33 @@ export const removeRequiredFromInputIfHidden = (field) => {
     field.removeAttribute("required");
 };
 
+const getFieldParentNode = (field) => {
+    if (!field) {
+        return;
+    }
+
+    let parent = field.parentNode;
+    if (!parent) {
+        return;
+    }
+
+    if (parent.classList.contains("line-element") && parent.parentNode) {
+        parent = parent.parentNode;
+    }
+    return parent;
+};
+
 const showFieldMessage = (field, show) => {
     if (!field) {
         return;
     }
 
-    const parent = field.parentNode;
+    const parent = getFieldParentNode(field);
     if (!parent) {
         return;
     }
 
-    const message = field.parentNode.querySelector(".nota-bene");
+    const message = parent.querySelector(".nota-bene");
     if (!message) {
         return;
     }
@@ -146,7 +162,7 @@ const setRowRequired = (field, required) => {
         return;
     }
 
-    let row = field.parentNode;
+    let row = getFieldParentNode(field);
     if (!row) {
         return;
     }

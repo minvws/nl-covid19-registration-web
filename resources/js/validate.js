@@ -42,7 +42,6 @@ export const validTypes = Object.freeze([
     "zorgnummer",
     "bescas",
     "no-opt-in",
-    "sedula",
     "dossier",
     "dossier-manual-input",
     "dossier_vaccination",
@@ -510,16 +509,6 @@ const rulesByType = {
             registrant: ["required"],
         }
     ),
-    sedula: Object.assign({}, baseRules, {
-        sedula: ["required", "minLength:9", "maxLength:9"],
-        date_of_birth: ["required", "year_before_future"],
-        first_name: ["required"],
-        prefix_surname: ["optional"],
-        surname: ["required"],
-        island_code: ["required", "island_code"],
-        location: ["required"],
-        street_name: ["required"],
-    }),
     inspection_request: Object.assign(
         {},
         {
