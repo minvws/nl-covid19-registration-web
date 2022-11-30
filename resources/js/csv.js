@@ -109,6 +109,12 @@ function setLoading(form, message, value) {
     explanationElement.innerText =
         value == null ? message : message + ": " + value + "%";
     explanationElement.classList.remove("hidden");
+    if (value == null) {
+        // Show loading ellipsis so the user knows the process is ongoing
+        explanationElement.classList.add("loading-ellipsis");
+    } else {
+        explanationElement.classList.remove("loading-ellipsis");
+    }
 }
 
 export let originalRows = [];
@@ -132,14 +138,8 @@ export const onCsvUpload = async (event, formData) => {
 
     try {
         setLoading(form, __("Validation in progress"));
-        window.addEventListener("chunkValidated", function (event) {
-            setLoading(
-                form,
-                __("Validation in progress"),
-                Math.round(
-                    (event.detail.currentChunks / event.detail.total) * 100
-                )
-            );
+        window.addEventListener("chunkValidated", function () {
+            setLoading(form, __("Validation in progress"));
         });
         validatedRows = await parseCsvFile(file, formData);
         importButton.disabled = false;
@@ -393,7 +393,7 @@ async function importChunk(rows, form, currentChunks) {
             encryptedRows.push(event.data.row);
             setLoading(
                 form,
-                __("Importing in progress"),
+                __("Data is being encrypted"),
                 Math.round((encryptedRows.length / validatedRows.length) * 100)
             );
             return;
@@ -409,6 +409,8 @@ async function importChunk(rows, form, currentChunks) {
                 dossiers: event.data.data,
             };
         }
+
+        setLoading(form, __("Data is being uploaded"));
 
         // event.type === "success"
         fetch(route, {
@@ -528,7 +530,7 @@ export const importRows = async (event, rows) => {
 
     // Make loading message visible
     resetMessages(form);
-    setLoading(form, __("Importing in progress"), 0);
+    setLoading(form, __("Importing in progress"));
 
     // Divide and import the rows async
     chunked(rows, 0, rows.length, form, importChunk);
@@ -583,7 +585,11 @@ export const importRows = async (event, rows) => {
                             success_count:
                                 originalRows.length - failedRows.length,
                         }
-                    )
+                    ) +
+                        " " +
+                        __(
+                            "If there are validation issues, you will receive a notification with a row number and field name."
+                        )
                 );
                 setError(
                     form,
@@ -602,7 +608,11 @@ export const importRows = async (event, rows) => {
                         {
                             success_count: originalRows.length,
                         }
-                    )
+                    ) +
+                        " " +
+                        __(
+                            "If there are validation issues, you will receive a notification with a row number and field name."
+                        )
                 );
             }
         }

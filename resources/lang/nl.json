@@ -351,9 +351,12 @@
     "The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.": "Het gekozen bestand kon niet gelezen worden. Controleer a.u.b. of het een geldig CSV-bestand is met exact de juiste kolomtitels.",
     "Importing in progress": "Het bestand wordt geïmporteerd, even geduld",
     "Validation in progress": "Het bestand wordt gevalideerd, even geduld",
+    "Data is being encrypted": "De gegevens worden versleuteld, even geduld",
+    "Data is being uploaded": "De gegevens worden geüpload, even geduld",
     "The file has been processed. :success_count row(s) have been imported.": "Het bestand is verwerkt. Er zijn :success_count rij(en) geïmporteerd.",
     ":error_count row(s) have not been imported because of an error. Download the following file and correct these row(s).": ":error_count rij(en) zijn niet geïmporteerd door een foutmelding. Download hieronder het bestand en corrigeer deze rij(en).",
     "Import successful": "Importeren succesvol",
+    "If there are validation issues, you will receive a notification with a row number and field name.": "Als er validatie problemen zijn, dan krijgt u een notificatie met regelnummer en veldnaam.",
     "Import failed": "Het importeren van het CSV bestand is mislukt, controleer uw internetverbinding en probeer het opnieuw",
     "Use this tool to register many vaccinations at a time using a CSV file. After you've selected a file its format and contents will be validated. If it finds any errors it will notify you with a row number and field name.": "Gebruik deze tool om grote aantallen vaccinaties tegelijk in te voeren via een CSV-bestand. Nadat u een bestand heeft geselecteerd worden opmaak en inhoud gevalideerd. Zijn er bij de validatie problemen dan krijgt u een notificatie met regelnummer en veldnaam.",
     "For the CSV file specification and examples, consult the manual:": "Raadpleeg voor de specificatie van het CSV bestand en voorbeelden de handleiding:",
@@ -580,6 +583,6 @@
     "Repeat vaccination number": "Hoeveelste herhaalprik",
     "Vaccination number": "Hoeveelste vaccinatie",
     "Birth name": "Geboortenaam",
-    "We have updated the registration form. If you want to use the old form,": "We hebben het registratieformulier geüpdatet. Wilt u het oude formulier wilt gebruiken,",
-    "click here": "klikt hier"
+    "We have updated the registration form. If you want to use the old form,": "We hebben het registratieformulier geüpdate. Wilt u het oude formulier gebruiken,",
+    "click here": "klik hier"
 }

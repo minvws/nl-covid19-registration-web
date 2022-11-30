@@ -169,3 +169,25 @@ form button.action-button {
         width: calc(5.75rem * 75 / 97);
     }
 }
+
+.loading-ellipsis:after {
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: bottom;
+    animation: ellipsis steps(4, end) 1s infinite;
+    -webkit-animation: ellipsis steps(4, end) 1s infinite;
+    content: "\2026"; /* ASCII Horizontal Ellipsis */
+    width: 0;
+}
+
+@keyframes ellipsis {
+    to {
+        width: 1em;
+    }
+}
+
+@-webkit-keyframes ellipsis {
+    to {
+        width: 1em;
+    }
+}
