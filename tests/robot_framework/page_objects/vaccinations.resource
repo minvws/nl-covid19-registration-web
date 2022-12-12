@@ -1,7 +1,7 @@
 * Variables *
-${INPUT_BIRTHYEAR}      1987
+${INPUT_BIRTHYEAR}      1950
 ${INPUT_BSN}            999990007
-${INPUT_NAME}           Rick Sanchez
+${INPUT_NAME}           XXX-Aansluittest-A
 ${INPUT_VACC_NAME}      COVID-19 VACCIN MODERNA INJVLST 0,5ML
 ${INPUT_LOT_NR}         300042698
 ${INPUT_VACC_DATE}      2021-12-31
@@ -24,9 +24,17 @@ I register a new vaccination
     Click               id=repeat-vaccination-no
     Click               id=vaccination_number_1
     Take Screenshot     fullPage=True
+    debug
     Click               id=submitVaccination
     Sleep  3s
     Take Screenshot     fullPage=True
+
+I check notifications    
+    Sleep  10s
+    Go To                 ${base_url}/notifications
+    Wait Until Network Is Idle
+    # Get Text  //body  *=  Geen nieuwe notificaties
+    Take Screenshot       fullPage=True
 
 I register a new vaccination at create-old
     [Arguments]  ${birth_date}=${INPUT_BIRTHYEAR}

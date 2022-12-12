@@ -11,3 +11,4 @@ Register new vaccination
     When I register a new vaccination
     Get Text  //body  *=   Bevestiging: Vaccinatie verzonden. Let op: er vindt nu gegevenscontrole plaats. U ontvangt een melding als een registratie niet verwerkt kan worden.
     ...  Error: No success message found for register new vaccination!
+    And I check notifications

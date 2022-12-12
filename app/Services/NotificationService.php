@@ -25,7 +25,10 @@ class NotificationService
     {
         $notifications = [];
         foreach (
-            $user->userNotifications()->whereNull('resolved_at')->orderBy('user_id', 'ASC')->get() as $notification
+            $user->userNotifications()
+                ->whereNull('resolved_at')
+                ->orderBy('registered_at', 'DESC')
+                ->get() as $notification
         ) {
             $notifications[] = [
                 'id'                  => $notification->id,
