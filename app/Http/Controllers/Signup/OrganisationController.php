@@ -65,7 +65,7 @@ class OrganisationController extends BaseController
         Session::put('request', $formData);
 
         $bagResult = $this->bagService->query($request->get('zipcode') . " " . $request->get('house_number')) ?? [];
-        $kvkResult = $this->kvkService->queryMainBranch($request->get('commerce_number')) ?? [];
+        $kvkResult = $this->kvkService->query($request->get('commerce_number')) ?? [];
 
         $model = H7Organisation::createFromRequest($request, $kvkResult, $bagResult);
 

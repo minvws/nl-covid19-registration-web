@@ -6,13 +6,13 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\DossierVaccinationRequest;
 use App\Services\DossierService;
+use App\Services\VaccinationBatchService;
 use App\Services\VaccinationService;
 use Illuminate\Contracts\Routing\ResponseFactory;
 use MinVWS\Logging\Laravel\LogService;
 use Validator;
 use App\Models\User;
 use App\Models\AgbCode;
-use App\Models\VaccineBatch;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Contracts\View\View;
@@ -32,18 +32,12 @@ use App\Http\Requests\ValidateVaccinationRequest;
  */
 class VaccinationController extends BaseController
 {
-    protected DossierService $dossierService;
-    protected VaccinationService $vaccinationService;
-    protected LogService $logService;
-
     public function __construct(
-        DossierService $dossierService,
-        VaccinationService $vaccinationService,
-        LogService $logService
+        protected DossierService $dossierService,
+        protected VaccinationService $vaccinationService,
+        protected LogService $logService,
+        protected VaccinationBatchService $vaccinationBatchService,
     ) {
-        $this->dossierService = $dossierService;
-        $this->logService = $logService;
-        $this->vaccinationService = $vaccinationService;
     }
 
     /**
@@ -54,8 +48,8 @@ class VaccinationController extends BaseController
     public function create()
     {
         return view('vaccinations.create', [
-            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
-            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values()
+            'vaccinationBatches' => $this->vaccinationBatchService->getVaccinationBatches(),
+            'vaccineProductNames' => $this->vaccinationBatchService->getVaccineProductNames(),
         ]);
     }
 
@@ -67,8 +61,8 @@ class VaccinationController extends BaseController
     public function createOld()
     {
         return view('vaccinations.create-old', [
-            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
-            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values()
+            'vaccinationBatches' => $this->vaccinationBatchService->getVaccinationBatches(),
+            'vaccineProductNames' => $this->vaccinationBatchService->getVaccineProductNames(),
         ]);
     }
 
@@ -108,8 +102,8 @@ class VaccinationController extends BaseController
     public function getImport()
     {
         return view('vaccinations.import', [
-            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
-            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values()
+            'vaccinationBatches' => $this->vaccinationBatchService->getVaccinationBatches(),
+            'vaccineProductNames' => $this->vaccinationBatchService->getVaccineProductNames(),
         ]);
     }
 
@@ -121,8 +115,8 @@ class VaccinationController extends BaseController
     public function createDossierVaccination()
     {
         return view('vaccinations.create-dossier-vaccination', [
-            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
-            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values()
+            'vaccinationBatches' => $this->vaccinationBatchService->getVaccinationBatches(),
+            'vaccineProductNames' => $this->vaccinationBatchService->getVaccineProductNames(),
         ]);
     }
 

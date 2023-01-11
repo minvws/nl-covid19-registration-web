@@ -6,9 +6,9 @@ namespace App\Http\Controllers;
 
 use App\Services\BsnLookup\BsnLookupInterface;
 use App\Services\DossierService;
+use App\Services\VaccinationBatchService;
 use Auth;
 use App\Models\User;
-use App\Models\VaccineBatch;
 use App\Http\Requests\DossierStoreRequest;
 use App\Http\Requests\LookupBsnRequest;
 use App\Rules\DossierImportRules;
@@ -28,13 +28,11 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class DossierController extends BaseController
 {
-    protected DossierService $dossierService;
-    protected BsnLookupInterface $bsnLookup;
-
-    public function __construct(DossierService $dossierService, BsnLookupInterface $bsnLookup)
-    {
-        $this->dossierService = $dossierService;
-        $this->bsnLookup = $bsnLookup;
+    public function __construct(
+        protected DossierService $dossierService,
+        protected BsnLookupInterface $bsnLookup,
+        protected VaccinationBatchService $vaccinationBatchService,
+    ) {
     }
 
     /**
@@ -47,8 +45,8 @@ class DossierController extends BaseController
     public function create()
     {
         return view('dossier.create', [
-            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
-            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values(),
+            'vaccinationBatches' => $this->vaccinationBatchService->getVaccinationBatches(),
+            'vaccineProductNames' => $this->vaccinationBatchService->getVaccineProductNames(),
             'user' => Auth::user(),
         ]);
     }
@@ -117,8 +115,8 @@ class DossierController extends BaseController
     public function getImport()
     {
         return view('dossier.import', [
-            'vaccinationBatches' => $vaccinationBatches = VaccineBatch::orderBy('entry_date', 'ASC')->get(),
-            'vaccineProductNames' => $vaccinationBatches->pluck('product_name')->unique()->values(),
+            'vaccinationBatches' => $this->vaccinationBatchService->getVaccinationBatches(),
+            'vaccineProductNames' => $this->vaccinationBatchService->getVaccineProductNames(),
         ]);
     }
 

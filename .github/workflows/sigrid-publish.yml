@@ -11,7 +11,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v2
       - name: Sigrid CI
-        uses: Software-Improvement-Group/sigridci@v1.2
+        uses: Software-Improvement-Group/sigridci@v1.6
         with:
           customer: VWS
           system: registration-web

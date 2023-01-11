@@ -188,7 +188,7 @@ class Organisation
 
     public function getKvkBusinessName(): string
     {
-        return $this->kvk_info['handelsnaam'] ?? "";
+        return $this->kvk_info['naam'] ?? "";
     }
 
     public function getBagDescription(): string

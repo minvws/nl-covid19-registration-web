@@ -309,7 +309,7 @@ export const validateMulti = (
  * @return string|false
  */
 export const validateVaccineName = (vaccine_name, vaccine_product_names) => {
-    const state = vaccine_product_names.indexOf(vaccine_name) !== -1;
+    const state = vaccine_product_names[vaccine_name] !== undefined;
     if (!state) return messages["vaccine_name"];
     return false;
 };

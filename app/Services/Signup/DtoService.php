@@ -206,7 +206,7 @@ class DtoService
 
         // Add KVK when commerce number is given
         if ($request->get('commerce_number', '') != "") {
-            $kvkResult = $this->kvkService->queryMainBranch($request->get('commerce_number'));
+            $kvkResult = $this->kvkService->query($request->get('commerce_number'));
             if (!is_null($kvkResult)) {
                 $org->setKvkInfo($kvkResult);
             }

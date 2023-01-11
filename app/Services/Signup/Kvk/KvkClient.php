@@ -38,6 +38,41 @@ class KvkClient implements KvkClientInterface
         }
 
         $res = json_decode((string)$result->getBody(), true);
-        return is_array($res) ? $res : null;
+
+        $mainBranch = null;
+        foreach ($res['resultaten'] as $result) {
+            if ($result['kvkNummer'] === $kvkNumber && $result['type'] === 'hoofdvestiging') {
+                $mainBranch = $result;
+            }
+        }
+
+        if (!$mainBranch) {
+            return null;
+        }
+
+        foreach ($mainBranch['links'] as $link) {
+            if ($link['rel'] === 'basisprofiel') {
+                return $this->getProfile($link['href']);
+            }
+        }
+
+        return null;
+    }
+
+    protected function getProfile(mixed $href): ?array
+    {
+        try {
+            $result = $this->client->request('GET', $href, [
+                'timeout' => 10,
+            ]);
+        } catch (GuzzleException $e) {
+            return null;
+        }
+
+        if ($result->getStatusCode() !== 200) {
+            return null;
+        }
+
+        return json_decode((string)$result->getBody(), true);
     }
 }

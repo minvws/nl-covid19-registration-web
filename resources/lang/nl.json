@@ -88,6 +88,7 @@
     "Code": "Authenticatiecode",
     "Lot number": "Batchnummer",
     "Lot number incorrect. Did you mean: :lotNumber?": "Batchnummer is incorrect. Bedoelt u: :lotNumber?",
+    "This lot number isn't valid for the vaccine you have chosen. Perhaps you meant to choose \":vaccineName\" instead?": "Dit batchnummer bestaat niet voor het door u geselecteerde vaccin. Kan het zijn dat u in plaats hiervan op \":vaccineName\" wilt registreren?",
     "BSN": "Burgerservicenummer",
     "Location": "Woonplaats",
     "Current residence": "Huidige woonplaats",

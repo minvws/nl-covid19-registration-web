@@ -322,7 +322,9 @@ export const initForms = async () => {
             submitRegisterVaccination
         );
 
-        suggestSimilarLotNumber(registerVaccinationForm);
+        registerEventListenerForSuggestingSimilarLotNumber(
+            registerVaccinationForm
+        );
 
         registerVaccinationForm.addEventListener("input", function (event) {
             // Clear validation message on field when user changes it
@@ -480,7 +482,9 @@ export const initForms = async () => {
             submitRegisterVaccination
         );
 
-        suggestSimilarLotNumber(registerVaccinationFormNew);
+        registerEventListenerForSuggestingSimilarLotNumber(
+            registerVaccinationFormNew
+        );
 
         registerVaccinationFormNew.addEventListener("input", function (event) {
             // Clear validation message on field when user changes it
@@ -665,7 +669,9 @@ export const initForms = async () => {
         const qrCodeField = document.querySelector("#qr_code_or_dossier_id");
 
         warnOldDateOfVaccination(dossierImportVaccinationForm);
-        suggestSimilarLotNumber(dossierImportVaccinationForm);
+        registerEventListenerForSuggestingSimilarLotNumber(
+            dossierImportVaccinationForm
+        );
 
         dossierImportVaccinationForm.addEventListener("input", (event) => {
             if (event.target == qrCodeField) {
@@ -792,8 +798,10 @@ const warnOldDateOfVaccination = function (form) {
     }
 };
 
-const suggestSimilarLotNumber = function (form) {
+const registerEventListenerForSuggestingSimilarLotNumber = function (form) {
     const lotNumberElement = form.querySelector("#lot_number");
+    const vaccineNameField = form.querySelector("#vaccine_name");
+    const vaccineNames = JSON.parse(form.vaccineProductNames.value);
 
     const batches = vaccinationBatches();
     const lotNumbers = [];
@@ -805,27 +813,106 @@ const suggestSimilarLotNumber = function (form) {
         lotNumberElement.parentNode.querySelector(".warning");
     if (!warningElement) return;
 
+    vaccineNameField.addEventListener("change", () => {
+        const lotNumber = lotNumberElement.value;
+
+        showSuggestionsForBatchNumberField(
+            lotNumber,
+            lotNumbers,
+            batches,
+            vaccineNames,
+            warningElement,
+            vaccineNameField
+        );
+    });
+
     lotNumberElement.addEventListener("input", function (event) {
         const lotNumber = event.target.value;
 
-        const result = stringSimilarity.findBestMatch(lotNumber, lotNumbers);
-
-        if (result.bestMatch.rating === 1) {
-            // We found an exact match
-            warningElement.classList.add("hidden");
-        } else if (result.bestMatch.rating >= 0.5) {
-            // We found a similar lot number, suggest it
-            warningElement.innerHTML =
-                "<span>" +
-                __("Warning") +
-                ":</span> " +
-                __("Lot number incorrect. Did you mean: :lotNumber?", {
-                    lotNumber: result.bestMatch.target,
-                });
-            warningElement.classList.remove("hidden");
-        } else {
-            // Anything under 0.5 should not be considered similar, to avoid wrong suggestion
-            warningElement.classList.add("hidden");
-        }
+        showSuggestionsForBatchNumberField(
+            lotNumber,
+            lotNumbers,
+            batches,
+            vaccineNames,
+            warningElement,
+            vaccineNameField
+        );
     });
+};
+
+const showSuggestionsForBatchNumberField = function (
+    lotNumber,
+    lotNumbers,
+    batches,
+    vaccineNames,
+    warningElement,
+    vaccineNameField
+) {
+    let warningMessage = "";
+    warningMessage = suggestVaccineNameBasedOnLotNumber(
+        lotNumber,
+        batches,
+        vaccineNames,
+        vaccineNameField
+    );
+    if (warningMessage) {
+        setWarningMessage(warningElement, warningMessage);
+        return;
+    }
+
+    warningMessage = suggestSimilarLotNumber(lotNumber, lotNumbers);
+    if (warningMessage) {
+        setWarningMessage(warningElement, warningMessage);
+        return;
+    }
+
+    warningElement.classList.add("hidden");
+};
+
+const suggestVaccineNameBasedOnLotNumber = function (
+    lotNumber,
+    batches,
+    vaccineNames,
+    vaccineNameField
+) {
+    const batch = batches.find((batch) => batch.lot_number === lotNumber);
+    if (batch === undefined) {
+        return;
+    }
+
+    const selectedVaccineName =
+        vaccineNameField.options[vaccineNameField.selectedIndex].value;
+    if (selectedVaccineName === batch.product_name) {
+        return;
+    }
+
+    return __(
+        'This lot number isn\'t valid for the vaccine you have chosen. Perhaps you meant to choose ":vaccineName" instead?',
+        {
+            vaccineName: vaccineNames[batch.product_name] || "",
+        }
+    );
+};
+
+const suggestSimilarLotNumber = function (lotNumber, lotNumbers) {
+    const result = stringSimilarity.findBestMatch(lotNumber, lotNumbers);
+    if (result.bestMatch.rating === 1) {
+        // We found an exact match
+        return;
+    }
+
+    if (result.bestMatch.rating <= 0.5) {
+        // Anything under 0.5 should not be considered similar, to avoid wrong suggestion
+        return;
+    }
+
+    // We found a similar lot number, suggest it
+    return __("Lot number incorrect. Did you mean: :lotNumber?", {
+        lotNumber: result.bestMatch.target,
+    });
+};
+
+const setWarningMessage = function (warningElement, message) {
+    warningElement.innerHTML = "<span>" + __("Warning") + ":</span> " + message;
+    warningElement.classList.remove("hidden");
 };
