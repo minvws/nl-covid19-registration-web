@@ -22,18 +22,18 @@ I fail login: ${user_type}
     # Set Suite Variable  ${current_user}  ${USER_DICT["${user_type}"]}
     Go To           ${base_url}
     Fill Text       id=email        ${current_user["user_email"]}
-    Fill Secret     id=password     wrongpassword
+    Fill Text       id=password     wrongpassword
     Click           id=submitLogin
     Wait Until Network Is Idle
     Get Text    //html  *=  Deze combinatie van e-mailadres en wachtwoord is niet geldig.
 
 I change password
     Go To      ${base_url}/user/profile
-    Fill Secret  id=current_password        $current_user["user_password"]  
-    Fill Text  id=password                  newpassword1234   
+    Fill Secret  id=current_password        $current_user["user_password"]
+    Fill Text  id=password                  newpassword1234
     Fill Text  id=password_confirmation     newpassword1234
     # debug
-    Click      id=submitNewPassword    
+    Click      id=submitNewPassword
     # /users/create
 
 I am logged in

@@ -9,7 +9,7 @@
         @if(config('app.mode') !== 'ZKVI')
         <nav aria-label="Juridische documentatie navigatie">
             <ul>
-                <li><a href="{{ route('privacy') }}">Privacyverklaring</a></li>
+                <li><a href="{{ route('privacy') }}">@lang('Privacy statement')</a></li>
             </ul>
 	    </nav>
         @endif
