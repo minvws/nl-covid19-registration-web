@@ -476,6 +476,7 @@ const rulesByType = {
     }),
     "no-opt-in": Object.assign({}, baseRules, {
         date_of_birth: ["optional", "year_of_birth", "year_before_future"],
+        location: ["optional", "string", "minLength:1", "maxLength:128"],
     }),
     bescas: Object.assign({}, baseRules, {
         location: ["required", "bescas_location"],

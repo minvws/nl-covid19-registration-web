@@ -11,7 +11,7 @@ class TrimStrings extends BaseTrimStrings
     /**
      * The names of the attributes that should not be trimmed.
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $except = [
         'password',

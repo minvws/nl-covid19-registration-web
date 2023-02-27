@@ -41,21 +41,24 @@ class UziPasService
      */
     public function getUserFromUzi(Request $request): User
     {
-        $uziUser = $this->reader->getDataFromRequest($request);
-
         $creator = null;
         try {
-            $this->validator->validate($uziUser);
+            $this->validator->validate($request);
         } catch (UziAllowedRoleException $e) {
-            // Role or type are not correct. Check whitelist to see if we are allowed anyways
-            if (UziWhitelist::whereUziNumber($uziUser->getUziNumber())->whereActive(true)->exists()) {
+            $uziInfo = $this->reader->getDataFromRequest($request);
+            if (is_null($uziInfo)) {
+                throw new UziException('Cannot read UZI info');
+            }
+
+            // Role or type are not correct. Check whitelist to see if we are allowed anyway
+            if (UziWhitelist::whereUziNumber($uziInfo->getUziNumber())->whereActive(true)->exists()) {
                 /** @var UziWhitelist $whitelist */
-                $whitelist = UziWhitelist::whereUziNumber($uziUser->getUziNumber())->whereActive(true)->firstOrFail();
+                $whitelist = UziWhitelist::whereUziNumber($uziInfo->getUziNumber())->whereActive(true)->firstOrFail();
                 $creator = $whitelist->created_by;
-            } elseif (UziWhitelist::whereUziNumber($uziUser->getSubscriberNumber())->whereActive(true)->exists()) {
+            } elseif (UziWhitelist::whereUziNumber($uziInfo->getSubscriberNumber())->whereActive(true)->exists()) {
                 /** @var UziWhitelist $whitelist */
                 $whitelist = UziWhitelist::whereUziNumber(
-                    $uziUser->getSubscriberNumber()
+                    $uziInfo->getSubscriberNumber()
                 )->whereActive(true)->firstOrFail();
                 $creator = $whitelist->created_by;
             } else {
@@ -63,8 +66,13 @@ class UziPasService
             }
         }
 
-        $name = ($uziUser->getGivenName() ?: '') . ' ' . ($uziUser->getSurName() ?: '');
-        $email = $uziUser->getUziNumber() . '@uzi.pas';
+        $uziInfo = $this->reader->getDataFromRequest($request);
+        if (is_null($uziInfo)) {
+            throw new UziException('Cannot read UZI info');
+        }
+
+        $name = ($uziInfo->getGivenName() ?: '') . ' ' . ($uziInfo->getSurName() ?: '');
+        $email = $uziInfo->getUziNumber() . '@uzi.pas';
 
         $user = User::whereEmail($email)->first();
         if ($user === null) {
@@ -73,7 +81,7 @@ class UziPasService
                 'name' => $name,
                 'password' => Hash::make(uniqid()),
                 'onboarded' => true,
-                'is_admin' => in_array(substr($uziUser->getRole(), 0, 3), $this->adminRoles),
+                'is_admin' => in_array(substr($uziInfo->getRole(), 0, 3), $this->adminRoles),
                 'is_auditor' => false,
                 'created_by' => $creator,
             ]);
@@ -83,7 +91,7 @@ class UziPasService
 
         // Always check if the uzi role is an admin role. It will probably never change (otherwise uzi number will
         // change too and this becomes a complete new user), but just in case of exceptions, we do an extra check
-        $user->is_admin = in_array(substr($uziUser->getRole(), 0, 3), $this->adminRoles);
+        $user->is_admin = in_array(substr($uziInfo->getRole(), 0, 3), $this->adminRoles);
         $user->save();
 
         return $user;

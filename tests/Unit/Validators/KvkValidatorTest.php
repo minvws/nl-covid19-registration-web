@@ -21,17 +21,17 @@ class KvkValidatorTest extends TestCase
         $validator = $this->createValidator();
 
         // Correct result returned
-        $this->kvkMock->shouldReceive('query')->with('111111111')->andReturn(["ok"]);
+        $this->kvkMock->shouldReceive('getProfile')->with('111111111')->andReturn(["ok"]);
         $res = $validator->checkKvk(null, '111111111', null, null);
         $this->assertTrue($res);
 
         // No results
-        $this->kvkMock->shouldReceive('query')->with('22222222')->andReturn([]);
+        $this->kvkMock->shouldReceive('getProfile')->with('22222222')->andReturn([]);
         $res = $validator->checkKvk(null, '22222222', null, null);
         $this->assertFalse($res);
 
         // False result
-        $this->kvkMock->shouldReceive('query')->with('33333333')->andReturnNull();
+        $this->kvkMock->shouldReceive('getProfile')->with('33333333')->andReturnNull();
         $res = $validator->checkKvk(null, '33333333', null, null);
         $this->assertFalse($res);
     }

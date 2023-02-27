@@ -179,7 +179,7 @@ describe("Parse Vaccination CSV", () => {
             expect(error.errors).toEqual([
                 {
                     row: 1,
-                    key: "applicator",
+                    key: "agb_code",
                     error: "Ontbrekende kolom",
                 },
                 {

@@ -4,75 +4,60 @@ declare(strict_types=1);
 
 namespace App\Services\Signup\Kvk;
 
-use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 
 class KvkClient implements KvkClientInterface
 {
     public function __construct(
-        protected ClientInterface $client
+        protected Client $client
     ) {
     }
 
-    /**
-     * Query the KVK register for the given kvk number.
-     *
-     * @param string $kvkNumber
-     * @return null|array
-     */
-    public function query(string $kvkNumber): ?array
+    public function getProfile(string $kvkNumber, bool $includeBranches = false): ?array
     {
         try {
-            $result = $this->client->request('GET', '', [
-                'timeout' => 10,
-                'query' => [
-                    'kvkNummer' => $kvkNumber
-                ],
+            $response = $this->client->get('basisprofielen/' . $kvkNumber, [
+                'http_errors' => false
             ]);
         } catch (GuzzleException $e) {
             return null;
         }
 
-        if ($result->getStatusCode() !== 200) {
+        if ($response->getStatusCode() != 200) {
             return null;
         }
 
-        $res = json_decode((string)$result->getBody(), true);
+        $profile = json_decode($response->getBody()->getContents(), true);
 
-        $mainBranch = null;
-        foreach ($res['resultaten'] as $result) {
-            if ($result['kvkNummer'] === $kvkNumber && $result['type'] === 'hoofdvestiging') {
-                $mainBranch = $result;
-            }
+        if ($includeBranches) {
+            $profile['branches'] = $this->getBranches($kvkNumber);
         }
 
-        if (!$mainBranch) {
-            return null;
-        }
-
-        foreach ($mainBranch['links'] as $link) {
-            if ($link['rel'] === 'basisprofiel') {
-                return $this->getProfile($link['href']);
-            }
-        }
-
-        return null;
+        return $profile;
     }
 
-    protected function getProfile(mixed $href): ?array
+    /**
+     * @param string $kvkNumber
+     *
+     * @return array|null
+     * @throws \JsonException
+     */
+    public function getBranches(string $kvkNumber): ?array
     {
         try {
-            $result = $this->client->request('GET', $href, [
+            $response = $this->client->get('basisprofielen/' . $kvkNumber . '/vestigingen', [
                 'timeout' => 10,
+                'http_errors' => false,
             ]);
         } catch (GuzzleException $e) {
             return null;
         }
 
-        if ($result->getStatusCode() !== 200) {
+        if ($response->getStatusCode() !== 200) {
             return null;
         }
 
-        return json_decode((string)$result->getBody(), true);
+        return json_decode($response->getBody()->getContents(), true);
     }
 }

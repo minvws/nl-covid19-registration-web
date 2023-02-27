@@ -13,7 +13,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA public;
 
 
 --
--- Name: EXTENSION "uuid-ossp"; Type: COMMENT; Schema: -; Owner: 
+-- Name: EXTENSION "uuid-ossp"; Type: COMMENT; Schema: -; Owner:
 --
 
 COMMENT ON EXTENSION "uuid-ossp" IS 'generate universally unique identifiers (UUIDs)';
@@ -599,7 +599,7 @@ ALTER TABLE public.agb_codes ADD CONSTRAINT agb_codes_pkey PRIMARY KEY (id);
 
 GRANT SELECT,INSERT,DELETE,UPDATE ON public.agb_codes TO bananie;
 
-GRANT SELECT ON public.agb_codes TO branie; 
+GRANT SELECT ON public.agb_codes TO branie;
 
 copy public.agb_codes ( code ) from stdin;
 48485815
@@ -11739,4 +11739,42 @@ alter table public.login_activity owner to frontend_dba;
 create index login_activity_user_id_index
 	on public.login_activity (user_id);
 
-grant insert, select on login_activity to branie;
+grant insert, select on login_activity to branie;-- Wie : Nick
+-- Waarom : Dit hoort unique te zijn
+-- Datum : 21-12-2022
+
+ALTER TABLE agb_codes ADD CONSTRAINT agbcode_code_unique UNIQUE (code);
+-- Wie : Mario Nujic
+-- Waarom : General notifications management moved to VIEP
+-- Datum : 20-01-2023
+ALTER TABLE general_notifications add column deleted_at timestamp(0) without time zone;
+ALTER TABLE general_notifications drop column created_by;
+ALTER TABLE general_notifications add column uuid UUID;
+-- Wie: Mario
+-- Waarom: Combinatie Lot nummer en HPK code moet uniek zijn
+-- Datum : 01-02-2023
+
+ALTER TABLE public.vaccine_batches DROP CONSTRAINT vaccine_batches_unique_lot_number;
+ALTER TABLE public.vaccine_batches ADD CONSTRAINT vaccine_batches_unique_hpk_code_lot_number UNIQUE (hpk_code, lot_number);
+
+-- Datum  : 20-02-2023
+-- Waarom : Multilingual general notifications
+-- Wie    : Mario
+
+-- Modify title column to json column
+ALTER TABLE general_notifications
+ALTER COLUMN title TYPE JSON USING to_json(title),
+	ALTER COLUMN title SET NOT NULL,
+	ALTER COLUMN title DROP DEFAULT;
+
+-- Modify description column to json column
+ALTER TABLE general_notifications
+ALTER COLUMN description TYPE JSON USING to_json(description),
+	ALTER COLUMN description DROP NOT NULL,
+	ALTER COLUMN description DROP DEFAULT;
+
+-- Update all rows to correct json format
+UPDATE general_notifications
+SET title = CONCAT('{"nl":' , title, '}')::json,
+        description = CONCAT('{"nl":' , description, '}')::json;
+

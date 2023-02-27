@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\Auth\UziPasAuthController;
 use App\Http\Controllers\DocumentController;
-use App\Http\Controllers\GeneralNotificationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UziWhitelistController;
 use Illuminate\Support\Facades\Route;
@@ -63,18 +62,6 @@ Route::middleware(['auth', 'verified', '2fa', 'active'])->group(function () {
                     UziWhitelistController::class, 'toggleActive'
                 ])->name('uzi-whitelist.toggle-active');
             }
-
-            Route::middleware(['general-notifications'])->group(function () {
-                Route::resource('general-notifications', GeneralNotificationController::class)
-                    ->parameter('general-notifications', 'notification')
-                    ->only(['create', 'store', 'edit' , 'update', 'destroy']);
-
-                Route::put('general-notifications/{notification}', [GeneralNotificationController::class, 'update'])
-                    ->name('general-notifications.update');
-
-                Route::patch('general-notifications/{notification}', [GeneralNotificationController::class, 'patch'])
-                    ->name('general-notifications.patch');
-            });
         });
     });
 });

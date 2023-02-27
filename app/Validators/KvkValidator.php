@@ -27,7 +27,7 @@ class KvkValidator
      */
     public function checkKvk($field, $value, $param, $validator): bool
     {
-        $results = $this->kvkService->query($value);
+        $results = $this->kvkService->getProfile($value);
         if (is_null($results)) {
             return false;
         }

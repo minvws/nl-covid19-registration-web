@@ -25,17 +25,16 @@ class GeneralNotificationTest extends TestCase
      */
     public function testGeneralNotificationIsCreated(): void
     {
-        $user = User::factory()->create();
         $this->assertDatabaseCount(GeneralNotification::class, 0);
 
-        $notification = GeneralNotification::factory()->create(['created_by' => $user->id]);
+        $notification = GeneralNotification::factory()->create();
         $this->assertDatabaseCount(GeneralNotification::class, 1);
 
         $firstNotification = GeneralNotification::first();
         $this->assertInstanceOf(GeneralNotification::class, $firstNotification);
         $this->assertEquals($notification->id, $firstNotification->id);
 
-        GeneralNotification::factory()->create(['created_by' => $user->id]);
+        GeneralNotification::factory()->create();
         $this->assertDatabaseCount(GeneralNotification::class, 2);
     }
 
@@ -44,7 +43,6 @@ class GeneralNotificationTest extends TestCase
      */
     public function testDisabledNotificationIsNotVisible(): void
     {
-        $user = User::factory()->create();
         $this->assertDatabaseCount(GeneralNotification::class, 0);
 
         $notification = GeneralNotification::factory()->create([
@@ -52,7 +50,6 @@ class GeneralNotificationTest extends TestCase
             'end_date' => null,
             'is_enabled' => true,
             'needs_confirmation' => false,
-            'created_by' => $user->id,
         ]);
         $this->assertDatabaseCount(GeneralNotification::class, 1);
 
@@ -65,7 +62,6 @@ class GeneralNotificationTest extends TestCase
             'end_date' => null,
             'is_enabled' => false,
             'needs_confirmation' => false,
-            'created_by' => $user->id,
         ]);
         $this->assertDatabaseCount(GeneralNotification::class, 2);
 
@@ -79,8 +75,6 @@ class GeneralNotificationTest extends TestCase
      */
     public function testNotificationWithStartDateIsVisible(): void
     {
-        $user = User::factory()->create();
-
         $currentNotifications = GeneralNotification::current()->get();
         $this->assertDatabaseCount(GeneralNotification::class, 0);
         $this->assertCount(0, $currentNotifications);
@@ -90,7 +84,6 @@ class GeneralNotificationTest extends TestCase
             'end_date' => null,
             'is_enabled' => true,
             'needs_confirmation' => false,
-            'created_by' => $user->id,
         ]);
         $this->assertDatabaseCount(GeneralNotification::class, 1);
 
@@ -106,7 +99,6 @@ class GeneralNotificationTest extends TestCase
             'end_date' => null,
             'is_enabled' => true,
             'needs_confirmation' => false,
-            'created_by' => $user->id,
         ]);
 
         $currentNotifications = GeneralNotification::current(Carbon::create(2022, 1, 19, 11, 59))->get();
@@ -123,13 +115,11 @@ class GeneralNotificationTest extends TestCase
      */
     public function testNotificationNeedsConfirmation(): void
     {
-        $createdByUser = User::factory()->create();
         $notification = GeneralNotification::factory()->create([
             'start_date' => null,
             'end_date' => null,
             'is_enabled' => true,
             'needs_confirmation' => true,
-            'created_by' => $createdByUser->id,
         ]);
 
         $this->assertDatabaseCount(GeneralNotification::class, 1);

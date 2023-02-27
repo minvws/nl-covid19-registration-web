@@ -31,9 +31,10 @@ class UziPasServiceProvider extends ServiceProvider
         $this->app->singleton(UziPasService::class, function () {
             $reader = new UziReader();
             $validator = new UziValidator(
+                $reader,
                 config("uzi.strict_ca_check", true),
                 config('uzi.allowed_types', []),
-                config('uzi.allowed_roles', []),
+                config('uzi.allowed_roles', [])
             );
 
             return new UziPasService($reader, $validator, config('uzi.admin_roles', []));

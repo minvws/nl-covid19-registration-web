@@ -223,12 +223,6 @@ export const vaccineCsvHeaderMapping = {
     agb_code: {
         aliases: [],
     },
-    applicator: {
-        aliases: ["toediener"],
-    },
-    applicator_function: {
-        aliases: ["functie_toediener"],
-    },
     selection_criterion: {
         aliases: ["selectie_criterium"],
     },

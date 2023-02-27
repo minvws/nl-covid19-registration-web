@@ -251,14 +251,6 @@ class User extends Authenticatable implements LoggableUser
     }
 
     /**
-     * @return bool
-     */
-    public function canCreateNotifications(): bool
-    {
-        return in_array($this->email, config('notification.users'), true);
-    }
-
-    /**
      * @return BelongsTo
      */
     public function organisation(): BelongsTo

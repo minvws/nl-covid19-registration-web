@@ -30,8 +30,6 @@ class DossierImportRules
             'dossiers.*.vaccination_number' => ['nullable', new Base64()],
             'dossiers.*.vaccination_booster' => ['nullable', new Base64()],
             'dossiers.*.agb_code' => ['required', new Base64()],
-            'dossiers.*.applicator' => ['required', new Base64()],
-            'dossiers.*.applicator_function' => ['required', new Base64()],
             'dossiers.*.selection_criterion' => ['required', new Base64()],
             'dossiers.*.responsible_physician' => ['required', new Base64()],
             'dossiers.*.row_number' => ['required', new Base64()],

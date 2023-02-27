@@ -20,10 +20,12 @@ class KvkService
      * Query the KVK register for the given kvk number.
      *
      * @param string $kvkNumber
+     * @param bool $includeBranches
+     *
      * @return null|array
      */
-    public function query(string $kvkNumber): ?array
+    public function getProfile(string $kvkNumber, bool $includeBranches = false): ?array
     {
-        return $this->kvkClient->query($kvkNumber);
+        return $this->kvkClient->getProfile($kvkNumber, $includeBranches);
     }
 }

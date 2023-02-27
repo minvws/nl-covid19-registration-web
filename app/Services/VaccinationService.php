@@ -33,8 +33,6 @@ class VaccinationService
         "vaccination_number",
         "vaccination_booster",
         "agb_code",
-        "applicator",
-        "applicator_function",
         "selection_criterion",
         "row_number",
         "filename",

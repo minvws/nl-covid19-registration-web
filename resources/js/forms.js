@@ -32,8 +32,6 @@ const remember = [
     "lot_number",
     "date_of_vaccination",
     "agb_code",
-    "applicator",
-    "applicator_function",
     "selection_criterion",
     "allow_agb_code",
     "responsible_physician",
@@ -755,6 +753,9 @@ const vaccinationRegistrationShowFieldsBasedOnType = function (
         // Manually set required to get an html5 error when empty, but dont validate in js
         setFieldRequired(form["location_bescas"], true);
         // Disable form validation because field is not visible, and will be manually set later
+        setFieldRequired(form["location"], false);
+    } else if (selectedType === "no-opt-in") {
+        // Disable form validation because field is not visible
         setFieldRequired(form["location"], false);
     }
 };

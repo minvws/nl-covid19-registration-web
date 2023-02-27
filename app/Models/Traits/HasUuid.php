@@ -16,19 +16,41 @@ trait HasUuid
     protected static function bootHasUuid(): void
     {
         static::saving(function ($model) {
-            if (empty($model->{$model->getKeyName()})) {
-                $model->{$model->getKeyName()} = Uuid::uuid4()->toString();
+            foreach ($model->getUuidFields() as $uuidField) {
+                if (empty($model->{$uuidField})) {
+                    $model->{$uuidField} = Uuid::uuid4()->toString();
+                }
             }
         });
     }
 
-    public function getIncrementing()
+    /**
+     * Overwite this function to add additional Uuid fields. Defaults to Primary key
+     *
+     * @return array|string[]
+     */
+    public function getUuidFields()
     {
-        return false;
+        return [$this->getKeyName()];
     }
 
+    /**
+     * When Primary key is an Uuid then set Primary key incrementing to false
+     *
+     * @return bool
+     */
+    public function getIncrementing()
+    {
+        return !in_array($this->getKeyName(), $this->getUuidFields());
+    }
+
+    /**
+     * When Primary key is an Uuid then set Primary key type to string
+     *
+     * @return string
+     */
     public function getKeyType()
     {
-        return 'string';
+        return in_array($this->getKeyName(), $this->getUuidFields()) ? 'string' : 'int';
     }
 }

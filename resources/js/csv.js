@@ -19,20 +19,21 @@ const vaccinationRequiredColumns = [
     "location",
     "vaccine_name",
     "vaccination_number",
-    "applicator",
-    "applicator_function",
 ];
 
 const vaccinationOptionalColumns = [
     "agb_code",
     "selection_criterion",
     "note",
-    "sedula",
     "first_name",
     "street_name",
     "prefix_surname",
     "island_code",
     "vaccination_booster",
+    // Below are deprecated fields left for backwards compatibility
+    "sedula",
+    "applicator",
+    "applicator_function",
 ];
 
 const dossierRequiredColumns = [
@@ -51,13 +52,15 @@ const dossierRequiredColumns = [
     "vaccination_booster",
     "agb_code",
     "responsible_physician",
-    "applicator_function",
     "selection_criterion",
     "rivm_opt_in",
     "doctor_opt_in",
 ];
 
-const dossierOptionalColumns = [];
+const dossierOptionalColumns = [
+    // Below are deprecated fields left for backwards compatibility
+    "applicator_function",
+];
 
 // Amount of chunks the 'chunked' import / validation method will use
 const chunksAmount = 1000;

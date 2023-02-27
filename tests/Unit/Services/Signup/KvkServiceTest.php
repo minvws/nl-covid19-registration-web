@@ -38,15 +38,15 @@ class KvkServiceTest extends TestCase
         );
 
         // 400 responses
-        $response = $service->query('12345678');
+        $response = $service->getProfile('12345678');
         $this->assertNull($response);
 
         // 204 response
-        $response = $service->query('12345678');
+        $response = $service->getProfile('12345678');
         $this->assertNull($response);
 
         // 200 response
-        $response = $service->query('12345678');
+        $response = $service->getProfile('12345678');
         $this->assertIsArray($response);
         $this->assertEquals($response['resultaten'][0]['handelsnaam'], "Test EMZ Dagobert");
 

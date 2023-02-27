@@ -31,8 +31,6 @@ class VaccinationImportRules
             'vaccinations.*.vaccination_number' => ['nullable', new Base64()],
             'vaccinations.*.vaccination_booster' => ['nullable', new Base64()],
             'vaccinations.*.agb_code' => ['required', new Base64()],
-            'vaccinations.*.applicator' => ['required', new Base64()],
-            'vaccinations.*.applicator_function' => ['required', new Base64()],
             'vaccinations.*.selection_criterion' => ['required', new Base64()],
             'vaccinations.*.row_number' => ['required', new Base64()],
             'vaccinations.*.filename' => ['required', new Base64()],

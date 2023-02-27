@@ -6,5 +6,5 @@ namespace App\Services\Signup\Kvk;
 
 interface KvkClientInterface
 {
-    public function query(string $kvkNumber): ?array;
+    public function getProfile(string $kvkNumber, bool $includeBranches = false): ?array;
 }

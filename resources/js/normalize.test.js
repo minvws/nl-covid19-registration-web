@@ -36,8 +36,6 @@ describe("normalizeField", () => {
         ["note", "  preserve\n  whitespace", "  preserve\n  whitespace"],
         ["lot_number", " 12345 ", "12345"],
         ["vaccination_number", " 12345 ", "12345"],
-        ["applicator", " Henk ", "Henk"],
-        ["applicator_function", " apply(trollface) ", "apply(trollface)"],
         ["selection_criterion", "1", "1"],
         ["selection_criterion", " 2 ", "2"],
         ["selection_criterion", "medisch", "1"],

@@ -32,7 +32,6 @@ class DossierService
         "vaccination_number",
         "vaccination_booster",
         "agb_code",
-        "applicator_function",
         "selection_criterion",
         "rivm_opt_in",
         "doctor_opt_in",

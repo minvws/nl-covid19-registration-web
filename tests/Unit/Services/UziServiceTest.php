@@ -65,7 +65,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No valid UZI data found");
+        $this->expectExceptionMessage("No UZI data found in certificate");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -79,7 +79,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No valid UZI data found");
+        $this->expectExceptionMessage("No UZI data found in certificate");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -93,7 +93,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No valid UZI data found");
+        $this->expectExceptionMessage("No UZI data found in certificate");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -107,7 +107,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No ia5String");
+        $this->expectExceptionMessage("No UZI data found in certificate");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -124,7 +124,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("Incorrect SAN found");
+        $this->expectExceptionMessage("No UZI data found in certificate");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -141,7 +141,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("Incorrect SAN found");
+        $this->expectExceptionMessage("No UZI data found in certificate");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -293,7 +293,7 @@ class UziServiceTest extends TestCase
             UziConstants::UZI_ROLE_PHARMACIST,
         ];
         $reader = new UziReader();
-        $validator = new UziValidator($strict_ca_check, $allowed_types, $allowed_roles);
+        $validator = new UziValidator($reader, $strict_ca_check, $allowed_types, $allowed_roles);
 
         return new UziPasService($reader, $validator, $admin_roles);
     }

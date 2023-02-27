@@ -50,7 +50,7 @@ Setup Database
     Connect To Postgresql   ci_db_test  postgres  postgres  localhost  dbport=${DB_PORT_LINE.split("=")[1]}
     Run Process     php artisan migrate:fresh --seed
     ...             shell=True      alias=clean_db
-    Execute Plpgsql Script     tests/robot_framework/sql/insert_agb.sql
+#    Execute Plpgsql Script     tests/robot_framework/sql/insert_agb.sql
 
 Setup Browser
     New Browser     chromium    headless=${headless}     args=["--ignore-certificate-errors"]

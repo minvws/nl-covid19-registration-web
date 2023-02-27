@@ -155,7 +155,7 @@
                         </div>
                     </div>
 
-                    <div class="no-opt-in-field bsn-field coa-number-field required">
+                    <div class="bsn-field coa-number-field required">
                         <label for="location">{{  __('Current residence') }}</label>
                         <div>
                             <x-required />{{-- Hidden by JS when not applicable --}}

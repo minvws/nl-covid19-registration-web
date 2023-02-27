@@ -370,5 +370,10 @@
     "Close my account": "Close my account",
     "explanation": "toelichting",
     "Your account is not authorized to perform usermanagement on that particular account": "Your account is not authorized to perform usermanagement on that particular account",
-    "BSN does not match format": "BSN does not match format"
+    "BSN does not match format": "BSN does not match format",
+    "UZI card detected:": "UZI card detected:",
+    "Card number:": "Card number:",
+    "Subscription number:": "Subscription number:",
+    "Name:": "Name:",
+    "Role:": "Role:"
 }

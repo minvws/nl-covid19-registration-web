@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\App;
 use MinVWS\PUZI\Exceptions\UziException;
 use Illuminate\Contracts\Auth\Factory as Auth;
 use Illuminate\Auth\AuthenticationException;
-use MinVWS\PUZI\UziReader;
 use MinVWS\PUZI\UziValidator;
 
 /**
@@ -28,10 +27,6 @@ class Machine2Machine
     protected $auth;
 
     /**
-     * @var UziReader
-     */
-    protected $uziReader;
-    /**
      * @var UziValidator
      */
     protected $uziValidator;
@@ -40,13 +35,11 @@ class Machine2Machine
      * Create a new middleware instance.
      *
      * @param Auth $auth
-     * @param UziReader $reader
      * @param UziValidator $validator
      */
-    public function __construct(Auth $auth, UziReader $reader, UziValidator $validator)
+    public function __construct(Auth $auth, UziValidator $validator)
     {
         $this->auth = $auth;
-        $this->uziReader = $reader;
         $this->uziValidator = $validator;
     }
 
@@ -66,8 +59,7 @@ class Machine2Machine
         }
 
         try {
-            $uziUser = $this->uziReader->getDataFromRequest($request);
-            if (!$this->uziValidator->isValid($uziUser)) {
+            if (!$this->uziValidator->isValid($request)) {
                 throw new AuthenticationException('Unauthenticated.');
             }
 

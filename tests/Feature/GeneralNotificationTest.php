@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\GeneralNotification;
-use App\Models\User;
 use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -27,7 +26,6 @@ class GeneralNotificationTest extends TestCase
             'end_date' => null,
             'is_enabled' => true,
             'needs_confirmation' => true,
-            'created_by' => User::factory()->create()->id,
         ]);
 
         // Test the post request
@@ -58,7 +56,6 @@ class GeneralNotificationTest extends TestCase
             'end_date' => null,
             'is_enabled' => true,
             'needs_confirmation' => true,
-            'created_by' => User::factory()->create()->id,
         ]);
 
         $notifications[] = GeneralNotification::factory()->create([
@@ -66,7 +63,6 @@ class GeneralNotificationTest extends TestCase
             'end_date' => null,
             'is_enabled' => true,
             'needs_confirmation' => true,
-            'created_by' => User::factory()->create()->id,
         ]);
 
         $notifications[] = GeneralNotification::factory()->create([
@@ -74,7 +70,6 @@ class GeneralNotificationTest extends TestCase
             'end_date' => null,
             'is_enabled' => true,
             'needs_confirmation' => true,
-            'created_by' => User::factory()->create()->id,
         ]);
 
         // Test the post request

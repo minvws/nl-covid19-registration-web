@@ -44,7 +44,6 @@ class DossierStoreRequest extends FormRequest
             'vaccination_booster' => ['nullable', new Base64()],
             'agb_code' => ['required', new Base64()],
             'health_declaration' => ['required', new Base64()],
-            'applicator_function' => ['required', new Base64()],
             'selection_criterion' => ['required', new Base64()],
             'bsn_external' => ['nullable'],
             'pubkey' => ['required', new Pubkey()],

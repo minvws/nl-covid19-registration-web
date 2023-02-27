@@ -1,2 +1,2 @@
-type;bsn;zorgnummer;surname;date_of_birth;date_of_vaccination;lot_number;location;vaccine_name;vaccination_number;agb_code;applicator;applicator_function;selection_criterion;note
-bsn;111222333;;Jansen;1980;13/13/2021;EJ6795;Amsterdam;COVID-19 VACCIN PFIZER INJVLST 0,3ML;1;48485817;Jan Jansen;Applicateur;2;
+type;bsn;zorgnummer;surname;date_of_birth;date_of_vaccination;lot_number;location;vaccine_name;vaccination_number;agb_code;selection_criterion;note
+bsn;111222333;;Jansen;1980;13/13/2021;EJ6795;Amsterdam;COVID-19 VACCIN PFIZER INJVLST 0,3ML;1;48485817;2;

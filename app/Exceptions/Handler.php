@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Support\Facades\View;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -35,6 +38,16 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
+        $this->renderable(function (HttpExceptionInterface $e, $request) {
+            $view = View::exists('errors.' . $e->getStatusCode()) ? 'errors.' . $e->getStatusCode() : 'errors.http';
+            return response()->view($view, [
+                'title' => __(Response::$statusTexts[$e->getStatusCode()] ?? "An unknown error occurred"),
+                'message' => $e->getMessage(),
+                'code' => $e->getStatusCode(),
+                'request' => $request,
+            ], $e->getStatusCode());
+        });
+
         $this->reportable(function (Throwable $e) {
             //
         });
