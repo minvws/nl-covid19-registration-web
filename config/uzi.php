@@ -9,11 +9,12 @@ return [
     // True if the CA must be checked on the x509 certificate
     'strict_ca_check' => env('UZI_STRICT_CA_CHECK', true),
 
+    // Which card types are allowed to log in
     'allowed_types' => [
         UziConstants::UZI_TYPE_CARE_PROVIDER,
-        UziConstants::UZI_TYPE_NAMED_EMPLOYEE
     ],
 
+    // When CARE_PROVIDER, which roles are allowed to log in
     'allowed_roles' => [
         UziConstants::UZI_ROLE_DOCTOR,
         UziConstants::UZI_ROLE_PHARMACIST,
@@ -25,6 +26,9 @@ return [
         UziConstants::UZI_ROLE_DOCTOR,
         UziConstants::UZI_ROLE_PHARMACIST,
     ],
+
+    // The CA certificates to use for validating the UZI certificate. Must be concatenated in a single file.
+    'ca_certs_path' => env('UZI_CA_CERTS_PATH', null),
 
     'pilot' => [
         'oidc_client' => [

@@ -29,7 +29,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("Webserver client cert check not passed");
+        $this->expectExceptionMessage("Cannot read UZI pas");
 
         $request = new Request();
         $service->getUserFromUzi($request);
@@ -40,7 +40,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("Webserver client cert check not passed");
+        $this->expectExceptionMessage("Cannot read UZI pas");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "failed");
@@ -52,7 +52,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No client certificate presented");
+        $this->expectExceptionMessage("Cannot read UZI pas");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -65,7 +65,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No UZI data found in certificate");
+        $this->expectExceptionMessage("Cannot read UZI pas");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -79,7 +79,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No UZI data found in certificate");
+        $this->expectExceptionMessage("Cannot read UZI pas");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -93,7 +93,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No UZI data found in certificate");
+        $this->expectExceptionMessage("Cannot read UZI pas");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -107,7 +107,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No UZI data found in certificate");
+        $this->expectExceptionMessage("Cannot read UZI pas");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -124,7 +124,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No UZI data found in certificate");
+        $this->expectExceptionMessage("Cannot read UZI pas");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -141,7 +141,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("No UZI data found in certificate");
+        $this->expectExceptionMessage("Cannot read UZI pas");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
@@ -153,21 +153,7 @@ class UziServiceTest extends TestCase
         $service->getUserFromUzi($request);
     }
 
-    public function testCheckCheckStrictCA(): void
-    {
-        $service = $this->getService(true);
-
-        $this->expectException(UziException::class);
-        $this->expectExceptionMessage("CA OID not UZI register Care Provider or named employee");
-
-        $request = new Request();
-        $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-007-strict-ca-check.cert'));
-
-        $service->getUserFromUzi($request);
-    }
-
-    public function testCheckCheckStrictCA2(): void
+    public function testCheckUziVersion(): void
     {
         $service = $this->getService(false);
 
@@ -186,7 +172,7 @@ class UziServiceTest extends TestCase
         $service = $this->getService(true);
 
         $this->expectException(UziException::class);
-        $this->expectExceptionMessage("UZI card type not allowed");
+        $this->expectExceptionMessage("UZI card type not Care Provider or named employee");
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");

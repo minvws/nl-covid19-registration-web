@@ -7,7 +7,6 @@ use App\Http\Controllers\LanguageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/privacyverklaring', function () {
-    // @phpstan-ignore-next-line
     return view('privacy-' . strtolower(config('app.mode')));
 })->name('privacy');
 

@@ -9,8 +9,11 @@ use App\Models\UziWhitelist;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use MinVWS\PUZI\Exceptions\UziAllowedRoleException;
+use MinVWS\PUZI\Exceptions\UziAllowedTypeException;
 use MinVWS\PUZI\Exceptions\UziException;
+use MinVWS\PUZI\UziConstants;
 use MinVWS\PUZI\UziReader;
+use MinVWS\PUZI\UziUser;
 use MinVWS\PUZI\UziValidator;
 
 /**
@@ -41,34 +44,24 @@ class UziPasService
      */
     public function getUserFromUzi(Request $request): User
     {
+        $uziInfo = $this->reader->getDataFromRequest($request);
+        if (is_null($uziInfo)) {
+            throw new UziException('Cannot read UZI pas');
+        }
+
         $creator = null;
         try {
             $this->validator->validate($request);
-        } catch (UziAllowedRoleException $e) {
-            $uziInfo = $this->reader->getDataFromRequest($request);
-            if (is_null($uziInfo)) {
-                throw new UziException('Cannot read UZI info');
+        } catch (UziAllowedTypeException) {
+            if ($uziInfo->getCardType() !== UziConstants::UZI_TYPE_NAMED_EMPLOYEE) {
+                throw new UziException('UZI card type not Care Provider or named employee');
             }
 
+            // Check whitelist to see if we are allowed anyway
+            $creator = $this->checkWhitelistAndReturnCreator($uziInfo);
+        } catch (UziAllowedRoleException) {
             // Role or type are not correct. Check whitelist to see if we are allowed anyway
-            if (UziWhitelist::whereUziNumber($uziInfo->getUziNumber())->whereActive(true)->exists()) {
-                /** @var UziWhitelist $whitelist */
-                $whitelist = UziWhitelist::whereUziNumber($uziInfo->getUziNumber())->whereActive(true)->firstOrFail();
-                $creator = $whitelist->created_by;
-            } elseif (UziWhitelist::whereUziNumber($uziInfo->getSubscriberNumber())->whereActive(true)->exists()) {
-                /** @var UziWhitelist $whitelist */
-                $whitelist = UziWhitelist::whereUziNumber(
-                    $uziInfo->getSubscriberNumber()
-                )->whereActive(true)->firstOrFail();
-                $creator = $whitelist->created_by;
-            } else {
-                throw new UziException('UZI role not Doctor, Assistant, Nurse or Pharmacist');
-            }
-        }
-
-        $uziInfo = $this->reader->getDataFromRequest($request);
-        if (is_null($uziInfo)) {
-            throw new UziException('Cannot read UZI info');
+            $creator = $this->checkWhitelistAndReturnCreator($uziInfo);
         }
 
         $name = ($uziInfo->getGivenName() ?: '') . ' ' . ($uziInfo->getSurName() ?: '');
@@ -95,5 +88,29 @@ class UziPasService
         $user->save();
 
         return $user;
+    }
+
+    /**
+     * Check if the UZI is in the whitelist and return the creator if so
+     *
+     * @param UziUser $uziUser
+     * @return int
+     * @throws UziException
+     */
+    private function checkWhitelistAndReturnCreator(UziUser $uziUser): int
+    {
+        $uziNumber = $uziUser->getUziNumber();
+        if (UziWhitelist::whereUziNumber($uziNumber)->whereActive(true)->exists()) {
+            $whitelist = UziWhitelist::whereUziNumber($uziNumber)->whereActive(true)->firstOrFail();
+            return $whitelist->created_by;
+        }
+
+        $subscriberNumber = $uziUser->getSubscriberNumber();
+        if (UziWhitelist::whereUziNumber($subscriberNumber)->whereActive(true)->exists()) {
+            $whitelist = UziWhitelist::whereUziNumber($subscriberNumber)->whereActive(true)->firstOrFail();
+            return $whitelist->created_by;
+        }
+
+        throw new UziException('UZI role not Doctor, Assistant, Nurse or Pharmacist');
     }
 }

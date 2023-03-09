@@ -27,10 +27,10 @@ jobs:
         id: git
         run: |
           git_diff=$(git diff --ignore-space-change)
-          git_diff="${git_diff//'%'/'%25'}"
-          git_diff="${git_diff//$'\n'/'%0A'}"
-          git_diff="${git_diff//$'\r'/'%0D'}"
-          echo "git_diff=$git_diff" >> $GITHUB_OUTPUT
+          EOF=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
+          echo "git_diff<<$EOF" >> $GITHUB_OUTPUT
+          echo "$git_diff" >> $GITHUB_OUTPUT
+          echo "$EOF" >> $GITHUB_OUTPUT
           if [[ "$git_diff" =~ "diff --git" ]]; then
             echo "db_changes=true" >> $GITHUB_OUTPUT
           else

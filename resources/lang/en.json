@@ -136,7 +136,6 @@
     "Please have the user read the authentication code provided by their authenticator application to you.": "Please have the user read the authentication code provided by their authenticator application to you.",
     "Invalid base64 encoding. Please re-enter data.": "Invalid base64 encoding. Please re-enter data.",
     "Get back to work": "Get back to the main window",
-    "CA OID not UZI register Care Provider or named employee": "CA OID not UZI register Care Provider or named employee",
     "UZI card type not Care Provider or named employee": "UZI card type not Care Provider or named employee",
     "UZI role not Doctor, Assistant, Nurse or Pharmacist": "UZI role not Doctor, Assistant, Nurse or Pharmacist.",
     "Unauthorized": "Unauthorized",
@@ -375,5 +374,6 @@
     "Card number:": "Card number:",
     "Subscription number:": "Subscription number:",
     "Name:": "Name:",
-    "Role:": "Role:"
+    "Role:": "Role:",
+    "Warning: DigiD might be unavailable at this moment.": "Warning: DigiD might be unavailable at this moment."
 }

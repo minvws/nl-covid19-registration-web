@@ -27,6 +27,8 @@ class VaccinationApiControllerTest extends TestCase
         putenv('M2M_ENABLED=true');
 
         parent::setUp();
+
+        $this->updateUziConfig();
     }
 
     public function testGetPubKey(): void
@@ -77,18 +79,6 @@ class VaccinationApiControllerTest extends TestCase
 
     public function testUpload(): void
     {
-        Config::set("uzi.allowed_types", [
-            UziConstants::UZI_TYPE_CARE_PROVIDER,
-            UziConstants::UZI_TYPE_NAMED_EMPLOYEE
-        ]);
-
-        Config::set("uzi.allowed_roles", [
-            UziConstants::UZI_ROLE_DOCTOR,
-            UziConstants::UZI_ROLE_PHARMACIST,
-            UziConstants::UZI_ROLE_NURSE,
-            UziConstants::UZI_ROLE_PHYS_ASSISTANT,
-        ]);
-
         $vaccinations = [];
         for ($i = 0; $i != 20; $i++) {
             $vaccinations[] = $this->generateFakeVaccination();
@@ -117,18 +107,6 @@ class VaccinationApiControllerTest extends TestCase
 
     public function testInvalidUziCertificateUpload(): void
     {
-        Config::set("uzi.allowed_types", [
-            UziConstants::UZI_TYPE_CARE_PROVIDER,
-            UziConstants::UZI_TYPE_NAMED_EMPLOYEE
-        ]);
-
-        Config::set("uzi.allowed_roles", [
-            UziConstants::UZI_ROLE_DOCTOR,
-            UziConstants::UZI_ROLE_PHARMACIST,
-            UziConstants::UZI_ROLE_NURSE,
-            UziConstants::UZI_ROLE_PHYS_ASSISTANT,
-        ]);
-
         $vaccinations = [];
         for ($i = 0; $i != 20; $i++) {
             $vaccinations[] = $this->generateFakeVaccination();
@@ -155,18 +133,6 @@ class VaccinationApiControllerTest extends TestCase
 
     public function testUploadInvalidVaccinations(): void
     {
-        Config::set("uzi.allowed_types", [
-            UziConstants::UZI_TYPE_CARE_PROVIDER,
-            UziConstants::UZI_TYPE_NAMED_EMPLOYEE
-        ]);
-
-        Config::set("uzi.allowed_roles", [
-            UziConstants::UZI_ROLE_DOCTOR,
-            UziConstants::UZI_ROLE_PHARMACIST,
-            UziConstants::UZI_ROLE_NURSE,
-            UziConstants::UZI_ROLE_PHYS_ASSISTANT,
-        ]);
-
         $vaccinations = [];
         for ($i = 0; $i != 20; $i++) {
             $vaccinations[] = $this->generateFakeVaccination();
@@ -204,18 +170,6 @@ class VaccinationApiControllerTest extends TestCase
 
     public function testGetNotifications(): void
     {
-        Config::set("uzi.allowed_types", [
-            UziConstants::UZI_TYPE_CARE_PROVIDER,
-            UziConstants::UZI_TYPE_NAMED_EMPLOYEE
-        ]);
-
-        Config::set("uzi.allowed_roles", [
-            UziConstants::UZI_ROLE_DOCTOR,
-            UziConstants::UZI_ROLE_PHARMACIST,
-            UziConstants::UZI_ROLE_NURSE,
-            UziConstants::UZI_ROLE_PHYS_ASSISTANT,
-        ]);
-
         $user = $this->setupUser([
             "email" => "12345678@uzi.pas"
         ]);
@@ -309,18 +263,6 @@ class VaccinationApiControllerTest extends TestCase
 
     public function testMarkNotificationResolved(): void
     {
-        Config::set("uzi.allowed_types", [
-            UziConstants::UZI_TYPE_CARE_PROVIDER,
-            UziConstants::UZI_TYPE_NAMED_EMPLOYEE
-        ]);
-
-        Config::set("uzi.allowed_roles", [
-            UziConstants::UZI_ROLE_DOCTOR,
-            UziConstants::UZI_ROLE_PHARMACIST,
-            UziConstants::UZI_ROLE_NURSE,
-            UziConstants::UZI_ROLE_PHYS_ASSISTANT,
-        ]);
-
         $user = $this->setupUser([
             "email" => "12345678@uzi.pas"
         ]);
@@ -388,5 +330,20 @@ class VaccinationApiControllerTest extends TestCase
             'row_number' => base64_encode((string)($this->faker->randomNumber(3) + 1)),
             'filename' => base64_encode('foo.csv'),
         ];
+    }
+
+    protected function updateUziConfig(): void
+    {
+        Config::set("uzi.allowed_types", [
+            UziConstants::UZI_TYPE_CARE_PROVIDER,
+            UziConstants::UZI_TYPE_NAMED_EMPLOYEE
+        ]);
+
+        Config::set("uzi.allowed_roles", [
+            UziConstants::UZI_ROLE_DOCTOR,
+            UziConstants::UZI_ROLE_PHARMACIST,
+            UziConstants::UZI_ROLE_NURSE,
+            UziConstants::UZI_ROLE_PHYS_ASSISTANT,
+        ]);
     }
 }

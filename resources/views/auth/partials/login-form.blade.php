@@ -34,6 +34,13 @@
             <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
 
             @if(config('uzi.pilot.oidc_client.enabled'))
+
+                @if (! App\Services\OidcFactory::isHealthy())
+                <div class="warning" role="group" aria-label="{{__("warning")}}">
+                    <span>@lang('Warning: DigiD might be unavailable at this moment')</span>
+                </div>
+                @endif
+
                 <a href="{{ route('uzi-pilot.login', ['scope' => 'digid']) }}">{{ __('Login with DigiD') }}</a>
             @endif
         @endif

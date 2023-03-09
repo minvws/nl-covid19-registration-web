@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Requests\UziPilotLoginRequest;
-use App\Services\UziPilot\OpenIDConnectClient;
+use App\Services\OidcFactory;
 use App\Services\UziPilot\UziPilotRequestUserInfoInterface;
 use App\Services\UziPilot\UziPilotLoginCallbackHandlerInterface;
 use Exception;
@@ -22,14 +22,7 @@ class UziPilotAuthController
 
     public function login(UziPilotLoginRequest $request): RedirectResponse
     {
-        $oidc = new OpenIDConnectClient(provider_url: config('uzi.pilot.oidc_client.issuer'));
-        $oidc->setClientID(config('uzi.pilot.oidc_client.id'));
-        $oidc->setCodeChallengeMethod('S256');
-        $oidc->setRedirectURL(route('uzi-pilot.login'));
-
-        if ($request->scope) {
-            $oidc->addScope($request->scope);
-        }
+        $oidc = OidcFactory::create([$request->scope]);
 
         // Redirect to login at uzi pilot
         try {
