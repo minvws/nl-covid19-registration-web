@@ -2,19 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature;
+namespace Tests\Feature\Http\Controllers;
 
 use App\Models\Organisation;
 use App\Models\User;
 use App\Models\UserNotification;
 use Carbon\Carbon;
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Feature\TestCase;
 
-class UserNotificationTest extends TestCase
+class UserNotificationControllerTest extends TestCase
 {
-    use RefreshDatabase;
-
     /**
      * Test the view
      *

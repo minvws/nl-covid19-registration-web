@@ -5,7 +5,7 @@
                 <span>{{__('Error') }}:</span>
                 <h1>
                     {{ __('Error') }}
-                    {{ __({{$code}}) }}
+                    {{ __($code) }}
                 </h1>
                 <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Error') }}</p>
 

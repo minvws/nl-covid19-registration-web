@@ -99,17 +99,15 @@ class VaccinationService
                     ), JSON_THROW_ON_ERROR),
                 ]);
 
-                $this->logService->log(
-                    new VaccinationCreateEvent(
-                        actor: $user,
-                        target: $user,
-                        data: [
-                            'organisation_id' => $user->organisation_id,
-                            'user_id' => $user->id,
-                        ],
-                        source: config('app.name')
-                    )
-                );
+                $this->logService->log((new VaccinationCreateEvent())
+                    ->asCreate()
+                    ->withActor($user)
+                    ->withTarget($user)
+                    ->withSource(config('app.name'))
+                    ->withData([
+                        'organisation_id' => $user->organisation_id,
+                        'user_id' => $user->id,
+                    ]));
             } catch (JsonException $e) {
                 $errors[$idx] = "Entry was not correctly imported";
             }

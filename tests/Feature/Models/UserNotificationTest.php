@@ -2,26 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit;
+namespace Tests\Feature\Models;
 
-use App\Models\UserNotification;
 use App\Models\User;
+use App\Models\UserNotification;
 use Exception;
 use Illuminate\Contracts\Encryption\DecryptException;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use SodiumException;
-use Tests\TestCase;
+use Tests\Feature\TestCase;
 
-/**
- * Class UserNotificationTest.
- *
- * @author annejan@noprotocol.nl
- */
 class UserNotificationTest extends TestCase
 {
-    use RefreshDatabase;
-
     /**
      * Assert the UserNotification is targeted at a User.
      */

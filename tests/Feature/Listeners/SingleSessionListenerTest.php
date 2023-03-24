@@ -2,22 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Listeners;
+namespace Tests\Feature\Listeners;
 
 use App\Listeners\SingleSession;
 use App\Models\User;
 use Illuminate\Auth\Events\Login;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
-use Tests\TestCase;
+use Tests\Feature\TestCase;
 
 class SingleSessionListenerTest extends TestCase
 {
-    use RefreshDatabase;
-
     public function testRemoveSessionsWhenAdmin(): void
     {
         $user = new User();
@@ -99,8 +96,6 @@ class SingleSessionListenerTest extends TestCase
 
     protected function setupDb()
     {
-        app('config')->set('session.driver', 'database');
-
         DB::table(config('session.table', 'sessions'))->truncate();
 
         DB::table(config('session.table', 'sessions'))

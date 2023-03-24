@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Listeners;
 
 use Illuminate\Auth\Events\Login;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -51,10 +52,19 @@ class SingleSession
             return;
         }
 
+        $request = request();
+        if (! $request instanceof Request) {
+            return;
+        }
+
+        if (!$request->hasSession()) {
+            return;
+        }
+
         // Remove all other sessions for this user
         DB::table(config('session.table', 'sessions'))
             ->where('user_id', $user->getAuthIdentifier())
-            ->where('id', '!=', request()->session()->getId())
+            ->where('id', '!=', $request->session()->getId())
             ->delete();
     }
 }

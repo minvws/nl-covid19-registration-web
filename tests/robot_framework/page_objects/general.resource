@@ -38,6 +38,9 @@ Suite Teardown Steps
         Log     ${LARAVEL_LOGS}
         Copy File           storage/logs/laravel.log    ${OUTPUT DIR}
     END
+    ${LARAVEL_ENV_FILE}     Get File    .env
+    Log     ${LARAVEL_ENV_FILE}
+    Copy File           .env    ${OUTPUT DIR}
 
 Close And Log Browser Console
     ${BROWSER_LOGS}     Close Page

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a386b9af23d5875d0cbdcab9a0b6d16e",
+    "content-hash": "6c1471c7867e0a20fa330942095a32a1",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -3233,11 +3233,11 @@
         },
         {
             "name": "minvws/laravel-logging",
-            "version": "v1.2.3",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:minvws/nl-rdo-laravel-logging.git",
-                "reference": "188060c69269f62e09fc734e3938d1256c517f40"
+                "reference": "e94f04e4fdbb1ab5a1d265fcf4f0978cce80946a"
             },
             "require": {
                 "laravel/framework": "^7.30.6|^8.75.0|^9.0",
@@ -3302,7 +3302,7 @@
                 "laravel",
                 "logging"
             ],
-            "time": "2023-02-15T09:09:00+00:00"
+            "time": "2023-03-16T09:25:12+00:00"
         },
         {
             "name": "minvws/puzi-laravel",
@@ -13636,5 +13636,5 @@
     "platform-overrides": {
         "php": "8.0.2"
     },
-    "plugin-api-version": "2.3.0"
+    "plugin-api-version": "2.2.0"
 }

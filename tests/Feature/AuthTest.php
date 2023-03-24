@@ -7,10 +7,8 @@ namespace Tests\Feature;
 use App\Http\Controllers\AssetController;
 use App\Models\User;
 use App\Services\Google2FA;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Log;
-use Tests\TestCase;
 
 /**
  * Class AuthTest.
@@ -19,7 +17,6 @@ use Tests\TestCase;
  */
 class AuthTest extends TestCase
 {
-    use RefreshDatabase;
     use WithFaker;
 
     /**

@@ -2,13 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit;
+namespace Tests\Feature\Models;
 
-use App\Models\UserNotification;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\UserNotification;
 use SodiumException;
-use Tests\TestCase;
+use Tests\Feature\TestCase;
 
 /**
  * Class UserTest.
@@ -17,8 +16,6 @@ use Tests\TestCase;
  */
 class UserTest extends TestCase
 {
-    use RefreshDatabase;
-
     /**
      * Assert the User can have UserNotifications.
      */

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Http;
+namespace Tests\Unit;
 
 use App\Http\Kernel;
 use Tests\CreatesApplication;
-use Tests\Feature\TestCase;
+use Tests\TestCase;
 
 class KernelTest extends TestCase
 {

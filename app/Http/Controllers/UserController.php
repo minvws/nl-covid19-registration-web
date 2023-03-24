@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\LogEvents\AccountCreateEvent;
 use App\LogEvents\AccountPasswordChangeEvent;
+use App\LogEvents\AccountRequestEvent;
 use Log;
 use Exception;
 use App\Actions\Fortify\PasswordValidationRules;
@@ -27,7 +28,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Minvws\HorseBattery\PasswordGenerator;
-use MinVWS\Logging\Laravel\Events\Logging\GeneralLogEvent;
+use MinVWS\Logging\Laravel\Events\Logging\AccountChangeLogEvent;
+use MinVWS\Logging\Laravel\Events\Logging\ActivateAccountLogEvent;
 use MinVWS\Logging\Laravel\LogService;
 
 /**
@@ -115,26 +117,24 @@ class UserController extends BaseController
         $this->set2Fa($user);
         Session::put('fresh2fa', true);
 
-        /** @var User|null $loggedInUser */
+        /** @var User $loggedInUser */
         $loggedInUser = Auth::user();
 
         /** @var User $user */
-        $this->logService->log(
-            new AccountCreateEvent(
-                actor: $loggedInUser,
-                target: $user,
-                data: [
-                    'user_id' => $user->id,
-                    'organisation_id' => $user->organisation_id,
-                    'created_by' => $user->created_by,
-                ],
-                piiData: [
-                    'email' => $user->email,
-                    'ip' => $request->ip(),
-                ],
-                source: config('app.name')
-            )
-        );
+        $this->logService->log((new AccountCreateEvent())
+            ->asCreate()
+            ->withActor($loggedInUser)
+            ->withTarget($user)
+            ->withSource(config('app.name'))
+            ->withData([
+                'user_id' => $user->id,
+                'organisation_id' => $user->organisation_id,
+                'created_by' => $user->created_by,
+            ])
+            ->withPiiData([
+                'email' => $user->email,
+                'ip' => $request->ip(),
+            ]));
 
         return redirect()->route('users.edit', $user)
             ->with('password', $password)
@@ -167,6 +167,17 @@ class UserController extends BaseController
         }
 
         $msg = $user->active ? 'User set to active' : 'User set to inactive';
+
+        $this->logService->log((new ActivateAccountLogEvent())
+            ->asExecute()
+            ->withActor($loggedInUser)
+            ->withTarget($user)
+            ->withSource(config('app.name'))
+            ->withEventCode(AccountChangeLogEvent::EVENTCODE_ACTIVE)
+            ->withData([
+                'user_id' => $user->id,
+                'active' => $user->active,
+            ]));
 
         return redirect()->route('users.create')
             ->with('success', __($msg));
@@ -222,6 +233,7 @@ class UserController extends BaseController
      */
     public function closeAccount(Request $request): RedirectResponse
     {
+        /** @var User|null $user */
         $user = Auth::User();
         if (is_null($user)) {
             return redirect("/");
@@ -286,6 +298,23 @@ class UserController extends BaseController
             "job_type" => "deactivate"
         ]);
 
+        /** @var User $loggedInUser */
+        $loggedInUser = Auth::user();
+
+        $this->logService->log((new AccountRequestEvent())
+            ->asExecute()
+            ->withActor($loggedInUser)
+            ->withTarget($user)
+            ->withSource(config('app.name'))
+            ->withData([
+                'user_id' => $user->id,
+                "user_table" => $user->is_admin ? "administrators" : "registrants",
+                "job_type" => "deactivate"
+            ])
+            ->withPiiData([
+                'email' => $user->email,
+            ]));
+
         return redirect("/user/profile")
             ->with("success", __("Account close request submitted"));
     }
@@ -331,18 +360,18 @@ class UserController extends BaseController
             'password_updated_at' => now(),
         ])->save();
 
+        /** @var User $loggedinUser */
+        $loggedinUser = Auth::user();
+
         /** @var User $user */
-        $this->logService->log(new AccountPasswordChangeEvent(
-            actor: $user,
-            target: $user,
-            data: [
+        $this->logService->log((new AccountPasswordChangeEvent())
+            ->asUpdate()
+            ->withActor($loggedinUser)
+            ->withTarget($user)
+            ->withSource(config('app.name'))
+            ->withData([
                 'user_id' => $user->id
-            ],
-            actionCode: GeneralLogEvent::AC_UPDATE,
-            allowedAdminView: false,
-            failed: false,
-            source: config('app.name')
-        ));
+            ]));
 
         return redirect("/");
     }
@@ -398,6 +427,17 @@ class UserController extends BaseController
         ]);
         $user->save();
 
+        $this->logService->log((new AccountChangeLogEvent())
+            ->asExecute()
+            ->withActor($loggedInUser)
+            ->withTarget($user)
+            ->withSource(config('app.name'))
+            ->withEventCode(AccountChangeLogEvent::EVENTCODE_RESET)
+            ->withData([
+                'user_id' => $user->id,
+                '2fa_reset' => true,
+            ]));
+
         Session::put('fresh2fa', true);
 
         return view('users.edit')
@@ -440,6 +480,17 @@ class UserController extends BaseController
         $user->onboarded = false;
         $user->save();
 
+        $this->logService->log((new AccountChangeLogEvent())
+            ->asExecute()
+            ->withActor($loggedInUser)
+            ->withTarget($user)
+            ->withSource(config('app.name'))
+            ->withEventCode(AccountChangeLogEvent::EVENTCODE_RESET)
+            ->withData([
+                'user_id' => $user->id,
+                'password_reset' => true,
+            ]));
+
         Session::put('password', $password);
 
         return view('users.edit')
@@ -480,6 +531,21 @@ class UserController extends BaseController
             "job_type" => "reset_credentials"
         ]);
         Log::info("Created new account job to request password change");
+
+        $this->logService->log((new AccountRequestEvent())
+            ->asExecute()
+            ->withActor($user)
+            ->withTarget($user)
+            ->withSource(config('app.name'))
+            ->withData([
+                'user_id' => $user->id,
+                "user_table" => "administrators",
+                "job_type" => "reset_credentials"
+            ])
+            ->withPiiData([
+                'email' => $user->email,
+            ]));
+
 
         return redirect()->route("login")
             ->with('success', __('Password request sent if user is valid'));

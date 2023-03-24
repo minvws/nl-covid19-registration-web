@@ -71,12 +71,6 @@ INSPECTIONS_PUBLIC_KEY=
 # IDLE_TIMER=300                        # Start checking for notification after 5 minutes idle
 # IDLE_POLLING=30                       # Poll for notifications every 30 seconds
 
-CERTIFICATE_HSM_TEST=                   # X509 certificate unit testing (file)
-KEY_HSM_TEST=                           # RSA private key (file)
-
-CERTIFICATE_YUBI_TEST=                  # X509 certificate unit testing (file)
-KEY_YUBI_TEST=                          # RSA private key (file)
-
 UZI_DOMAIN=                             # domain of UZI pas
 
 # Set to true when you want the admin to be able to log in multiple sessions at once. For testing only.

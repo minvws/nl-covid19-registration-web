@@ -2,15 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature;
+namespace Tests\Feature\Http\Controllers;
 
 use App\Models\Dossier;
 use App\Models\Organisation;
-use Config;
-use Illuminate\Support\Facades\Route;
-use Tests\TestCase;
 use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Route;
+use Tests\Feature\TestCase;
 
 /**
  * Class DossierControllerTest.
@@ -18,7 +17,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
  */
 class DossierControllerTest extends TestCase
 {
-    use RefreshDatabase;
     use WithFaker;
 
     private const FEATURE_FLAG_ENABLED = [
@@ -34,6 +32,13 @@ class DossierControllerTest extends TestCase
         'dossier/import' => false,
         'dossier' => false
     ];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->createCertificateRecipients();
+    }
 
     public function testCreateDossierWhenFeatureFlagDisabled(): void
     {

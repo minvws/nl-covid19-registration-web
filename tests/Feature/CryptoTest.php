@@ -7,12 +7,9 @@ namespace Tests\Feature;
 use App\Models\Organisation;
 use App\Models\User;
 use App\Models\Vaccination;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Config;
 use SodiumException;
-use Tests\TestCase;
 
 /**
  * Class CryptoTest.
@@ -21,8 +18,14 @@ use Tests\TestCase;
  */
 class CryptoTest extends TestCase
 {
-    use RefreshDatabase;
     use WithFaker;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->createCertificateRecipients();
+    }
 
     /**
      * Check the used pubkey fingerprints are stored in vaccination.
@@ -30,7 +33,6 @@ class CryptoTest extends TestCase
      */
     public function testVaccinationKeyIds(): void
     {
-        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = $this->setupUser();
         $response = $this->actingAs($user)
             ->call('post', '/vaccinations', [
@@ -87,7 +89,6 @@ class CryptoTest extends TestCase
      */
     public function testVaccinationYubiEncryptedJsonArray(): void
     {
-        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $source = base64_encode($this->faker->randomElement(['web', 'csv']));
         $type = base64_encode($this->faker->randomElement(['bsn', 'zorgnummer']));
         $bsn = base64_encode($this->faker->bankAccountNumber);
@@ -153,7 +154,9 @@ class CryptoTest extends TestCase
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_YUBI_TEST') . ' ' . env('CERTIFICATE_YUBI_TEST');
+        $cmd = 'openssl cms -decrypt -inform PEM -inkey '
+            . $this->getCertificateKeyPath('hsm') . ' '
+            . $this->getCertificateKeyPath('yubi');
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         $this->assertTrue(is_resource($process));
         fwrite($pipes[0], $vaccination->registration);
@@ -203,7 +206,6 @@ class CryptoTest extends TestCase
      */
     public function testVaccinationEncryptedHsmJsonArray(): void
     {
-        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $source = base64_encode($this->faker->randomElement(['web', 'csv']));
         $type = base64_encode($this->faker->randomElement(['bsn', 'zorgnummer']));
         $bsn = base64_encode($this->faker->bankAccountNumber);
@@ -269,7 +271,9 @@ class CryptoTest extends TestCase
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_HSM_TEST') . ' ' . env('CERTIFICATE_HSM_TEST');
+        $cmd = 'openssl cms -decrypt -inform PEM -inkey '
+            . $this->getCertificateKeyPath('hsm') . ' '
+            . $this->getCertificateKeyPath('yubi');
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         $this->assertTrue(is_resource($process));
         fwrite($pipes[0], $vaccination->registration);

@@ -14,6 +14,7 @@ use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 
 /**
@@ -24,12 +25,6 @@ class PhysicianController extends BaseController
 {
     use ValidatesRequests;
 
-    /**
-     * RequestController constructor.
-     *
-     * @param DtoService $dtoService
-     * @param HmacService $hmacService
-     */
     public function __construct(
         protected DtoService $dtoService,
         protected HmacService $hmacService

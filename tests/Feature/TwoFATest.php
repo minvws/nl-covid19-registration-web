@@ -6,9 +6,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Services\Google2FA;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
 
 /**
  * Class TwoFATest.
@@ -18,7 +16,6 @@ use Tests\TestCase;
  */
 class TwoFATest extends TestCase
 {
-    use RefreshDatabase;
     use WithFaker;
 
     /**

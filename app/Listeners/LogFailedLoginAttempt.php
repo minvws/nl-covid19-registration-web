@@ -39,18 +39,16 @@ class LogFailedLoginAttempt
             'ip_address' => request()->ip()
         ]);
 
-        $this->logService->log(new UserLoginLogEvent(
-            actor: null,
-            data: [
+        $this->logService->log((new UserLoginLogEvent())
+            ->asExecute()
+            ->withFailed(true, $user?->id ? 'invalid_password' : 'invalid_email')
+            ->withSource(config('app.name'))
+            ->withData([
                 'user_id' => $user?->id,
                 'user_is_admin' => $user?->is_admin,
                 'user_email' => $user?->email ?? $event->credentials['email'],
                 'partial_password_hash' => substr(hash("sha256", $event->credentials['password']), 0, 16),
-            ],
-            failed: true,
-            source: config('app.name'),
-            failedReason: $user?->id ? 'invalid_password' : 'invalid_email',
-        ));
+            ]));
     }
 
     protected function getLoginUser(Failed $event): ?User

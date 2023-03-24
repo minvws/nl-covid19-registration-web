@@ -53,17 +53,16 @@ class Active
             'ip_address' => request()->ip()
         ]);
 
-        $this->logService->log(new UserLoginLogEvent(
-            actor: $user,
-            data: [
+        $this->logService->log((new UserLoginLogEvent())
+            ->asExecute()
+            ->withActor($user ?? new User())
+            ->withFailed(true, "inactive user")
+            ->withSource(config('app.name'))
+            ->withData([
                 'user_id' => $user?->id,
                 'user_is_admin' => $user?->is_admin,
                 'user_email' => $user?->email,
-            ],
-            failed: true,
-            source: config('app.name'),
-            failedReason: "inactive"
-        ));
+            ]));
 
         abort(424, 'Access denied');
     }

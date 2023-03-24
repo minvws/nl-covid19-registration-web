@@ -2,16 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature;
+namespace Tests\Feature\Http\Controllers\Api;
 
-use Illuminate\Support\Facades\Config;
-use Tests\TestCase;
-use App\Models\Vaccination;
-use MinVWS\PUZI\UziConstants;
-use Illuminate\Support\Carbon;
 use App\Models\UserNotification;
+use App\Models\Vaccination;
 use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Config;
+use MinVWS\PUZI\UziConstants;
+use Tests\Feature\TestCase;
 
 /**
  * Class VaccinationApiControllerTest.
@@ -19,7 +18,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
  */
 class VaccinationApiControllerTest extends TestCase
 {
-    use RefreshDatabase;
     use WithFaker;
 
     protected function setUp(): void
@@ -29,6 +27,7 @@ class VaccinationApiControllerTest extends TestCase
         parent::setUp();
 
         $this->updateUziConfig();
+        $this->createCertificateRecipients();
     }
 
     public function testGetPubKey(): void
@@ -41,7 +40,7 @@ class VaccinationApiControllerTest extends TestCase
             [],
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
-                "SSL_CLIENT_CERT" => file_get_contents(__DIR__ . '/cert/uzi-correct.cert'),
+                "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
                 "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
             ]
         );
@@ -69,7 +68,7 @@ class VaccinationApiControllerTest extends TestCase
             [],
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
-                "SSL_CLIENT_CERT" => file_get_contents(__DIR__ . '/cert/uzi-correct.cert'),
+                "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
             ]
         );
 
@@ -94,7 +93,7 @@ class VaccinationApiControllerTest extends TestCase
             [],
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
-                "SSL_CLIENT_CERT" => file_get_contents(__DIR__ . '/cert/uzi-correct.cert'),
+                "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
                 "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
             ]
         );
@@ -122,7 +121,7 @@ class VaccinationApiControllerTest extends TestCase
             [],
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
-                "SSL_CLIENT_CERT" => file_get_contents(__DIR__ . '/cert/uzi-incorrect.cert'),
+                "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-incorrect.cert'),
                 "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
             ]
         );
@@ -152,7 +151,7 @@ class VaccinationApiControllerTest extends TestCase
             [],
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
-                "SSL_CLIENT_CERT" => file_get_contents(__DIR__ . '/cert/uzi-correct.cert'),
+                "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
                 "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
             ]
         );
@@ -195,7 +194,7 @@ class VaccinationApiControllerTest extends TestCase
             [],
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
-                "SSL_CLIENT_CERT" => file_get_contents(__DIR__ . '/cert/uzi-correct.cert'),
+                "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
                 // Sending a new public key to the api
                 "HTTP_X_PUBKEY" => sodium_bin2hex(sodium_crypto_box_publickey($keypair)),
             ]
@@ -254,7 +253,7 @@ class VaccinationApiControllerTest extends TestCase
             [],
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
-                "SSL_CLIENT_CERT" => file_get_contents(__DIR__ . '/cert/uzi-correct.cert'),
+                "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
             ]
         );
         $response->assertStatus(403);
@@ -284,7 +283,7 @@ class VaccinationApiControllerTest extends TestCase
             [],
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
-                "SSL_CLIENT_CERT" => file_get_contents(__DIR__ . '/cert/uzi-correct.cert'),
+                "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
                 "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
             ]
         );

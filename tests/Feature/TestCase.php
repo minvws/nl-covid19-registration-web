@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\Config;
 use SodiumException;
 use Tests\CreatesApplication;
 use Tests\traits\CertificateHelper;
@@ -21,7 +22,14 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        $this->createCertificates();
+        $this->setupCrypto();
+    }
+
+    protected function tearDown(): void
+    {
+        $this->teardownCertificateRecipients();
+
+        parent::tearDown();
     }
 
     /**
@@ -53,5 +61,16 @@ abstract class TestCase extends BaseTestCase
         );
         sodium_memzero($value);
         return $plain;
+    }
+
+    protected function setupCrypto(): void
+    {
+        Config::set('crypto.local_key', random_bytes(SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
+
+        $keyPair = sodium_crypto_box_keypair();
+        $publicKey = base64_encode(sodium_crypto_box_publickey($keyPair));
+        $privateKey = base64_encode(sodium_crypto_box_secretkey($keyPair));
+
+        Config::set('crypto.pubkey_client', $publicKey);
     }
 }

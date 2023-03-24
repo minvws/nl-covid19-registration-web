@@ -8,14 +8,11 @@ use App\Models\LoginActivity;
 use App\Models\User;
 use App\Services\UziPilot\UziPilotLoginCallbackHandler;
 use App\Services\UziPilot\UziPilotResponse;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Auth;
-use Tests\TestCase;
 
 class LoginActivityTest extends TestCase
 {
-    use RefreshDatabase;
     use WithFaker;
 
     /**

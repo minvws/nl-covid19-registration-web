@@ -32,7 +32,7 @@ class BagServiceTest extends TestCase
         $this->mock->append(
             new Response(404, [], ''),
             new Response(204, [], ''),
-            new Response(200, [], file_get_contents(__DIR__ . "/../../../fixtures/__bag_response-001.json")),
+            new Response(200, [], file_get_contents(base_path() . "/tests/fixtures/__bag_response-001.json")),
         );
 
         // 400 responses
@@ -64,8 +64,8 @@ class BagServiceTest extends TestCase
         $service = $this->createService();
 
         $this->mock->append(
-            new Response(200, [], file_get_contents(__DIR__ . "/../../../fixtures/__bag_response-001.json")),
-            new Response(200, [], file_get_contents(__DIR__ . "/../../../fixtures/__bag_response-002.json")),
+            new Response(200, [], file_get_contents(base_path() . "/tests/fixtures/__bag_response-001.json")),
+            new Response(200, [], file_get_contents(base_path() . "/tests/fixtures/__bag_response-002.json")),
             new Response(204, [], ''),
         );
 

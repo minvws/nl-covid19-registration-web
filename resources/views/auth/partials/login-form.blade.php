@@ -37,7 +37,7 @@
 
                 @if (! App\Services\OidcFactory::isHealthy())
                 <div class="warning" role="group" aria-label="{{__("warning")}}">
-                    <span>@lang('Warning: DigiD might be unavailable at this moment')</span>
+                    <span>@lang('Warning: DigiD might be unavailable at this moment.')</span>
                 </div>
                 @endif
 

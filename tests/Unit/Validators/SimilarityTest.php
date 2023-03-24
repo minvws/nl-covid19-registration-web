@@ -7,12 +7,20 @@ namespace Tests\Unit\Validators;
 use App\Models\User;
 use App\Validators\Similarity;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Validation\Validator;
 use Mockery;
 use Tests\TestCase;
 
 class SimilarityTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Config::set('crypto.local_key', random_bytes(SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
+    }
+
     public function correctProvider(): array
     {
         return [

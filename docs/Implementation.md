@@ -16,9 +16,6 @@ IDLE_TIMEOUT=7200       # Logout session after two hours
 IDLE_COUNTDOWN=30       # Notify about logging out for 30 seconds
 IDLE_TIMER=300          # Start checking for notification after 5 minutes idle
 IDLE_POLLING=30         # Poll for notifications every 30 seconds
-
-CERTIFICATE_TEST=       # X509 certificate unit testing (file)
-KEY_TEST=               # RSA private key (file)
 ```
 
 ## Gebruiker types

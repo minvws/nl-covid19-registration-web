@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Services;
+namespace Tests\Feature\Services;
 
 use App\Models\User;
 use App\Models\UziWhitelist;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\Request;
 use App\Services\UziPasService;
+use Illuminate\Http\Request;
 use MinVWS\PUZI\Exceptions\UziException;
 use MinVWS\PUZI\UziConstants;
 use MinVWS\PUZI\UziReader;
 use MinVWS\PUZI\UziValidator;
-use Tests\TestCase;
+use RuntimeException;
+use Tests\Feature\TestCase;
 
 /**
  * Class UziServiceTest.
@@ -22,8 +22,6 @@ use Tests\TestCase;
  */
 class UziServiceTest extends TestCase
 {
-    use RefreshDatabase;
-
     public function testCheckRequestHasNoCert(): void
     {
         $service = $this->getService(true);
@@ -69,7 +67,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-001-no-valid-uzi-data.cert'));
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-001-no-valid-uzi-data.cert'));
 
         $service->getUserFromUzi($request);
     }
@@ -83,7 +81,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-002-invalid-san.cert'));
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-002-invalid-san.cert'));
 
         $service->getUserFromUzi($request);
     }
@@ -97,7 +95,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-003-invalid-othername.cert'));
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-003-invalid-othername.cert'));
 
         $service->getUserFromUzi($request);
     }
@@ -111,10 +109,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set(
-            'SSL_CLIENT_CERT',
-            file_get_contents(__DIR__ . '/certs/mock-004-othername-without-ia5string.cert')
-        );
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-004-othername-without-ia5string.cert'));
 
         $service->getUserFromUzi($request);
     }
@@ -128,10 +123,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set(
-            'SSL_CLIENT_CERT',
-            file_get_contents(__DIR__ . '/certs/mock-005-incorrect-san-data.cert')
-        );
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-005-incorrect-san-data.cert'));
 
         $service->getUserFromUzi($request);
     }
@@ -145,10 +137,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set(
-            'SSL_CLIENT_CERT',
-            file_get_contents(__DIR__ . '/certs/mock-006-incorrect-san-data.cert')
-        );
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-006-incorrect-san-data.cert'));
 
         $service->getUserFromUzi($request);
     }
@@ -162,7 +151,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-008-invalid-version.cert'));
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-008-invalid-version.cert'));
 
         $service->getUserFromUzi($request);
     }
@@ -176,7 +165,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-009-invalid-types.cert'));
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-009-invalid-types.cert'));
 
         $service->getUserFromUzi($request);
     }
@@ -190,7 +179,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-010-invalid-roles.cert'));
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-010-invalid-roles.cert'));
 
         $service->getUserFromUzi($request);
     }
@@ -201,7 +190,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-011-correct.cert'));
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-011-correct.cert'));
 
         $user = $service->getUserFromUzi($request);
         $this->assertEquals("12345678@uzi.pas", $user->email);
@@ -214,7 +203,7 @@ class UziServiceTest extends TestCase
 
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-012-correct-admin.cert'));
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-012-correct-admin.cert'));
 
         $user = $service->getUserFromUzi($request);
         $this->assertEquals("11111111@uzi.pas", $user->email);
@@ -245,7 +234,7 @@ class UziServiceTest extends TestCase
         // based on uzi number
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $request->server->set('SSL_CLIENT_CERT', file_get_contents(__DIR__ . '/certs/mock-013-whitelist.cert'));
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-013-whitelist.cert'));
 
         $user = $service->getUserFromUzi($request);
         $this->assertEquals("12345678@uzi.pas", $user->email);
@@ -254,8 +243,7 @@ class UziServiceTest extends TestCase
         // based on subscriber number
         $request = new Request();
         $request->server->set('SSL_CLIENT_VERIFY', "SUCCESS");
-        $content = file_get_contents(__DIR__ . '/certs/mock-014-whitelist-subscriber.cert');
-        $request->server->set('SSL_CLIENT_CERT', $content);
+        $request->server->set('SSL_CLIENT_CERT', $this->getCertificate('mock-014-whitelist-subscriber.cert'));
 
         $user = $service->getUserFromUzi($request);
         $this->assertEquals("11223344@uzi.pas", $user->email);
@@ -282,5 +270,20 @@ class UziServiceTest extends TestCase
         $validator = new UziValidator($reader, $strict_ca_check, $allowed_types, $allowed_roles);
 
         return new UziPasService($reader, $validator, $admin_roles);
+    }
+
+    protected function getCertificate(string $certificateName): string
+    {
+        $fileName = base_path('tests/fixtures/uzi/certs/' . $certificateName);
+        if (!file_exists($fileName)) {
+            throw new RuntimeException("Certificate file not found: " . $fileName);
+        }
+
+        $content = file_get_contents($fileName);
+        if ($content === false) {
+            throw new RuntimeException("Could not read certificate file: " . $fileName);
+        }
+
+        return $content;
     }
 }

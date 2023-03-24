@@ -4,11 +4,8 @@ Library     ${CURDIR}/../lib/crypto_helpers.py
 
 * Keywords *
 I decrypt the CMS message
-    ${command}          Set Variable        echo '${ENCRYPTED_CMS}' | openssl cms -decrypt -aes-256-cbc -inform pem -inkey hsm.key
-    Run Process         ${command}          shell=True          alias=decrypt_cms
-    ${stdout}           ${stderr}           Get Process Result  decrypt_cms  stdout=True  stderr=True
-    Should Be Empty     ${stderr}           Error decrypting CMS blob in Robot Framework: ${stderr}.
-    ${DECRYPTED_JSON}   Evaluate            json.loads($stdout)
+    # TODO: Add KEY_HSM_TEST as argument
+    ${DECRYPTED_JSON}   Decrypt CMS Message to JSON    ${ENCRYPTED_CMS}    secrets/hsm.key
 
     Log Dictionary      ${DECRYPTED_JSON}
     Log List            ${DECRYPTED_JSON.keys()}
@@ -55,3 +52,16 @@ I decrypt and validate all CMS values
     # ${DECR_STREET}      Decrypt Json Value      ${DECRYPTED_JSON["street_name"]}
     # ${DECR_BOOSTER}     Decrypt Json Value      ${DECRYPTED_JSON["vaccination_booster"]}
     # ${DECR_ZORGNUMMER}  Decrypt Json Value      ${DECRYPTED_JSON["zorgnummer"]}
+
+Decrypt CMS Message to JSON
+    [Arguments]    ${ENCRYPTED_CMS}    ${PRIVATE_KEY_PATH}
+    [Documentation]    Decrypts a CMS message to JSON using the private key at the given path.
+    ...                The CMS message is expected to be in PEM format.
+
+    ${command}          Set Variable        echo '${ENCRYPTED_CMS}' | openssl cms -decrypt -aes-256-cbc -inform pem -inkey ${PRIVATE_KEY_PATH}
+    Run Process         ${command}          shell=True          alias=decrypt_cms
+    ${stdout}           ${stderr}           Get Process Result  decrypt_cms  stdout=True  stderr=True
+    Should Be Empty     ${stderr}           Error decrypting CMS blob in Robot Framework: ${stderr}.
+    ${DECRYPTED_JSON}   Evaluate            json.loads($stdout)
+    [Return]            ${DECRYPTED_JSON}
+

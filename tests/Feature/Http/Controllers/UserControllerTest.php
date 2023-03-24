@@ -2,23 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature;
+namespace Tests\Feature\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
-use Tests\TestCase;
+use Tests\Feature\TestCase;
 
 /**
  * Class UserTest.
  *
  * @author annejan@noprotocol.nl
  */
-class UserTest extends TestCase
+class UserControllerTest extends TestCase
 {
-    use RefreshDatabase;
     use WithFaker;
 
     /**
@@ -71,6 +69,7 @@ class UserTest extends TestCase
     public function testUserStore(): void
     {
         $user = $this->setupUser(['is_admin' => true]);
+
         $response = $this
             ->actingAs($user)
             ->call('post', '/users', [

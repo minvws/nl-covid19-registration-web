@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
-
 /**
  * Class RateLimitTest.
  *
@@ -14,8 +11,6 @@ use Tests\TestCase;
  */
 class RateLimitTest extends TestCase
 {
-    use RefreshDatabase;
-
     /**
      * @return void
      */

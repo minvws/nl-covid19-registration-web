@@ -6,15 +6,12 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\InspectionRequestController;
 use App\Models\InspectionRequest;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
-use Tests\TestCase;
-use Config;
 
 final class InspectionRequestTest extends TestCase
 {
-    use RefreshDatabase;
     use WithFaker;
 
     private const FEATURE_FLAG_ENABLED = [
@@ -26,6 +23,12 @@ final class InspectionRequestTest extends TestCase
     {
         parent::setUp();
 
+        $keypair = sodium_crypto_box_keypair();
+        Config::set("crypto.inspections_key", sodium_crypto_box_secretkey($keypair));
+        Config::set("crypto.inspections_public_key", sodium_crypto_box_publickey($keypair));
+
+        $this->createCertificateRecipients();
+
         $this->registerRoutes();
     }
 
@@ -34,13 +37,9 @@ final class InspectionRequestTest extends TestCase
      */
     public function storesInspectionRequest(): void
     {
-        $this->markTestSkipped('NOT WORKING WITH DB SCHEMA');
+        $this->markTestSkipped('This test is skipped because public_key column does not exists. See issue #1298.');
 
         Config::set('feature-flag', self::FEATURE_FLAG_ENABLED);
-        Config::set(
-            'crypto.certificates_recipients',
-            [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]
-        );
 
         $user = $this->setupUser(['is_admin' => true, "is_auditor" => true]);
 

@@ -46,16 +46,15 @@ class StoreLastLogin
         $user->save();
 
         /** @var User $user */
-        $this->logService->log(new UserLoginLogEvent(
-            actor: $user,
-            data: [
+        $this->logService->log((new UserLoginLogEvent())
+            ->asExecute()
+            ->withActor($user)
+            ->withSource(config('app.name'))
+            ->withData([
                 'user_id' => $user->id,
                 'user_is_admin' => $user->is_admin,
                 'user_has_inactive_admin' => !$user->hasActiveAdmin(),
                 'user_email' => $user->email,
-            ],
-            failed: false,
-            source: config('app.name')
-        ));
+            ]));
     }
 }

@@ -2,13 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit;
+namespace Tests\Feature\Models;
 
 use App\Models\User;
 use App\Models\Vaccination;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Config;
-use Tests\TestCase;
+use Tests\Feature\TestCase;
 
 /**
  * Class VaccinationTest.
@@ -17,16 +15,20 @@ use Tests\TestCase;
  */
 class VaccinationTest extends TestCase
 {
-    use RefreshDatabase;
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->createCertificateRecipients();
+    }
 
     /**
      * Store a vaccination.
      *
      * @return void
      */
-    public function testVaccinationCreate()
+    public function testVaccinationCreate(): void
     {
-        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = User::factory()->create();
         $this->be($user);
         $vaccination = Vaccination::create([
@@ -57,7 +59,6 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationEncryption()
     {
-        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = User::factory()->create();
         $this->be($user);
         $vaccination = Vaccination::create([
@@ -68,7 +69,9 @@ class VaccinationTest extends TestCase
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_HSM_TEST') . ' ' . env('CERTIFICATE_HSM_TEST');
+        $cmd = 'openssl cms -decrypt -inform PEM -inkey '
+            . $this->getCertificateKeyPath('hsm') . ' '
+            . $this->getCertificateKeyPath('yubi');
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         $this->assertTrue(is_resource($process));
         fwrite($pipes[0], $vaccination->registration);
@@ -89,7 +92,6 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationEncryptionYubi()
     {
-        Config::set("crypto.certificates_recipients", [env('CERTIFICATE_HSM_TEST'), env('CERTIFICATE_YUBI_TEST')]);
         $user = User::factory()->create();
         $this->be($user);
         $vaccination = Vaccination::create([
@@ -100,7 +102,9 @@ class VaccinationTest extends TestCase
             ["pipe", "w"],
             ["pipe", "w"],
         ];
-        $cmd = 'openssl cms -decrypt -inform PEM -inkey ' . env('KEY_YUBI_TEST') . ' ' . env('CERTIFICATE_YUBI_TEST');
+        $cmd = 'openssl cms -decrypt -inform PEM -inkey '
+            . $this->getCertificateKeyPath('hsm') . ' '
+            . $this->getCertificateKeyPath('yubi');
         $process = proc_open($cmd, $descriptor_spec, $pipes);
         $this->assertTrue(is_resource($process));
         fwrite($pipes[0], $vaccination->registration);

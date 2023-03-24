@@ -5,65 +5,9 @@ on:
     branches: [ main ]
 
 jobs:
-  main:
-    if: ${{ github.actor != 'dependabot[bot]' }}   # ignore the pull request which comes from user dependabot.
-    name: Create PR to update db schema
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-      - name: Checkout db
-        uses: actions/checkout@v3
-        with:
-          repository: minvws/nl-rdo-databases
-          ref: 'main'
-          token: ${{ secrets.REPO_READ_ONLY_TOKEN }}
-          path: './database/repo'
-      - name: Build database
-        run: |
-          find ./database/repo/frontend_db/v* -type f -name '*.sql' | sort -V | xargs cat > ./database/schema/pgsql-schema.sql
-          rm -rf ./database/repo
-      - name: Git diff
-        id: git
-        run: |
-          git_diff=$(git diff --ignore-space-change)
-          EOF=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
-          echo "git_diff<<$EOF" >> $GITHUB_OUTPUT
-          echo "$git_diff" >> $GITHUB_OUTPUT
-          echo "$EOF" >> $GITHUB_OUTPUT
-          if [[ "$git_diff" =~ "diff --git" ]]; then
-            echo "db_changes=true" >> $GITHUB_OUTPUT
-          else
-            echo "db_changes=false" >> $GITHUB_OUTPUT
-          fi
-      - name: Find Comment
-        uses: peter-evans/find-comment@v2
-        id: fc
-        with:
-          issue-number: ${{ github.event.pull_request.number }}
-          comment-author: 'github-actions[bot]'
-          body-includes: Database Changes
-      - name: Create comment
-        if: contains(steps.git.outputs.db_changes, 'true')
-        uses: peter-evans/create-or-update-comment@v2
-        with:
-          comment-id: ${{ steps.fc.outputs.comment-id }}
-          issue-number: ${{ github.event.pull_request.number }}
-          edit-mode: replace
-          body: |
-            ## Database Changes
-            ```diff
-            ${{ steps.git.outputs.git_diff }}
-            ```
-
-            ## Update db schema
-            Please run `make update-db-schema` locally to update the database schema.
-      - if: ${{ contains(steps.git.outputs.db_changes, 'false') && steps.fc.outputs.comment-id != '' }}
-        uses: actions/github-script@v6
-        with:
-          script: |
-            github.rest.issues.deleteComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              comment_id: ${{ steps.fc.outputs.comment-id }}
-            })
+  call-laravel-database-schema-changes-workflow:
+    uses: minvws/nl-rdo-vla-coordination/.github/workflows/laravel-database-schema-changes.yml@main
+    with:
+      database_folder_name: frontend_db
+    secrets:
+      repo_read_only_token: ${{ secrets.REPO_READ_ONLY_TOKEN }}

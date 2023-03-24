@@ -4,15 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
 class DisabledVaccinationApiControllerTest extends TestCase
 {
-    use RefreshDatabase;
-    use WithFaker;
-
     protected function setUp(): void
     {
         putenv('M2M_ENABLED=false');
@@ -36,7 +29,7 @@ class DisabledVaccinationApiControllerTest extends TestCase
             [],
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
-                "SSL_CLIENT_CERT" => file_get_contents(__DIR__ . '/cert/uzi-correct.cert'),
+                "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
                 "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
             ]
         );

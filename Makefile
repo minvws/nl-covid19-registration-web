@@ -74,8 +74,8 @@ create-env-file: ## Create .env file
 
 clean: ## Clean local certificates and data
 	@echo -n "This will clear your local certs and data. Are you sure you want to do this? [y/N] " && read ans && [ $${ans:-N} = y ]
-	rm ./env/hsm.pem
-	rm ./env/yubi.key
+	rm ./secrets/hsm.pem
+	rm ./secrets/yubi.key
 	php artisan migrate:fresh --seed
 
 start-dev:  ## Start local development setup
@@ -89,9 +89,9 @@ npm-install-and-build: ## Install npm dependencies and build frontend assets
 	npm run build
 
 generate-keys-dev: ## Generate key dev
-	mkdir -p env
-	openssl req -new -x509 -subj /CN=Ontvanger -keyout env/hsm.key -out env/hsm.pem -nodes
-	openssl req -new -x509 -subj /CN=Ontvanger -keyout env/yubi.key -out env/yubi.pem -nodes
+	mkdir -p secrets
+	openssl req -new -x509 -subj /CN=Ontvanger -keyout secrets/hsm.key -out secrets/hsm.pem -nodes
+	openssl req -new -x509 -subj /CN=Ontvanger -keyout secrets/yubi.key -out secrets/yubi.pem -nodes
 	php artisan dev:generate-keys
 
 serve-dev:  ## Start the local development server
@@ -146,7 +146,7 @@ update-db-schema: ## Update database schema
 	echo "Done"
 
 sail-test: ## Run tests in Sail
-	vendor/bin/sail test --env=sail-testing
+	vendor/bin/sail test
 
 help: ## Display available commands
 	echo "Available make commands:"

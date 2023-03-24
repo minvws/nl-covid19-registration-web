@@ -5,13 +5,10 @@ declare(strict_types=1);
 namespace Tests\Feature\Http\Controllers\Api;
 
 use App\Models\LoginActivity;
-use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Carbon;
 
 class LoginStatsControllerTest extends LoginStatsControllerTestCase
 {
-    use WithFaker;
-
     protected bool $statsEnabled = true;
 
     public function testLoginStatsEndpointWorksWithEmptyResult(): void

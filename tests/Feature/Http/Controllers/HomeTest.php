@@ -2,21 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature;
+namespace Tests\Feature\Http\Controllers;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Support\Facades\Auth;
-use Tests\TestCase;
+use Tests\Feature\TestCase;
 
 /**
  * Class HomeTest.
  */
 class HomeTest extends TestCase
 {
-    use RefreshDatabase;
-    use WithFaker;
-
     /**
      * test home page is visible.
      * @dataProvider isAdminDataset
@@ -28,9 +22,9 @@ class HomeTest extends TestCase
             'active' => true,
         ]);
 
-        Auth::login($user);
-
-        $response = $this->get(route('home'));
+        $response = $this
+            ->be($user)
+            ->get(route('home'));
 
         $response->assertOk()
             ->assertSeeText(__('Logout'));

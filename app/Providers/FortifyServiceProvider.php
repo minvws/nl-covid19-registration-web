@@ -8,11 +8,13 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Http\Responses\FailedTwoFactorLoginResponse;
 use App\Models\LoginActivity;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Fortify\Contracts\FailedTwoFactorLoginResponse as FailedTwoFactorLoginResponseContract;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider as TwoFactorAuthenticationProviderContract;
 use Laravel\Fortify\Fortify;
 use App\Http\Responses\LoginResponse;
@@ -71,6 +73,11 @@ class FortifyServiceProvider extends ServiceProvider
                 return $user;
             }
         });
+
+        $this->app->singleton(
+            FailedTwoFactorLoginResponseContract::class,
+            FailedTwoFactorLoginResponse::class
+        );
 
         $this->app->singleton(
             TwoFactorLoginResponseContract::class,

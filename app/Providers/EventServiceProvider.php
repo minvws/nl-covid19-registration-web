@@ -6,10 +6,12 @@ namespace App\Providers;
 
 use App\Listeners\CreateMigrationsTableAfterSchemaLoadedListener;
 use App\Listeners\LogFailedLoginAttempt;
+use App\Listeners\LogLogoutEvent;
 use App\Listeners\SingleSession;
 use App\Listeners\StoreLastLogin;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Logout;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Database\Events\SchemaLoaded;
@@ -31,6 +33,9 @@ class EventServiceProvider extends ServiceProvider
         ],
         Failed::class => [
             LogFailedLoginAttempt::class,
+        ],
+        Logout::class => [
+            LogLogoutEvent::class,
         ],
         Login::class => [
             SingleSession::class,

@@ -76,18 +76,10 @@ jobs:
       run: cp -n .env.robot .env
     - name: Generate key
       run: php artisan key:generate
+    - name: Generate development keys
+      run: make generate-keys-dev
     - name: Directory Permissions
       run: chmod -R 777 storage bootstrap/cache
-    - name: Create dist folder and dummy files
-      run: mkdir dist/js && touch dist/js/app.js
-    - name: Generate x509 keypair
-      run: openssl req -new -x509 -subj /CN=Ontvanger -keyout ontvanger.key -out ontvanger.pem -nodes
-    - name: Generate x509 keypair (hsm)
-      run: openssl req -new -x509 -subj /CN=Ontvanger -keyout hsm.key -out hsm.pem -nodes
-    - name: Generate x509 keypair (yubi)
-      run: openssl req -new -x509 -subj /CN=Ontvanger -keyout yubi.key -out yubi.pem -nodes
-    - name: Generate keypair (ec)
-      run: touch ec.priv ec.pub && python tests/robot_framework/generate_ec.py
     - name: Setup node with caching for FE
       uses: actions/setup-node@v3
       with:
@@ -96,10 +88,11 @@ jobs:
     - name: Build FE
       run: npm ci && npm run build
     - name: Set EC env
-      run: echo "PUBKEY_CLIENT=$(cat ec.pub)" >> $GITHUB_ENV
+      run: echo "PUBKEY_CLIENT=$(cat secrets/ec.pub)" >> $GITHUB_ENV
     - name: Run Laravel Server
       env:
         APP_DEBUG: false
+        APP_ENV: production
         DB_CONNECTION: pgsql
         DB_HOST: 127.0.0.1
         DB_PORT: 5432
@@ -107,16 +100,7 @@ jobs:
         DB_USERNAME: postgres
         DB_PASSWORD: postgres
         DB_SSLMODE: prefer
-        PUBKEY_CLIENT: ${{ env.PUBKEY_CLIENT }}
         ZKVI_PUBKEY_CLIENT: ${{ env.PUBKEY_CLIENT }}
-        CERTIFICATE_TEST: ${{ github.workspace }}/ontvanger.pem
-        CERTIFICATE_HSM_TEST: ${{ github.workspace }}/hsm.pem
-        CERTIFICATE_YUBI_TEST: ${{ github.workspace }}/yubi.pem
-        RECIPIENT_CERTIFICATES: ${{ github.workspace }}/hsm.pem,${{ github.workspace }}/yubi.pem
-        KEY_HSM_TEST: ${{ github.workspace }}/hsm.key
-        KEY_YUBI_TEST: ${{ github.workspace }}/yubi.key
-        KEY_TEST: ${{ github.workspace }}/ontvanger.key
-        LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
         BAG_MOCK: true
         KVK_MOCK: true
         RATE_LIMIT_WEB_ENABLED: false
@@ -142,14 +126,6 @@ jobs:
         pip install -r tests/robot_framework/requirements.txt
         rfbrowser init
     - name: Execute tests (Robot Framework)
-      env:
-        OTP_SECRET_BRBA: ${{ secrets.OTP_SECRET_BRBA }}
-        USERNAME_BRBA: ${{ secrets.USERNAME_BRBA }}
-        PASSWORD_BRBA: ${{ secrets.PASSWORD_BRBA }}
-        OTP_CODE: ${{env.OTP_CODE}}
-        PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
-        ZKVI_PUBKEY_CLIENT: ${{ secrets.PUBKEY_CLIENT }}
-        LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
       run: |
         source ci_venv/bin/activate
         python -m robot -d tests/robot_framework/results -x outputxunit.xml -i CI -v headless:true tests/robot_framework

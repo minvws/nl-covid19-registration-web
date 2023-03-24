@@ -2,24 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit;
+namespace Tests\Feature\Models;
 
 use App\Models\GeneralNotification;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
-use Tests\TestCase;
+use Tests\Feature\TestCase;
 
-/**
- * Class GeneralNotificationTest.
- *
- * @author rick@rl-webdiensten.nl
- */
 class GeneralNotificationTest extends TestCase
 {
-    use RefreshDatabase;
-
     /**
      * Assert that notification is created.
      */

@@ -11,6 +11,7 @@ use App\Services\Signup\DtoService;
 use App\Services\Signup\HmacService;
 use App\Services\Signup\Kvk\KvkService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Config;
 use Mockery;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
@@ -31,6 +32,13 @@ class DtoServiceTest extends TestCase
      * @var HmacService|Mockery\LegacyMockInterface|Mockery\MockInterface
      */
     protected $cryptoMock;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Config::set('crypto.local_key', random_bytes(SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
+    }
 
     public function testCreateOrg()
     {

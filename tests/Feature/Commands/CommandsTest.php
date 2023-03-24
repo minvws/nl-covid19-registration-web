@@ -2,13 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature;
+namespace Tests\Feature\Commands;
 
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Artisan;
-use Tests\TestCase;
+use Tests\Feature\TestCase;
 
 /**
  * Class CommandsTest.
@@ -17,7 +16,6 @@ use Tests\TestCase;
  */
 class CommandsTest extends TestCase
 {
-    use RefreshDatabase;
     use WithFaker;
 
     /**

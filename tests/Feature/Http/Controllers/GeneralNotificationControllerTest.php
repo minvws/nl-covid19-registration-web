@@ -2,16 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature;
+namespace Tests\Feature\Http\Controllers;
 
 use App\Models\GeneralNotification;
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Feature\TestCase;
 
-class GeneralNotificationTest extends TestCase
+class GeneralNotificationControllerTest extends TestCase
 {
-    use RefreshDatabase;
-
     /**
      * Test mark resolved single message
      *

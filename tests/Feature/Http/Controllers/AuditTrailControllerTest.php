@@ -2,15 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature;
+namespace Tests\Feature\Http\Controllers;
 
 use App\Models\AuditTrailRequest;
 use App\Models\Organisation;
-use Config;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Feature\TestCase;
 
 /**
  * Class AuditTrailControllerTest.
@@ -18,9 +16,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
  */
 class AuditTrailControllerTest extends TestCase
 {
-    use RefreshDatabase;
-    use WithFaker;
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -29,12 +24,9 @@ class AuditTrailControllerTest extends TestCase
         Config::set("crypto.audits_key", sodium_crypto_box_secretkey($keypair));
         Config::set("crypto.audits_public_key", sodium_crypto_box_publickey($keypair));
 
-        $this->registerRoutes();
-    }
+        $this->createCertificateRecipients();
 
-    protected function tearDown(): void
-    {
-        parent::tearDown();
+        $this->registerRoutes();
     }
 
     public function testCreatePersonRequest()

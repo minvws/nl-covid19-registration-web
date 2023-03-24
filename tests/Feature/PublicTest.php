@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Http\Controllers\AssetController;
-use Tests\TestCase;
 
 class PublicTest extends TestCase
 {
