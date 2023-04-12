@@ -12,7 +12,7 @@ class PubkeyTest extends TestCase
     public function testPubkey()
     {
         $rule = new Pubkey();
-        $this->assertTrue($rule->passes("", config("crypto.pubkey_client")));
+        $this->assertTrue($rule->passes("", config("crypto.frontend_pubkey")));
         $this->assertFalse($rule->passes("", "not-a-key"));
     }
 }

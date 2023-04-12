@@ -18,7 +18,7 @@
                 autocomplete="off"
                 data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
                 data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}">
-                <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
+                <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.frontend_pubkey') }}">
                 <input type="hidden" name="zkviPubKey" id="zkviPubkey" value="{{ config('crypto.zkvi_pubkey_client') }}">
                 <input type="hidden" name="type" id="type" value="dossier">
                 <input type="hidden" name="validate_agb_code_route" value="{{ route('vaccinations.validate') }}">
@@ -304,20 +304,7 @@
                         </div>
                     </div>
 
-                    <fieldset class="required grouped-choice-list">
-                        <legend for="vaccination_number">{{ __('Vaccination') }}</legend>
-                        <div>
-                            <x-required />
-                            @foreach(range(1, config('vaccination-numbers.available')) as $vaccinationNumber)
-                                <x-vaccination-number-input :number="$vaccinationNumber" />
-                            @endforeach
-                            @foreach(range(1, config('vaccination-numbers.boosters_available')) as $vaccinationNumber)
-                                <x-vaccination-number-input :number="$vaccinationNumber" number-prefix="BS" :text="__('Booster')" />
-                            @endforeach
-                            <x-vaccination-number-input :number="0" :text="__('Unknown')" :checked="true"/>
-                            <x-input-error for="vaccination_number" id="vaccination_number_error" />
-                        </div>
-                    </fieldset>
+                    <x-vaccination-repeat-question-fieldset />
 
                     @if($user->organisation && $user->organisation->agb_code)
                         <input type="hidden" id="allow_agb_code" name="allow_agb_code" value="on">

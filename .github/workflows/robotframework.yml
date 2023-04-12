@@ -87,8 +87,6 @@ jobs:
         cache: 'npm'
     - name: Build FE
       run: npm ci && npm run build
-    - name: Set EC env
-      run: echo "PUBKEY_CLIENT=$(cat secrets/ec.pub)" >> $GITHUB_ENV
     - name: Run Laravel Server
       env:
         APP_DEBUG: false
@@ -100,7 +98,6 @@ jobs:
         DB_USERNAME: postgres
         DB_PASSWORD: postgres
         DB_SSLMODE: prefer
-        ZKVI_PUBKEY_CLIENT: ${{ env.PUBKEY_CLIENT }}
         BAG_MOCK: true
         KVK_MOCK: true
         RATE_LIMIT_WEB_ENABLED: false

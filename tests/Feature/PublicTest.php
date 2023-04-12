@@ -25,18 +25,6 @@ class PublicTest extends TestCase
      *
      * @return void
      */
-    public function testGetNoJs()
-    {
-        $response = $this->get('/js/app.js');
-
-        $response->assertStatus(302);
-    }
-
-    /**
-     * An other basic test example.
-     *
-     * @return void
-     */
     public function testGetNoPdf()
     {
         $pdf = reset(AssetController::$PDF);

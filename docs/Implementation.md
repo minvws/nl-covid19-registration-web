@@ -7,7 +7,7 @@ Configuratie staat in `.env` bestand of wordt via Apache Environment Variables v
 Product eigen configuratie parameters:
 ```dotenv
 
-PUBKEY_CLIENT=          # X25519 public key (string)
+FRONTEND_PUBKEY=          # X25519 public key (string)
 RECIPIENT_CERTIFICATES=  # X509 certificates recipients (full path to files, seperated by comma , )
 
 # OPTIONAL CONFIGURATION PARAMETERS

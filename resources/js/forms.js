@@ -20,8 +20,6 @@ import {
     forEachFormElement,
     removeRequiredFromInputIfHidden,
 } from "./forms-util";
-import { initAuditTrailFilters } from "./audit-trails";
-import { initializeInspectionRequestForm } from "./inspection-requests";
 import { initGeneralNotifications } from "./general-notifications";
 import stringSimilarity from "string-similarity";
 
@@ -252,21 +250,6 @@ async function submitRegisterVaccination(event) {
 export const initForms = async () => {
     // Check if there are forms on this page
     if (!document.querySelector("form")) return;
-
-    const inspectionRequestForm = document.querySelector(
-        "form#inspection_request"
-    );
-    if (inspectionRequestForm) {
-        inspectionRequestForm.addEventListener(
-            "submit",
-            submitRegisterVaccination
-        );
-        // Clear validation message on field when user changes it
-        inspectionRequestForm.addEventListener("input", function (event) {
-            setFieldValidation(event.target, "");
-        });
-        initializeInspectionRequestForm(inspectionRequestForm);
-    }
 
     // Add submit handler for register vaccination form
     let registerVaccinationForm = document.forms["register-vaccination"];
@@ -650,6 +633,41 @@ export const initForms = async () => {
         dossierForm.addEventListener("input", function (event) {
             setFieldValidation(event.target, "");
         });
+
+        // Fieldsets
+        const repeatVaccinationQuestionFieldset = dossierForm.querySelector(
+            "#repeat-vaccination-question-fieldset"
+        );
+
+        const vaccinationNumberFieldset = dossierForm.querySelector(
+            "#vaccination-number-fieldset"
+        );
+
+        const boosterNumberFieldset = dossierForm.querySelector(
+            "#booster-number-fieldset"
+        );
+
+        repeatVaccinationQuestionFieldset.addEventListener(
+            "input",
+            function (event) {
+                setOldRadioInput("vaccination_number", "");
+
+                const selectedType = event.target.value;
+                if (selectedType === "yes") {
+                    vaccinationNumberFieldset.classList.add("hidden");
+                    boosterNumberFieldset.classList.remove("hidden");
+                }
+                if (selectedType === "no") {
+                    vaccinationNumberFieldset.classList.remove("hidden");
+                    boosterNumberFieldset.classList.add("hidden");
+                }
+                if (selectedType === "unknown") {
+                    setOldRadioInput("vaccination_number", 0);
+                    vaccinationNumberFieldset.classList.add("hidden");
+                    boosterNumberFieldset.classList.add("hidden");
+                }
+            }
+        );
     }
 
     let dossierImportVaccinationForm = document.querySelector(
@@ -686,26 +704,6 @@ export const initForms = async () => {
             setFieldValidation(lotNumberField, "");
         });
     }
-
-    // Add audit trail request form
-    const auditTrailRequestForm = document.querySelector("#audit_trail_person");
-    if (auditTrailRequestForm) {
-        auditTrailRequestForm.addEventListener(
-            "submit",
-            submitRegisterVaccination
-        );
-    }
-
-    const auditTrailRegistrantRequestForm = document.querySelector(
-        "#audit_trail_registrant"
-    );
-    if (auditTrailRegistrantRequestForm) {
-        auditTrailRegistrantRequestForm.addEventListener(
-            "submit",
-            submitRegisterVaccination
-        );
-    }
-    initAuditTrailFilters();
 
     const showTempPassword = document.querySelector("#tempPasswordButton");
     if (showTempPassword) {

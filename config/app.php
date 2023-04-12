@@ -55,8 +55,6 @@ return [
     'feat_vaccination_create' => env('FEAT_VACCINATION_CREATE', false),
     'feat_vaccination_import' => env('FEAT_VACCINATION_IMPORT', env('FEAT_VACCINATION_CREATE', false)),
 
-    'feat_inspection_requests' => env('FEAT_INSPECTION_REQUESTS', false),
-
     /*
     |--------------------------------------------------------------------------
     | Support email
@@ -290,7 +288,6 @@ return [
         App\Providers\NotificationServiceProvider::class,
         App\Providers\VaccinationServiceProvider::class,
         App\Providers\DossierServiceProvider::class,
-        App\Providers\InspectionRequestProvider::class,
         App\Providers\GuzzleHttpClientServiceProvider::class,
         App\Providers\UziPilotConfigurationServiceProvider::class,
         App\Providers\GeneralNotificationServiceProvider::class,

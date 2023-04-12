@@ -29,7 +29,7 @@ I register a new vaccination
     Sleep  3s
     Take Screenshot     fullPage=True
 
-I check notifications    
+I check notifications
     Sleep  10s
     Go To                 ${base_url}/notifications
     Wait Until Network Is Idle
@@ -89,6 +89,8 @@ I create a dossier
     END
     Fill Text       id=date_of_vaccination      ${vacc_date}
     Fill Text       id=responsible_physician    ${agb_code}
+    Click           id=repeat-vaccination-no
+    Click           id=vaccination_number_1
     Click           id=submitDossier
 
 I see the dossier_id

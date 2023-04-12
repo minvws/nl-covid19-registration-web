@@ -17,7 +17,7 @@
 
             <form id="physician-request" class="horizontal-view default" method="POST" action="{{ route('signup.physician.confirm') }}" autocomplete="off">
                 @csrf
-                <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
+                <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.frontend_pubkey') }}">
                 <input type="hidden" name="errors" value="{{ $errors }}" />
                 <input type="hidden" name="organisation" value="{{ json_encode(old('organisation') ?? $organisation ?? []) }}" />
 

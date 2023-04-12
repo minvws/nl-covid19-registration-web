@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'inspection-requests/*' => env('FEAT_INSPECTION_REQUESTS') ?? false,
-    'inspection-requests' => env('FEAT_INSPECTION_REQUESTS') ?? false,
     'dossier/lookup' => env('FEAT_DOSSIER_LOOKUP', env('FEAT_DOSSIER_CREATE')) ?? false,
     'dossier/import' => env('FEAT_DOSSIER_IMPORT', env('FEAT_DOSSIER_CREATE')) ?? false,
     'dossier/create' => env('FEAT_DOSSIER_CREATE') ?? false,

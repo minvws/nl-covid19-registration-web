@@ -112,7 +112,7 @@ class VaccinationControllerTest extends TestCase
                 'selection_criterion' => base64_encode($this->faker->name),
                 'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'filename' => base64_encode('foo.csv'),
-                'pubkey' => config('crypto.pubkey_client'),
+                'pubkey' => config('crypto.frontend_pubkey'),
                 'js_detected' => "1",
             ]);
         $response->assertStatus(404);
@@ -165,7 +165,7 @@ class VaccinationControllerTest extends TestCase
                 'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'filename' => base64_encode('foo.csv'),
                 'dossier_id' => $dossier->dossier_id,
-                'pubkey' => config('crypto.pubkey_client'),
+                'pubkey' => config('crypto.frontend_pubkey'),
                 'js_detected' => "1",
             ]);
         $response->assertRedirect(route('vaccinations.dossier.create'))->assertSessionHasNoErrors();
@@ -222,7 +222,7 @@ class VaccinationControllerTest extends TestCase
                    'selection_criterion' => base64_encode($this->faker->name),
                    'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                    'filename' => base64_encode('foo.csv'),
-                   'pubkey' => config('crypto.pubkey_client'),
+                   'pubkey' => config('crypto.frontend_pubkey'),
                    'js_detected' => "0",
                ]);
         $response->assertSessionHasErrors('bsn');
@@ -262,7 +262,7 @@ class VaccinationControllerTest extends TestCase
                 'selection_criterion' => ($this->faker->name),
                 'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'filename' => base64_encode('foo.csv'),
-                'pubkey' => config('crypto.pubkey_client'),
+                'pubkey' => config('crypto.frontend_pubkey'),
                 'js_detected' => 1,
             ]);
         $response->assertRedirect('')
@@ -307,7 +307,7 @@ class VaccinationControllerTest extends TestCase
                 'island_code' => base64_encode("3001"),
                 'street_name' => base64_encode($this->faker->city),
                 'filename' => base64_encode('foo.csv'),
-                'pubkey' => config('crypto.pubkey_client'),
+                'pubkey' => config('crypto.frontend_pubkey'),
                 'js_detected' => "1",
             ]);
         $response->assertSessionDoesntHaveErrors();
@@ -350,7 +350,7 @@ class VaccinationControllerTest extends TestCase
                 'island_code' => base64_encode("3001"),
                 'street_name' => base64_encode($this->faker->city),
                 'filename' => base64_encode('foo.csv'),
-                'pubkey' => config('crypto.pubkey_client'),
+                'pubkey' => config('crypto.frontend_pubkey'),
                 'js_detected' => "1",
             ]);
         $vaccination = Vaccination::firstOrFail();
@@ -492,7 +492,7 @@ class VaccinationControllerTest extends TestCase
             'prefix_surname' => base64_encode($this->faker->name),
             'island_code' => base64_encode("3001"),
             'street_name' => base64_encode($this->faker->city),
-            'pubkey' => config('crypto.pubkey_client'),
+            'pubkey' => config('crypto.frontend_pubkey'),
             // Random number could return row number 0 which is not valid
             // Adding +1 here as a workaround
             'row_number' => base64_encode((string)($this->faker->randomNumber(3) + 1)),

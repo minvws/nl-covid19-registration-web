@@ -1,3 +1,5 @@
+import "../navigation";
+
 document.addEventListener("DOMContentLoaded", () => {
     if (!document.querySelector("form")) return;
 

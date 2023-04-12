@@ -33,16 +33,6 @@
                     </x-nav-item>
                     @endif
                     @endif
-                    @if(Auth::user()->is_auditor && config('app.mode') === 'ZKVI')
-                        <x-nav-item href="{{ route('audit-trail-request.index') }}" :active="request()->routeIs('audit-trail-request.*')">
-                            {{ __('Request logdata') }}
-                        </x-nav-item>
-                        @if(config('app.feat_inspection_requests'))
-                            <x-nav-item href="{{ route('inspection-requests.index') }}" :active="request()->routeIs('inspection-requests.*')">
-                                    {{ __('Inspection requests') }}
-                            </x-nav-item>
-                        @endif
-                    @endif
                     @if(config('app.mode') === 'BRBA')
                     <x-nav-item href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')">
                         {{ __('Additional documentation') }}

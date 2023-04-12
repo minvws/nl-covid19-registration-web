@@ -9,11 +9,11 @@ use Illuminate\Support\Facades\App;
 
 class GenerateKeys extends Command
 {
-    private const PUBKEY_CLIENT = 'PUBKEY_CLIENT';
-    private const LOCAL_KEY = 'LOCAL_KEY';
+    private const FRONTEND_PUBKEY = 'FRONTEND_PUBKEY';
+    private const DATABASE_AT_REST_KEY = 'DATABASE_AT_REST_KEY';
     private const RECIPIENT_CERTIFICATES = 'RECIPIENT_CERTIFICATES';
-    private const AUDITS_KEY = 'AUDITS_KEY';
-    private const AUDITS_PUBLIC_KEY = 'AUDITS_PUBLIC_KEY';
+    private const ZKVI_PUBKEY_CLIENT = 'ZKVI_PUBKEY_CLIENT';
+    private const BSN_MOCK_PRIVKEY = 'BSN_MOCK_PRIVKEY';
 
     /**
      * The name and signature of the console command.
@@ -63,22 +63,24 @@ class GenerateKeys extends Command
 
         $recipientCertificates = $hsmCertificatePath . "," . $yubiCertificatePath;
 
-        $keyPair = sodium_crypto_box_keypair();
-        $publicKey = base64_encode(sodium_crypto_box_publickey($keyPair));
-        $privateKey = base64_encode(sodium_crypto_box_secretkey($keyPair));
-        file_put_contents($this->rootDir . '/secrets/ec.pub', $publicKey);
-        file_put_contents($this->rootDir . '/secrets/ec.priv', $privateKey);
+        $frontendKeyPair = sodium_crypto_box_keypair();
+        $frontendPublicKey = base64_encode(sodium_crypto_box_publickey($frontendKeyPair));
+        $frontendPrivateKey = base64_encode(sodium_crypto_box_secretkey($frontendKeyPair));
+        file_put_contents($this->rootDir . '/secrets/frontend.pub', $frontendPublicKey);
+        file_put_contents($this->rootDir . '/secrets/frontend.priv', $frontendPrivateKey);
 
-        $auditsKeyPair = sodium_crypto_box_keypair();
-        $auditsPublicKey = base64_encode(sodium_crypto_box_publickey($auditsKeyPair));
-        $auditsPrivateKey = base64_encode(sodium_crypto_box_secretkey($auditsKeyPair));
+        $zkviKeyPair = sodium_crypto_box_keypair();
+        $zkviPublicKey = base64_encode(sodium_crypto_box_publickey($zkviKeyPair));
+        $zkviPrivateKey = base64_encode(sodium_crypto_box_secretkey($zkviKeyPair));
+
+        $databaseAtRestKey = base64_encode(random_bytes(SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
 
         $vars = [
-            self::LOCAL_KEY => $privateKey,
-            self::PUBKEY_CLIENT => $publicKey,
+            self::DATABASE_AT_REST_KEY => $databaseAtRestKey,
+            self::FRONTEND_PUBKEY => $frontendPublicKey,
             self::RECIPIENT_CERTIFICATES => $recipientCertificates,
-            self::AUDITS_KEY => $auditsPublicKey,
-            self::AUDITS_PUBLIC_KEY => $auditsPrivateKey,
+            self::ZKVI_PUBKEY_CLIENT => $zkviPublicKey,
+            self::BSN_MOCK_PRIVKEY => $zkviPrivateKey,
         ];
 
         file_put_contents(

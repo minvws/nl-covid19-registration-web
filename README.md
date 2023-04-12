@@ -168,15 +168,10 @@ In the pipeline we use: `make test-rf/ci` to run all tests tagged `ci`.
 ### Run tests against acceptance environments
 Prerequisites:
 Add 3 environment variables for every application to run the tests on acceptance environment (use your own credentials). For example:
-**CKVP**
-- USERNAME_CKVP
-- PASSWORD_CKVP
-- OTP_SECRET_CKVP
-
-**HKVI**
-- USERNAME_HKVI
-- PASSWORD_HKVI
-- OTP_SECRET_HKVI
+**BRBA**
+- USERNAME_BRBA
+- PASSWORD_BRBA
+- OTP_SECRET_BRBA
 
 To run the E2E tests on acceptance environment, use: `make test-rf/E2E`.
 

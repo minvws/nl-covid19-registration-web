@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Services\FeatureFlagging\FeatureFlaggingServiceInterface;
+use App\Services\FeatureFlagging\PathFeatureFlaggingService;
 use App\Services\VaccinationNumber\VaccinationNumberFormatter;
 use App\Services\VaccinationNumber\VaccinationNumberFormatterInterface;
 use Illuminate\Support\Facades\App;
@@ -48,5 +50,9 @@ class AppServiceProvider extends ServiceProvider
         Validator::extend('otp', 'App\Validators\OtpValidator@CheckOtp');
 
         App::singleton(VaccinationNumberFormatterInterface::class, VaccinationNumberFormatter::class);
+
+        $this->app->bind(FeatureFlaggingServiceInterface::class, function ($app) {
+            return new PathFeatureFlaggingService(config('feature-flag'));
+        });
     }
 }

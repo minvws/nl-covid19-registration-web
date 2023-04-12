@@ -32,7 +32,7 @@ trait HasClientSidePublicKey
      */
     private static function getClientSidePublicKey(): string
     {
-        $pubKeyClient = base64_decode(config('crypto.pubkey_client'), true);
+        $pubKeyClient = base64_decode(config('crypto.frontend_pubkey'), true);
         if ($pubKeyClient === false) {
             throw new RuntimeException("EC pubkey invalid");
         }

@@ -35,7 +35,7 @@ class Pubkey implements Rule
      */
     public function passes($attribute, $value)
     {
-        return $value === config('crypto.pubkey_client');
+        return $value === config('crypto.frontend_pubkey');
     }
 
     /**

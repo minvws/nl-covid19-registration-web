@@ -14,7 +14,6 @@ final class PathFeatureFlaggingServiceTest extends TestCase
         'users/*' => false,
         'users/{id}/*' => true,
         'vaccinations/create' => true,
-        'inspection-requests/store' => true,
         'notifications/*' => true,
     ];
 
@@ -73,7 +72,6 @@ final class PathFeatureFlaggingServiceTest extends TestCase
             'Matches wildcard at root' => ['users', false],
             'Nested wildcard match overrides root' => ['users/{id}/edit', true],
             'Matches wildcard nested' => ['notifications/fetch', true],
-            'No match defaults to not enabled' => ['inspection-requests', false],
         ];
     }
 }

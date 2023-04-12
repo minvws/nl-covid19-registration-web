@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Models\Casts\SmimeCast;
 use App\Models\Traits\HasClientSidePublicKey;
 use App\Models\Traits\HasServerSidePublicKey;
 use Eloquent;
@@ -61,7 +60,6 @@ class AccountRequest extends Model
     ];
 
     protected $casts = [
-        'registration' => SmimeCast::class,
     ];
 
     /**

@@ -113,7 +113,7 @@ class DossierControllerTest extends TestCase
             'location' => base64_encode($this->faker->name),
             'applicator_function' => base64_encode($this->faker->title),
             'selection_criterion' => base64_encode($this->faker->name),
-            'pubkey' => config('crypto.pubkey_client'),
+            'pubkey' => config('crypto.frontend_pubkey'),
         ];
     }
 

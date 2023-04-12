@@ -77,7 +77,6 @@ class LoadTestApplication extends Command
                 "name" => $faker->name,
                 "password" => Hash::make($faker->password),
                 "is_admin" => true,
-                "is_auditor" => false,
             ]);
             $user->onboarded = true;
             $user->active = true;

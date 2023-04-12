@@ -45,7 +45,6 @@ export const validTypes = Object.freeze([
     "dossier",
     "dossier-manual-input",
     "dossier_vaccination",
-    "audit-trail-person",
 ]);
 
 const yobPattern = /^(19|20)[0-9]{2}$/;
@@ -175,9 +174,6 @@ const messages = {
     ),
     base32: __(
         "Valid input includes 0-9 and A-Z. The last character may also be *, ~, $ or =."
-    ),
-    empty_inspection_request: __(
-        "Enter at least one filter in the inspection request form"
     ),
     vaccination_number: __(
         "vaccination_number should be between :min and :max",
@@ -496,28 +492,6 @@ const rulesByType = {
         surname: ["required", "string"],
         location: ["required", "string", "minLength:1", "maxLength:128"],
     }),
-    audit_trail_person: Object.assign(
-        {},
-        {
-            bsn: ["required", "numeric", "bsn"],
-            date_of_birth: ["required", "date_of_birth"],
-            surname: ["required"],
-        }
-    ),
-    audit_trail_registrant: Object.assign(
-        {},
-        {
-            registrant: ["required"],
-        }
-    ),
-    inspection_request: Object.assign(
-        {},
-        {
-            bsn: ["required", "bsn"],
-            date_of_birth: ["required", "date_of_birth"],
-            reason: ["required", "string"],
-        }
-    ),
 };
 
 /**

@@ -82,7 +82,6 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'admin' => \App\Http\Middleware\AdminsOnly::class,
-        'auditor' => \App\Http\Middleware\AuditorsOnly::class,
         '2fa' => \App\Http\Middleware\Requires2FA::class,
         'onboarded' => \App\Http\Middleware\Onboarded::class,
         'active' => \App\Http\Middleware\Active::class,

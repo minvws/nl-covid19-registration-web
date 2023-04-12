@@ -41,12 +41,12 @@ class VaccinationApiControllerTest extends TestCase
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
                 "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
-                "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
+                "HTTP_X_PUBKEY" => config("crypto.frontend_pubkey"),
             ]
         );
         $response->assertStatus(200);
         $response->assertJson([
-            "data" => config("crypto.pubkey_client"),
+            "data" => config("crypto.frontend_pubkey"),
             "errors" => []
         ]);
     }
@@ -94,7 +94,7 @@ class VaccinationApiControllerTest extends TestCase
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
                 "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
-                "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
+                "HTTP_X_PUBKEY" => config("crypto.frontend_pubkey"),
             ]
         );
 
@@ -122,7 +122,7 @@ class VaccinationApiControllerTest extends TestCase
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
                 "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-incorrect.cert'),
-                "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
+                "HTTP_X_PUBKEY" => config("crypto.frontend_pubkey"),
             ]
         );
 
@@ -152,7 +152,7 @@ class VaccinationApiControllerTest extends TestCase
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
                 "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
-                "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
+                "HTTP_X_PUBKEY" => config("crypto.frontend_pubkey"),
             ]
         );
 
@@ -230,7 +230,7 @@ class VaccinationApiControllerTest extends TestCase
             "GET",
             "/v1/notifications",
             [
-                "X-PUBKEY" => config("crypto.pubkey_client")
+                "X-PUBKEY" => config("crypto.frontend_pubkey")
             ],
             [],
             [],
@@ -284,7 +284,7 @@ class VaccinationApiControllerTest extends TestCase
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
                 "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
-                "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
+                "HTTP_X_PUBKEY" => config("crypto.frontend_pubkey"),
             ]
         );
         $response->assertStatus(200);
@@ -323,7 +323,7 @@ class VaccinationApiControllerTest extends TestCase
             'prefix_surname' => base64_encode($this->faker->name),
             'island_code' => base64_encode("3001"),
             'street_name' => base64_encode($this->faker->city),
-            'pubkey' => config('crypto.pubkey_client'),
+            'pubkey' => config('crypto.frontend_pubkey'),
             // Random number could return row number 0 which is not valid
             // Adding +1 here as a workaround
             'row_number' => base64_encode((string)($this->faker->randomNumber(3) + 1)),

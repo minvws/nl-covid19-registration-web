@@ -14,7 +14,6 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth', 'verified', '2fa', 'active'])->group(function () {
-    Route::get('/js/{file}', [AssetController::class, 'js'])->name('js');
     Route::get('/pdf/{file}', [AssetController::class, 'pdf'])->name('pdf');
 
     Route::get('/user/profile', function () {
@@ -41,13 +40,6 @@ Route::middleware(['auth', 'verified', '2fa', 'active'])->group(function () {
 
         if (config('app.mode') === 'BRBA') {
             Route::get('/documentatie', [DocumentController::class, 'index'])->name('documents.index');
-        }
-
-        if (config('app.mode') === 'ZKVI') {
-            Route::middleware('auditor')->group(function () {
-                include "web/inspection-requests.php";
-                include "web/audit-trail.php";
-            });
         }
 
         Route::middleware('admin')->group(function () {

@@ -47,7 +47,7 @@ trait Encrypted
         $plain = sodium_crypto_secretbox_open(
             sodium_hex2bin($decoded->value),
             sodium_hex2bin($decoded->nonce),
-            config('crypto.local_key')
+            config('crypto.database_at_rest_key')
         );
         sodium_memzero($value);
         if ($plain === false) {
@@ -95,7 +95,7 @@ trait Encrypted
                 sodium_crypto_secretbox(
                     $value,
                     $nonce,
-                    config('crypto.local_key'),
+                    config('crypto.database_at_rest_key'),
                 ),
             ),
             'hash' => $this->getKeyHash(),
@@ -118,7 +118,7 @@ trait Encrypted
     {
         return sodium_bin2hex(
             sodium_crypto_generichash(
-                config('crypto.local_key')
+                config('crypto.database_at_rest_key')
             )
         );
     }

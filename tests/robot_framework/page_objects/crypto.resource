@@ -1,5 +1,6 @@
 * Settings *
-Library     ${CURDIR}/../lib/crypto_helpers.py
+Library    nacl.public
+Library    nacl.encoding
 
 
 * Keywords *
@@ -13,17 +14,18 @@ I decrypt the CMS message
     Set Suite Variable  ${DECRYPTED_JSON}   ${DECRYPTED_JSON}
 
 I decrypt and validate all CMS values
-    ${USER}             Set Variable            ${USER_DICT["user"]}
-    ${DECR_BSN}         Decrypt Json Value      ${DECRYPTED_JSON["bsn"]}
-    ${DECR_BIRTHYEAR}   Decrypt Json Value      ${DECRYPTED_JSON["date_of_birth"]}
-    ${DECR_NAME}        Decrypt Json Value      ${DECRYPTED_JSON["surname"]}
-    ${DECR_VAC_DATE}    Decrypt Json Value      ${DECRYPTED_JSON["date_of_vaccination"]}
-    ${DECR_LOT_NUMBER}  Decrypt Json Value      ${DECRYPTED_JSON["lot_number"]}
-    ${DECR_SOURCE}      Decrypt Json Value      ${DECRYPTED_JSON["source"]}
-    ${DECR_TYPE}        Decrypt Json Value      ${DECRYPTED_JSON["type"]}
-    ${DECR_VACC_NR}     Decrypt Json Value      ${DECRYPTED_JSON["vaccination_number"]}
-    ${DECR_VACC_NAME}   Decrypt Json Value      ${DECRYPTED_JSON["vaccine_name"]}
+    ${FRONTEND_PRIVKEY}        Get File    secrets/frontend.priv
+    ${DECR_BSN}         Decrypt with SealedBox      ${DECRYPTED_JSON["bsn"]}    ${FRONTEND_PRIVKEY}
+    ${DECR_BIRTHYEAR}   Decrypt with SealedBox      ${DECRYPTED_JSON["date_of_birth"]}    ${FRONTEND_PRIVKEY}
+    ${DECR_NAME}        Decrypt with SealedBox      ${DECRYPTED_JSON["surname"]}    ${FRONTEND_PRIVKEY}
+    ${DECR_VAC_DATE}    Decrypt with SealedBox      ${DECRYPTED_JSON["date_of_vaccination"]}    ${FRONTEND_PRIVKEY}
+    ${DECR_LOT_NUMBER}  Decrypt with SealedBox      ${DECRYPTED_JSON["lot_number"]}    ${FRONTEND_PRIVKEY}
+    ${DECR_SOURCE}      Decrypt with SealedBox      ${DECRYPTED_JSON["source"]}    ${FRONTEND_PRIVKEY}
+    ${DECR_TYPE}        Decrypt with SealedBox      ${DECRYPTED_JSON["type"]}    ${FRONTEND_PRIVKEY}
+    ${DECR_VACC_NR}     Decrypt with SealedBox      ${DECRYPTED_JSON["vaccination_number"]}    ${FRONTEND_PRIVKEY}
+    ${DECR_VACC_NAME}   Decrypt with SealedBox      ${DECRYPTED_JSON["vaccine_name"]}    ${FRONTEND_PRIVKEY}
 
+    ${USER}             Set Variable            ${USER_DICT["user"]}
     Should Be Equal As Strings  ${USER["user_email"]}   ${DECRYPTED_JSON["registrant"]}
     Should Be Equal As Strings  ${USER["user_name"]}    ${DECRYPTED_JSON["registrant_name"]}
     Should Be Equal As Strings  ${USER["user_roll"]}    ${DECRYPTED_JSON["user_role"]}
@@ -65,3 +67,16 @@ Decrypt CMS Message to JSON
     ${DECRYPTED_JSON}   Evaluate            json.loads($stdout)
     [Return]            ${DECRYPTED_JSON}
 
+Decrypt with SealedBox
+    [Arguments]    ${ENCRYPTED_VALUE}    ${ENCRYPTION_KEY}
+    [Documentation]    Decrypts a Sodium SealedBox message that is encrypted from the client side in JS.
+
+    ${decrypted_value}    Evaluate    nacl.public.SealedBox(nacl.public.PrivateKey("${ENCRYPTION_KEY}", encoder=nacl.encoding.Base64Encoder)).decrypt("${ENCRYPTED_VALUE}", encoder=nacl.encoding.Base64Encoder).decode()
+    [Return]    ${decrypted_value}
+
+Get value from .env file
+    [Arguments]    ${KEY}
+    ${ENV_FILE}         Get File    .env
+    ${KEY_LINE}         Get Lines Containing String  ${ENV_FILE}  ${KEY}
+    ${VALUE}            Set Variable  ${KEY_LINE.split("=", 1)[1]}
+    [Return]            ${VALUE}

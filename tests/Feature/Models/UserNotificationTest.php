@@ -65,7 +65,7 @@ class UserNotificationTest extends TestCase
          * @var UserNotification $notification
          */
         $notification = UserNotification::find($notification->id);
-        Config::set('crypto.local_key', random_bytes(SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
+        Config::set('crypto.database_at_rest_key', random_bytes(SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
         $this->expectException(DecryptException::class);
         $this->assertEquals('Test message', $notification->message);
     }

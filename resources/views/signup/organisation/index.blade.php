@@ -14,7 +14,7 @@
 
             <form id="organisation-request" method="POST" action="{{ route('signup.organisation.confirm') }}" autocomplete="off" class="horizontal-view">
                 @csrf
-                <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
+                <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.frontend_pubkey') }}">
                 <input type="hidden" name="contact" value="{{ json_encode(old('contact') ?? $contact ?? []) }}" />
 
                 <fieldset>

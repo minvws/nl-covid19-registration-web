@@ -47,7 +47,6 @@ use MinVWS\Logging\Laravel\Contracts\LoggableUser;
  * @property bool $synchronised
  * @property string|null $synchronised_at
  * @property string|null $organisation_id
- * @property bool $is_auditor
  * @property-read User|null $createdBy
  * @property-read Collection|User[] $createdUsers
  * @property-read int|null $created_users_count
@@ -70,7 +69,6 @@ use MinVWS\Logging\Laravel\Contracts\LoggableUser;
  * @method static Builder|User whereEmailVerifiedAt($value)
  * @method static Builder|User whereId($value)
  * @method static Builder|User whereIsAdmin($value)
- * @method static Builder|User whereIsAuditor($value)
  * @method static Builder|User whereLastLoginAt($value)
  * @method static Builder|User whereName($value)
  * @method static Builder|User whereOnboarded($value)
@@ -105,7 +103,6 @@ class User extends Authenticatable implements LoggableUser
         'password',
         'password_updated_at',
         'is_admin',
-        'is_auditor',
         'onboarded',
         'active',
         'created_by',

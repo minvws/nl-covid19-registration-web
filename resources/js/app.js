@@ -1,12 +1,10 @@
-import "../../public/js/filters";
-import "../../public/js/form-help";
-import "../../public/js/navigation";
+import "./filters";
+import "./form-help";
+import "./navigation";
 
 import { initForms } from "./forms";
 import { startTimers } from "./timers";
 import { fetchEncryptedNotifications } from "./notifications";
-import { fetchEncryptedInspectionRequests } from "./inspection-requests";
-import { fetchEncryptedAuditRequests } from "./audit-trails";
 import { logout } from "./logout";
 
 /**
@@ -16,8 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
     startTimers();
     initForms();
     fetchEncryptedNotifications();
-    fetchEncryptedInspectionRequests();
-    fetchEncryptedAuditRequests();
 
     // Add logout handler
     const logoutLink = document.querySelector("#logout");

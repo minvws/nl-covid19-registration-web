@@ -129,20 +129,6 @@ class AuthTest extends TestCase
     }
 
     /**
-     * Application JS can be fetched as a logged-in user.
-     *
-     * @return void
-     */
-    public function testAuthGetJs()
-    {
-        $user = $this->setupUser();
-        $response = $this->actingAs($user)
-            ->get('/js/app.js');
-
-        $response->assertStatus(200);
-    }
-
-    /**
      * Application PDF can be fetched as a logged-in user.
      *
      * @return void

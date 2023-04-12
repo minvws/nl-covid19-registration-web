@@ -30,7 +30,7 @@ class DisabledVaccinationApiControllerTest extends TestCase
             [
                 "SSL_CLIENT_VERIFY" => "SUCCESS",
                 "SSL_CLIENT_CERT" => file_get_contents(base_path() . '/tests/fixtures/uzi/uzi-correct.cert'),
-                "HTTP_X_PUBKEY" => config("crypto.pubkey_client"),
+                "HTTP_X_PUBKEY" => config("crypto.frontend_pubkey"),
             ]
         );
         $response->assertStatus(404);

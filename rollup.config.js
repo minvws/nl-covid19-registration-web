@@ -18,7 +18,7 @@ export default [
     {
         input: ["resources/js/app.js"],
         output: {
-            dir: "dist/js",
+            dir: "public/js",
             format: "iife",
             name: "app",
             sourcemap: true,
@@ -36,7 +36,25 @@ export default [
     {
         input: ["resources/js/signup/app.js"],
         output: {
-            dir: "dist/js/signup",
+            dir: "public/js/signup",
+            format: "iife",
+            name: "app",
+            sourcemap: true,
+        },
+        plugins: [
+            commonjs(),
+            json(),
+            alias({ entries: polyfills }),
+            resolve({ preferBuiltins: true, browser: true }),
+            webWorkerLoader(),
+            analyze({ summaryOnly: true }),
+            production && terser({ mangle: false }),
+        ],
+    },
+    {
+        input: ["resources/js/guest/app.js"],
+        output: {
+            dir: "public/js/guest",
             format: "iife",
             name: "app",
             sourcemap: true,

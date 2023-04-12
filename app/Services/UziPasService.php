@@ -75,7 +75,6 @@ class UziPasService
                 'password' => Hash::make(uniqid()),
                 'onboarded' => true,
                 'is_admin' => in_array(substr($uziInfo->getRole(), 0, 3), $this->adminRoles),
-                'is_auditor' => false,
                 'created_by' => $creator,
             ]);
             $user->password_updated_at = now();

@@ -6,6 +6,7 @@
 /storage/temp/*
 /vendor
 /dist/js
+/public/js
 /public/css
 /env
 .env

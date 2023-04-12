@@ -37,7 +37,7 @@ class DtoServiceTest extends TestCase
     {
         parent::setUp();
 
-        Config::set('crypto.local_key', random_bytes(SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
+        Config::set('crypto.database_at_rest_key', random_bytes(SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
     }
 
     public function testCreateOrg()

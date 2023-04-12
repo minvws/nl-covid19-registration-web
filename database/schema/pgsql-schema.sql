@@ -11778,3 +11778,18 @@ UPDATE general_notifications
 SET title = CONCAT('{"nl":' , title, '}')::json,
         description = CONCAT('{"nl":' , description, '}')::json;
 
+-- Datum  : 27-03-2023
+-- Waarom : Give internal-api the rights to general notifications table
+-- Wie    : Mario
+
+GRANT SELECT,INSERT,REFERENCES,DELETE,UPDATE ON TABLE public.general_notifications TO bananie;
+
+-- Revoke registration-web rights, only leave SELECT right
+REVOKE INSERT,REFERENCES,DELETE,UPDATE ON TABLE public.general_notifications FROM branie;
+
+-- Datum  : 28-03-2023
+-- Waarom : Removed audit trail requests and inspection requests
+-- Wie    : Mario
+DROP TABLE public.audit_trail_requests;
+DROP TABLE public.inspection_requests;
+ALTER TABLE public.users drop column is_auditor;

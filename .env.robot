@@ -35,8 +35,8 @@ MAIL_MAILER=log
 
 BCRYPT_ROUNDS=13                        # Rounds of password hashing
 
-PUBKEY_CLIENT=                          # X25519 public key (base64 string)
-LOCAL_KEY=                              # 32 Random bytes (base64 string)
+FRONTEND_PUBKEY=                          # X25519 public key (base64 string)
+DATABASE_AT_REST_KEY=                   # 32 Random bytes (base64 string)
 RECIPIENT_CERTIFICATES=                 # X509 certificates recipients (full path to files seperated by comma ,)
 
 # Harrie-12 connectivity
@@ -49,18 +49,6 @@ BSN_SSL_CA=                             # CA file from H12
 BSN_MOCK=true
 BSN_MOCK_PRIVKEY=rdWT0BCp2TUETovIxzx7s2Zl1pRNC2ZqaO8mhwwI9Ww=
 ZKVI_PUBKEY_CLIENT=y+gGuU9/eZ8eqNNMZ3XydWaI6ox+YiamhQCr3ZtE6io=
-
-# audit trail inspections keys
-# This is the private key used to decrypt the response data coming from harrie-5:
-# Must be base64 encoded
-AUDITS_KEY=
-
-# This is the public key used to encrypt the response data to harrie-5
-# Must be base64 encoded
-AUDITS_PUBLIC_KEY=
-
-INSPECTIONS_KEY=
-INSPECTIONS_PUBLIC_KEY=
 
 #
 # OPTIONAL CONFIGURATION PARAMETERS
@@ -81,9 +69,6 @@ UZI_STRICT_CA_CHECK=true
 
 # Passphrase for HMAC when generating user's profile id
 PROFILE_PASSPHRASE=
-
-# Feature flags per path (see PathFeatureFlaggingService class doc)
-FEAT_INSPECTION_REQUESTS=true
 
 # Domains that are allowed in the referer check when changing language
 WHITELIST_DOMAINS_REFERERS=

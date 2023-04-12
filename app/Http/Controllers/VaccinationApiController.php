@@ -40,7 +40,7 @@ class VaccinationApiController extends BaseController
      */
     public function getPubkey()
     {
-        return new JsonResponse(['data' => config('crypto.pubkey_client'), 'errors' => []], Response::HTTP_OK);
+        return new JsonResponse(['data' => config('crypto.frontend_pubkey'), 'errors' => []], Response::HTTP_OK);
     }
 
     /**

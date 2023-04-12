@@ -54,7 +54,7 @@ class CryptoTest extends TestCase
                 'prefix_surname' => base64_encode($this->faker->name),
                 'row_number' => base64_encode((string)$this->faker->randomNumber(3)),
                 'filename' => base64_encode('foo.csv'),
-                'pubkey' => config('crypto.pubkey_client'),
+                'pubkey' => config('crypto.frontend_pubkey'),
                 'js_detected' => "1",
             ]);
         $response->assertSessionDoesntHaveErrors();
@@ -62,7 +62,7 @@ class CryptoTest extends TestCase
         $this->assertEquals(sodium_bin2hex(
             sodium_crypto_generichash(
                 base64_decode(
-                    config('crypto.pubkey_client')
+                    config('crypto.frontend_pubkey')
                 )
             )
         ), $vaccination->keyid_client);
@@ -144,7 +144,7 @@ class CryptoTest extends TestCase
                 'prefix_surname' => $prefix_surname,
                 'row_number' => $row_number,
                 'filename' => $filename,
-                'pubkey' => config('crypto.pubkey_client'),
+                'pubkey' => config('crypto.frontend_pubkey'),
                 'js_detected' => "1",
             ]);
         $response->assertSessionDoesntHaveErrors();
@@ -261,7 +261,7 @@ class CryptoTest extends TestCase
                 'prefix_surname' => $prefix_surname,
                 'row_number' => $row_number,
                 'filename' => $filename,
-                'pubkey' => config('crypto.pubkey_client'),
+                'pubkey' => config('crypto.frontend_pubkey'),
                 'js_detected' => "1",
             ]);
         $response->assertSessionDoesntHaveErrors();

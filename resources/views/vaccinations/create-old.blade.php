@@ -18,7 +18,7 @@
                 data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
                 data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}"
             >
-                <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.pubkey_client') }}">
+                <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.frontend_pubkey') }}">
                 <input type="hidden" name="validate_agb_code_route" value="{{ route('vaccinations.validate') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
                 <input type="hidden" name="source" id="source" value="web">

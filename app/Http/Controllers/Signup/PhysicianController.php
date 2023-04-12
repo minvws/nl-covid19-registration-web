@@ -8,6 +8,7 @@ use App\Http\Requests\Signup\PhysicianRequest;
 use App\Models\AccountRequest;
 use App\Services\Signup\DtoService;
 use App\Services\Signup\HmacService;
+use App\Services\SmimeService;
 use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
@@ -74,8 +75,11 @@ class PhysicianController extends BaseController
 
         try {
             $data = $this->dtoService->createExportDataFromPhysician($physician);
+
+            $smimeService = new SmimeService(config('crypto.certificates_signup'));
+
             AccountRequest::create([
-                'registration' => json_encode($data, JSON_THROW_ON_ERROR),
+                'registration' => $smimeService->encrypt(json_encode($data, JSON_THROW_ON_ERROR) ?: ''),
             ]);
         } catch (\JsonException $e) {
             return redirect()->route('signup.physician.index')
