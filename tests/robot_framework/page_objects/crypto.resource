@@ -40,8 +40,6 @@ I decrypt and validate all CMS values
     Should Be Equal As Strings  ${DECR_VACC_NR}         1
 
     # ${DECR_AGB_CODE}    Decrypt Json Value      ${DECRYPTED_JSON["agb_code"]}
-    # ${DECR_APPLICATOR}  Decrypt Json Value      ${DECRYPTED_JSON["applicator"]}
-    # ${DECR_APP_FUNC}    Decrypt Json Value      ${DECRYPTED_JSON["applicator_function"]}
     # ${DECR_FILENAME}    Decrypt Json Value      ${DECRYPTED_JSON["filename"]}  # CSV import
     # ${DECR_FIRST_NAME}  Decrypt Json Value      ${DECRYPTED_JSON["first_name"]}
     # ${DECR_ISLAND}      Decrypt Json Value      ${DECRYPTED_JSON["island_code"]}

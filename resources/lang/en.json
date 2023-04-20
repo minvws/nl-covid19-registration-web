@@ -60,8 +60,6 @@
     "Agb code does not exists": "This AGB code is not known by the application, do you still want to enter this code ?",
     "Yes, enter this AGB code": "I would like to enter a valid AGB code that is not known by ",
     "Agb code is incremental": "The agb codes have been supplied using incremental numbers, please check if your CSV file is correct.",
-    "Applicator": "Applicator",
-    "Applicator function": "Applicator function",
     "Selection criterion": "Selection criterion",
     "Nonspecified": "None / Not specified",
     "Medical": "Medical",
@@ -357,5 +355,6 @@
     "Subscription number:": "Subscription number:",
     "Name:": "Name:",
     "Role:": "Role:",
-    "Warning: DigiD might be unavailable at this moment.": "Warning: DigiD might be unavailable at this moment."
+    "Warning: DigiD might be unavailable at this moment.": "Warning: DigiD might be unavailable at this moment.",
+    "Agb code is for a caretaker": "The specified AGB code is a caretaker. Fill in the AGB code of the organisation"
 }

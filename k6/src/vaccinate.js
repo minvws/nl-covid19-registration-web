@@ -49,8 +49,6 @@ export function k6_vaccinate() {
             vaccination_number: btoa(randomString(60, 80)),
             location: btoa(randomString(60, 80)),
             agb_code: btoa(randomString(60, 80)),
-            applicator: btoa(randomString(60, 80)),
-            applicator_function: btoa(randomString(60, 80)),
             selection_criterion: btoa(randomString(60, 80)),
             note: btoa(randomString(60, 80)),
         });

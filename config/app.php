@@ -301,6 +301,7 @@ return [
         App\Providers\BagServiceProvider::class,
         App\Providers\KvkServiceProvider::class,
         App\Providers\HmacServiceProvider::class,
+        App\Providers\AgbServiceProvider::class,
     ],
 
     /*

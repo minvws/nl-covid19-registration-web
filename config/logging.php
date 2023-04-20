@@ -103,6 +103,12 @@ return [
         ],
     ],
 
+
+    'vieplog_enabled' => env('AUDIT_VIEPLOG_ENABLED', false),
+    'vieplog' => [
+        'public_key' => env('AUDIT_VIEPLOG_PUBKEY', ''),
+    ],
+
     'dblog_enabled' => env('AUDIT_DBLOG_ENABLED', false),
     'syslog_enabled' => env('AUDIT_SYSLOG_ENABLED', false),
     'rabbitmq_enabled' => env('AUDIT_RABBITMQ_ENABLED', false),

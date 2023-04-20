@@ -106,8 +106,6 @@
     "Vaccination": "Vaccinatie",
     "AGB": "AGB-code verantwoordelijke praktijk",
     "Applicator": "Toediener",
-    "Applicator name": "Naam toediener",
-    "Applicator function": "Functie toediener",
     "Selection criterion": "Selectiecriterium",
     "Nonspecified": "Geen / Niet gespecificeerd",
     "Medical": "Medisch",
@@ -571,5 +569,6 @@
     "Name:": "Naam:",
     "Role:": "Rol:",
     "Warning: DigiD might be unavailable at this moment.": "Waarschuwing: DigiD is op dit moment mogelijk niet beschikbaar.",
-    "Cannot read UZI pas": "UZI pas kan niet gelezen worden"
+    "Cannot read UZI pas": "UZI pas kan niet gelezen worden",
+    "Agb code is for a caretaker": "AGB code is voor een zorgverlener. Vul een AGB code in van een praktijk."
 }

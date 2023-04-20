@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DossierVaccinationRequest;
+use App\Services\AgbService;
 use App\Services\DossierService;
 use App\Services\VaccinationBatchService;
 use App\Services\VaccinationService;
@@ -12,7 +13,6 @@ use Illuminate\Contracts\Routing\ResponseFactory;
 use MinVWS\Logging\Laravel\LogService;
 use Validator;
 use App\Models\User;
-use App\Models\AgbCode;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Contracts\View\View;
@@ -37,6 +37,7 @@ class VaccinationController extends BaseController
         protected VaccinationService $vaccinationService,
         protected LogService $logService,
         protected VaccinationBatchService $vaccinationBatchService,
+        protected AgbService $agbService,
     ) {
     }
 
@@ -172,15 +173,37 @@ class VaccinationController extends BaseController
                 continue;
             }
 
-            // Remove leading zeros in the agb code before checking
-            $agbCode = AgbCode::where("code", ltrim($vaccination["agb_code"], '0'))->first();
-            if (!$agbCode) {
-                $errors[] = collect([
+            $result = $this->agbService->fetch($vaccination["agb_code"]);
+            if (!$result) {
+                $errors[] = [
                     "key" => "agb_code",
                     "error" => __("Agb code does not exists"),
                     "row" => $vaccination["row"],
                     "agb_code" => __("Agb code does not exists")
-                ]);
+                ];
+
+                continue;
+            }
+            if (! $result->isValid()) {
+                $errors[] = [
+                    "key" => "agb_code",
+                    "error" => __("Agb code is invalid"),
+                    "row" => $vaccination["row"],
+                    "agb_code" => __("Agb code is invalid")
+                ];
+
+                continue;
+            }
+
+            if ($result->getType() == AgbService\Result::TYPE_CARETAKER) {
+                $errors[] = [
+                    "key" => "agb_code",
+                    "error" => __("Agb code is for a caretaker"),
+                    "row" => $vaccination["row"],
+                    "agb_code" => __("Agb code is for a caretaker")
+                ];
+
+                continue;
             }
         }
 

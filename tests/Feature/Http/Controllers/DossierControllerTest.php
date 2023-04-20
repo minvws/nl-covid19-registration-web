@@ -109,9 +109,7 @@ class DossierControllerTest extends TestCase
             'vaccination_number' => base64_encode($this->faker->name),
             'vaccination_booster' => base64_encode($this->faker->name),
             'agb_code' => base64_encode($this->faker->bankAccountNumber),
-            'applicator' => base64_encode($this->faker->name),
             'location' => base64_encode($this->faker->name),
-            'applicator_function' => base64_encode($this->faker->title),
             'selection_criterion' => base64_encode($this->faker->name),
             'pubkey' => config('crypto.frontend_pubkey'),
         ];
