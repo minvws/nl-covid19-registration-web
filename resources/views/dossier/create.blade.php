@@ -274,7 +274,7 @@
                     <x-input-error for="agb_code" id="agb_code_error" />
                     @else
                     <div>
-                        <label for="agb_code">{{ __('AGB') }}</label>
+                        <label for="agb_code">{{ __('AGB-code') }}</label>
                         <div>
                             <input
                                 id="agb_code"
@@ -396,7 +396,7 @@
                         </tr>
 
                         <tr>
-                            <td>{{ __('AGB') }}</td>
+                            <td>{{ __('AGB-code') }}</td>
                             <td id="confirm_agb_code"></td>
                         </tr>
 

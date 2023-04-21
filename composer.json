@@ -17,7 +17,6 @@
         "ext-sodium": "*",
         "doctrine/dbal": "~2.12",
         "fideloper/proxy": "^4.4",
-        "fruitcake/laravel-cors": "^2.0",
         "guzzlehttp/guzzle": "^7.2",
         "jumbojett/openid-connect-php": "^0.9.6",
         "kyslik/column-sortable": "^6.4",
@@ -51,10 +50,10 @@
         "nunomaduro/larastan": "^2.0.0",
         "pestphp/pest": "^1.22",
         "phpunit/phpunit": "^9.5",
-        "slevomat/coding-standard": "^7.0",
+        "slevomat/coding-standard": "^8.10",
         "spatie/laravel-ignition": "^1.5",
         "squizlabs/php_codesniffer": "^3.5",
-        "vimeo/psalm": "^4.3"
+        "vimeo/psalm": "^5.9.0"
     },
     "config": {
         "platform": {

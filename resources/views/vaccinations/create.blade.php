@@ -227,9 +227,9 @@
                 </fieldset>
 
                 <fieldset id="applicator-fieldset" class="hidden">
-                    <legend>{{ __('Applicator') }}</legend>
+                    <legend>{{ __('Responsible Practice') }}</legend>
                     <div>
-                        <label for="agb_code">{{ __('AGB') }}</label>
+                        <label for="agb_code">{{ __('AGB-code') }}</label>
                         <div>
                             <input
                                 id="agb_code"

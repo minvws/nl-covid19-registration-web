@@ -2,11 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\Model;
 use App\Models\User;
 use App\Models\UserNotification;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @phpstan-extends Factory<\App\Models\UserNotification>
+ */
 class UserNotificationFactory extends Factory
 {
     /**

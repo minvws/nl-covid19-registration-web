@@ -52,10 +52,16 @@ class SendCsvNotifications extends Command
         $now = Carbon::now();
 
         $messages = $this->argument('messages');
-        if (!isset($messages)) {
-            $messages = array();
-        } elseif (is_string($messages)) {
-            $messages = json_decode($messages);
+        if (!is_string($messages)) {
+            $this->error("Messages argument is not a string");
+            return 1;
+        }
+
+        try {
+            $messages = json_decode($messages, false, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $e) {
+            $this->error("Messages argument is not valid json");
+            return 1;
         }
 
         foreach ($messages as $message) {

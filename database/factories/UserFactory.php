@@ -7,6 +7,9 @@ use App\Services\Google2FA;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
+/**
+ * @phpstan-extends Factory<\App\Models\User>
+ */
 class UserFactory extends Factory
 {
     /**

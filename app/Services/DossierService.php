@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use JsonException;
 use App\Models\User;
 use App\Models\Dossier;
@@ -112,7 +113,7 @@ class DossierService
     {
         $errors = [];
         foreach ($dossiers as $idx => $data) {
-            \DB::beginTransaction();
+            DB::beginTransaction();
 
             /** @var Dossier|null $dossier */
             $dossier = null;
@@ -135,13 +136,13 @@ class DossierService
                 $vaccinationErrors = $this->vaccinationService->import([$data], $user);
                 if (count($vaccinationErrors)) {
                     $errors[$idx] = $vaccinationErrors[0];
-                    \DB::rollBack();
+                    DB::rollBack();
                 } else {
                     // Only save dossier if vaccine is created correctly
-                    \DB::commit();
+                    DB::commit();
                 }
             } else {
-                \DB::rollBack();
+                DB::rollBack();
             }
         }
         return $errors;
@@ -170,12 +171,15 @@ class DossierService
         $check = 0;
         for ($i = 0; $i < 5; $i++) {
             $number = random_int(0, 31);
-            $check = ($check * 32 + $number) % 37;
+            $check = ($check * 32 + $number) % count($symbols);
             $dossierId .= $symbols[$number];
         }
 
-        // Add the check sumbol
-        $dossierId .= $symbols[abs($check)];
+        /**
+         * Add the check symbol
+         * @psalm-suppress InvalidArrayOffset
+         */
+        $dossierId .= $symbols[$check];
 
         return $dossierId;
     }

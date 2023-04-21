@@ -9,6 +9,10 @@ use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 /**
  * Class LowerCast
  *
+ * converts given value to lowercase. For instance, for canonicalization of email addresses
+ *
+ * @template-implements CastsAttributes<string, string>
+ *
  * @author jthijssen@noxlogic.nl
  */
 class LowerCast implements CastsAttributes

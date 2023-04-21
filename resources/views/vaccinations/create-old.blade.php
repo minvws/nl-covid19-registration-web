@@ -217,7 +217,7 @@
 
                 <fieldset>
                     <div class="bsn-field coa-number-field">
-                        <label for="agb_code">{{ __('AGB') }}</label>
+                        <label for="agb_code">{{ __('AGB-code') }}</label>
                         <div>
                             <input
                                 id="agb_code"

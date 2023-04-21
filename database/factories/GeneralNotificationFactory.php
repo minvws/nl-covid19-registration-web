@@ -6,6 +6,9 @@ use App\Models\GeneralNotification;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
+/**
+ * @phpstan-extends Factory<\App\Models\GeneralNotification>
+ */
 class GeneralNotificationFactory extends Factory
 {
     public function definition(): array

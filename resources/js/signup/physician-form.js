@@ -14,10 +14,21 @@ function updateHasOtp(form) {
     // Set the fields' required state
     const hasOtp = otpClass === "has-otp";
     const noOtp = otpClass === "no-otp";
-    form.querySelectorAll(".visible-when-has-otp input").forEach((input) => {
+
+    const organisationFieldset = form.querySelector(".visible-when-has-otp");
+    const practiceFieldset = form.querySelector(".visible-when-no-otp");
+    if (hasOtp) {
+        organisationFieldset.classList.remove("hidden");
+        practiceFieldset.classList.add("hidden");
+    }
+    if (noOtp) {
+        organisationFieldset.classList.add("hidden");
+        practiceFieldset.classList.remove("hidden");
+    }
+    organisationFieldset.querySelectorAll("input").forEach((input) => {
         setFieldRequired(input, hasOtp);
     });
-    form.querySelectorAll(".visible-when-no-otp input").forEach((input) => {
+    practiceFieldset.querySelectorAll("input").forEach((input) => {
         setFieldRequired(input, noOtp);
     });
 

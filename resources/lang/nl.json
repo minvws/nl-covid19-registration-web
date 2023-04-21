@@ -104,7 +104,7 @@
     "Tenth": "Tiende",
     "Unknown": "Onbekend",
     "Vaccination": "Vaccinatie",
-    "AGB": "AGB-code verantwoordelijke praktijk",
+    "AGB-code": "AGB-code",
     "Applicator": "Toediener",
     "Selection criterion": "Selectiecriterium",
     "Nonspecified": "Geen / Niet gespecificeerd",
@@ -570,5 +570,6 @@
     "Role:": "Rol:",
     "Warning: DigiD might be unavailable at this moment.": "Waarschuwing: DigiD is op dit moment mogelijk niet beschikbaar.",
     "Cannot read UZI pas": "UZI pas kan niet gelezen worden",
-    "Agb code is for a caretaker": "AGB code is voor een zorgverlener. Vul een AGB code in van een praktijk."
+    "Agb code is for a caretaker": "AGB code is voor een zorgverlener. Vul een AGB code in van een praktijk.",
+    "Responsible Practice": "Verantwoordelijke praktijk"
 }

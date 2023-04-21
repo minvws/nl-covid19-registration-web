@@ -5,6 +5,9 @@ namespace Database\Factories;
 use App\Models\Organisation;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @phpstan-extends Factory<\App\Models\Organisation>
+ */
 class OrganisationFactory extends Factory
 {
     /**

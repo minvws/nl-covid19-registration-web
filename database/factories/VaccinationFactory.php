@@ -5,6 +5,9 @@ namespace Database\Factories;
 use App\Models\Vaccination;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @phpstan-extends Factory<\App\Models\Vaccination>
+ */
 class VaccinationFactory extends Factory
 {
     /**
