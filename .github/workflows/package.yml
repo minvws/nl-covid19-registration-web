@@ -42,7 +42,7 @@ jobs:
       - name: Make ./storage group writable for, code_owner != run_user
         run: chmod 775 ./storage
       - name: Create tar
-        run: tar -czf harrie3_${{ env.RELEASE_VERSION }}.tar.gz ./app ./bootstrap ./config ./database ./dist ./public ./resources ./routes ./storage ./vendor ./composer.json
+        run: tar -czf harrie3_${{ env.RELEASE_VERSION }}.tar.gz ./app ./bootstrap ./config ./database ./dist ./public ./resources ./routes ./storage ./vendor ./composer.json ./.db_requirements
       - name: Upload release tar
         uses: actions/upload-artifact@v3
         with:
