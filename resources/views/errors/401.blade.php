@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __(401) }}
                 </h1>
-                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Unauthorized') }}</p>
+                <x-local-exception-messsage :exception="$exception ?? null" :message="__('Unauthorized')" />
                 <a href="{{ '/login' }}">{{ __('Get back to work') }}</a>
             </div>
         </div>

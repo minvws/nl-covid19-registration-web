@@ -287,6 +287,7 @@ class User extends Authenticatable implements LoggableUser
 
     public function hasActiveAdmin(): bool
     {
+        /** @var User|null $admin */
         $admin = self::find($this->created_by);
         return $admin && $admin->active;
     }

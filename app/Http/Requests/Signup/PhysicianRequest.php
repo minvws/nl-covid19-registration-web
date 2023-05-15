@@ -18,7 +18,6 @@ class PhysicianRequest extends FormRequest
     {
         return [
             'name.*' => 'A valid name is required',
-            'bsn.*' => 'A valid BSN number is required',
             "zipcode.*" => 'Zipcode + house number is not found in the BAG register',
             'email.*' => 'A valid email address is required',
             'house_number.*' => 'A valid house number is required',
@@ -39,7 +38,6 @@ class PhysicianRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string'],
-            'bsn' => ['required', new Base64()],
             'email' => ['required', 'email'],
             'phone' => ['required', 'regex:/[\+?[\d\s]+$/i'],
             'expected_vaccinations' => ['required', new Base64()],

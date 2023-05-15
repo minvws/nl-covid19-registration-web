@@ -109,11 +109,22 @@ I register vaccination and link to dossier
     Click           id=submitVaccination
 
 I add dossiers by uploading csv
+    [Arguments]  ${file_name}=voorbeeld-dossiers.csv
     Go To  ${base_url}/dossier/import
     Wait Until Network Is Idle
-    Upload File By Selector   id=csvfile   ${EXECDIR}/public/examples/voorbeeld-dossiers.csv
+    Upload File By Selector   id=csvfile   ${EXECDIR}/public/examples/${file_name}
     Wait Until Network Is Idle
+
+I see no validation errors
     ${error_div}  Get Classes  div.error  contains  hidden
     ...   message=Error found on page after uploading file.
     Click  xpath=//form[@id='import-dossier-csv']//button
     sleep  2s
+
+I see vaccination batch error: ${validation_msg}
+    IF  "${validation_msg}"
+        @{validations}      Split String  ${validation_msg}  ;
+        FOR  ${message}  IN  @{validations}
+            Get Text        id=csv-error  *=  ${message}
+        END
+    END

@@ -366,7 +366,7 @@
     "Enter at most [PARAM] characters": "Voer maximaal [PARAM] tekens in",
     "Enter at least [PARAM] numbers": "Voer minimaal [PARAM] cijfers in",
     "Enter at most [PARAM] numbers": "Voer maximaal [PARAM] cijfers in",
-    "Select one of the provided values": "Kies één van de voorgeschreven waarden",
+    "Select one of the provided values: [PARAM]": "Kies één van de voorgeschreven waarden: [PARAM]",
     "Enter a valid date in YYYY-MM-DD or DD-MM-YYYY format": "Voer een geldige datum in, in de vorm JJJJ-MM-DD of DD-MM-JJJJ",
     "Enter a valid date of birth in YYYY format": "Voer een geldig geboortejaar in, in de vorm JJJJ",
     "Year cannot be in the future": "Jaartal mag niet in de toekomst liggen",
@@ -571,5 +571,7 @@
     "Warning: DigiD might be unavailable at this moment.": "Waarschuwing: DigiD is op dit moment mogelijk niet beschikbaar.",
     "Cannot read UZI pas": "UZI pas kan niet gelezen worden",
     "Agb code is for a caretaker": "AGB code is voor een zorgverlener. Vul een AGB code in van een praktijk.",
-    "Responsible Practice": "Verantwoordelijke praktijk"
+    "Responsible Practice": "Verantwoordelijke praktijk",
+    "Session expired!": "Sessie verlopen!",
+    "Don't have an account for BRBA?": "Heeft u nog geen account voor BRBA?"
 }

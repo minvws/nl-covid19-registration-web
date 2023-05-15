@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __(419) }}
                 </h1>
-                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Page Expired') }}</p>
+                <x-local-exception-messsage :exception="$exception ?? null" :message="__('Page Expired')" />
                 <a href="{{ '/login' }}">{{ __('Get back to work') }}</a>
             </div>
         </div>

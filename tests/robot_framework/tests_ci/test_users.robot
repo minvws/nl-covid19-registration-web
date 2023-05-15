@@ -4,7 +4,7 @@ Force Tags      CI  users
 Suite Setup     Suite Setup WO Login: BRBA
 Suite Teardown  Suite Teardown Steps
 Test Setup      Setup Browser
-Test Teardown   Close Browser
+Test Teardown   Close Page
 
 
 * Test Cases *

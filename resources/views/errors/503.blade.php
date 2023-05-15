@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __(503) }}
                 </h1>
-                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Service Unavailable') }}</p>
+                <x-local-exception-messsage :exception="$exception ?? null" :message="__('Service Unavailable')" />
                 {{ __('Please wait a while') }}
             </div>
         </div>

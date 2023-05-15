@@ -176,7 +176,7 @@
     "Enter at most [PARAM] characters": "Enter at most [PARAM] characters",
     "Enter at least [PARAM] numbers": "Enter at least [PARAM] numbers",
     "Enter at most [PARAM] numbers": "Enter at most [PARAM] numbers",
-    "Select one of the provided values": "Select one of the provided values",
+    "Select one of the provided values: [PARAM]": "Select one of the provided values: [PARAM]",
     "Enter a valid date in YYYY-MM-DD format": "Enter a valid date in YYYY-MM-DD format",
     "Enter a valid date of birth in YYYY format": "Enter a valid date of birth in YYYY format",
     "Year cannot be in the future": "Year cannot be in the future",
@@ -356,5 +356,7 @@
     "Name:": "Name:",
     "Role:": "Role:",
     "Warning: DigiD might be unavailable at this moment.": "Warning: DigiD might be unavailable at this moment.",
-    "Agb code is for a caretaker": "The specified AGB code is a caretaker. Fill in the AGB code of the organisation"
+    "Agb code is for a caretaker": "The specified AGB code is a caretaker. Fill in the AGB code of the organisation",
+    "Session expired!": "Session expired!",
+    "Don't have an account for BRBA?": "Don't have an account for BRBA?"
 }

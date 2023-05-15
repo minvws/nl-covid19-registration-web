@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __(429) }}
                 </h1>
-                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Too Many Requests') }}</p>
+                <x-local-exception-messsage :exception="$exception ?? null" :message="__('Too Many Requests')" />
                 <a href="{{ '/login' }}">{{ __('Please wait a while') }}</a>
             </div>
         </div>

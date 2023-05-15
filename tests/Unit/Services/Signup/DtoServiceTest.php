@@ -111,7 +111,6 @@ class DtoServiceTest extends TestCase
     protected function createPhysician()
     {
         $physician = new Physician();
-        $physician->setBsn("000000024");
         $physician->setCreatedAt(Carbon::createFromTimestamp(1600000000));
         $physician->setDeliveryBagInfo([]);
         $physician->setDeliveryBagInfo([]);

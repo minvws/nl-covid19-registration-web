@@ -70,7 +70,6 @@ class DtoService
         $physician = new Physician();
 
         $physician->setName($request->get('name', ''));
-        $physician->setBsn($request->get('bsn', ''));
         $physician->setEmail($request->get('email', ''));
         $physician->setPhone($request->get('phone', ''));
         $physician->setExpectedVaccinations($request->get('expected_vaccinations', ''));
@@ -112,7 +111,6 @@ class DtoService
     {
         $data = [
             'name' => $physician->getName(),
-            'bsn' => $physician->getBsn(),
             'email' => $physician->getEmail(),
             'phone' => $physician->getPhone(),
             'expected_vaccinations' => $physician->getExpectedVaccinations(),

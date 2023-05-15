@@ -47,8 +47,8 @@ export const validTypes = Object.freeze([
     "dossier_vaccination",
 ]);
 
-const yobPattern = /^(19|20)[0-9]{2}$/;
-const isYOB = (value) => yobPattern.test(value);
+const yearPattern = /^(19|20)[0-9]{2}$/;
+const isYear = (value) => yearPattern.test(value);
 
 const IsYearBeforeFuture = (value) => {
     return parseInt(value, 10) <= new Date().getFullYear();
@@ -76,7 +76,8 @@ const isDateString = (value) => {
 const IsBeforeFuture = (value) => {
     const match = value.match(datePattern);
     if (!match) {
-        return false;
+        // If a year is given, check if it is not in the future
+        return isYear(value) && value <= new Date().getFullYear();
     }
     const year = parseInt(match[1]);
     const month = parseInt(match[2]) - 1; // Jan is 0
@@ -111,7 +112,9 @@ const isIslandCode = (value) => {
 };
 
 const isDateOfBirth = (value) =>
-    !value || isYOB(value) || (isDateString(value) && isYOB(value.slice(0, 4)));
+    !value ||
+    isYear(value) ||
+    (isDateString(value) && isYear(value.slice(0, 4)));
 
 const isMinimumNumber = (value, limit) => {
     value = typeof value === "string" ? value.length : value;
@@ -125,7 +128,7 @@ const isMaximumNumber = (value, limit) => {
     return parseFloat(value) <= limit;
 };
 
-Iodine.rule("year_of_birth", isYOB);
+Iodine.rule("year_of_birth", isYear);
 Iodine.rule("year_before_future", IsYearBeforeFuture);
 Iodine.rule("date_string", isDateString);
 Iodine.rule("date_of_birth", isDateOfBirth);
@@ -147,8 +150,8 @@ const messages = {
     maxLength: __("Enter at most [PARAM] characters"),
     minimum_number: __("Enter at least [PARAM] numbers"),
     maximum_number: __("Enter at most [PARAM] numbers"),
-    selection_criterion: __("Select one of the provided values"),
-    in: __("Select one of the provided values"),
+    selection_criterion: __("Select one of the provided values: [PARAM]"),
+    in: __("Select one of the provided values: [PARAM]"),
     date_string: __("Enter a valid date in YYYY-MM-DD or DD-MM-YYYY format"),
     year_of_birth: __("Enter a valid date of birth in YYYY format"),
     year_before_future: __("Year cannot be in the future"),
@@ -335,27 +338,33 @@ const lotNumberEntryDateIsValid = (lotNumber, batches, date) => {
  * Returns error message in string or false if valid
  *
  * @param date_of_vaccination
- * @param year_of_birth
+ * @param date_of_birth
  * @return string|false
  */
-export const validateVaccinationDate = (date_of_vaccination, year_of_birth) => {
+export const validateVaccinationDate = (date_of_vaccination, date_of_birth) => {
     const now = Date.now();
     // Date when the vaccination started in NL
     const nl_vaccination_date = new Date(2020, 8, 1);
+
     // Convert to dates
     date_of_vaccination = new Date(date_of_vaccination);
     const year_of_vaccination = date_of_vaccination.getFullYear();
+
     // date_of_vaccination must be before system date
     if (date_of_vaccination > now) {
         return messages["date_of_vaccination_future"];
     }
+
     // date_of_vaccination must be after year of birth if provided
-    if (
-        typeof year_of_birth !== "undefined" &&
-        year_of_vaccination < year_of_birth
-    ) {
-        return messages["date_of_vaccination_year_of_birth"];
+    if (typeof date_of_birth !== "undefined") {
+        date_of_birth = new Date(date_of_birth);
+
+        const year_of_birth = date_of_birth.getFullYear();
+        if (year_of_vaccination < year_of_birth) {
+            return messages["date_of_vaccination_year_of_birth"];
+        }
     }
+
     // date_of_vaccination must be after the introduction date of all NL vaccines
     if (date_of_vaccination < nl_vaccination_date) {
         return messages["date_of_vaccination_past"];
@@ -487,6 +496,15 @@ const rulesByType = {
     dossier: Object.assign({}, dossierRules, {
         surname: ["optional"],
         location: ["optional"],
+    }),
+    "dossier-csv": Object.assign({}, dossierRules, {
+        dossier_id: ["optional", "numeric"],
+        lot_number: ["required"],
+        surname: ["optional", "string"],
+        location: ["required", "string", "minLength:1", "maxLength:128"],
+        selection_criterion: ["optional", "in:1,2,3"],
+        rivm_opt_in: ["optional", "in:0,1"],
+        doctor_opt_in: ["optional", "in:0,1"],
     }),
     "dossier-manual-input": Object.assign({}, dossierRules, {
         surname: ["required", "string"],

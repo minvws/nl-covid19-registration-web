@@ -9,14 +9,14 @@ use App\Models\AccountRequest;
 use App\Services\Signup\DtoService;
 use App\Services\Signup\HmacService;
 use App\Services\SmimeService;
-use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controller as BaseController;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
+use JsonException;
 
 /**
  * Class Controller
@@ -46,13 +46,11 @@ class PhysicianController extends BaseController
     /**
      * @param PhysicianRequest $request
      * @return Application|Factory|View
-     * @throws GuzzleException
      */
     public function confirm(PhysicianRequest $request)
     {
         // Save request in case we want to go back, except the encrypted fields
         $formData = $request->all();
-        unset($formData['bsn']);
         unset($formData['expected_vaccinations']);
         Session::put('request', $formData);
 
@@ -64,13 +62,14 @@ class PhysicianController extends BaseController
     }
 
     /**
-     * @return Application|Factory|View|\Illuminate\Http\RedirectResponse
+     * @return Application|Factory|View|RedirectResponse
      */
     public function store()
     {
         $physician = Session::get('physician');
         if (is_null($physician)) {
-            throw new \RuntimeException("session expired");
+            return redirect()->route('signup.physician.index')
+                ->withErrors(['error' => __('Session expired!')]);
         }
 
         try {
@@ -81,7 +80,7 @@ class PhysicianController extends BaseController
             AccountRequest::create([
                 'registration' => $smimeService->encrypt(json_encode($data, JSON_THROW_ON_ERROR) ?: ''),
             ]);
-        } catch (\JsonException $e) {
+        } catch (JsonException) {
             return redirect()->route('signup.physician.index')
                 ->withErrors(['error' => __('Invalid data received!')]);
         }
@@ -94,13 +93,14 @@ class PhysicianController extends BaseController
     }
 
     /**
-     * @return Application|Factory|View
+     * @return Application|Factory|View|RedirectResponse
      */
     public function printRequest()
     {
         $physician = Session::get('physician');
         if (is_null($physician)) {
-            throw new \RuntimeException("session expired");
+            return redirect()->route('signup.physician.index')
+                ->withErrors(['error' => __('Session expired!')]);
         }
 
         return view('signup.physician/print')

@@ -57,6 +57,7 @@ class LoginStatsController
 
     public function getUziNumber(int $userId): string
     {
+        /** @var User|null $user */
         $user = User::find($userId);
         if ($user === null) {
             return '';

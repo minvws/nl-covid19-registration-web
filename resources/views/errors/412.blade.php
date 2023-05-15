@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __(412) }}
                 </h1>
-                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Precondition Failed') }}</p>
+                <x-local-exception-messsage :exception="$exception ?? null" :message="__('Precondition Failed')" />
                 <a href="{{ '/login' }}">{{ __('Get back to work') }}</a>
             </div>
         </div>

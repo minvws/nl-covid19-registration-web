@@ -4,7 +4,7 @@ import { initPhysicianForm } from "./physician-form";
 import { getFormData } from "../util";
 
 // Form fields to be encrypted
-const encryptedFields = ["bsn", "expected_vaccinations"];
+const encryptedFields = ["expected_vaccinations"];
 
 /**
  * Actually submits the form data.

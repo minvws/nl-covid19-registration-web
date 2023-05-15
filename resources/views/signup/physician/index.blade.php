@@ -35,20 +35,6 @@
                     </div>
 
                     <div class="required">
-                        <label for="bsn">{{ __('BSN') }}</label>
-                        <div>
-                            <x-required />
-                            <input
-                                id="bsn" name="bsn" type="text" inputmode="numeric"
-                                minlength="8" maxlength="9"
-                                pattern="[0-9]{8,9}" title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
-                                autocomplete="off"
-                                required />
-                            <x-error for="bsn" />
-                        </div>
-                    </div>
-
-                    <div class="required">
                         <label for="email">{{ __('Email') }}</label>
                         <div>
                             <x-required />

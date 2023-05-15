@@ -1,0 +1,5 @@
+bsn;dossier_id;first_name;prefix_surname;surname;date_of_birth;date_of_vaccination;lot_number;location;health_declaration_notes;vaccine_name;vaccination_number;vaccination_booster;agb_code;responsible_physician;selection_criterion;rivm_opt_in;doctor_opt_in
+37122009;123;Rick;van;Sanches;01-01-2000;01-03-2021;EJ6795;Den Haag;Lorem ipsum dolor sit amet, consectetur.;;1;1;20000001;87654321;1;1;1
+37122009;123;Rick;van;Sanches;01-01-2000;01-03-2021;EJ6795;Den Haag;Lorem ipsum dolor sit amet, consectetur.;abc;1;1;20000001;87654321;1;1;1
+37122009;123;Rick;van;Sanches;01-01-2000;01-03-2021;EJ6795;Den Haag;Lorem ipsum dolor sit amet, consectetur.;123;1;1;20000001;87654321;1;1;1
+37122009;123;Rick;van;Sanches;01-01-2000;01-03-2021;EJ6795;Den Haag;Lorem ipsum dolor sit amet, consectetur.;'"lorum ipsum;1;1;20000001;87654321;1;1;1

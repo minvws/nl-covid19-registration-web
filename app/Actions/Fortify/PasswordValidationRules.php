@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace App\Actions\Fortify;
 
+use Illuminate\Contracts\Validation\Rule;
+
 trait PasswordValidationRules
 {
     /**
      * Get the validation rules used to validate passwords.
      *
-     * @return array
+     * @return array<int, Rule|array|string>
      */
-    protected function passwordRules()
+    protected function passwordRules(): array
     {
         return [ 'required', 'string', 'min:14', 'commonlist', 'not_numeric', 'similarity', 'confirmed' ];
     }

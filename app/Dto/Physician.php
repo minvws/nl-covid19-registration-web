@@ -13,8 +13,6 @@ class Physician
     /** @var string */
     protected $name;
     /** @var string */
-    protected $bsn;
-    /** @var string */
     protected $email;
     /** @var string */
     protected $phone;
@@ -51,22 +49,6 @@ class Physician
     public function setName(string $name): void
     {
         $this->name = $name;
-    }
-
-    /**
-     * @return string
-     */
-    public function getBsn(): string
-    {
-        return $this->bsn;
-    }
-
-    /**
-     * @param string $bsn
-     */
-    public function setBsn(string $bsn): void
-    {
-        $this->bsn = $bsn;
     }
 
     /**

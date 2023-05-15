@@ -1,6 +1,5 @@
 {
     "name": "john doe",
-    "bsn": "000000024",
     "email": "john@example.org",
     "phone": "0611111111",
     "expected_vaccinations": "bm90IHVzZWQ=",

@@ -74,7 +74,6 @@ Setup harrie 7
 Fill doctors form multiple OTP
     [Arguments]    ${MORE_OTP}
     Fill text   id=name  John
-    Fill text   id=bsn  157473429
     Fill text   id=email  nuri.bayram@me.com
     Fill text   id=phone  0612345678
     Fill text   id=expected_vaccinations  1

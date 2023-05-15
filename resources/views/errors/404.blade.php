@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __(404) }}
                 </h1>
-                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Not Found') }}</p>
+                <x-local-exception-messsage :exception="$exception ?? null" :message="__('Not Found')" />
                 <a href="{{ '/login' }}">{{ __('Get back to work') }}</a>
             </div>
         </div>

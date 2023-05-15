@@ -1,0 +1,7 @@
+bsn;dossier_id;first_name;prefix_surname;surname;date_of_birth;date_of_vaccination;lot_number;location;health_declaration_notes;vaccine_name;vaccination_number;vaccination_booster;agb_code;responsible_physician;selection_criterion;rivm_opt_in;doctor_opt_in
+37122009;123;Rick;van;Sanches;01-01-2000;01-03-2021;EJ6795;Den Haag;Lorem ipsum dolor sit amet, consectetur.;COVID-19 VACCIN PFIZER INJVLST 0,3ML;1;1;20000001;;1;1;1
+37122009;123;Rick;van;Sanches;01-01-2000;01-03-2021;EJ6795;Den Haag;Lorem ipsum dolor sit amet, consectetur.;COVID-19 VACCIN PFIZER INJVLST 0,3ML;1;1;20000001;0;1;1;1
+37122009;123;Rick;van;Sanches;01-01-2000;01-03-2021;EJ6795;Den Haag;Lorem ipsum dolor sit amet, consectetur.;COVID-19 VACCIN PFIZER INJVLST 0,3ML;1;1;20000001;123;1;1;1
+37122009;123;Rick;van;Sanches;01-01-2000;01-03-2021;EJ6795;Den Haag;Lorem ipsum dolor sit amet, consectetur.;COVID-19 VACCIN PFIZER INJVLST 0,3ML;1;1;20000001;abc;1;1;1
+37122009;123;Rick;van;Sanches;01-01-2000;01-03-2021;EJ6795;Den Haag;Lorem ipsum dolor sit amet, consectetur.;COVID-19 VACCIN PFIZER INJVLST 0,3ML;1;1;20000001;12345678;1;1;1
+37122009;123;Rick;van;Sanches;01-01-2000;01-03-2021;EJ6795;Den Haag;Lorem ipsum dolor sit amet, consectetur.;COVID-19 VACCIN PFIZER INJVLST 0,3ML;1;1;20000001;123456789;1;1;1

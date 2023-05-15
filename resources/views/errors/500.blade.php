@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __(500) }}
                 </h1>
-                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Server Error') }}</p>
+                <x-local-exception-messsage :exception="$exception ?? null" :message="__('Server Error')" />
                 {{ __('Please let us know') }}
                 <p>{{ __('Time of error') }} {{ now()->format('Y-m-d H:i:s') }}</p>
             </div>

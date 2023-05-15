@@ -13,7 +13,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA public;
 
 
 --
--- Name: EXTENSION "uuid-ossp"; Type: COMMENT; Schema: -; Owner:
+-- Name: EXTENSION "uuid-ossp"; Type: COMMENT; Schema: -; Owner: 
 --
 
 COMMENT ON EXTENSION "uuid-ossp" IS 'generate universally unique identifiers (UUIDs)';
@@ -599,7 +599,7 @@ ALTER TABLE public.agb_codes ADD CONSTRAINT agb_codes_pkey PRIMARY KEY (id);
 
 GRANT SELECT,INSERT,DELETE,UPDATE ON public.agb_codes TO bananie;
 
-GRANT SELECT ON public.agb_codes TO branie;
+GRANT SELECT ON public.agb_codes TO branie; 
 
 copy public.agb_codes ( code ) from stdin;
 48485815
@@ -11756,7 +11756,6 @@ ALTER TABLE general_notifications add column uuid UUID;
 
 ALTER TABLE public.vaccine_batches DROP CONSTRAINT vaccine_batches_unique_lot_number;
 ALTER TABLE public.vaccine_batches ADD CONSTRAINT vaccine_batches_unique_hpk_code_lot_number UNIQUE (hpk_code, lot_number);
-
 -- Datum  : 20-02-2023
 -- Waarom : Multilingual general notifications
 -- Wie    : Mario
@@ -11777,7 +11776,6 @@ ALTER COLUMN description TYPE JSON USING to_json(description),
 UPDATE general_notifications
 SET title = CONCAT('{"nl":' , title, '}')::json,
         description = CONCAT('{"nl":' , description, '}')::json;
-
 -- Datum  : 27-03-2023
 -- Waarom : Give internal-api the rights to general notifications table
 -- Wie    : Mario
@@ -11786,10 +11784,34 @@ GRANT SELECT,INSERT,REFERENCES,DELETE,UPDATE ON TABLE public.general_notificatio
 
 -- Revoke registration-web rights, only leave SELECT right
 REVOKE INSERT,REFERENCES,DELETE,UPDATE ON TABLE public.general_notifications FROM branie;
-
--- Datum  : 28-03-2023
+-- Datum  : 10-04-2023
 -- Waarom : Removed audit trail requests and inspection requests
 -- Wie    : Mario
 DROP TABLE public.audit_trail_requests;
 DROP TABLE public.inspection_requests;
 ALTER TABLE public.users drop column is_auditor;
+-- Datum  : 19-04-2023
+-- Waarom : Added viep audit log table
+-- Wie    : Joshua
+
+create table public.viep_audit_logs
+(
+    request    text         not null,
+    created_at timestamp(0) not null
+);
+
+alter table public.viep_audit_logs
+    owner to frontend_dba;
+
+GRANT INSERT ON TABLE public.viep_audit_logs TO branie;
+-- Datum  : 20-04-2023
+-- Waarom : Add uuid as primary key to viep_audit_logs
+-- Wie    : Joshua
+
+alter table public.viep_audit_logs
+    add id uuid not null default uuid_generate_v4();
+
+alter table public.viep_audit_logs
+    add constraint viep_audit_logs_pk
+        primary key (id);
+

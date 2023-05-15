@@ -62,7 +62,7 @@
                 </div>
 
                 <div>
-                    <dt>{{ __('Name as registered in chamber of commerce') }}</dt>
+                    <dt>{{ __('Registered chamber of commerce name') }}</dt>
                     <dd>{{ $organisation->getKvkBusinessName() }}</dd>
                 </div>
 

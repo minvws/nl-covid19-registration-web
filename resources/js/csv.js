@@ -266,7 +266,7 @@ async function processCsvData(data, filename, form) {
 
         if (form["form"].id === "import-dossier-csv") {
             // Manually set these fields so it passes validation.
-            row.type = "dossier";
+            row.type = "dossier-csv";
             // We assume the data has already been checked before uploading
             row.checked_bsn = "1"; // String because of encryption
             row.health_declaration = "1"; // String because of encryption
@@ -566,7 +566,7 @@ export const importRows = async (event, rows) => {
             if (failedRows.length) {
                 const failedCsvRows = [];
                 for (let failedRow of failedRows) {
-                    var row = originalRows[failedRow.row_index];
+                    let row = originalRows[failedRow.row_index];
                     row.error_message = failedRow.error_message;
                     failedCsvRows.push(row);
                 }
@@ -594,6 +594,12 @@ export const importRows = async (event, rows) => {
                             "If there are validation issues, you will receive a notification with a row number and field name."
                         )
                 );
+                for (let failedRow of failedRows) {
+                    let row = originalRows[failedRow.row_index];
+                    row.error_message = failedRow.error_message;
+                    a.innerText += failedRow.error_message + "<br>";
+                    failedCsvRows.push(row);
+                }
                 setError(
                     form,
                     __(

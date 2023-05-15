@@ -41,22 +41,18 @@ I add user as admin
     Fill Text   id=email    ${USER_DICT["new_user"]["user_email"]}
     Fill Text   id=name     ${USER_DICT["new_user"]["user_name"]}
     Click       id=submitRegisterUser
-    ${tmp_password}     Get Text    css=#temp_pwd p
+    ${tmp_password}     Get Text    css=#temp_pwd
     Click       id=tempPasswordButton
     Click       id=show-totp-token
     ${token}    Get Text    id=totp-token
 
     ${token}    Evaluate    $token.split()[1]
-    ${OTP}      Get OTP     ${token}
-    Fill Text   id=code     ${OTP}
-    Click       id=submitActivateAccount
     Set To Dictionary  ${USER_DICT["new_user"]}  user_password  ${tmp_password}
     Set To Dictionary  ${USER_DICT["new_user"]}  OTP_CODE       ${token}
     Take Screenshot         fullPage=True
+    Go To       ${base_url}/users/create
 
 I see that new user is active
-    Get Text    //html                  *=  Gebruiker is toegevoegd en geactiveerd
-    ...  message=No confirmation found for registered user!
     Get Text    id=activeUsersTable     *=  ${USER_DICT["new_user"]["user_email"]}
     ...  message=User not found in user table
 

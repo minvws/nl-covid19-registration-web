@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __($code) }}
                 </h1>
-                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Error') }}</p>
+                <x-local-exception-messsage :exception="$exception ?? null" :message="__('Error')" />
 
                 <a href="{{ '/login' }}">{{ __('Login') }}</a>
                 <div class="logout">

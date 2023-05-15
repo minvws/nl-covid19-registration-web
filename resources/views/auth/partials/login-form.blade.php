@@ -28,6 +28,11 @@
             </a>
         @endif
 
+        <a href="https://aanmelden.brba.nl">
+            {{ __("Don't have an account for BRBA?") }}
+        </a>
+
+
         <x-button id="submitLogin">{{ __('Login') }}</x-button>
 
         @if(config('app.mode') === 'BRBA')

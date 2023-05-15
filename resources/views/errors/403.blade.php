@@ -7,7 +7,7 @@
                     {{ __('Error') }}
                     {{ __(403) }}
                 </h1>
-                <p>{{ (App::isLocal() && !empty($exception->getMessage())) ? $exception->getMessage() : __('Forbidden') }}</p>
+                <x-local-exception-messsage :exception="$exception ?? null" :message="__('Forbidden')" />
 
                 @if (env('FEATURE_AUTH_UZI'))
                     @php $uziInfo = App::get(\MinVWS\PUZI\UziReader::class)->getDataFromRequest($request); @endphp
