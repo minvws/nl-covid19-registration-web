@@ -29,13 +29,4 @@ return [
 
     // The CA certificates to use for validating the UZI certificate. Must be concatenated in a single file.
     'ca_certs_path' => env('UZI_CA_CERTS_PATH', null),
-
-    'pilot' => [
-        'oidc_client' => [
-            'enabled' => env('UZI_PILOT_OIDC_CLIENT_ENABLED', false),
-            'issuer' => env('UZI_PILOT_OIDC_CLIENT_ISSUER', ''),
-            'id' => env('UZI_PILOT_OIDC_CLIENT_ID', ''),
-            'decryption_key_path' => env('UZI_PILOT_OIDC_CLIENT_KEY_PATH', ''),
-        ],
-    ],
 ];

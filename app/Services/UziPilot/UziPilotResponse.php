@@ -4,40 +4,53 @@ declare(strict_types=1);
 
 namespace App\Services\UziPilot;
 
-use Jose\Easy\ParameterBag;
+use RuntimeException;
 
 class UziPilotResponse
 {
     public function __construct(
-        public string $requestId,
         public string $iss,
         public int $exp,
         public int $nbf,
         public string $uraNumber,
         public string $uziNumber,
         public array $roleCodes,
-        public string $email = ''
+        public string $email = '',
+        public ?UziPilotLoa $loa = null
     ) {
         if (empty($email)) {
             $this->email = $uziNumber . '@uzi.pas';
         }
     }
 
-    public static function getFromParameterBag(ParameterBag $data): UziPilotResponse
+    public static function getFromUserInfo(object $userInfo): UziPilotResponse
     {
+        self::checkMissingUserInfoObjectFields($userInfo);
+
+        $uraNumber = "";
         $roleCodes = [];
-        if ($data->has('roleCodes') && is_array($data->get('roleCodes'))) {
-            $roleCodes = $data->get('roleCodes');
+
+        $relation = $userInfo->relations[0] ?? null;
+        if ($relation !== null) {
+            $uraNumber = $relation->ura;
+            foreach ($relation->roles as $role) {
+                $roleCodes[] = $role;
+            }
+        }
+
+        $loa = null;
+        if (!empty($userInfo->loa_login)) {
+            $loa = UziPilotLoa::from($userInfo->loa_login);
         }
 
         return new self(
-            requestId: $data->get('request-id'),
-            iss: $data->get('iss'),
-            exp: $data->get('exp'),
-            nbf: $data->get('nbf'),
-            uraNumber: $data->get('uraNumber'),
-            uziNumber: $data->get('uziNumber'),
+            iss: $userInfo->iss ?? '',
+            exp: $userInfo->exp ?? 0,
+            nbf: $userInfo->nbf ?? 0,
+            uraNumber: $uraNumber,
+            uziNumber: $userInfo->uzi_id ?? '',
             roleCodes: $roleCodes,
+            loa: $loa,
         );
     }
 
@@ -60,5 +73,19 @@ class UziPilotResponse
             }
         }
         return false;
+    }
+
+    protected static function checkMissingUserInfoObjectFields(object $userInfo): void
+    {
+        $requiredKeys = ["relations", "initials", "surname", "surname_prefix", "uzi_id", "loa_uzi"];
+        $missingKeys = [];
+        foreach ($requiredKeys as $key) {
+            if (!property_exists($userInfo, $key)) {
+                $missingKeys[] = $key;
+            }
+        }
+        if (count($missingKeys) > 0) {
+            throw new RuntimeException("Missing keys in userinfo: " . implode(', ', $missingKeys));
+        }
     }
 }

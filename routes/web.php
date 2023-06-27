@@ -60,12 +60,6 @@ Route::middleware(['auth', 'verified', '2fa', 'active'])->group(function () {
 
 Route::group(['middleware' => config('fortify.middleware', ['web'])], function () {
     if (config('app.mode') === 'BRBA') {
-        if (config('uzi.pilot.oidc_client.enabled')) {
-            Route::get('/uzi-pilot-login', [\App\Http\Controllers\Auth\UziPilotAuthController::class, 'login'])
-                ->middleware(['guest'])
-                ->name('uzi-pilot.login');
-        }
-
         Route::get('/uzi-login', [UziPasAuthController::class, 'index'])
             ->middleware(['guest'])
             ->name('uzi.login');

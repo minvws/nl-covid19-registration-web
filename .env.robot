@@ -73,11 +73,8 @@ PROFILE_PASSPHRASE=
 # Domains that are allowed in the referer check when changing language
 WHITELIST_DOMAINS_REFERERS=
 
-# Uzi pilot config
-UZI_PILOT_OIDC_CLIENT_ENABLED=false
-UZI_PILOT_OIDC_CLIENT_ISSUER=
-UZI_PILOT_OIDC_CLIENT_ID=
-UZI_PILOT_OIDC_CLIENT_KEY_PATH=
+# Uzi pilot config / oidc config
+OIDC_LOGIN_ROUTE_ENABLED=false
 
 # Notification config, here you can specify multiple email adresses of users, delimited by a comma. That will be able to create general notifications.
 NOTIFICATION_USERS=

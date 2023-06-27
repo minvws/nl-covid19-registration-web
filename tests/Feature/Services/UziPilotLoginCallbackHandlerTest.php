@@ -6,13 +6,15 @@ namespace Tests\Feature\Services;
 
 use App\Exceptions\UziPilotAuthException;
 use App\Exceptions\UziPilotNoUziNumberException;
+use App\Http\Responses\OidcLoginResponse;
 use App\Models\User;
 use App\Models\UziWhitelist;
 use App\Providers\RouteServiceProvider;
-use App\Services\UziPilot\UziPilotLoginCallbackHandler;
+use App\Services\UziPilot\UziPilotLoa;
 use App\Services\UziPilot\UziPilotResponse;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Hash;
 use MinVWS\PUZI\UziConstants;
 use Tests\Feature\TestCase;
@@ -30,18 +32,20 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
     {
         $this->expectException(UziPilotNoUziNumberException::class);
 
+        Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
+
         $uziPilotResponse = new UziPilotResponse(
-            requestId: 'test',
             iss: '1',
             exp: 2,
             nbf: 3,
             uraNumber: "",
             uziNumber: "",
             roleCodes: [],
+            loa: UziPilotLoa::HIGH,
         );
 
-        $uziLoginCallbackHandler = new UziPilotLoginCallbackHandler();
-        $uziLoginCallbackHandler->handleUziLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
+        $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
     }
 
     public function testUziLoginRolesEmpty(): void
@@ -49,22 +53,26 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
         $this->expectException(UziPilotAuthException::class);
         $this->expectExceptionMessage('UZI role not Doctor, Assistant, Nurse or Pharmacist');
 
+        Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
+
         $uziPilotResponse = new UziPilotResponse(
-            requestId: 'test',
             iss: '1',
             exp: 2,
             nbf: 3,
             uraNumber: "",
             uziNumber: "123456789",
             roleCodes: [],
+            loa: UziPilotLoa::HIGH,
         );
 
-        $uziLoginCallbackHandler = new UziPilotLoginCallbackHandler();
-        $uziLoginCallbackHandler->handleUziLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
+        $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
     }
 
     public function testUziLoginRolesEmptyWithWhitelist(): void
     {
+        Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
+
         $user = User::create([
             'name' => $this->faker->name(),
             'email' => $this->faker->email(),
@@ -78,17 +86,17 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
         ]);
 
         $uziPilotResponse = new UziPilotResponse(
-            requestId: 'test',
             iss: '1',
             exp: 2,
             nbf: 3,
             uraNumber: "",
             uziNumber: "123456789",
             roleCodes: [],
+            loa: UziPilotLoa::HIGH,
         );
 
-        $uziLoginCallbackHandler = new UziPilotLoginCallbackHandler();
-        $response = $uziLoginCallbackHandler->handleUziLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
+        $response = $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
 
         $currentUser = Auth::user();
 
@@ -104,34 +112,38 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
         $this->expectException(UziPilotAuthException::class);
         $this->expectExceptionMessage('UZI role not Doctor, Assistant, Nurse or Pharmacist');
 
+        Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
+
         $uziPilotResponse = new UziPilotResponse(
-            requestId: 'test',
             iss: '1',
             exp: 2,
             nbf: 3,
             uraNumber: "",
             uziNumber: "123456789",
             roleCodes: [UziConstants::UZI_ROLE_DENTIST],
+            loa: UziPilotLoa::HIGH,
         );
 
-        $uziLoginCallbackHandler = new UziPilotLoginCallbackHandler();
-        $uziLoginCallbackHandler->handleUziLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
+        $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
     }
 
     public function testUziLoginCreatedUser(): void
     {
+        Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
+
         $uziPilotResponse = new UziPilotResponse(
-            requestId: 'test',
             iss: '1',
             exp: 2,
             nbf: 3,
             uraNumber: "",
             uziNumber: "123456789",
             roleCodes: $this->faker->randomElements(config('uzi.allowed_roles')),
+            loa: UziPilotLoa::HIGH,
         );
 
-        $uziLoginCallbackHandler = new UziPilotLoginCallbackHandler();
-        $uziLoginCallbackHandler->handleUziLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
+        $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
 
         $currentUser = Auth::user();
 
@@ -146,18 +158,20 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
 
     public function testUziLoginAdminCreatedUser(): void
     {
+        Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
+
         $uziPilotResponse = new UziPilotResponse(
-            requestId: 'test',
             iss: '1',
             exp: 2,
             nbf: 3,
             uraNumber: "",
             uziNumber: "123456789",
             roleCodes: $this->faker->randomElements(config('uzi.admin_roles')),
+            loa: UziPilotLoa::HIGH,
         );
 
-        $uziLoginCallbackHandler = new UziPilotLoginCallbackHandler();
-        $uziLoginCallbackHandler->handleUziLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
+        $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
 
         $currentUser = Auth::user();
 

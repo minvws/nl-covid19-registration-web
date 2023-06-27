@@ -2,29 +2,62 @@
 
 declare(strict_types=1);
 
-namespace App\Services\UziPilot;
+namespace App\Http\Responses;
 
 use App\Exceptions\UziPilotAuthException;
+use App\Exceptions\UziPilotLoaException;
 use App\Exceptions\UziPilotNoUziNumberException;
-use App\Models\LoginActivity;
 use App\Models\User;
 use App\Models\UziWhitelist;
 use App\Providers\RouteServiceProvider;
+use App\Services\UziPilot\UziPilotLoa;
+use App\Services\UziPilot\UziPilotResponse;
 use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use MinVWS\OpenIDConnectLaravel\Http\Responses\LoginResponseInterface;
+use Symfony\Component\HttpFoundation\Response;
 
-class UziPilotLoginCallbackHandler implements UziPilotLoginCallbackHandlerInterface
+class OidcLoginResponse implements LoginResponseInterface
 {
+    public function __construct(
+        protected object $userInfo
+    ) {
+    }
+
     /**
+     * Log the user in and redirect to home page..
+     *
+     * @param Request $request
+     * @return Response
+     * @throws UziPilotNoUziNumberException|Exception
+     */
+    public function toResponse($request): Response
+    {
+        $uziPilotResponse = UziPilotResponse::getFromUserInfo($this->userInfo);
+
+        return $this->handleUziPilotLogin($uziPilotResponse);
+    }
+
+    /**
+     * @throws UziPilotNoUziNumberException
      * @throws Exception
      */
-    public function handleUziLogin(UziPilotResponse $uziPilotResponse): RedirectResponse
+    public function handleUziPilotLogin(UziPilotResponse $uziPilotResponse): RedirectResponse
     {
         if (empty($uziPilotResponse->uziNumber)) {
             throw new UziPilotNoUziNumberException();
+        }
+
+        $minimumLoa = UziPilotLoa::from(config('oidc.minimum_loa'));
+        if ($uziPilotResponse->loa !== $minimumLoa) {
+            throw new UziPilotLoaException(
+                currentLoa: $uziPilotResponse->loa,
+                expectedLoa: $minimumLoa,
+            );
         }
 
         if (
@@ -34,6 +67,7 @@ class UziPilotLoginCallbackHandler implements UziPilotLoginCallbackHandlerInterf
             throw new UziPilotAuthException('UZI role not Doctor, Assistant, Nurse or Pharmacist');
         }
 
+        /** @var User $user */
         $user = User::firstOrCreate(
             ['email' => $uziPilotResponse->email],
             $this->getUserFields($uziPilotResponse, $this->getUziWhitelistFields($uziPilotResponse->uziNumber))
@@ -44,11 +78,10 @@ class UziPilotLoginCallbackHandler implements UziPilotLoginCallbackHandlerInterf
         $user->is_admin = $uziPilotResponse->hasAnyRole(config('uzi.admin_roles'));
         $user->save();
 
-
-        /** @var User $user */
         Auth::login($user);
 
-        LoginActivity::createForUser($user, LoginActivity::FROM_UZIPILOT_DIGID);
+        // TODO: Add login activity based on login method
+        // LoginActivity::createForUser($user, LoginActivity::FROM_UZIPILOT_DIGID);
 
         return new RedirectResponse(RouteServiceProvider::HOME);
     }
@@ -56,7 +89,7 @@ class UziPilotLoginCallbackHandler implements UziPilotLoginCallbackHandlerInterf
     /**
      * @throws Exception
      */
-    private function getUserFields(UziPilotResponse $uziPilotResponse, array $override = []): array
+    protected function getUserFields(UziPilotResponse $uziPilotResponse, array $override = []): array
     {
         return array_merge([
             'name' => $uziPilotResponse->uziNumber,
@@ -70,12 +103,12 @@ class UziPilotLoginCallbackHandler implements UziPilotLoginCallbackHandlerInterf
         ], $override);
     }
 
-    private function queryUziWhitelist(string $uziNumber): Builder
+    protected function queryUziWhitelist(string $uziNumber): Builder
     {
         return UziWhitelist::active()->whereUziNumber($uziNumber);
     }
 
-    private function uziNumberOnWhitelist(string $uziNumber): bool
+    protected function uziNumberOnWhitelist(string $uziNumber): bool
     {
         return $this->queryUziWhitelist($uziNumber)->exists();
     }
@@ -85,7 +118,7 @@ class UziPilotLoginCallbackHandler implements UziPilotLoginCallbackHandlerInterf
      * @param string $uziNumber
      * @return array
      */
-    private function getUziWhitelistFields(string $uziNumber): array
+    protected function getUziWhitelistFields(string $uziNumber): array
     {
         /** @var ?UziWhitelist $whitelist */
         $whitelist =  $this->queryUziWhitelist($uziNumber)->first();

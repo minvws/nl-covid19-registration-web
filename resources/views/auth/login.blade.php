@@ -1,10 +1,11 @@
 <x-guest-layout>
-    <section class="auth">
+    <section>
         <div>
             <h1>{{ __('Login to application') }} {{ config('app.mode') }}</h1>
 
-            <div>
+            <div class="column-2">
                 @include('auth.partials.login-form')
+                @include('auth.partials.uzi-pilot-message')
             </div>
         </div>
     </section>

@@ -6,6 +6,7 @@ namespace App\Listeners;
 
 use App\Models\User;
 use Illuminate\Auth\Events\Logout;
+use Illuminate\Contracts\Auth\Authenticatable;
 use MinVWS\Logging\Laravel\Events\Logging\UserLogoutLogEvent;
 use MinVWS\Logging\Laravel\LogService;
 
@@ -30,8 +31,16 @@ class LogLogoutEvent
      */
     public function handle(Logout $event): void
     {
+        /**
+         * @var Authenticatable|null $authenticatable
+         */
+        $authenticatable = $event->user;
+        if (!$authenticatable) {
+            return;
+        }
+
         /** @var int $userId */
-        $userId = $event->user->getAuthIdentifier();
+        $userId = $authenticatable->getAuthIdentifier();
 
         /** @var User $user */
         $user = User::find($userId);
