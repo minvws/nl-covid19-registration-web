@@ -39,8 +39,8 @@ class UziPilotResponse
         }
 
         $loa = null;
-        if (!empty($userInfo->loa_login)) {
-            $loa = UziPilotLoa::from($userInfo->loa_login);
+        if (!empty($userInfo->loa_authn)) {
+            $loa = UziPilotLoa::from($userInfo->loa_authn);
         }
 
         return new self(
