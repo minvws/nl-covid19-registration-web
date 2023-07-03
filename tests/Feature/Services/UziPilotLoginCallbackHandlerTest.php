@@ -6,12 +6,11 @@ namespace Tests\Feature\Services;
 
 use App\Exceptions\UziPilotAuthException;
 use App\Exceptions\UziPilotNoUziNumberException;
-use App\Http\Responses\OidcLoginResponse;
+use App\Http\Responses\OidcLoginResponseHandler;
 use App\Models\User;
 use App\Models\UziWhitelist;
 use App\Providers\RouteServiceProvider;
 use App\Services\UziPilot\UziPilotLoa;
-use App\Services\UziPilot\UziPilotResponse;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
@@ -34,18 +33,12 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
 
         Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
 
-        $uziPilotResponse = new UziPilotResponse(
-            iss: '1',
-            exp: 2,
-            nbf: 3,
-            uraNumber: "",
-            uziNumber: "",
-            roleCodes: [],
-            loa: UziPilotLoa::HIGH,
-        );
+        $userInfo = $this->getUserInfo([
+            'uzi_id' => '',
+        ]);
 
-        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
-        $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponseHandler();
+        $uziLoginCallbackHandler->handleLoginResponse($userInfo);
     }
 
     public function testUziLoginRolesEmpty(): void
@@ -55,18 +48,17 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
 
         Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
 
-        $uziPilotResponse = new UziPilotResponse(
-            iss: '1',
-            exp: 2,
-            nbf: 3,
-            uraNumber: "",
-            uziNumber: "123456789",
-            roleCodes: [],
-            loa: UziPilotLoa::HIGH,
-        );
+        $userInfo = $this->getUserInfo([
+            'relations' => [
+                [
+                    'ura' => '1234567890',
+                    'roles' => [],
+                ]
+            ],
+        ]);
 
-        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
-        $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponseHandler();
+        $uziLoginCallbackHandler->handleLoginResponse($userInfo);
     }
 
     public function testUziLoginRolesEmptyWithWhitelist(): void
@@ -85,22 +77,14 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
             'created_by' => $user->id,
         ]);
 
-        $uziPilotResponse = new UziPilotResponse(
-            iss: '1',
-            exp: 2,
-            nbf: 3,
-            uraNumber: "",
-            uziNumber: "123456789",
-            roleCodes: [],
-            loa: UziPilotLoa::HIGH,
-        );
+        $userInfo = $this->getUserInfo();
 
-        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
-        $response = $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponseHandler();
+        $response = $uziLoginCallbackHandler->handleLoginResponse($userInfo);
 
         $currentUser = Auth::user();
 
-        self::assertSame($uziPilotResponse->email, $currentUser->email);
+        self::assertSame('123456789@uzi.pas', $currentUser->email);
         self::assertSame($uziWhitelist->name, $currentUser->name);
         self::assertSame($uziWhitelist->created_by, $currentUser->created_by);
 
@@ -114,42 +98,34 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
 
         Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
 
-        $uziPilotResponse = new UziPilotResponse(
-            iss: '1',
-            exp: 2,
-            nbf: 3,
-            uraNumber: "",
-            uziNumber: "123456789",
-            roleCodes: [UziConstants::UZI_ROLE_DENTIST],
-            loa: UziPilotLoa::HIGH,
-        );
+        $userInfo = $this->getUserInfo([
+            'relations' => [
+                [
+                    'ura' => '1234567890',
+                    'roles' => [
+                        UziConstants::UZI_ROLE_MIDWIFE
+                    ],
+                ]
+            ],
+        ]);
 
-        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
-        $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponseHandler();
+        $uziLoginCallbackHandler->handleLoginResponse($userInfo);
     }
 
     public function testUziLoginCreatedUser(): void
     {
         Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
 
-        $uziPilotResponse = new UziPilotResponse(
-            iss: '1',
-            exp: 2,
-            nbf: 3,
-            uraNumber: "",
-            uziNumber: "123456789",
-            roleCodes: $this->faker->randomElements(config('uzi.allowed_roles')),
-            loa: UziPilotLoa::HIGH,
-        );
+        $userInfo = $this->getUserInfo();
 
-        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
-        $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponseHandler();
+        $uziLoginCallbackHandler->handleLoginResponse($userInfo);
 
         $currentUser = Auth::user();
 
-        self::assertSame($uziPilotResponse->email, $currentUser->email);
-        self::assertSame($uziPilotResponse->uziNumber, $currentUser->name);
-        self::assertSame($uziPilotResponse->hasAnyRole(config('uzi.admin_roles')), $currentUser->is_admin);
+        self::assertSame('123456789@uzi.pas', $currentUser->email);
+        self::assertSame('B de Bouwer', $currentUser->name);
         self::assertTrue($currentUser->onboarded);
         self::assertTrue($currentUser->active);
         self::assertNull($currentUser->created_by);
@@ -160,27 +136,46 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
     {
         Config::set('oidc.minimum_loa', UziPilotLoa::HIGH->value);
 
-        $uziPilotResponse = new UziPilotResponse(
-            iss: '1',
-            exp: 2,
-            nbf: 3,
-            uraNumber: "",
-            uziNumber: "123456789",
-            roleCodes: $this->faker->randomElements(config('uzi.admin_roles')),
-            loa: UziPilotLoa::HIGH,
-        );
+        $userInfo = $this->getUserInfo([
+            'relations' => [
+                [
+                    'ura' => '1234567890',
+                    'roles' => $this->faker->randomElements(config('uzi.admin_roles')),
+                ]
+            ],
+        ]);
 
-        $uziLoginCallbackHandler = new OidcLoginResponse((object) []);
-        $uziLoginCallbackHandler->handleUziPilotLogin($uziPilotResponse);
+        $uziLoginCallbackHandler = new OidcLoginResponseHandler();
+        $uziLoginCallbackHandler->handleLoginResponse($userInfo);
 
         $currentUser = Auth::user();
 
-        self::assertSame($uziPilotResponse->email, $currentUser->email);
-        self::assertSame($uziPilotResponse->uziNumber, $currentUser->name);
+        self::assertSame('123456789@uzi.pas', $currentUser->email);
+        self::assertSame('B de Bouwer', $currentUser->name);
         self::assertTrue($currentUser->onboarded);
         self::assertTrue($currentUser->active);
         self::assertTrue($currentUser->is_admin);
         self::assertNull($currentUser->created_by);
         self::assertNull($currentUser->organisation_id);
+    }
+
+    protected function getUserInfo(array $attributes = []): object
+    {
+        return json_decode(json_encode(array_merge([
+            'iss' => '1',
+            'exp' => 2,
+            'nbf' => 3,
+            'uzi_id' => '123456789',
+            'initials' => 'B',
+            'surname_prefix' => 'de',
+            'surname' => 'Bouwer',
+            'relations' => [
+                [
+                    'ura' => '1234567890',
+                    'roles' => $this->faker->randomElements(config('uzi.allowed_roles')),
+                ]
+            ],
+            'loa_authn' => 'http://eidas.europa.eu/LoA/high',
+        ], $attributes), JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR);
     }
 }

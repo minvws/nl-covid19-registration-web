@@ -15,48 +15,39 @@ use App\Services\UziPilot\UziPilotResponse;
 use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use MinVWS\OpenIDConnectLaravel\Http\Responses\LoginResponseInterface;
+use MinVWS\OpenIDConnectLaravel\Http\Responses\LoginResponseHandlerInterface;
 use Symfony\Component\HttpFoundation\Response;
 
-class OidcLoginResponse implements LoginResponseInterface
+class OidcLoginResponseHandler implements LoginResponseHandlerInterface
 {
-    public function __construct(
-        protected object $userInfo
-    ) {
-    }
+    protected ?UziPilotLoa $minimumLoa = null;
 
-    /**
-     * Log the user in and redirect to home page..
-     *
-     * @param Request $request
-     * @return Response
-     * @throws UziPilotNoUziNumberException|Exception
-     */
-    public function toResponse($request): Response
+    public function __construct()
     {
-        $uziPilotResponse = UziPilotResponse::getFromUserInfo($this->userInfo);
-
-        return $this->handleUziPilotLogin($uziPilotResponse);
+        $minimumLoaValue = config('oidc.minimum_loa');
+        if (!empty($minimumLoaValue)) {
+            $this->minimumLoa = UziPilotLoa::from($minimumLoaValue);
+        }
     }
 
     /**
+     * Log the user in and redirect to home page
      * @throws UziPilotNoUziNumberException
      * @throws Exception
      */
-    public function handleUziPilotLogin(UziPilotResponse $uziPilotResponse): RedirectResponse
+    public function handleLoginResponse(object $userInfo): Response
     {
+        $uziPilotResponse = UziPilotResponse::getFromUserInfo($userInfo);
         if (empty($uziPilotResponse->uziNumber)) {
             throw new UziPilotNoUziNumberException();
         }
 
-        $minimumLoa = UziPilotLoa::from(config('oidc.minimum_loa'));
-        if ($uziPilotResponse->loa !== $minimumLoa) {
+        if (!UziPilotLoa::isEqualOrHigher($this->minimumLoa, $uziPilotResponse->loa)) {
             throw new UziPilotLoaException(
+                minimumLoa: $this->minimumLoa,
                 currentLoa: $uziPilotResponse->loa,
-                expectedLoa: $minimumLoa,
             );
         }
 
@@ -92,7 +83,7 @@ class OidcLoginResponse implements LoginResponseInterface
     protected function getUserFields(UziPilotResponse $uziPilotResponse, array $override = []): array
     {
         return array_merge([
-            'name' => $uziPilotResponse->uziNumber,
+            'name' => $uziPilotResponse->name,
             'password' => Hash::make(random_bytes(32)),
             'password_updated_at' => now(),
             'is_admin' => $uziPilotResponse->hasAnyRole(config('uzi.admin_roles')),

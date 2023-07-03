@@ -79,5 +79,5 @@ return [
     /**
      * Minimum level of assurance
      */
-    'minimum_loa' => env('OIDC_MINIMUM_LOA', 'http://eidas.europa.eu/LoA/high'),
+    'minimum_loa' => env('OIDC_MINIMUM_LOA'),
 ];

@@ -9,4 +9,20 @@ enum UziPilotLoa: string
     case LOW = 'http://eidas.europa.eu/LoA/low';
     case SUBSTANTIAL = 'http://eidas.europa.eu/LoA/substantial';
     case HIGH = 'http://eidas.europa.eu/LoA/high';
+
+    public static function isEqualOrHigher(?self $minimumLoa, ?self $loa): bool
+    {
+        return match ($minimumLoa) {
+            self::LOW =>
+                $loa === self::LOW
+                || $loa === self::SUBSTANTIAL
+                || $loa === self::HIGH,
+            self::SUBSTANTIAL =>
+                $loa === self::SUBSTANTIAL
+                || $loa === self::HIGH,
+            self::HIGH =>
+                $loa === self::HIGH,
+            null => true,
+        };
+    }
 }

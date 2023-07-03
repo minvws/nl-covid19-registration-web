@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use App\Http\Responses\OidcLoginResponse;
+use App\Http\Responses\OidcLoginResponseHandler;
+use App\Services\UziPilot\OidcExceptionHandler;
 use Illuminate\Support\ServiceProvider;
-use MinVWS\OpenIDConnectLaravel\Http\Responses\LoginResponseInterface;
+use MinVWS\OpenIDConnectLaravel\Http\Responses\LoginResponseHandlerInterface;
+use MinVWS\OpenIDConnectLaravel\Services\ExceptionHandlerInterface;
 
 class OidcServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        $this->app->bind(LoginResponseInterface::class, OidcLoginResponse::class);
+        $this->app->bind(LoginResponseHandlerInterface::class, OidcLoginResponseHandler::class);
+        $this->app->bind(ExceptionHandlerInterface::class, OidcExceptionHandler::class);
     }
 }

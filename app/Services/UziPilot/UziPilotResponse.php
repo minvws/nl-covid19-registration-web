@@ -16,10 +16,14 @@ class UziPilotResponse
         public string $uziNumber,
         public array $roleCodes,
         public string $email = '',
-        public ?UziPilotLoa $loa = null
+        public ?UziPilotLoa $loa = null,
+        public string $name = '',
     ) {
         if (empty($email)) {
             $this->email = $uziNumber . '@uzi.pas';
+        }
+        if (empty($name)) {
+            $this->name = $uziNumber;
         }
     }
 
@@ -43,6 +47,14 @@ class UziPilotResponse
             $loa = UziPilotLoa::from($userInfo->loa_authn);
         }
 
+        $name = $userInfo->initials ?? '';
+        if (!empty($userInfo->surname)) {
+            if (!empty($userInfo->surname_prefix)) {
+                $name .= ' ' . $userInfo->surname_prefix;
+            }
+            $name .= ' ' . $userInfo->surname;
+        }
+
         return new self(
             iss: $userInfo->iss ?? '',
             exp: $userInfo->exp ?? 0,
@@ -51,6 +63,7 @@ class UziPilotResponse
             uziNumber: $userInfo->uzi_id ?? '',
             roleCodes: $roleCodes,
             loa: $loa,
+            name: $name,
         );
     }
 
@@ -77,7 +90,7 @@ class UziPilotResponse
 
     protected static function checkMissingUserInfoObjectFields(object $userInfo): void
     {
-        $requiredKeys = ["relations", "initials", "surname", "surname_prefix", "uzi_id", "loa_uzi"];
+        $requiredKeys = ["relations", "initials", "surname", "surname_prefix", "uzi_id"];
         $missingKeys = [];
         foreach ($requiredKeys as $key) {
             if (!property_exists($userInfo, $key)) {

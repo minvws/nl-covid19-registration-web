@@ -8,8 +8,8 @@
                     @lang(403)
                 </h1>
                 <p>@lang('The login level of the login method you are using does not meet the requirements of this application.')</p>
-                <p>@lang('This application requires a login level:') <b>{{ $expectedLoa->value }}</b></p>
-                <p>@lang('Current login level:') <b>{{ $currentLoa->value }}</b></p>
+                <p>@lang('This application requires a login level:') <b>{{ $minimumLoa?->value }}</b></p>
+                <p>@lang('Current login level:') <b>{{ $currentLoa?->value }}</b></p>
 
                 <a href="{{ '/login' }}">@lang('Get back to work')</a>
 
