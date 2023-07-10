@@ -4,4 +4,7 @@
     @if(\Illuminate\Support\Facades\Route::has('oidc.login'))
         <a href="{{ route('oidc.login') }}" class="button secondary">@lang('Sign in with UZI-pilot')</a>
     @endif
+    @if(!empty(config('uzi_pilot.privacy_statement_url')))
+        <a href="{{ config('uzi_pilot.privacy_statement_url') }}" rel="external">@lang('Privacy statement') UZI-pilot</a>
+    @endif
 </section>
