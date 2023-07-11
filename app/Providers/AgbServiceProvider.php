@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Services\AgbService;
+use App\Services\AgbService\AlwaysValidProvider;
 use App\Services\AgbService\HttpProvider;
 use App\Services\AgbService\MockProvider;
 use GuzzleHttp\Client;
@@ -30,6 +31,10 @@ class AgbServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->app->singleton(AgbService::class, function () {
+            if (config('agb.enabled', false) === false) {
+                return new AgbService(new AlwaysValidProvider());
+            }
+
             if (config('agb.mock_enabled', false) === true) {
                 return new AgbService(new MockProvider());
             }

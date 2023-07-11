@@ -77,7 +77,11 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
             'created_by' => $user->id,
         ]);
 
-        $userInfo = $this->getUserInfo();
+        $userInfo = $this->getUserInfo([
+            'initials' => 'B',
+            'surname_prefix' => 'de',
+            'surname' => 'Bouwer',
+        ]);
 
         $uziLoginCallbackHandler = new OidcLoginResponseHandler();
         $response = $uziLoginCallbackHandler->handleLoginResponse($userInfo);
@@ -85,7 +89,7 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
         $currentUser = Auth::user();
 
         self::assertSame('123456789@uzi.pas', $currentUser->email);
-        self::assertSame($uziWhitelist->name, $currentUser->name);
+        self::assertSame("B de Bouwer", $currentUser->name);
         self::assertSame($uziWhitelist->created_by, $currentUser->created_by);
 
         self::assertSame(RouteServiceProvider::HOME, $response->getTargetUrl());
