@@ -180,6 +180,7 @@ class UziPilotLoginCallbackHandlerTest extends TestCase
                 ]
             ],
             'loa_authn' => 'http://eidas.europa.eu/LoA/high',
+            'auth_method' => 'digid_mock',
         ], $attributes), JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR);
     }
 }

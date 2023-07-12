@@ -7,6 +7,7 @@ namespace App\Http\Responses;
 use App\Exceptions\UziPilotAuthException;
 use App\Exceptions\UziPilotLoaException;
 use App\Exceptions\UziPilotNoUziNumberException;
+use App\Models\LoginActivity;
 use App\Models\User;
 use App\Models\UziWhitelist;
 use App\Providers\RouteServiceProvider;
@@ -70,10 +71,9 @@ class OidcLoginResponseHandler implements LoginResponseHandlerInterface
         $user->name = $uziPilotResponse->name;
         $user->save();
 
-        Auth::login($user);
+        LoginActivity::createForUser($user, $uziPilotResponse->authMethod);
 
-        // TODO: Add login activity based on login method
-        // LoginActivity::createForUser($user, LoginActivity::FROM_UZIPILOT_DIGID);
+        Auth::login($user);
 
         return new RedirectResponse(RouteServiceProvider::HOME);
     }
@@ -92,6 +92,7 @@ class OidcLoginResponseHandler implements LoginResponseHandlerInterface
             'active' => true,
             'created_by' => null,
             'organisation_id' => null,
+            'auth_method' => 'digid_mock',
         ], $override);
     }
 

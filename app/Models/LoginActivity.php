@@ -34,14 +34,16 @@ class LoginActivity extends Model
 {
     public const FROM_UZIPAS = 'uzipas';
     public const FROM_UZIPILOT_DIGID = 'uzipilot_digid';
-    public const FROM_UZIPILOT_IRMA = 'uzipilot_irma';
+    public const FROM_UZIPILOT_DIGID_MOCK = 'uzipilot_digid_mock';
+    public const FROM_UZIPILOT_YIVI = 'uzipilot_yivi';
     public const FROM_UZIPILOT_UZIPAS = 'uzipilot_uzipas';
     public const FROM_USERNAME_PASSWORD = 'username_password';
 
     public const LOGGED_IN_FROM_LOCATIONS = [
         self::FROM_UZIPAS,
         self::FROM_UZIPILOT_DIGID,
-        self::FROM_UZIPILOT_IRMA,
+        self::FROM_UZIPILOT_DIGID_MOCK,
+        self::FROM_UZIPILOT_YIVI,
         self::FROM_UZIPILOT_UZIPAS,
         self::FROM_USERNAME_PASSWORD,
     ];

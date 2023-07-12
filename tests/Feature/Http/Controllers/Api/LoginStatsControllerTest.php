@@ -17,7 +17,8 @@ class LoginStatsControllerTest extends LoginStatsControllerTestCase
         $response->assertJson([
             'uzipas' => 0,
             'uzipilot_digid' => 0,
-            'uzipilot_irma' => 0,
+            'uzipilot_digid_mock' => 0,
+            'uzipilot_yivi' => 0,
             'uzipilot_uzipas' => 0,
             'username_password' => 0,
         ]);
@@ -34,7 +35,8 @@ class LoginStatsControllerTest extends LoginStatsControllerTestCase
         $response->assertJson([
             'uzipas' => 0,
             'uzipilot_digid' => 0,
-            'uzipilot_irma' => 0,
+            'uzipilot_digid_mock' => 0,
+            'uzipilot_yivi' => 0,
             'uzipilot_uzipas' => 0,
             'username_password' => 1,
         ]);
@@ -46,7 +48,8 @@ class LoginStatsControllerTest extends LoginStatsControllerTestCase
         $response->assertJson([
             'uzipas' => 0,
             'uzipilot_digid' => 1,
-            'uzipilot_irma' => 0,
+            'uzipilot_digid_mock' => 0,
+            'uzipilot_yivi' => 0,
             'uzipilot_uzipas' => 0,
             'username_password' => 1,
         ]);
@@ -67,7 +70,8 @@ class LoginStatsControllerTest extends LoginStatsControllerTestCase
         $response->assertJson([
             'uzipas' => 0,
             'uzipilot_digid' => 0,
-            'uzipilot_irma' => 0,
+            'uzipilot_digid_mock' => 0,
+            'uzipilot_yivi' => 0,
             'uzipilot_uzipas' => 0,
             'username_password' => 2,
         ]);
@@ -80,7 +84,8 @@ class LoginStatsControllerTest extends LoginStatsControllerTestCase
         $response->assertJson([
             'uzipas' => 0,
             'uzipilot_digid' => 0,
-            'uzipilot_irma' => 0,
+            'uzipilot_digid_mock' => 0,
+            'uzipilot_yivi' => 0,
             'uzipilot_uzipas' => 0,
             'username_password' => 2,
         ]);
@@ -93,7 +98,8 @@ class LoginStatsControllerTest extends LoginStatsControllerTestCase
         $response->assertJson([
             'uzipas' => 0,
             'uzipilot_digid' => 1,
-            'uzipilot_irma' => 0,
+            'uzipilot_digid_mock' => 0,
+            'uzipilot_yivi' => 0,
             'uzipilot_uzipas' => 0,
             'username_password' => 3,
         ]);

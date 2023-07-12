@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Services\UziPilot;
 
+use App\Exceptions\UziPilotAuthException;
+use App\Models\LoginActivity;
 use RuntimeException;
 
 class UziPilotResponse
@@ -18,6 +20,7 @@ class UziPilotResponse
         public string $email = '',
         public ?UziPilotLoa $loa = null,
         public string $name = '',
+        public string $authMethod = '',
     ) {
         if (empty($email)) {
             $this->email = $uziNumber . '@uzi.pas';
@@ -64,6 +67,7 @@ class UziPilotResponse
             roleCodes: $roleCodes,
             loa: $loa,
             name: $name,
+            authMethod: self::mapLoginActivityLocation($userInfo->auth_method ?? '', $userInfo->uzi_id ?? ''),
         );
     }
 
@@ -90,7 +94,7 @@ class UziPilotResponse
 
     protected static function checkMissingUserInfoObjectFields(object $userInfo): void
     {
-        $requiredKeys = ["relations", "initials", "surname", "surname_prefix", "uzi_id"];
+        $requiredKeys = ["relations", "initials", "surname", "surname_prefix", "uzi_id", "auth_method"];
         $missingKeys = [];
         foreach ($requiredKeys as $key) {
             if (!property_exists($userInfo, $key)) {
@@ -100,5 +104,16 @@ class UziPilotResponse
         if (count($missingKeys) > 0) {
             throw new RuntimeException("Missing keys in userinfo: " . implode(', ', $missingKeys));
         }
+    }
+
+    protected static function mapLoginActivityLocation(string $authMethod, string $uziId): string
+    {
+        return match ($authMethod) {
+            'digid' => LoginActivity::FROM_UZIPILOT_DIGID,
+            'digid_mock' => LoginActivity::FROM_UZIPILOT_DIGID_MOCK,
+            'irma' => LoginActivity::FROM_UZIPILOT_YIVI,
+            'uzipas' => LoginActivity::FROM_UZIPAS,
+            default => throw new UziPilotAuthException("Unknown uzi pilot auth method: $authMethod for user: $uziId"),
+        };
     }
 }
