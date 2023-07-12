@@ -16,6 +16,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Fortify\Contracts\FailedTwoFactorLoginResponse as FailedTwoFactorLoginResponseContract;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider as TwoFactorAuthenticationProviderContract;
@@ -73,6 +74,7 @@ class FortifyServiceProvider extends ServiceProvider
                 Hash::check($request->password, $user->password)
             ) {
                 LoginActivity::createForUser($user, LoginActivity::FROM_USERNAME_PASSWORD);
+                Session::put('login_method', LoginActivity::FROM_USERNAME_PASSWORD);
                 return $user;
             }
         });

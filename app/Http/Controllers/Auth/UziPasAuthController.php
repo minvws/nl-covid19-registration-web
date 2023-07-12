@@ -13,6 +13,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
 use MinVWS\PUZI\Exceptions\UziException;
 
 /**
@@ -59,6 +60,7 @@ class UziPasAuthController extends BaseController
             abort(403, __($exception->getMessage()));
         }
 
+        Session::put('login_method', LoginActivity::FROM_UZIPAS);
         Auth::login($user);
 
         LoginActivity::createForUser($user, LoginActivity::FROM_UZIPAS);

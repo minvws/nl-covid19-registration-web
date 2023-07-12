@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 use MinVWS\OpenIDConnectLaravel\Http\Responses\LoginResponseHandlerInterface;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -73,6 +74,7 @@ class OidcLoginResponseHandler implements LoginResponseHandlerInterface
 
         LoginActivity::createForUser($user, $uziPilotResponse->authMethod);
 
+        Session::put('login_method', $uziPilotResponse->authMethod);
         Auth::login($user);
 
         return new RedirectResponse(RouteServiceProvider::HOME);

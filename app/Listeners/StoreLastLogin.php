@@ -55,6 +55,7 @@ class StoreLastLogin
                 'user_is_admin' => $user->is_admin,
                 'user_has_inactive_admin' => !$user->hasActiveAdmin(),
                 'user_email' => $user->email,
+                'login_method' => session()->get('login_method', 'unknown')
             ]));
     }
 }
