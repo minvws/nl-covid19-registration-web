@@ -112,7 +112,7 @@ class UziPilotResponse
             'digid' => LoginActivity::FROM_UZIPILOT_DIGID,
             'digid_mock' => LoginActivity::FROM_UZIPILOT_DIGID_MOCK,
             'irma' => LoginActivity::FROM_UZIPILOT_YIVI,
-            'uzipas' => LoginActivity::FROM_UZIPAS,
+            'uzipas' => LoginActivity::FROM_UZIPILOT_UZIPAS,
             default => throw new UziPilotAuthException("Unknown uzi pilot auth method: $authMethod for user: $uziId"),
         };
     }
