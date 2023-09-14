@@ -49,8 +49,8 @@ export const parseQrCodeOrDossierId = (event) => {
         setFormMessage(
             errorElement,
             __(
-                "Please enter a dossier ID or scan a dossier QR code. Make sure the field is empty before scanning the code."
-            )
+                "Please enter a dossier ID or scan a dossier QR code. Make sure the field is empty before scanning the code.",
+            ),
         );
         return;
     }
@@ -79,14 +79,14 @@ function generateDossierResults(dossiers) {
     dossiersResults.innerHTML = "";
     dossiers.forEach((dossier) => {
         const dossierTemplate = document.getElementById(
-            "result_dossiers_template"
+            "result_dossiers_template",
         );
         let newDossier = dossierTemplate.content.cloneNode(true);
         const first_vaccination_date = newDossier.querySelector(
-            ".first_vaccination_text"
+            ".first_vaccination_text",
         );
         const second_vaccination_date = newDossier.querySelector(
-            ".second_vaccination_text"
+            ".second_vaccination_text",
         );
         const lot_number_text = newDossier.querySelector(".lot_number_text");
         const vaccine_name_text =
@@ -108,7 +108,7 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
     const bsnField = document.getElementById("bsn");
     const bsnLookupStatus = document.getElementById("bsn_lookup_status_text");
     const manualInputRequired = document.getElementById(
-        "manual_input_required_text"
+        "manual_input_required_text",
     );
     const incompleteRecord = document.getElementById("incomplete_record_text");
 
@@ -154,8 +154,8 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
         setFormMessage(
             manualInputRequired,
             __(
-                "We failed to retrieve name details due to a technical error. Please try again or provide the details manually."
-            )
+                "We failed to retrieve name details due to a technical error. Please try again or provide the details manually.",
+            ),
         );
         setManualInputEnabled(form, true);
         return;
@@ -176,8 +176,8 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
         setFormMessage(
             manualInputRequired,
             __(
-                "We failed to retrieve name details due to a technical error. Please try again or provide the details manually."
-            )
+                "We failed to retrieve name details due to a technical error. Please try again or provide the details manually.",
+            ),
         );
         setManualInputEnabled(form, true);
         return;
@@ -200,7 +200,7 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
         const decryptedName = await decryptValue(
             content[names[key]],
             pair.publicKey,
-            pair.privateKey
+            pair.privateKey,
         );
         const item = document.getElementById(key);
         if (item) {
@@ -232,8 +232,8 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
                 setFormMessage(
                     incompleteRecord,
                     __(
-                        "The following data may be incomplete. In that case, checking the BSN and date of birth is sufficient."
-                    )
+                        "The following data may be incomplete. In that case, checking the BSN and date of birth is sufficient.",
+                    ),
                 );
             }
         }
@@ -243,7 +243,7 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
 export const submitDossier = async (
     form,
     encryptedFormData,
-    originalFormData
+    originalFormData,
 ) => {
     const token = getXSRFToken();
     const response = await fetch(form.action, {
@@ -270,7 +270,7 @@ export const submitDossier = async (
 
     ["first_name", "prefix_surname"].forEach((key) => {
         const valueFromIdPreview = document.getElementById(
-            "result_" + key
+            "result_" + key,
         ).innerText;
         if (valueFromIdPreview) {
             originalFormData[key] = valueFromIdPreview;

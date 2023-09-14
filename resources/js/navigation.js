@@ -88,7 +88,7 @@
         var button = createMenuButton(
             menu,
             nav.dataset.openLabel || "Menu",
-            nav.dataset.closeLabel || "Sluit menu"
+            nav.dataset.closeLabel || "Sluit menu",
         );
 
         menu.parentNode.insertBefore(button.element, menu);
@@ -103,7 +103,7 @@
                     } else {
                         nav.classList.add("collapsible-menu");
                     }
-                }
+                },
             );
         }
     }

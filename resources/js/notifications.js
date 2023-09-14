@@ -34,7 +34,7 @@ function generateCsvNotifications(notifications, container) {
     let import_link = newNotification.querySelector(".import_link");
     let registered_at = newNotification.querySelector(".registered_at");
     let source_submitted_at = newNotification.querySelector(
-        ".source_submitted_at"
+        ".source_submitted_at",
     );
     // Set the source information on the template
     source_filename.innerHTML = firstNotification.source_filename;
@@ -93,14 +93,14 @@ function generateNotifications(notifications, container) {
         fieldResolved.setAttribute("name", notification.id);
         fieldResolved.setAttribute(
             "id",
-            fieldResolved.getAttribute("id") + "-" + notification.id
+            fieldResolved.getAttribute("id") + "-" + notification.id,
         );
         const fieldResolvedLabel = newNotification.querySelector(
-            ".field_resolved_label"
+            ".field_resolved_label",
         );
         fieldResolvedLabel.setAttribute(
             "for",
-            fieldResolvedLabel.getAttribute("for") + "-" + notification.id
+            fieldResolvedLabel.getAttribute("for") + "-" + notification.id,
         );
         Object.keys(notification.message).forEach(function (key) {
             const notificationRow =
@@ -138,18 +138,18 @@ function updateResolvedIds(form) {
         : [];
 
     // Loop through every checkbox
-    Array.from(form.getElementsByClassName("field_resolved")).forEach(function (
-        checkbox
-    ) {
-        const currentIndex = resolvedIds.indexOf(checkbox.name);
-        if (checkbox.checked) {
-            // Add new id to selected array
-            if (currentIndex === -1) resolvedIds.push(checkbox.name);
-        } else {
-            // Remove existing array
-            if (currentIndex !== -1) resolvedIds.splice(currentIndex);
-        }
-    });
+    Array.from(form.getElementsByClassName("field_resolved")).forEach(
+        function (checkbox) {
+            const currentIndex = resolvedIds.indexOf(checkbox.name);
+            if (checkbox.checked) {
+                // Add new id to selected array
+                if (currentIndex === -1) resolvedIds.push(checkbox.name);
+            } else {
+                // Remove existing array
+                if (currentIndex !== -1) resolvedIds.splice(currentIndex);
+            }
+        },
+    );
     // Toggle the resolved button
     form.querySelector("button").disabled = !resolvedIds.length;
     // Save selected ids in the resolvedInput field
@@ -161,11 +161,11 @@ function updateResolvedIds(form) {
  * Event callback from the resolveAll checkbox for csv notifications
  */
 function selectAll(form) {
-    Array.from(form.getElementsByClassName("field_resolved")).forEach(function (
-        checkbox
-    ) {
-        checkbox.checked = form["resolveAll"].checked;
-    });
+    Array.from(form.getElementsByClassName("field_resolved")).forEach(
+        function (checkbox) {
+            checkbox.checked = form["resolveAll"].checked;
+        },
+    );
     updateResolvedIds(form);
 }
 
@@ -187,13 +187,13 @@ export const fetchEncryptedNotifications = async () => {
     loadingElement.classList.remove("hidden");
 
     let loggedInUserId = parseInt(
-        document.getElementById("loggedInUserId").value
+        document.getElementById("loggedInUserId").value,
     );
 
     const pair = await generateKeyPair();
     const notifications = await fetchNotifications(
         "/notifications/fetch",
-        toHex(pair.publicKey)
+        toHex(pair.publicKey),
     );
     const myDecryptedNotifications = {};
     const decryptedNotifications = {};
@@ -203,8 +203,8 @@ export const fetchEncryptedNotifications = async () => {
             await decryptValue(
                 notification.message,
                 pair.publicKey,
-                pair.privateKey
-            )
+                pair.privateKey,
+            ),
         );
         // For csv notifications use the file name and the submitted_at date to group the notifications
         // For non csv notifications use the key to keep the sorting
@@ -228,7 +228,7 @@ export const fetchEncryptedNotifications = async () => {
         Object.keys(myDecryptedNotifications).forEach(function (groupedLabel) {
             addNotifications(
                 myDecryptedNotifications[groupedLabel],
-                myContainer
+                myContainer,
             );
         });
     } else {

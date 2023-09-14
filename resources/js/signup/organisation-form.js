@@ -37,7 +37,7 @@ export const initOrganisationForm = (form) => {
             contacts,
             rowData,
             ".remove",
-            ".contact"
+            ".contact",
         );
         return;
     }
@@ -56,7 +56,7 @@ export const initOrganisationForm = (form) => {
             contacts,
             oldRowData,
             ".remove",
-            ".contact"
+            ".contact",
         );
     });
 };

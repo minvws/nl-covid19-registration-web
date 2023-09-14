@@ -55,7 +55,7 @@ describe("normalizeField", () => {
         'normalizeField("%s", "%s") => "%s"',
         (field, input, expected) => {
             expect(normalizeField(field, input)).toBe(expected);
-        }
+        },
     );
 });
 

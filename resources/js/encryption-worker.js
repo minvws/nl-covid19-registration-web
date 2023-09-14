@@ -18,7 +18,7 @@ async function encryptMessage(data) {
             if (rows[index][field] === undefined) rows[index][field] = "";
             rows[index][field] = await encryptValue(
                 rows[index][field],
-                parsedPubKey
+                parsedPubKey,
             );
         }
         rows[index]["pubkey"] = data.key;

@@ -1,6 +1,6 @@
 export const getAvailableNumbers = () => {
     const element = document.querySelector(
-        "[data-vaccination-numbers-available]"
+        "[data-vaccination-numbers-available]",
     );
     if (!element) return [];
     const numbers = element.dataset.vaccinationNumbersAvailable;
@@ -17,7 +17,7 @@ export const getHighestAvailableNumber = () => {
 
 export const getAvailableBoosterNumbers = () => {
     const element = document.querySelector(
-        "[data-vaccination-booster-numbers-available]"
+        "[data-vaccination-booster-numbers-available]",
     );
     if (!element) return [];
     const numbers = element.dataset.vaccinationBoosterNumbersAvailable;

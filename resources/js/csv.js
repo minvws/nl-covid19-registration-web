@@ -155,8 +155,8 @@ export const onCsvUpload = async (event, formData) => {
             setError(
                 form,
                 __(
-                    "The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers."
-                )
+                    "The selected file could not be parsed. Please check whether it is a valid CSV file with exactly the correct column headers.",
+                ),
             );
         }
     }
@@ -185,7 +185,7 @@ export const parseCsvFile = async (file, form) => {
                             key: "",
                             error: __("The file could not be read"),
                         },
-                    ])
+                    ]),
                 );
             },
             complete: (results) => {
@@ -199,7 +199,7 @@ export const parseCsvFile = async (file, form) => {
                                 row: 1,
                                 key: "",
                                 error: __(
-                                    "Column headers missing or incorrectly delimited"
+                                    "Column headers missing or incorrectly delimited",
                                 ),
                             });
                         } else if (error.type === "FieldMismatch") {
@@ -207,7 +207,7 @@ export const parseCsvFile = async (file, form) => {
                                 row: i + 2,
                                 key: "",
                                 error: __(
-                                    "Number of columns does not match column headers"
+                                    "Number of columns does not match column headers",
                                 ),
                             });
                         }
@@ -276,7 +276,7 @@ async function processCsvData(data, filename, form) {
         const rowErrors = validateRecord(
             row,
             form.vaccineProductNames,
-            form.vaccinationBatches
+            form.vaccinationBatches,
         );
         if (rowErrors) {
             rowErrors.forEach((error) => {
@@ -310,8 +310,8 @@ async function processCsvData(data, filename, form) {
     const validRows = rows.filter(
         (row) =>
             !errors.some(
-                (error) => String(error.row) === String(row.row_number)
-            )
+                (error) => String(error.row) === String(row.row_number),
+            ),
     );
     // Do extra validation by doing post requests to backend
     const backendErrors = form["unitTest"]
@@ -369,7 +369,7 @@ async function validateRows(rows, form, currentChunks, total) {
         {
             agbCode: form.validateAgbCodes,
         },
-        form["form"].allow_agb_code.checked
+        form["form"].allow_agb_code.checked,
     );
 }
 
@@ -397,7 +397,7 @@ async function importChunk(rows, form, currentChunks) {
             setLoading(
                 form,
                 __("Data is being encrypted"),
-                Math.round((encryptedRows.length / validatedRows.length) * 100)
+                Math.round((encryptedRows.length / validatedRows.length) * 100),
             );
             return;
         }
@@ -442,8 +442,8 @@ async function importChunk(rows, form, currentChunks) {
                     setError(
                         form,
                         __(
-                            "Something went wrong. Please refresh your page and try again."
-                        )
+                            "Something went wrong. Please refresh your page and try again.",
+                        ),
                     );
                     return;
                 } else if (response.status === 422) {
@@ -511,7 +511,7 @@ async function chunked(rows, currentChunks, total, form, callback) {
             currentChunks + chunksAmount,
             total,
             form,
-            callback
+            callback,
         );
         if (errors) {
             return errors;
@@ -587,12 +587,12 @@ export const importRows = async (event, rows) => {
                         {
                             success_count:
                                 originalRows.length - failedRows.length,
-                        }
+                        },
                     ) +
                         " " +
                         __(
-                            "If there are validation issues, you will receive a notification with a row number and field name."
-                        )
+                            "If there are validation issues, you will receive a notification with a row number and field name.",
+                        ),
                 );
                 for (let failedRow of failedRows) {
                     let row = originalRows[failedRow.row_index];
@@ -604,10 +604,10 @@ export const importRows = async (event, rows) => {
                     form,
                     __(
                         ":error_count row(s) have not been imported because of an error. Download the following file and correct these row(s).",
-                        { error_count: failedRows.length }
+                        { error_count: failedRows.length },
                     ) +
                         "<br>" +
-                        a.outerHTML
+                        a.outerHTML,
                 );
             } else {
                 setConfirmation(
@@ -616,12 +616,12 @@ export const importRows = async (event, rows) => {
                         "The file has been processed. :success_count row(s) have been imported.",
                         {
                             success_count: originalRows.length,
-                        }
+                        },
                     ) +
                         " " +
                         __(
-                            "If there are validation issues, you will receive a notification with a row number and field name."
-                        )
+                            "If there are validation issues, you will receive a notification with a row number and field name.",
+                        ),
                 );
             }
         }
@@ -664,7 +664,7 @@ function checkColumns(columns, form) {
             requiredColumns.length === validRequiredColumns.length &&
             extraColumnsFound.length === 0,
         missing: requiredColumns.filter(
-            (x) => validRequiredColumns.indexOf(x) === -1
+            (x) => validRequiredColumns.indexOf(x) === -1,
         ),
         extra: extraColumnsFound,
     };
@@ -688,7 +688,7 @@ function suggestSimilarColumn(column, form) {
 
     const result = stringSimilarity.findBestMatch(
         column,
-        requiredColumns.concat(optionalColumns)
+        requiredColumns.concat(optionalColumns),
     );
 
     // Anything under 0.7 should not be considered similar, to avoid wrong suggestion

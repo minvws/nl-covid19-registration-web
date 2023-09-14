@@ -9,7 +9,7 @@ describe("randomBytes", () => {
         const result = randomBytes(8);
         expect(window.crypto.getRandomValues).toHaveBeenCalledTimes(1);
         expect(window.crypto.getRandomValues).toHaveBeenCalledWith(
-            expect.any(Uint32Array)
+            expect.any(Uint32Array),
         );
         expect(result).toBeInstanceOf(Uint32Array);
         expect(result).toHaveLength(8);

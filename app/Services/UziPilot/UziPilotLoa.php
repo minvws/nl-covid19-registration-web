@@ -6,6 +6,7 @@ namespace App\Services\UziPilot;
 
 enum UziPilotLoa: string
 {
+    case BASIC = 'http://eID.logius.nl/LoA/basic';
     case LOW = 'http://eidas.europa.eu/LoA/low';
     case SUBSTANTIAL = 'http://eidas.europa.eu/LoA/substantial';
     case HIGH = 'http://eidas.europa.eu/LoA/high';
@@ -13,6 +14,11 @@ enum UziPilotLoa: string
     public static function isEqualOrHigher(?self $minimumLoa, ?self $loa): bool
     {
         return match ($minimumLoa) {
+            self::BASIC =>
+                $loa === self::BASIC
+                || $loa === self::LOW
+                || $loa === self::SUBSTANTIAL
+                || $loa === self::HIGH,
             self::LOW =>
                 $loa === self::LOW
                 || $loa === self::SUBSTANTIAL

@@ -247,7 +247,7 @@ describe("Parse Vaccination CSV", () => {
     test.each(validCases)("valid: %s", async (filename) => {
         const file = readMockFile(filename);
         await expect(parseCsvFile(file, form)).resolves.toEqual(
-            expect.any(Array)
+            expect.any(Array),
         );
     });
 });
@@ -319,7 +319,7 @@ describe("Parse Dossier CSV", () => {
     test.each(validCases)("valid: %s", async (filename) => {
         const file = readMockFile(filename);
         await expect(parseCsvFile(file, form)).resolves.toEqual(
-            expect.any(Array)
+            expect.any(Array),
         );
     });
 });

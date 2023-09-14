@@ -383,7 +383,7 @@ describe("validateRecord", () => {
                     "Date of vaccination was more than :days days in the past",
                     {
                         days: date_of_vaccination_max_days_old,
-                    }
+                    },
                 ),
             },
             {

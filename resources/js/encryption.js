@@ -49,7 +49,7 @@ export const parsePubkey = (base64) => {
                 return this.buffer;
             },
         },
-        { buffer: { enumerable: false, value: buffer } }
+        { buffer: { enumerable: false, value: buffer } },
     );
 };
 
@@ -70,8 +70,8 @@ export const decryptValue = async (value, pubkey, privatekey) => {
         await sodium.crypto_box_seal_open(
             sodium.from_hex(value),
             pubkey,
-            privatekey
-        )
+            privatekey,
+        ),
     );
 };
 
@@ -89,5 +89,5 @@ const base64ToUint8Array = (input) =>
 
 const uint8ArrayToBase64 = (input) =>
     base64.encode(
-        input.reduce((acc, char) => acc + String.fromCharCode(char), "")
+        input.reduce((acc, char) => acc + String.fromCharCode(char), ""),
     );

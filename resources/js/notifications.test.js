@@ -50,17 +50,17 @@ describe("fetchNotifications", () => {
     it("should resolve with reponse body", async () => {
         fetch.mockResponseOnce("false");
         await expect(fetchNotifications("/notifications/poll")).resolves.toBe(
-            false
+            false,
         );
 
         fetch.mockResponseOnce("true");
         await expect(fetchNotifications("/notifications/poll")).resolves.toBe(
-            true
+            true,
         );
 
         fetch.mockResponseOnce('{"some":"other json response"}');
         await expect(
-            fetchNotifications("/notifications/poll")
+            fetchNotifications("/notifications/poll"),
         ).resolves.toEqual({
             some: "other json response",
         });
@@ -71,7 +71,7 @@ describe("fetchNotifications", () => {
             status: 503,
         });
         await expect(fetchNotifications("/notifications/poll")).rejects.toThrow(
-            "503 Service Unavailable"
+            "503 Service Unavailable",
         );
     });
 });

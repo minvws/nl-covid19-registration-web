@@ -175,7 +175,7 @@ export const normalizeQrJson = (input) =>
 export const neutralizeString = (string) => {
     return [trim, lowerCase, remove("[ -_]")].reduce(
         (result, rule) => rule(result),
-        string
+        string,
     );
 };
 

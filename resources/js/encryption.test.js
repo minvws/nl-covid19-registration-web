@@ -19,7 +19,7 @@ describe("parsePubkey", () => {
 describe("encryptValue", () => {
     it("rejects on invalid pubkey", async () => {
         await expect(encryptValue("kaas", undefined)).rejects.toThrow(
-            "Invalid pubkey"
+            "Invalid pubkey",
         );
     });
 

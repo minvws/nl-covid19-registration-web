@@ -55,7 +55,7 @@ export const initPhysicianForm = (form) => {
             organisations,
             getOrganisationRowFields(),
             ".remove",
-            ".organisation"
+            ".organisation",
         );
         updateHasOtp(form);
     });
@@ -72,7 +72,7 @@ export const initPhysicianForm = (form) => {
             organisations,
             getOrganisationRowFields(),
             ".remove",
-            ".organisation"
+            ".organisation",
         );
     } else {
         oldOrganisations.forEach((element) => {
@@ -81,7 +81,7 @@ export const initPhysicianForm = (form) => {
                 organisations,
                 getOrganisationRowFields(element["name"], element["code"]),
                 ".remove",
-                ".organisation"
+                ".organisation",
             );
         });
     }

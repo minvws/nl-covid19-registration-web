@@ -59,7 +59,7 @@ function setOldInputs() {
         let data = sessionStorage.getItem(field);
         if (!data) continue;
         let formElement = document.querySelector(
-            "input[name=" + field + "],select[name=" + field + "]"
+            "input[name=" + field + "],select[name=" + field + "]",
         );
         if (!formElement) continue;
         if (formElement.type === "radio") {
@@ -76,7 +76,7 @@ function setOldInputs() {
 function setOldRadioInput(field, data) {
     Array.from(
         document.querySelectorAll("input[type=radio][name=" + field + "]"),
-        (input) => (input.checked = false)
+        (input) => (input.checked = false),
     );
 
     let input = document.getElementById(field + "_" + data);
@@ -113,7 +113,7 @@ async function submitRegisterVaccination(event) {
     let errors = validateRecord(
         formData,
         form.vaccineProductNames.value,
-        form.vaccinationBatches.value
+        form.vaccinationBatches.value,
     );
 
     errors = errors ? errors : [];
@@ -169,7 +169,7 @@ async function submitRegisterVaccination(event) {
     // Iterate through fields to remember
     for (const field of remember) {
         let formElement = document.querySelector(
-            "input[name=" + field + "],select[name=" + field + "]"
+            "input[name=" + field + "],select[name=" + field + "]",
         );
 
         if (!formElement) continue;
@@ -177,7 +177,7 @@ async function submitRegisterVaccination(event) {
         let value = formElement.value;
         if (formElement.type === "radio") {
             let input = document.querySelector(
-                "input[name=" + field + "]:checked"
+                "input[name=" + field + "]:checked",
             );
             if (!input) continue;
             value = input.value;
@@ -199,7 +199,7 @@ async function submitRegisterVaccination(event) {
         }
         encryptedFormData[field] = await encryptValue(
             encryptedFormData[field],
-            pubkey
+            pubkey,
         );
     });
 
@@ -268,7 +268,7 @@ export const initForms = async () => {
             const selectedType = event.target.value;
             registerVaccinationForm.classList.remove.apply(
                 registerVaccinationForm.classList,
-                validTypes
+                validTypes,
             );
             registerVaccinationForm.classList.add(selectedType);
 
@@ -300,11 +300,11 @@ export const initForms = async () => {
         // Submit handler
         registerVaccinationForm.addEventListener(
             "submit",
-            submitRegisterVaccination
+            submitRegisterVaccination,
         );
 
         registerEventListenerForSuggestingSimilarLotNumber(
-            registerVaccinationForm
+            registerVaccinationForm,
         );
 
         registerVaccinationForm.addEventListener("input", function (event) {
@@ -323,7 +323,7 @@ export const initForms = async () => {
             function () {
                 // Reset html5 validation so it does not block form submit
                 document.querySelector("#agb_code").setCustomValidity("");
-            }
+            },
         );
     }
 
@@ -332,27 +332,27 @@ export const initForms = async () => {
     if (registerVaccinationFormNew) {
         const personalInformationFieldset =
             registerVaccinationFormNew.querySelector(
-                "#personal-information-fieldset"
+                "#personal-information-fieldset",
             );
         const vaccinationFieldset = registerVaccinationFormNew.querySelector(
-            "#vaccination-fieldset"
+            "#vaccination-fieldset",
         );
 
         // Fieldsets
         const repeatVaccinationQuestionFieldset =
             registerVaccinationFormNew.querySelector(
-                "#repeat-vaccination-question-fieldset"
+                "#repeat-vaccination-question-fieldset",
             );
 
         const vaccinationNumberFieldset =
             registerVaccinationFormNew.querySelector(
-                "#vaccination-number-fieldset"
+                "#vaccination-number-fieldset",
             );
         const boosterNumberFieldset = registerVaccinationFormNew.querySelector(
-            "#booster-number-fieldset"
+            "#booster-number-fieldset",
         );
         const applicatorFieldset = registerVaccinationFormNew.querySelector(
-            "#applicator-fieldset"
+            "#applicator-fieldset",
         );
         const noteFieldset =
             registerVaccinationFormNew.querySelector("#note-fieldset");
@@ -365,7 +365,7 @@ export const initForms = async () => {
         typeElement.addEventListener("input", (event) => {
             vaccinationRegistrationShowFieldsBasedOnType(
                 registerVaccinationFormNew,
-                event.target.value
+                event.target.value,
             );
             personalInformationFieldset.classList.remove("hidden");
             vaccinationFieldset.classList.remove("hidden");
@@ -373,7 +373,7 @@ export const initForms = async () => {
 
         // Share with RIVM
         const shareWithRivmFieldset = registerVaccinationFormNew.querySelector(
-            "#type-share-with-rivm-switcher"
+            "#type-share-with-rivm-switcher",
         );
         shareWithRivmFieldset.addEventListener("input", function (event) {
             const selectedType = event.target.value;
@@ -389,7 +389,7 @@ export const initForms = async () => {
             setOldRadioInput("repeat_vaccination", "");
             vaccinationRegistrationShowFieldsBasedOnType(
                 registerVaccinationFormNew,
-                type
+                type,
             );
 
             // Show or hide type switcher
@@ -442,12 +442,12 @@ export const initForms = async () => {
                 } else {
                     applicatorFieldset.classList.add("hidden");
                 }
-            }
+            },
         );
 
         vaccinationRegistrationShowFieldsBasedOnType(
             registerVaccinationFormNew,
-            ""
+            "",
         );
 
         forEachFormElement(registerVaccinationFormNew, (field) => {
@@ -460,11 +460,11 @@ export const initForms = async () => {
         // Submit handler
         registerVaccinationFormNew.addEventListener(
             "submit",
-            submitRegisterVaccination
+            submitRegisterVaccination,
         );
 
         registerEventListenerForSuggestingSimilarLotNumber(
-            registerVaccinationFormNew
+            registerVaccinationFormNew,
         );
 
         registerVaccinationFormNew.addEventListener("input", function (event) {
@@ -483,7 +483,7 @@ export const initForms = async () => {
             function () {
                 // Reset html5 validation so it does not block form submit
                 document.querySelector("#agb_code").setCustomValidity("");
-            }
+            },
         );
     }
 
@@ -508,10 +508,10 @@ export const initForms = async () => {
             async function () {
                 if (!csvFileInput.files.length) return;
                 let formData = normalizeRecord(
-                    getFormData(importVaccinationForm)
+                    getFormData(importVaccinationForm),
                 );
                 onCsvUpload({ target: csvFileInput }, formData);
-            }
+            },
         );
 
         importVaccinationForm.addEventListener(
@@ -519,7 +519,7 @@ export const initForms = async () => {
             function handleSubmit(event) {
                 importRows(event, validatedRows);
                 importVaccinationForm.querySelector("button").disabled = true;
-            }
+            },
         );
     }
 
@@ -544,10 +544,10 @@ export const initForms = async () => {
             function () {
                 if (!csvFileInput.files.length) return;
                 let formData = normalizeRecord(
-                    getFormData(importDossierCsvForm)
+                    getFormData(importDossierCsvForm),
                 );
                 onCsvUpload({ target: csvFileInput }, formData);
-            }
+            },
         );
 
         importDossierCsvForm.addEventListener(
@@ -555,7 +555,7 @@ export const initForms = async () => {
             function handleSubmit(event) {
                 importRows(event, validatedRows);
                 importDossierCsvForm.querySelector("button").disabled = true;
-            }
+            },
         );
     }
 
@@ -580,14 +580,14 @@ export const initForms = async () => {
             if (!bsn) {
                 setFieldValidation(
                     dossierForm["bsn"],
-                    __("This is a required field")
+                    __("This is a required field"),
                 );
             }
 
             if (!date_of_birth) {
                 setFieldValidation(
                     dossierForm["date_of_birth"],
-                    __("This is a required field")
+                    __("This is a required field"),
                 );
             }
 
@@ -597,7 +597,7 @@ export const initForms = async () => {
                     dossierForm,
                     bsn,
                     date_of_birth,
-                    zkviPubkey
+                    zkviPubkey,
                 ).catch(console.error);
             }
         });
@@ -610,14 +610,14 @@ export const initForms = async () => {
                 !formData["first_name"]
             ) {
                 const bsnLookupStatus = document.getElementById(
-                    "bsn_lookup_status_text"
+                    "bsn_lookup_status_text",
                 );
 
                 setFormMessage(
                     bsnLookupStatus,
                     __(
-                        "In order to submit the form you have to retrieve the name first"
-                    )
+                        "In order to submit the form you have to retrieve the name first",
+                    ),
                 );
                 requestDataButton.scrollIntoView();
             }
@@ -636,15 +636,15 @@ export const initForms = async () => {
 
         // Fieldsets
         const repeatVaccinationQuestionFieldset = dossierForm.querySelector(
-            "#repeat-vaccination-question-fieldset"
+            "#repeat-vaccination-question-fieldset",
         );
 
         const vaccinationNumberFieldset = dossierForm.querySelector(
-            "#vaccination-number-fieldset"
+            "#vaccination-number-fieldset",
         );
 
         const boosterNumberFieldset = dossierForm.querySelector(
-            "#booster-number-fieldset"
+            "#booster-number-fieldset",
         );
 
         repeatVaccinationQuestionFieldset.addEventListener(
@@ -666,17 +666,17 @@ export const initForms = async () => {
                     vaccinationNumberFieldset.classList.add("hidden");
                     boosterNumberFieldset.classList.add("hidden");
                 }
-            }
+            },
         );
     }
 
     let dossierImportVaccinationForm = document.querySelector(
-        "#import-dossier-vaccination"
+        "#import-dossier-vaccination",
     );
     if (dossierImportVaccinationForm) {
         dossierImportVaccinationForm.addEventListener(
             "submit",
-            submitRegisterVaccination
+            submitRegisterVaccination,
         );
 
         // Dismiss previous success and errors upon changing values in form
@@ -686,7 +686,7 @@ export const initForms = async () => {
 
         warnOldDateOfVaccination(dossierImportVaccinationForm);
         registerEventListenerForSuggestingSimilarLotNumber(
-            dossierImportVaccinationForm
+            dossierImportVaccinationForm,
         );
 
         dossierImportVaccinationForm.addEventListener("input", (event) => {
@@ -719,7 +719,7 @@ export const initForms = async () => {
 
 const vaccinationRegistrationShowFieldsBasedOnType = function (
     form,
-    selectedType
+    selectedType,
 ) {
     form.classList.remove.apply(form.classList, validTypes);
     if (selectedType && selectedType.length > 0) {
@@ -763,7 +763,7 @@ const warnOldDateOfVaccination = function (form) {
     const dateOfVaccinationElement = form.querySelector("#date_of_vaccination");
 
     const dateOfVaccinationMaxDaysOld = parseInt(
-        form.querySelector("#date_of_vaccination_max_days_old").value
+        form.querySelector("#date_of_vaccination_max_days_old").value,
     );
 
     if (dateOfVaccinationMaxDaysOld) {
@@ -779,12 +779,12 @@ const warnOldDateOfVaccination = function (form) {
 
         dateOfVaccinationElement.addEventListener("input", function (event) {
             const date_of_vaccination = new Date(
-                date(event.target.value) // Normalize date
+                date(event.target.value), // Normalize date
             );
 
             const now = new Date();
             const maxDaysOldDate = new Date(
-                new Date().setDate(now.getDate() - dateOfVaccinationMaxDaysOld)
+                new Date().setDate(now.getDate() - dateOfVaccinationMaxDaysOld),
             );
 
             if (!warningElement) return;
@@ -821,7 +821,7 @@ const registerEventListenerForSuggestingSimilarLotNumber = function (form) {
             batches,
             vaccineNames,
             warningElement,
-            vaccineNameField
+            vaccineNameField,
         );
     });
 
@@ -834,7 +834,7 @@ const registerEventListenerForSuggestingSimilarLotNumber = function (form) {
             batches,
             vaccineNames,
             warningElement,
-            vaccineNameField
+            vaccineNameField,
         );
     });
 };
@@ -845,14 +845,14 @@ const showSuggestionsForBatchNumberField = function (
     batches,
     vaccineNames,
     warningElement,
-    vaccineNameField
+    vaccineNameField,
 ) {
     let warningMessage = "";
     warningMessage = suggestVaccineNameBasedOnLotNumber(
         lotNumber,
         batches,
         vaccineNames,
-        vaccineNameField
+        vaccineNameField,
     );
     if (warningMessage) {
         setWarningMessage(warningElement, warningMessage);
@@ -872,7 +872,7 @@ const suggestVaccineNameBasedOnLotNumber = function (
     lotNumber,
     batches,
     vaccineNames,
-    vaccineNameField
+    vaccineNameField,
 ) {
     const batch = batches.find((batch) => batch.lot_number === lotNumber);
     if (batch === undefined) {
@@ -889,7 +889,7 @@ const suggestVaccineNameBasedOnLotNumber = function (
         'This lot number isn\'t valid for the vaccine you have chosen. Perhaps you meant to choose ":vaccineName" instead?',
         {
             vaccineName: vaccineNames[batch.product_name] || "",
-        }
+        },
     );
 };
 

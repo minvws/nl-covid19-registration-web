@@ -5,7 +5,7 @@ import { getCsrf, randomString } from "./utils/utils.js";
 
 if (!__ENV.BASE_URI) {
     throw new Error(
-        "Base URI is not found. Please set in .env or through -e environment"
+        "Base URI is not found. Please set in .env or through -e environment",
     );
 }
 
@@ -58,7 +58,7 @@ export function k6_vaccinate() {
         check(res, {
             "finding registered vaccination": (r) =>
                 r.body.includes(
-                    "Vaccinatie verzonden. Let op: er vindt nu gegevenscontrole plaats. U ontvangt een melding als een registratie niet verwerkt kan worden."
+                    "Vaccinatie verzonden. Let op: er vindt nu gegevenscontrole plaats. U ontvangt een melding als een registratie niet verwerkt kan worden.",
                 ),
         });
     });

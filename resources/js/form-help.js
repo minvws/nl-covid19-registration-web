@@ -66,7 +66,7 @@
                 "form.help fieldset textarea + .explanation," +
                 "form.help fieldset select + .explanation," +
                 "form.help fieldset div + .explanation," +
-                "form.help fieldset label + .explanation"
+                "form.help fieldset label + .explanation",
         );
         for (var i = 0; i < explanations.length; i++) {
             var explanation = /** @type {HTMLElement} */ (explanations[i]);
@@ -117,10 +117,10 @@
             var expand = button.getAttribute("aria-expanded") === "false";
             button.setAttribute("aria-expanded", expand ? "true" : "false");
             button.classList.remove(
-                expand ? "ro-icon-questionmark" : "ro-icon-close"
+                expand ? "ro-icon-questionmark" : "ro-icon-close",
             );
             button.classList.add(
-                expand ? "ro-icon-close" : "ro-icon-questionmark"
+                expand ? "ro-icon-close" : "ro-icon-questionmark",
             );
             button.innerText = expand ? closeLabel : openLabel;
             if (expand) {
@@ -135,7 +135,7 @@
         if (explanation.nextSibling) {
             explanation.parentNode.insertBefore(
                 button,
-                explanation.nextSibling
+                explanation.nextSibling,
             );
         } else {
             explanation.parentNode.append(button);

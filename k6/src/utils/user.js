@@ -21,7 +21,7 @@ export function changePassword(csrf, username, oldPass, newPass) {
     const res = http.post(
         `${__ENV.BASE_URI}/users.change-password`,
         payload,
-        params
+        params,
     );
 
     check(res, { "is status 200": (r) => r.status === 200 });
@@ -116,7 +116,7 @@ export function login(email, password, twofatoken) {
     check(res, {
         "incorrect credentials page": (r) =>
             r.body.includes(
-                "Deze combinatie van e-mailadres en wachtwoord is niet geldig"
+                "Deze combinatie van e-mailadres en wachtwoord is niet geldig",
             ),
     });
 
@@ -133,7 +133,7 @@ export function login(email, password, twofatoken) {
     check(res, {
         "1 asking for 2fa": (r) =>
             r.body.includes(
-                "Bevestig toegang tot uw account door de authenticatiecode in te voeren"
+                "Bevestig toegang tot uw account door de authenticatiecode in te voeren",
             ),
     });
 
@@ -154,7 +154,7 @@ export function login(email, password, twofatoken) {
     check(res, {
         "2FA invalid": (r) =>
             r.body.includes(
-                "De opgegeven tweefactorauthenticatiecode was ongeldig."
+                "De opgegeven tweefactorauthenticatiecode was ongeldig.",
             ),
     });
 
@@ -170,7 +170,7 @@ export function login(email, password, twofatoken) {
     check(res, {
         "2 asking for 2fa": (r) =>
             r.body.includes(
-                "Bevestig toegang tot uw account door de authenticatiecode in te voeren"
+                "Bevestig toegang tot uw account door de authenticatiecode in te voeren",
             ),
     });
 
@@ -206,7 +206,7 @@ export function quickLogin(email, password, twofatoken) {
     check(res, {
         "3 asking for 2fa": (r) =>
             r.body.includes(
-                "Bevestig toegang tot uw account door de authenticatiecode in te voeren"
+                "Bevestig toegang tot uw account door de authenticatiecode in te voeren",
             ),
     });
 
@@ -241,7 +241,7 @@ export function createRegularUser() {
     var res = quickLogin(
         __ENV.ADMIN_EMAIL,
         __ENV.ADMIN_PASSWORD,
-        totp(__ENV.ADMIN_TOTP_SECRET)
+        totp(__ENV.ADMIN_TOTP_SECRET),
     );
     check(res, { "is status 200": (r) => r.status === 200 });
     check(res, {

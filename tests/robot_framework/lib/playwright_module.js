@@ -3,13 +3,13 @@
 
 async function log_all_browser_requests(page) {
     page.on("request", (request) =>
-        console.log(">>", request.method(), request.url())
+        console.log(">>", request.method(), request.url()),
     );
     page.on("response", (response) =>
-        console.log("<<", response.status(), response.url())
+        console.log("<<", response.status(), response.url()),
     );
     page.on("console", (message) =>
-        console.log("-- CONSOLE -- ", message.text())
+        console.log("-- CONSOLE -- ", message.text()),
     );
 }
 

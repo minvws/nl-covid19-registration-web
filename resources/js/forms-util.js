@@ -31,7 +31,7 @@ export const getErrorElement = (field) => {
     if (field.hasAttribute("data-error-element-id")) {
         // Explicitly state the id when aria-describedby contains more than 1 element
         return document.getElementById(
-            field.getAttribute("data-error-element-id")
+            field.getAttribute("data-error-element-id"),
         );
     }
     if (field.hasAttribute("aria-describedby")) {
@@ -244,7 +244,7 @@ export const addDynamicRow = (
     element,
     data,
     removeClass,
-    parentClass
+    parentClass,
 ) => {
     // Get the template
     const template = event.target.parentElement.querySelector("template");

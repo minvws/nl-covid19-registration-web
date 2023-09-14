@@ -159,38 +159,38 @@ const messages = {
     date_of_vaccination: __("Enter a valid vaccination date"),
     date_of_vaccination_future: __("Vaccination date cannot be in the future"),
     date_of_vaccination_past: __(
-        "Vaccination date cannot be earlier than vaccinations were introduced"
+        "Vaccination date cannot be earlier than vaccinations were introduced",
     ),
     date_of_vaccination_year_of_birth: __(
-        "Vaccination date cannot be earlier than date of birth"
+        "Vaccination date cannot be earlier than date of birth",
     ),
     vaccine_name: __("Enter a valid G-standard vaccination name"),
     lot_number: __("Enter a valid lot number"),
     agb_code_incremental: __("Agb code is incremental"),
     bescas_location: __(
-        "The provided location is not valid, allowed values are: AR, BO, CU, SA, SE, SM"
+        "The provided location is not valid, allowed values are: AR, BO, CU, SA, SE, SM",
     ),
     lot_number_mismatch: __("This lot number does not exist for this vaccine"),
     before_future: __("This date cannot be in the future"),
     lot_number_date_mismatch: __(
-        "The date of the vaccination date is before the entry date of this vaccine"
+        "The date of the vaccination date is before the entry date of this vaccine",
     ),
     base32: __(
-        "Valid input includes 0-9 and A-Z. The last character may also be *, ~, $ or =."
+        "Valid input includes 0-9 and A-Z. The last character may also be *, ~, $ or =.",
     ),
     vaccination_number: __(
         "vaccination_number should be between :min and :max",
         {
             min: getLowestAvailableNumber,
             max: getHighestAvailableNumber,
-        }
+        },
     ),
     vaccination_booster: __(
         "vaccination_booster should be between :min and :max",
         {
             min: getLowestAvailableBoosterNumber,
             max: getHighestAvailableBoosterNumber,
-        }
+        },
     ),
 };
 
@@ -226,7 +226,7 @@ export const validateMulti = (
     values,
     rules,
     vaccineProductNames,
-    vaccinationBatches
+    vaccinationBatches,
 ) => {
     const errors = [];
     for (const [key, rule] of Object.entries(rules)) {
@@ -239,7 +239,7 @@ export const validateMulti = (
     // Validate vaccination date using the value from year of vaccination first
     const vaccinationDateError = validateVaccinationDate(
         values["date_of_vaccination"],
-        values["date_of_birth"]
+        values["date_of_birth"],
     );
     if (vaccinationDateError) {
         errors.push({
@@ -255,7 +255,7 @@ export const validateMulti = (
         ) {
             const vaccineNameError = validateVaccineName(
                 values["vaccine_name"],
-                JSON.parse(vaccineProductNames)
+                JSON.parse(vaccineProductNames),
             );
             if (vaccineNameError) {
                 errors.push({
@@ -274,7 +274,7 @@ export const validateMulti = (
                 !lotNumberMatchesVaccineName(
                     values["lot_number"],
                     JSON.parse(vaccinationBatches),
-                    values["vaccine_name"]
+                    values["vaccine_name"],
                 )
             ) {
                 errors.push({
@@ -285,7 +285,7 @@ export const validateMulti = (
                 !lotNumberEntryDateIsValid(
                     values["lot_number"],
                     JSON.parse(vaccinationBatches),
-                    new Date(values["date_of_vaccination"])
+                    new Date(values["date_of_vaccination"]),
                 )
             ) {
                 errors.push({
@@ -383,14 +383,14 @@ export const validateVaccinationDate = (date_of_vaccination, date_of_birth) => {
  */
 export const validateVaccinationDateAge = (
     date_of_vaccination,
-    date_of_vaccination_max_days_old
+    date_of_vaccination_max_days_old,
 ) => {
     const dateOfVaccination = new Date(date_of_vaccination);
     const dateOfVaccinationMaxDaysOld = date_of_vaccination_max_days_old;
 
     const now = new Date();
     const maxDaysOldDate = new Date(
-        new Date().setDate(now.getDate() - dateOfVaccinationMaxDaysOld)
+        new Date().setDate(now.getDate() - dateOfVaccinationMaxDaysOld),
     );
 
     if (dateOfVaccination < maxDaysOldDate) {
@@ -524,13 +524,13 @@ const rulesByType = {
 export const validateRecord = (
     record,
     vaccineProductNames,
-    vaccinationBatches
+    vaccinationBatches,
 ) =>
     validateMulti(
         record,
         rulesByType[record.type] || baseRules,
         vaccineProductNames,
-        vaccinationBatches
+        vaccinationBatches,
     );
 
 /**

@@ -8,18 +8,18 @@ function formChanged(form) {
     let resolvedIds = resolvedIdsInput ? JSON.parse(resolvedIdsInput) : [];
 
     // Loop through every checkbox
-    Array.from(form.getElementsByClassName("field_resolved")).forEach(function (
-        checkbox
-    ) {
-        const currentIndex = resolvedIds.indexOf(checkbox.name);
-        if (checkbox.checked) {
-            // Add new id to selected array
-            if (currentIndex === -1) resolvedIds.push(checkbox.name);
-        } else {
-            // Remove existing array
-            if (currentIndex !== -1) resolvedIds.splice(currentIndex);
-        }
-    });
+    Array.from(form.getElementsByClassName("field_resolved")).forEach(
+        function (checkbox) {
+            const currentIndex = resolvedIds.indexOf(checkbox.name);
+            if (checkbox.checked) {
+                // Add new id to selected array
+                if (currentIndex === -1) resolvedIds.push(checkbox.name);
+            } else {
+                // Remove existing array
+                if (currentIndex !== -1) resolvedIds.splice(currentIndex);
+            }
+        },
+    );
     // Toggle the resolved button
     form.querySelector("button").disabled = !resolvedIds.length;
     // Save selected ids in the resolvedInput field
@@ -63,7 +63,7 @@ const postReadGeneralNotification = async (form, formData) => {
     if (formData["resolvedIds"] && formData["resolvedIds"].length > 0) {
         Array.from(JSON.parse(formData["resolvedIds"])).forEach(function (id) {
             document.querySelector(
-                "#general-notification-" + id
+                "#general-notification-" + id,
             ).style.display = "none";
         });
     }
@@ -71,7 +71,7 @@ const postReadGeneralNotification = async (form, formData) => {
 
 export const initGeneralNotifications = async () => {
     const generalNotifications = document.querySelectorAll(
-        "form.general-notification-form"
+        "form.general-notification-form",
     );
     if (!generalNotifications || generalNotifications.length === 0) {
         return;

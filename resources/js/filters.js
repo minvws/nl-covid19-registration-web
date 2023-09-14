@@ -81,7 +81,7 @@
         if (!(form instanceof HTMLElement)) {
             console.error(
                 "Could not find <form> corresponding to filter toggle:",
-                filterToggle
+                filterToggle,
             );
             return;
         }
@@ -106,7 +106,7 @@
             var expand = filterToggle.getAttribute("aria-expanded") == "false";
             filterToggle.setAttribute(
                 "aria-expanded",
-                expand ? "true" : "false"
+                expand ? "true" : "false",
             );
             filterToggle.innerHTML = expand ? hideLabel : showLabel;
             if (expand) {

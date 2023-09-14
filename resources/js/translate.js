@@ -13,7 +13,7 @@ export default function translate(msg, replace = {}) {
     for (let placeholder in replace) {
         translation = translation.replace(
             new RegExp(`:${placeholder}`, "g"),
-            replace[placeholder]
+            replace[placeholder],
         );
     }
 
