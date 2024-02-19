@@ -25,6 +25,12 @@
     },
     "overrides": [
         {
+            "files": "scripts/*.js",
+            "env": {
+                "node": true
+            }
+        },
+        {
             "files": "*.test.js",
             "env": {
                 "jest": true,

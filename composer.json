@@ -18,14 +18,14 @@
         "fideloper/proxy": "^4.4",
         "guzzlehttp/guzzle": "^7.2",
         "kyslik/column-sortable": "^6.4",
-        "laravel-lang/lang": "^13.2",
+        "laravel-lang/lang": "^14.0",
         "laravel/fortify": "^1.17",
         "laravel/framework": "^9.28",
         "laravel/tinker": "^2.5",
         "minvws/horsebattery-laravel": "^1.0",
         "minvws/laravel-crypto": "^3.0",
         "minvws/laravel-logging": "^2.0",
-        "minvws/openid-connect-php-laravel": "^0.0.6",
+        "minvws/openid-connect-php-laravel": "^0.1.0",
         "minvws/puzi-laravel": "^3.0",
         "phpseclib/phpseclib": "^3.0",
         "spatie/laravel-csp": "^2.7",
@@ -99,10 +99,6 @@
         {
             "type": "git",
             "url":  "git@github.com:minvws/nl-rdo-laravel-logging.git"
-        },
-        {
-            "type": "git",
-            "url":  "git@github.com:minvws/nl-rdo-openid-connect-php-laravel.git"
         }
     ]
 }
