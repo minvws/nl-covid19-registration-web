@@ -38,6 +38,10 @@ class OidcClient extends OpenIDConnectClient
      */
     public function requestUserInfo(string $attribute = null)
     {
+        if (!config('oidc.route_configuration.enabled')) {
+            throw new OpenIDConnectClientException('Oidc not enabled!');
+        }
+
         $userInfoEndpoint = $this->openIDConfiguration?->userinfoEndpoint;
         if (!$userInfoEndpoint) {
             throw new OpenIDConnectClientException('No userinfo endpoint found in OpenID configuration');

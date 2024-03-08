@@ -5,7 +5,9 @@
 
             <div class="column-2">
                 @include('auth.partials.login-form')
-                @include('auth.partials.uzi-pilot-message')
+                @if(config('oidc.route_configuration.enabled'))
+                    @include('auth.partials.uzi-pilot-message')
+                @endif
             </div>
         </div>
     </section>
