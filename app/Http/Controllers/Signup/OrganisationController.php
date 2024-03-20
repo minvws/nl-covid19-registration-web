@@ -14,12 +14,13 @@ use App\Services\Signup\DtoService;
 use App\Services\Signup\HmacService;
 use App\Services\Signup\Kvk\KvkService;
 use Exception;
-use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controller as BaseController;
+use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Session;
 use Minvws\HorseBattery\PasswordGenerator;
 
@@ -42,10 +43,13 @@ class OrganisationController extends BaseController
     }
 
     /**
-     * @return Application|Factory|View
+     * @return RedirectResponse|Application|Factory|View
      */
     public function index()
     {
+        if (!config('registration.enabled')) {
+            return Redirect::to(config('registration.redirect_url'));
+        }
         // In case we have a request in the session, use that data
         Session::flash('_old_input', Session::get('_old_input', Session::get('request', [])));
 
@@ -54,11 +58,13 @@ class OrganisationController extends BaseController
 
     /**
      * @param OrganisationRequest $request
-     * @return Application|Factory|View
-     * @throws GuzzleException
+     * @return RedirectResponse|Application|Factory|View
      */
     public function confirm(OrganisationRequest $request)
     {
+        if (!config('registration.enabled')) {
+            return Redirect::to(config('registration.redirect_url'));
+        }
         // Save request in case we want to go back, except the encrypted fields
         $formData = $request->all();
         unset($formData['expected_vaccinations']);
@@ -81,11 +87,14 @@ class OrganisationController extends BaseController
     }
 
     /**
-     * @return Application|Factory|View
+     * @return RedirectResponse|Application|Factory|View
      * @throws Exception
      */
     public function store()
     {
+        if (!config('registration.enabled')) {
+            return Redirect::to(config('registration.redirect_url'));
+        }
         $uuid = Session::get('organisation_uuid');
 
         // Confirmed the organisation. Save as such in the DB
@@ -104,10 +113,13 @@ class OrganisationController extends BaseController
     }
 
     /**
-     * @return Application|Factory|View
+     * @return RedirectResponse|Application|Factory|View
      */
     public function printRequest()
     {
+        if (!config('registration.enabled')) {
+            return Redirect::to(config('registration.redirect_url'));
+        }
         $uuid = Session::get('organisation_uuid');
 
         $organisation = H7Organisation::where('id', $uuid)->firstOrFail();

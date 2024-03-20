@@ -11815,3 +11815,15 @@ alter table public.viep_audit_logs
     add constraint viep_audit_logs_pk
         primary key (id);
 
+-- Datum : 12-03-2024
+-- Waarom : Add password_reset_tokens table
+-- Wie   : Steve Pronk
+
+CREATE TABLE password_reset_tokens
+(
+    email varchar(128) not null,
+    token varchar(128) not null,
+    created_at timestamp(0) without time zone
+);
+
+GRANT select, insert, update, delete on password_reset_tokens to branie;

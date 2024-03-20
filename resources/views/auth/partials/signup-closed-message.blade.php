@@ -1,0 +1,10 @@
+<section>
+    <h2>@lang('Sign up for BRBA')</h2>
+    <p>
+        @lang('From 31st of March 2024 and on, it is no longer possible to sign up for a new BRBA account using a username and password. However, the existing accounts with username and password can still be used to log in.')
+    </p><p>
+        @lang('To use BRBA without an existing account, you can use a UZI card with a physician\'s profile.')
+    </p><p>
+        @lang('Do you have a UZI card? Then you can also log in to BRBA with your UZI card and a card reader.')
+    </p>
+</section>

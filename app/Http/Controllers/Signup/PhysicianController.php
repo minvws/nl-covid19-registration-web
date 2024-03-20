@@ -15,6 +15,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controller as BaseController;
+use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Session;
 use JsonException;
 
@@ -33,10 +34,13 @@ class PhysicianController extends BaseController
     }
 
     /**
-     * @return Application|Factory|View
+     * @return RedirectResponse|Application|Factory|View
      */
     public function index()
     {
+        if (!config('registration.enabled')) {
+            return Redirect::to(config('registration.redirect_url'));
+        }
         // In case we have a request in the session, use that data
         Session::flash('_old_input', Session::get('_old_input', Session::get('request', [])));
 
@@ -45,10 +49,13 @@ class PhysicianController extends BaseController
 
     /**
      * @param PhysicianRequest $request
-     * @return Application|Factory|View
+     * @return RedirectResponse|Application|Factory|View
      */
     public function confirm(PhysicianRequest $request)
     {
+        if (!config('registration.enabled')) {
+            return Redirect::to(config('registration.redirect_url'));
+        }
         // Save request in case we want to go back, except the encrypted fields
         $formData = $request->all();
         unset($formData['expected_vaccinations']);
@@ -66,6 +73,9 @@ class PhysicianController extends BaseController
      */
     public function store()
     {
+        if (!config('registration.enabled')) {
+            return Redirect::to(config('registration.redirect_url'));
+        }
         $physician = Session::get('physician');
         if (is_null($physician)) {
             return redirect()->route('signup.physician.index')
@@ -97,6 +107,9 @@ class PhysicianController extends BaseController
      */
     public function printRequest()
     {
+        if (!config('registration.enabled')) {
+            return Redirect::to(config('registration.redirect_url'));
+        }
         $physician = Session::get('physician');
         if (is_null($physician)) {
             return redirect()->route('signup.physician.index')

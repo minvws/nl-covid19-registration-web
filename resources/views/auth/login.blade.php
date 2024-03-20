@@ -8,6 +8,9 @@
                 @if(config('oidc.route_configuration.enabled'))
                     @include('auth.partials.uzi-pilot-message')
                 @endif
+                @if(!config('registration.enabled'))
+                    @include('auth.partials.signup-closed-message')
+                @endif
             </div>
         </div>
     </section>
