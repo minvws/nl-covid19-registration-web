@@ -581,7 +581,7 @@
     "This application requires a login level:": "Deze applicatie verplicht betrouwbaarheidsniveau:",
     "Current login level:": "Inlogmiddel betrouwbaarheidsniveau:",
     "Sign up for BRBA":  "Aanmelden BRBA",
-    "From 31st of March 2024 and on, it is no longer possible to sign up for a new BRBA account using a username and password. However, the existing accounts with username and password can still be used to log in.": "Sinds 31 maart 2024 is het niet meer mogelijk om een account aan te maken met behulp van gebruikersnaam en wachtwoord. Als u zich in het verleden al heeft aangemeld met een gebruikersnaam en wachtwoord, dan kunt u deze nog steeds gebruiken om in te loggen.",
+    "From :date and on, it is no longer possible to sign up for a new BRBA account using a username and password. However, the existing accounts with username and password can still be used to log in.": "Sinds :date is het niet meer mogelijk om een account aan te maken met behulp van gebruikersnaam en wachtwoord. Als u zich in het verleden al heeft aangemeld met een gebruikersnaam en wachtwoord, dan kunt u deze nog steeds gebruiken om in te loggen.",
     "To use BRBA without an existing account, you can use a UZI card with a physician's profile.": "Om gebruik te maken van BRBA zonder een bestaand account kunt u gebruik maken van een UZI-pas met doktersprofiel.",
-    "Do you have a UZI card? Then you can also log in BRBA with your UZI card and a card reader.": "Heeft u een UZI-pas? Dan kunt u ook inloggen met UZI-pas."
+    "Do you have a UZI card? Then you can also log in to BRBA with your UZI card and a card reader.": "Heeft u een UZI-pas? Dan kunt u ook inloggen met UZI-pas."
 }
