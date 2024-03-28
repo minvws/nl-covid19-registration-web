@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Models\Casts\LowerCast;
 use App\Models\Traits\Encrypted;
 use Eloquent;
+use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Auth;
@@ -84,7 +85,7 @@ use MinVWS\Logging\Laravel\Contracts\LoggableUser;
  * @method static Builder|User sortable($defaultParameters = null)
  * @mixin Eloquent
  */
-class User extends Authenticatable implements LoggableUser
+class User extends Authenticatable implements LoggableUser, CanResetPassword
 {
     use HasFactory;
     use Notifiable;

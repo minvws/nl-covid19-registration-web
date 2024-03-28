@@ -13,4 +13,5 @@ return [
     'vaccinations/create' => env('FEAT_VACCINATION_CREATE') ?? false,
     'vaccinations/create-old' => env('FEAT_VACCINATION_CREATE') ?? false,
     'vaccinations' => env('FEAT_VACCINATION_CREATE') ?? false,
+    'password-reset/email' => env('FEAT_PASSWORD_RESET_BY_EMAIL') ?? false,
 ];

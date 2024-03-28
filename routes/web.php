@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\AssetController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\UziPasAuthController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\UserController;
@@ -71,11 +72,17 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
         });
     }
 
-    Route::get('/password-reset', [UserController::class, 'getAdminPasswordForm'])
-        ->middleware(['guest'])
-        ->name('password.request');
+    Route::group(['middleware' => ['guest']], function () {
+        Route::get('/password-reset', [ForgotPasswordController::class, 'getForgotPasswordForm'])
+            ->name('password.request');
 
-    Route::post('/password-reset', [UserController::class, 'resetAdminPasswordFromRequest'])
-        ->middleware(['guest'])
-        ->name('password.request.post');
+        Route::post('/password-reset', [ForgotPasswordController::class, 'forgotPasswordFormRequest'])
+            ->name('password.request.post');
+
+        Route::get('/password-reset/{token}', [ForgotPasswordController::class, 'getPasswordResetForm'])
+            ->name('password.request.token');
+
+        Route::post('/password-reset/{token}', [ForgotPasswordController::class, 'resetPasswordByToken'])
+            ->name('password.request.token.post');
+    });
 });

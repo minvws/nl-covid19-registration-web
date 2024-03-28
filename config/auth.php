@@ -86,8 +86,8 @@ return [
     'passwords' => [
         'users' => [
             'provider' => 'users',
-            'table' => 'password_resets',
-            'expire' => 60,
+            'table' => 'password_reset_tokens',
+            'expire' => (int)env('PASSWORD_RESET_BY_EMAIL_EXPIRES', 30),
             'throttle' => 60,
         ],
     ],

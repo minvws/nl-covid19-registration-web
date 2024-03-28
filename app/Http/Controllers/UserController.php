@@ -7,7 +7,6 @@ namespace App\Http\Controllers;
 use App\LogEvents\AccountCreateEvent;
 use App\LogEvents\AccountPasswordChangeEvent;
 use App\LogEvents\AccountRequestEvent;
-use Log;
 use Exception;
 use App\Actions\Fortify\PasswordValidationRules;
 use App\Http\Requests\UserEditRequest;
@@ -495,68 +494,6 @@ class UserController extends BaseController
 
         return view('users.edit')
             ->with('user', $user);
-    }
-
-    /**
-     * @param Request $request
-     * @return RedirectResponse
-     * @throws Exception
-     */
-    public function resetAdminPasswordFromRequest(Request $request): RedirectResponse
-    {
-        Log::info("Attempted to reset administrator password using email: " . $request->email);
-        $user = User::where("email", $request->email)->first();
-
-        if (!$user || !$user->is_admin) {
-            Log::info("Attempted to reset administrator password using unknown email: " . $request->email);
-
-            // Unable to find user, but don't reveal user information to the public frontend
-            // Otherwise this form might be used to guess user credentials
-            return redirect()->route("login")
-                ->with('success', __('Password request sent if user is valid'));
-        }
-
-        // Only allow a single open request for each user
-        $jobCount = AccountJob::where("email", $request->email)->whereNull("resolved_at")->count();
-        if ($jobCount > 0) {
-            // Dont reveal that the user exists. Give same success message as first reset request
-            return redirect()->route("login")
-                ->with('success', __('Password request sent if user is valid'));
-        }
-
-        // Create a new account job to request a password change from backend_db worker
-        AccountJob::create([
-            "email" => $user->email,
-            "user_table" => "administrators",
-            "job_type" => "reset_credentials"
-        ]);
-        Log::info("Created new account job to request password change");
-
-        $this->logService->log((new AccountRequestEvent())
-            ->asExecute()
-            ->withActor($user)
-            ->withTarget($user)
-            ->withSource(config('app.name'))
-            ->withData([
-                'user_id' => $user->id,
-                "user_table" => "administrators",
-                "job_type" => "reset_credentials"
-            ])
-            ->withPiiData([
-                'email' => $user->email,
-            ]));
-
-
-        return redirect()->route("login")
-            ->with('success', __('Password request sent if user is valid'));
-    }
-
-    /**
-     * @return Application|Factory|View
-     */
-    public function getAdminPasswordForm()
-    {
-        return view('users.reset');
     }
 
     /**

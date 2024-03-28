@@ -14,7 +14,8 @@
     "Vaccination location postal code digits": "Postcode van vaccinatielocatie",
     "Postal code digits": "Postcode",
     "Failed to check permissions for registrant": "Het is niet gelukt om de toegang te controleren van huidige administrator",
-    "Password request sent if user is valid": "Het verzoek om de login-gegevens te herstellen is gelukt. Indien u een geldig beheerder account heeft opgegeven zal onze koeriersdienst spoedig contact opnemen voor de levering van uw nieuwe wachtwoord en 2FA token",
+    "Password request sent if user is valid": "Het verzoek om de inloggegevens te herstellen is gelukt. Indien u een geldig beheerder account heeft opgegeven zal onze koeriersdienst spoedig contact opnemen voor de levering van uw nieuwe wachtwoord en 2FA token",
+    "Password reset email sent if user is valid": "Het verzoek om de inloggegevens te herstellen is succesvol ingediend. Indien u een geldig BRBA-account heeft opgegeven, ontvangt u een e-mail met een link waarmee u nieuwe inloggegevens kan instellen. Heeft u geen e-mail ontvangen? Controleer ook uw spambox en neem anders contact op met helpdesk@brba.nl.",
     "Notification created.": "Notificatie aangemaakt.",
     "Malfunction": "Storing",
     "Name": "Volledige naam",
@@ -75,6 +76,7 @@
     "Requester": "Aanvrager",
     "Notification updated.": "Notificatie bijgewerkt.",
     "Password": "Wachtwoord",
+    "Password confirmation": "Wachtwoord-bevestiging",
     "Login": "Inloggen",
     "Code": "Authenticatiecode",
     "Lot number": "Batchnummer",
@@ -583,5 +585,12 @@
     "Sign up for BRBA":  "Aanmelden BRBA",
     "From :date and on, it is no longer possible to sign up for a new BRBA account using a username and password. However, the existing accounts with username and password can still be used to log in.": "Sinds :date is het niet meer mogelijk om een account aan te maken met behulp van gebruikersnaam en wachtwoord. Als u zich in het verleden al heeft aangemeld met een gebruikersnaam en wachtwoord, dan kunt u deze nog steeds gebruiken om in te loggen.",
     "To use BRBA without an existing account, you can use a UZI card with a physician's profile.": "Om gebruik te maken van BRBA zonder een bestaand account kunt u gebruik maken van een UZI-pas met doktersprofiel.",
-    "Do you have a UZI card? Then you can also log in to BRBA with your UZI card and a card reader.": "Heeft u een UZI-pas? Dan kunt u ook inloggen met UZI-pas."
+    "Do you have a UZI card? Then you can also log in to BRBA with your UZI card and a card reader.": "Heeft u een UZI-pas? Dan kunt u ook inloggen met UZI-pas.",
+    "Dear :name": "Beste :name",
+    "You have requested a reset through BRBA.nl.": "U heeft een wachtwoord-reset aangevraagd via BRBA.nl.",
+    "Please click the link below to complete the process. The link is valid for :minutes minutes.": "Klik op de onderstaande link om het proces te voltooien. De link blijft :minutes minuten geldig.",
+    "Keep your password safely and do not share your password with others.": "Houd uw nieuwe wachtwoord strikt persoonlijk en deel deze niet met anderen.",
+    "If you have any questions, please contact us through helpdesk@brba.nl.": "Heeft u vragen naar aanleiding van deze mail, dan kunt u contact opnemen met ons op helpdesk@brba.nl.",
+    "Kind regards": "Met vriendelijke groet",
+    "The BRBA team": "Het BRBA team"
 }
