@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Mail\Mailables\Envelope;
 
 class ForgotPassword extends Mailable
 {
@@ -28,6 +29,13 @@ class ForgotPassword extends Mailable
         $this->user = $user;
         $this->resetLink = route('password.request.token', ['token' => $token, 'email' => $user->email]);
         $this->timeout = (string)config('auth.passwords.users.expire');
+    }
+
+    public function envelope(): Envelope
+    {
+        return new Envelope(
+            subject: __('Your password reset for :app_name', ['app_name' => config('app.name')])
+        );
     }
 
     /**
