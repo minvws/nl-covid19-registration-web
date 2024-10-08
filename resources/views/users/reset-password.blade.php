@@ -27,6 +27,20 @@
                     <input id="password_confirmation" type="password" name="password_confirmation" required>
                 </div>
 
+                <fieldset>
+                    <legend>{{__('Configure 2FA') }}</legend>
+
+                    <div class="qr-code" data-2fa-token="" role="img" aria-label="{{ __('QR code') }}">
+                        <a href="{{ $user->twoFactorQrCodeUrl() }}">{!! $user->twoFactorQrCodeSvg() !!}</a>
+                        <p>{{ __('Please scan this QR code using your 2FA application and confirm with the generated code.') }}</p>
+                    </div>
+
+                    <div>
+                        <label for="code">{{ __('Code') }}</label>
+                        <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" required autofocus autocomplete="off" x-ref="code" />
+                    </div>
+                </fieldset>
+
                 <x-button>{{ __('Submit') }}</x-button>
             </form>
         </div>

@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use MinVWS\Logging\Laravel\Events\Logging\AdminPasswordResetLogEvent;
 use MinVWS\Logging\Laravel\LogService;
 
@@ -25,6 +26,7 @@ class ForgotPasswordService
      */
     public function __construct(
         protected LogService $logService,
+        protected TwoFactorAuthenticationProvider $provider
     ) {
     }
 
@@ -70,9 +72,19 @@ class ForgotPasswordService
 
         if (($user !== null) && ! Password::tokenExists($user, $token)) {
             return false;
-        };
+        }
 
         return true;
+    }
+
+    public function resetTwoFactorSecret(User $user): User
+    {
+        $user->forceFill([
+            'two_factor_secret' => encrypt($this->provider->generateSecretKey()),
+            'two_factor_recovery_codes' => null,
+        ])->save();
+
+        return $user;
     }
 
     public function resetPasswordByToken(

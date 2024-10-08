@@ -594,5 +594,10 @@
     "If you have any questions, please contact us through helpdesk@brba.nl.": "Heeft u vragen naar aanleiding van deze mail, dan kunt u contact opnemen met ons op helpdesk@brba.nl.",
     "Kind regards": "Met vriendelijke groet",
     "The BRBA team": "Het BRBA team",
-    "Your password reset for :app_name": "Uw wachtwoord-reset voor :app_name"
+    "Your password reset for :app_name": "Uw wachtwoord-reset voor :app_name",
+    "This password reset token is invalid.": "Het gebruikte token voor wachtwoordherstel is niet geldig.",
+    "Password credentials": "Wachtwoord opnieuw instellen",
+    "Configure 2FA": "2FA instellen",
+    "Please scan this QR code using your 2FA application and confirm with the generated code.": "Scan a.u.b. deze QR-code met uw 2FA-applicatie en bevestig de code die u ontvangt.",
+    "Password has been updated": "Het wachtwoord is bijgewerkt"
 }

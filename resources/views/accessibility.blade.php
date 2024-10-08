@@ -60,7 +60,7 @@
                             <li><a href="https://www.toegankelijkheidsverklaring.nl/register/23333" rel="external">Raadpleeg de verklaring van <b>brba.nl</b> in het register</a>.</li>
                             <li><a href="{{  url('documenten/WCAG.2.2.AA.onderzoek.-.web.test.brba.nl_home.-.1.0.pdf') }}" download>Download het rapport van het meest recente toegankelijkheidsonderzoek (PDF, 360 KB)</a></li>
                         </ul>
-                        <p>Let op: de URL in het rapport wijkt af van de werkelijk URL. Dit is omdat het onderzoek uitgevoerd wordt op de test-omgeving. Op de productie-omgeving is het niet mogelijk om alle functionaliteit te testen.</p>
+                        <p>Let op: de URL in het rapport wijkt af van de werkelijke URL. Dit is omdat het onderzoek uitgevoerd wordt op de test-omgeving. Op de productie-omgeving is het niet mogelijk om alle functionaliteit te testen.</p>
 
                         <h2>Borging van toegankelijkheid</h2>
                         <ul>

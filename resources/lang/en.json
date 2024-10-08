@@ -365,5 +365,10 @@
     "Sign up for BRBA":  "Sign up for BRBA",
     "From :date and on, it is no longer possible to sign up for a new BRBA account using a username and password. However, the existing accounts with username and password can still be used to log in.": "From :date and on, it is no longer possible to sign up for a new BRBA account using a username and password. However, the existing accounts with username and password can still be used to log in.",
     "To use BRBA without an existing account, you can use a UZI card with a physician's profile.": "To use BRBA without an existing account, you can use a UZI card with a physician's profile.",
-    "Do you have a UZI card? Then you can also log in to BRBA with your UZI card and a card reader.": "Do you have a UZI card? Then you can also log in to BRBA with your UZI card and a card reader."
+    "Do you have a UZI card? Then you can also log in to BRBA with your UZI card and a card reader.": "Do you have a UZI card? Then you can also log in to BRBA with your UZI card and a card reader.",
+    "This password reset token is invalid.": "This password reset token is invalid.",
+    "Password credentials": "Password credentials",
+    "Configure 2FA": "Configure 2FA",
+    "Please scan this QR code using your 2FA application and confirm with the generated code.": "Please scan this QR code using your 2FA application and confirm with the generated code.",
+    "Password has been updated": "Password has been updated"
 }
