@@ -110,3 +110,5 @@ RABBITEVENTS_PASSWORD=guest
 RABBITEVENTS_VHOST=/
 
 AGB_MOCK=true
+
+TRUSTED_HOSTS=web.acc.brba.nl,web.test.brba.nl,brba.test,www.brba.test,localhost

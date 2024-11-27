@@ -63,18 +63,18 @@ Decrypt CMS Message to JSON
     ${stdout}           ${stderr}           Get Process Result  decrypt_cms  stdout=True  stderr=True
     Should Be Empty     ${stderr}           Error decrypting CMS blob in Robot Framework: ${stderr}.
     ${DECRYPTED_JSON}   Evaluate            json.loads($stdout)
-    [Return]            ${DECRYPTED_JSON}
+    RETURN              ${DECRYPTED_JSON}
 
 Decrypt with SealedBox
     [Arguments]    ${ENCRYPTED_VALUE}    ${ENCRYPTION_KEY}
     [Documentation]    Decrypts a Sodium SealedBox message that is encrypted from the client side in JS.
 
     ${decrypted_value}    Evaluate    nacl.public.SealedBox(nacl.public.PrivateKey("${ENCRYPTION_KEY}", encoder=nacl.encoding.Base64Encoder)).decrypt("${ENCRYPTED_VALUE}", encoder=nacl.encoding.Base64Encoder).decode()
-    [Return]    ${decrypted_value}
+    RETURN    ${decrypted_value}
 
 Get value from .env file
     [Arguments]    ${KEY}
     ${ENV_FILE}         Get File    .env
     ${KEY_LINE}         Get Lines Containing String  ${ENV_FILE}  ${KEY}
     ${VALUE}            Set Variable  ${KEY_LINE.split("=", 1)[1]}
-    [Return]            ${VALUE}
+    RETURN              ${VALUE}

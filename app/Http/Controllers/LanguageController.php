@@ -40,13 +40,14 @@ class LanguageController extends BaseController
     protected function isValidReferer(string $referer): bool
     {
         $host = parse_url($referer, PHP_URL_HOST);
+        if (!empty($host)) {
+            $domains = explode(",", env('WHITELIST_DOMAINS_REFERERS', ''));
+            foreach ($domains as $domain) {
+                $domain = trim($domain);
 
-        $domains = explode(",", env('WHITELIST_DOMAINS_REFERERS', ''));
-        foreach ($domains as $domain) {
-            $domain = trim($domain);
-
-            if ($domain == $host) {
-                return true;
+                if (!empty($domain) && $domain === $host) {
+                    return true;
+                }
             }
         }
 
