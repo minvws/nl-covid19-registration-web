@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section class="form-view">
+    <section class="layout-form">
         <div>
             <h1>{{ __('Activate account') }}</h1>
 
@@ -27,9 +27,10 @@
 
             @if(Session::has('fresh2fa'))
             <form>
+                @csrf
                 <div>
-                    <label>{{ __('QR code') }}</label>
-                    <div class="qr-code" data-2fa-token="{{ decrypt($user->two_factor_secret) }}">
+                    <p>{{ __('QR code') }}</p>
+                    <div class="qr-code" data-2fa-token="{{ decrypt($user->two_factor_secret) }}" role="img" aria-label="{{ __('QR code') }}">
                         {!! $user->twoFactorQrCodeSvg() !!}
                     </div>
                     <div>

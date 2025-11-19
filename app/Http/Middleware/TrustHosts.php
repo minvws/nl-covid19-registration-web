@@ -59,7 +59,9 @@ class TrustHosts extends BaseTrustHosts
             return true;
         }
 
-        $domain = parse_url(env('APP_URL', ''), PHP_URL_HOST);
+        /** @var string $appUrl */
+        $appUrl = env('APP_URL', '');
+        $domain = parse_url($appUrl, PHP_URL_HOST);
         if (!empty($domain) && $domain === $host) {
             return true;
         }

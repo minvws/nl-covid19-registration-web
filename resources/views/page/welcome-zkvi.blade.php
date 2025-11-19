@@ -1,17 +1,15 @@
-<article>
-    <section>
-        <div>
-            <h1>{{ __('ZKVI-portal') }}</h1>
-            <p>{!! __("ZKVI welcome page explanation") !!}</p>
-        </div>
-    </section>
-</article>
-
-<section class="bg-color-offset">
+<section>
     <div>
-        <h1>{{ __('Get started') }}</h1>
+        <h1>{{ __('ZKVI-portal') }}</h1>
+        <p>{!! __("ZKVI welcome page explanation") !!}</p>
+    </div>
+</section>
+
+<section class="background-color-offset">
+    <div>
+        <h2 id="get_started">{{ __('Get started') }}</h2>
         <div class="column-2">
-            <nav aria-label="{{ __('Get started') }} {{ __('Vaccinations') }}">
+            <nav aria-labelledby="get_started">
                 <ul>
                     @if(config('app.feat_dossier_create'))
                         <li>
@@ -26,15 +24,13 @@
                             <a href="{{ route('dossier.import') }}">{{ __('Import dossiers') }}</a>
                         </li>
                     @endif
+                    @if(auth()->user()->is_admin)
+                        <li>
+                            <a href="{{ route('users.create') }}">{{ __("User management") }}</a>
+                        </li>
+                    @endif
                 </ul>
             </nav>
-            @if(auth()->user()->is_admin)
-                <nav aria-label="{{ __('Get started') }} {{ __("User management") }}">
-                    <ul>
-                        <li><a href="{{ route('users.create') }}">{{ __("User management") }}</a></li>
-                    </ul>
-                </nav>
-            @endif
         </div>
     </div>
 </section>

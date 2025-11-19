@@ -1,2 +1,2 @@
 bsn;dossier_id;first_name;prefix_surname;surname;date_of_birth;date_of_vaccination;lot_number;location;health_declaration_notes;vaccine_name;vaccination_number;vaccination_booster;agb_code;responsible_physician;selection_criterion;rivm_opt_in;doctor_opt_in
-037122009;;voornaam;van;achternaam;01-01-2000;01-03-2021;300042698;Den Haag;Notities;COVID-19 VACCIN PFIZER INJVLST 0,3ML;1;;48485816;87654321;1;1;1
+037122009;;voornaam;van;achternaam;01-01-2000;01-03-2021;300042698;Den Haag;Notities;"COVID-19 VACCIN MODERNA INJVLST 0,5ML";1;;48485816;87654321;1;1;1

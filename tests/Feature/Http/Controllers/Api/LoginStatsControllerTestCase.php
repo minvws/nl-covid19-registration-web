@@ -13,10 +13,6 @@ abstract class LoginStatsControllerTestCase extends TestCase
     use RefreshDatabase;
 
     protected bool $statsEnabled = false;
-    protected bool $uziPilotStatsEnabled = false;
-    protected bool $uziPilotStatsAuthEnabled = false;
-    protected string $uziPilotStatsAuthUser = '';
-    protected string $uziPilotStatsAuthPassword = '';
 
     protected function setUp(): void
     {
@@ -40,8 +36,5 @@ abstract class LoginStatsControllerTestCase extends TestCase
     protected function setLoginStatsConfig(): void
     {
         config()->set('login-stats.enabled', $this->statsEnabled);
-        config()->set('login-stats.uzipilot_enabled', $this->uziPilotStatsEnabled);
-        config()->set('login-stats.uzipilot_auth.user', $this->uziPilotStatsAuthUser);
-        config()->set('login-stats.uzipilot_auth.password', $this->uziPilotStatsAuthPassword);
     }
 }

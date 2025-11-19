@@ -4,12 +4,6 @@
 # https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
 
 version: 2
-registries:
-  github-minvws:
-    type: git
-    url: https://github.com
-    username: x-access-token
-    password: "${{ secrets.REPO_READ_ONLY_TOKEN }}"
 
 updates:
   # Maintain dependencies for GitHub Actions
@@ -23,11 +17,14 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      manon:
+        patterns:
+          - "@minvws/manon"
+          - "@minvws/manon-themes"
 
   # Maintain dependencies for Composer
   - package-ecosystem: "composer"
     directory: "/"
-    registries:
-      - github-minvws
     schedule:
       interval: "weekly"

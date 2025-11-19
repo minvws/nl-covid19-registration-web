@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
-use MinVWS\Logging\Laravel\Events\Logging\AdminPasswordResetLogEvent;
+use MinVWS\AuditLogger\Events\Logging\AdminPasswordResetLogEvent;
 use MinVWS\Logging\Laravel\LogService;
 
 class ForgotPasswordService

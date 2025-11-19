@@ -1,9 +1,9 @@
 <x-app-layout>
-    <article>
+    <section>
         <div>
             @if(Auth::user()->password_updated_at !== null)
             <h1>{{ __('Profile') }} <span>(id: {{ Auth::user()->profileId() }})</span></h1>
-            <h1>{{ __('Update Password') }}</h1>
+            <h2>{{ __('Update Password') }}</h2>
             @else
             <h1>{{ __('Activate account') }}</h1>
 
@@ -15,6 +15,7 @@
                 class="horizontal-view help"
                 method="post"
                 action="{{ route('users.change-password') }}">
+                @csrf
                 <fieldset>
                     <legend>{{__('Password') }}</legend>
                     <div class="required">
@@ -85,7 +86,7 @@
         </div>
         @if(Auth::user()->password_updated_at !== null)
             <div>
-                <h1>{{ __('Account close request') }}</h1>
+                <h2>{{ __('Account close request') }}</h2>
                 @if($user->hasUnresolvedNotifications())
                     <p class="explanation" role="group" aria-label="{{__('Explanation') }}">
                         <span>{{__('Explanation') }}:</span>
@@ -101,6 +102,7 @@
                     class="horizontal-view"
                     method="post"
                     action="{{ route('users.close-account') }}">
+                    @csrf
                     <fieldset>
                         <legend>{{__('Account details') }}</legend>
                         <div class="required">
@@ -109,6 +111,7 @@
                                 <x-required />
                                 <input
                                     name="email_confirmation"
+                                    id="email_confirmation"
                                     type="text"
                                     required
                                     autocomplete="new-password"
@@ -122,6 +125,7 @@
                                 <x-required />
                                 <input
                                     name="close_password_confirmation"
+                                    id="close_password_confirmation"
                                     type="password"
                                     required
                                     autocomplete="new-password"
@@ -129,7 +133,7 @@
                                 <x-input-error for="close_password_confirmation" id="close_password_confirmation_error" />
                             </div>
                         </div>
-                        <div class="required">
+                        <div class="required checkbox">
                             <x-required />
                             <input
                                 type="checkbox"
@@ -146,5 +150,5 @@
                 </form>
             </div>
         @endif
-    </article>
+    </section>
 </x-app-layout>

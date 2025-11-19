@@ -1,5 +1,5 @@
 /* global Iodine */
-import "@kingshott/iodine/dist/iodine.min.modern";
+import "@caneara/iodine";
 import { validateAgbCodes } from "./async-validate";
 import __ from "./translate";
 import { isValidBase32 } from "./base32";
@@ -316,7 +316,8 @@ export const validateVaccineName = (vaccine_name, vaccine_product_names) => {
 const lotNumberMatchesVaccineName = (lotNumber, batches, vaccineName) => {
     const result = batches.filter((batch) => {
         return (
-            vaccineName === batch.product_name && lotNumber === batch.lot_number
+            vaccineName === String(batch.product_name) &&
+            lotNumber === String(batch.lot_number)
         );
     });
 
@@ -326,7 +327,8 @@ const lotNumberMatchesVaccineName = (lotNumber, batches, vaccineName) => {
 const lotNumberEntryDateIsValid = (lotNumber, batches, date) => {
     const result = batches.filter((batch) => {
         return (
-            date >= new Date(batch.entry_date) && lotNumber === batch.lot_number
+            date >= new Date(batch.entry_date) &&
+            lotNumber === String(batch.lot_number)
         );
     });
     return result.length > 0;

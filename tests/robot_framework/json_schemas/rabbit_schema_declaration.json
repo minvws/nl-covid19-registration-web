@@ -27,13 +27,7 @@
         "user_id": {
           "type": "integer"
         },
-        "uzi_number": {
-          "type": "string"
-        },
-        "organisation_id": {
-          "type": "string"
-        },
-        "created_by": {
+        "name": {
           "type": "string"
         },
         "roles": {
@@ -53,9 +47,7 @@
       },
       "required": [
         "user_id",
-        "uzi_number",
-        "organisation_id",
-        "created_by",
+        "name",
         "roles",
         "ip"
       ]

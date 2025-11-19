@@ -1,11 +1,9 @@
-PyNaCl  
+PyNaCl
 psycopg2-binary
 pyotp
-robotframework
 robotframework-debuglibrary
 robotframework-otp
 robotframework-browser
 robotframework-postgresqldb
 robotframework-jsonschemalibrary
 robotframework-requests
-robotframework-rabbitmq

@@ -24,11 +24,11 @@ describe("validateOne", () => {
         ["", ["required"], "Dit is een verplicht veld"],
         ["1234", ["numeric"], false],
         ["kaas", ["numeric"], "Voer een numerieke waarde in"],
-        ["a", ["minimum:1"], false],
-        ["a", ["minimum:2"], "Voer minimaal 2 tekens in"],
-        ["kaas", ["maximum:4"], false],
-        ["kaaskoekjes", ["maximum:4"], "Voer maximaal 4 tekens in"],
-        ["ja", ["maximum:1"], "Voer maximaal 1 tekens in"], // meh
+        ["a", ["minLength:1"], false],
+        ["a", ["minLength:2"], "Voer minimaal 2 tekens in"],
+        ["kaas", ["maxLength:4"], false],
+        ["kaaskoekjes", ["maxLength:4"], "Voer maximaal 4 tekens in"],
+        ["ja", ["maxLength:1"], "Voer maximaal 1 tekens in"], // meh
         ["kaas", ["in:kaas,koekjes"], false],
         // ["4", ["in:1,2,3"], "Kies één van de voorgeschreven waarden"],
         // graceful support for other delimiters and missing 0-pad on MM or DD are covered via ./normalize.js
@@ -206,22 +206,20 @@ describe("validateRecord", () => {
         ]);
     });
 
-    test('type: "sedula"', () => {
+    test('invalid type ("sedula")', () => {
         const record = {
             type: "sedula",
         };
         const errors = validateRecord(record, "[]", "[]");
         expect(errors).toEqual([
+            {
+                key: "type",
+                error: "Kies één van de voorgeschreven waarden: bsn,zorgnummer,bescas,no-opt-in,dossier,dossier-manual-input,dossier_vaccination",
+            },
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
             { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
-            { key: "sedula", error: "Dit is een verplicht veld" },
-            { key: "date_of_birth", error: "Dit is een verplicht veld" },
-            { key: "first_name", error: "Dit is een verplicht veld" },
-            { key: "surname", error: "Dit is een verplicht veld" },
-            { key: "island_code", error: "Dit is een verplicht veld" },
-            { key: "street_name", error: "Dit is een verplicht veld" },
             {
                 key: "vaccine_name",
                 error: "Voer een geldige G-Standaard vaccin-naam in",
@@ -241,7 +239,6 @@ describe("validateRecord", () => {
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
-            { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
             {
                 key: "vaccine_name",
@@ -337,7 +334,7 @@ describe("validateRecord", () => {
     test("invalid date_of_vaccination", () => {
         const record = {
             type: "no-opt-in",
-            date_of_vaccination: "01/09/2025",
+            date_of_vaccination: "01/01/2026",
         };
         const errors = validateRecord(record, "[]", "[]");
         expect(errors).toEqual([
@@ -346,7 +343,6 @@ describe("validateRecord", () => {
                 error: "Voer een geldige datum in, in de vorm JJJJ-MM-DD of DD-MM-JJJJ",
             },
             { key: "lot_number", error: "Dit is een verplicht veld" },
-            { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
             {
                 key: "date_of_vaccination",
@@ -406,11 +402,10 @@ describe("validateRecord", () => {
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
             { key: "lot_number", error: "Dit is een verplicht veld" },
-            { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
             {
                 key: "selection_criterion",
-                error: "Kies één van de voorgeschreven waarden",
+                error: "Kies één van de voorgeschreven waarden: 1,2,3",
             },
             {
                 key: "vaccine_name",
@@ -441,7 +436,6 @@ describe("validateRecord", () => {
         const errors = validateRecord(record, "[]", "[]");
         expect(errors).toEqual([
             { key: "date_of_vaccination", error: "Dit is een verplicht veld" },
-            { key: "location", error: "Dit is een verplicht veld" },
             { key: "vaccine_name", error: "Dit is een verplicht veld" },
             {
                 key: "vaccine_name",

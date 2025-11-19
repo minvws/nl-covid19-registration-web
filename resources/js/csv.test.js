@@ -4,16 +4,21 @@ import { parseCsvFile, ParseError, ValidationError } from "./csv";
 import { createVaccineNameSelect } from "./__test/helpers/vaccine-name-select-helper";
 import { createVaccineNumberElement } from "./__test/helpers/vaccine-number-helper";
 
-describe("Parse Vaccination CSV", () => {
+beforeAll(() => {
     createVaccineNameSelect();
+    createVaccineNumberElement();
+});
 
+describe("Parse Vaccination CSV", () => {
     const form = {
         form: { id: "import-vaccination" },
         unitTest: true,
-        vaccineProductNames: JSON.stringify([
-            "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
-            "COVID-19 VACCIN MODERNA INJVLST 0,5ML",
-        ]),
+        vaccineProductNames: JSON.stringify({
+            "COVID-19 VACCIN PFIZER INJVLST 0,3ML":
+                "COVID-19 VACCIN PFIZER INJVLST 0,3ML (2924528)",
+            "COVID-19 VACCIN MODERNA INJVLST 0,5ML":
+                "COVID-19 VACCIN MODERNA INJVLST 0,5ML (2924536)",
+        }),
         vaccinationBatches: JSON.stringify([
             {
                 hpk_code: 2924528,
@@ -179,11 +184,6 @@ describe("Parse Vaccination CSV", () => {
             expect(error.errors).toEqual([
                 {
                     row: 1,
-                    key: "agb_code",
-                    error: "Ontbrekende kolom",
-                },
-                {
-                    row: 1,
                     key: "onbekende_header",
                     error: "Onbekende of ongeldige kolom",
                 },
@@ -192,8 +192,6 @@ describe("Parse Vaccination CSV", () => {
     });
 
     test("ParseError: similarity-columns.csv", async () => {
-        createVaccineNumberElement();
-
         expect.assertions(2);
         try {
             const file = readMockFile("./__test/similarity-columns.csv");
@@ -230,6 +228,7 @@ describe("Parse Vaccination CSV", () => {
         ["./__test/invalid-date.csv"],
         ["./__test/incremental-agb-code.csv"],
         ["./__test/invalid-selection-criterion.csv"],
+        ["./__test/caribbean-sedula.csv"],
     ];
 
     test.each(validationErrorCases)("ValidationError: %s", async (filename) => {
@@ -242,7 +241,6 @@ describe("Parse Vaccination CSV", () => {
         ["./__test/alias-headers.csv"],
         ["./__test/booster.csv"],
         ["./__test/caribbean.csv"],
-        ["./__test/caribbean-sedula.csv"],
     ];
     test.each(validCases)("valid: %s", async (filename) => {
         const file = readMockFile(filename);
@@ -253,8 +251,6 @@ describe("Parse Vaccination CSV", () => {
 });
 
 describe("Parse Dossier CSV", () => {
-    createVaccineNameSelect();
-
     const form = {
         form: { id: "import-dossier-csv" },
         unitTest: true,
@@ -287,7 +283,7 @@ describe("Parse Dossier CSV", () => {
             {
                 hpk_code: 2924536,
                 product_name: "COVID-19 VACCIN MODERNA INJVLST 0,5ML",
-                lot_number: 300042698,
+                lot_number: 300042698, // in reality this is a string, but "just in case"...
                 entry_date: "2021-01-18",
                 expiration_date: "2021-06-18",
             },

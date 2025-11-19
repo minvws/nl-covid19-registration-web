@@ -3,10 +3,11 @@
     role="alert"
     aria-live="polite"
     class="hidden warning no-print"
-    role="group" 
+    role="group"
     aria-label="{{ __('Warning') }}"
 >
     <div>
+        <span>{{ __('Warning') }}:</span>
         <p>
             {{ __('You will be logged out automatically in :seconds seconds.', ['seconds' => config('frontend.idle_countdown')]) }}
         </p>

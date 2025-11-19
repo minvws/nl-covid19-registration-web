@@ -7,9 +7,13 @@
             {{ __('Accessibility') }}
             {{ config('app.name', 'BRBA') }}
         </title>
-        <link rel="preload" href="/img/ro-logo.svg" as="image">
-        <link rel="preload" href="/fonts/RO-SansWebText-Regular.woff2" as="font">
-        <link rel="preload" href="/fonts/RO-SansWebText-Bold.woff2" as="font">
+        @if(config('app.rijkshuisstijl'))
+        <link rel="shortcut icon" href="{{ asset('theme/favicon.ico') }}" type="image/x-icon"/>
+        <link rel="stylesheet" href="{{ asset('css/theme-rijkshuisstijl.css') }}">
+        @else
+        <link rel="shortcut icon" href="{{ asset('img/favicon.ico') }}" type="image/x-icon"/>
+        <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+        @endif
         <link rel="stylesheet" href="{{ url('css/app.css') }}">
     </head>
     <body>

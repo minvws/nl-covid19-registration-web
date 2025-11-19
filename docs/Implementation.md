@@ -1,10 +1,11 @@
 # Harrie-3 aka Branie
 
-## Configuratie 
+## Configuratie
 
 Configuratie staat in `.env` bestand of wordt via Apache Environment Variables verzorgd.
 
 Product eigen configuratie parameters:
+
 ```dotenv
 
 FRONTEND_PUBKEY=          # X25519 public key (string)
@@ -25,10 +26,11 @@ Voor de toekomst kan aan gebruik van `Roles` en `Teams` gedacht worden, voor fij
 
 ### Gebruiker type registrant
 
-Dit is de beoogde eindgebruikers groep. 
+Dit is de beoogde eindgebruikers groep.
 Zij voeren registratie van de vaccinatie in.
 
-Huidige velden: 
+Huidige velden:
+
 * bsn, Burger Service Nummer.
 * serial, Vaccin batch nummer.
 * location, GGD / Huisarts etc.
@@ -39,11 +41,11 @@ Huidige velden:
 Dit gebruiker type kan *alleen* nieuwe registranten aanmaken.
 
 Eerste invoer is `name` en `email`, hierna wordt direct een automatisch gegenereerd wachtwoord uitgeprint.
-Op het tweede scherm wordt een QR-code getoond, die wordt door registrant gescanned, waarna deze de code voorleest en administrateur deze invoert ter controle. 
+Op het tweede scherm wordt een QR-code getoond, die wordt door registrant gescanned, waarna deze de code voorleest en administrateur deze invoert ter controle.
 Deze QR-code bevat niet zoals gebruikelijk de volledige login (email), echter slechts het stuk voor het apenstaartje.
 
 Zie: de functie `twoFactorQrCodeUrl` in `app/Models/User.php`.
- 
+
 ### Beveiliging voorkant
 
 De site heeft een niet aan doel te herleiden voorpagina. Momenteel is dat een placeholder voor een toekomstige bananen webshop.
@@ -81,6 +83,7 @@ Het formulier wordt verzonden naar de server.
 De server controleert `app/Http/Requests/VaccinationStoreRequest.php` of de encrypted velden een valide base64 bevatten `app/Rules/Base64.php` en of de teruggezonden public key overeen komt met de in het formulier verzonden key `app/Rules/Pubkey.php`.
 
 De formulier velden worden samen met de email van registrant en datum+tijd in een JSON object gestopt.
+
 ```json
 {
     "bsn": "bsn",
@@ -91,6 +94,7 @@ De formulier velden worden samen met de email van registrant en datum+tijd in ee
     "datetime": "ISO8601"
 }
 ```
+
 Deze data wordt vervolgens met Cryptographic Message Syntax AES-256-CBC versleuteld aan de hand van het in configuratie ingestelde certificaat.
 
 De op bovenstaande manier gevulde `app/Models/Vaccination.php` wordt met fingerprints van de publieke sleutels "blind" opgeslagen in de PostgreSQL database. Dit doordat de applicatie slechts schrijfrechten op die tabel heeft.
@@ -105,9 +109,9 @@ Bij het opslaan `app/Http/Livewire/NotificationReadForm.php` wordt gevalideerd d
 
 ### Code kwaliteit en testing
 
-Voor unit en feature tests wordt gebruik gemaakt van https://phpunit.de/
-dit kan stand-alone of via de https://pestphp.com/ wrapper gebruikt worden.
+Voor unit en feature tests wordt gebruik gemaakt van <https://phpunit.de/>
+dit kan stand-alone of via de <https://pestphp.com/> wrapper gebruikt worden.
 
-Static analysis met PHPStan op level 8 (hoogste) https://phpstan.org/user-guide/rule-levels
+Static analysis met PHPStan op level 8 (hoogste) <https://phpstan.org/user-guide/rule-levels>
 
-En via Psalm https://psalm.dev/
+En via Psalm <https://psalm.dev/>

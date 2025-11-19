@@ -10,5 +10,8 @@
     "strict": false,
     "stern": false
   },
+  "MD033": {
+      "allowed_elements": ["br", "details", "summary","sup","a","s"]
+  },
   "MD043": false
 }

@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section class="form-view">
+    <section class="layout-form">
         <div>
             <h1>{{ __('BRBA account request') }} - {{ __('Organisation') }}</h1>
             <p>{{ __('A BRBA account can be used to register vaccinations. Follow the instructions to submit the application.') }}</p>
@@ -81,7 +81,10 @@
 
                 <fieldset>
                     <legend>{{ __('Authorised Signatory') }}</legend>
-                    <p class="explanation">{{__('This is the authorized signatory that will be contacted for verification.')}}</p>
+                    <p class="explanation">
+                        <span>{{ __('Explanation') }}:</span>
+                        {{__('This is the authorized signatory that will be contacted for verification.')}}
+                    </p>
 
                     <div class="required">
                         <label for="signatory_name">{{ __('Name signatory') }}</label>
@@ -139,7 +142,7 @@
                                     <x-required />
                                     <div class="line-element">
                                         <input name="contact_function" class="contact_function" autocomplete="off" required />
-                                        <button type="button" class="secondary ro-icon ro-icon-close remove">
+                                        <button type="button" class="secondary icon icon-close remove">
                                             {{ __('Remove') }}
                                         </button>
                                     </div>

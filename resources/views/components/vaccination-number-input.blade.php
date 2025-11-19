@@ -1,4 +1,4 @@
-<div>
+<div class="radio">
     <input
         type="radio"
         id="vaccination_number_{{ $value }}"

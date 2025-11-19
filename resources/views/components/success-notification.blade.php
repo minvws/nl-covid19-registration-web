@@ -13,7 +13,10 @@
 @if (session()->has('error'))
 <section role="alert" class="error no-print" aria-label="{{__('error') }}">
     <div>
-        <p><span>{{__('Error') }}:</span> {{ session('error') }}</p>
+        <p>
+            <span>{{__('Error') }}:</span>
+            {{ session('error') }}
+        </p>
     </div>
 </section>
 @endif

@@ -15,11 +15,15 @@
 
         @if ($notification->needs_confirmation)
         <form method="POST" class="line-form general-notification-form" action="{{ route('general-notifications.markRead') }}">
+            @csrf
             @error('resolvedIds')
-            <p class="error">{{ $message }}</p>
+            <p class="error">
+                <span>{{ __('Error') }}:</span>
+                {{ $message }}
+            </p>
             @enderror
 
-            <div class="required">
+            <div class="required checkbox">
                 <x-required />
                 <input class="field_resolved" id="resolved-checkbox-notification-{{ $notification->id }}" type="checkbox" name="{{ $notification->id }}">
                 <label class="field_resolved_label" for="resolved-checkbox-notification-{{ $notification->id }}">{{ __('I have read this message') }}</label>

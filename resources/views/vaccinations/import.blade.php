@@ -12,19 +12,18 @@
             @else
             <p>{{ __('For additional information you can refer to the example csv file:') }}</p>
             @endif
-            <nav>
-                <ul>
-                    @if (!empty(config('app.documentation_link')))
-                    <li><a href="{{config('app.documentation_link')}}" target="_blank" rel="noreferrer">{{ __('Read manual (page 6: Import csv') }}</a></li>
-                    @endif
-                    <li><a href="/examples/voorbeeld.csv">{{ __('Download the example csv file') }}</a></li>
-                </ul>
-            </nav>
+            <ul>
+                @if (!empty(config('app.documentation_link')))
+                <li><a href="{{config('app.documentation_link')}}" target="_blank" rel="noreferrer">{{ __('Read manual (page 6: Import csv') }}</a></li>
+                @endif
+                <li><a href="/examples/voorbeeld.csv">{{ __('Download the example csv file') }}</a></li>
+            </ul>
 
             <p>
                 {{ __('If you need help, please contact') }} <a href="mailto:{{ config('app.support_email') }}">{{ config('app.support_email') }}</a>.
             </p>
             <p class="warning">
+                <span>{{ __('Warning') }}:</span>
                 <strong>{{ __('Never send CSV files with special personal details via e-mail.') }}</strong> {{ __('This leads to data leaks which need to be reported to the Data Protection Authority.') }}
             </p>
 
@@ -32,6 +31,7 @@
                   data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
                   data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}">
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.frontend_pubkey') }}">
+                @csrf
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
                 <input type="hidden" name="validateAgbCodes" id="validateAgbCodes" value="{{ route('vaccinations.validate') }}">
@@ -43,11 +43,12 @@
                 <template id="error-table-template">
                     <p>{{ __('The selected file contains one or more errors:') }}</p>
                     <table>
+                        <caption>{{ __('Vaccination import errors') }}</caption>
                         <tbody>
                             <tr>
-                                <th>{{ __('Row') }}</th>
-                                <th>{{ __('Field') }}</th>
-                                <th>{{ __('Reason') }}</th>
+                                <th scope="col">{{ __('Row') }}</th>
+                                <th scope="col">{{ __('Field') }}</th>
+                                <th scope="col">{{ __('Reason') }}</th>
                             </tr>
                         </tbody>
                     </table>
@@ -64,7 +65,7 @@
                     accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"/>
                 </div>
 
-                <div>
+                <div class="checkbox">
                     <input type="checkbox" id="allow_agb_code" name="allow_agb_code">
                     <label for="allow_agb_code">
                         {{ __('Yes, enter this AGB code') }} {{ config('app.name') }}

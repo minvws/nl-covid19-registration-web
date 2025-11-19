@@ -8,15 +8,15 @@ on:
 
 jobs:
   composer-install:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
 
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: [ '8.1', '8.2' ]
+        php-versions: [ '8.2' ]
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/cache@v3
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -34,12 +34,12 @@ jobs:
   laravel-tests:
     needs:
       - composer-install
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
 
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: [ '8.1', '8.2' ]
+        php-versions: [ '8.2' ]
 
     services:
       postgres:
@@ -53,13 +53,13 @@ jobs:
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v5
     - name: Install PHP
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php-versions }}
         extensions: xdebug, pgsql
-    - uses: actions/cache@v3
+    - uses: actions/cache@v4
       with:
         path: vendor/
         key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}

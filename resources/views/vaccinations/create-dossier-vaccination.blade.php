@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section class="form-view">
+    <section class="layout-form">
         <div>
             <h1>{{ __('Register vaccination') }}</h1>
 
@@ -13,6 +13,7 @@
                 data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
                 data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}"
             >
+                @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.frontend_pubkey') }}">
                 <input type="hidden" name="validate_agb_code_route" value="{{ route('vaccinations.validate') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
@@ -23,12 +24,18 @@
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
                 <input type="hidden" name="type" value="dossier_vaccination">
                 <input type="hidden" name="date_of_vaccination_max_days_old" id="date_of_vaccination_max_days_old" value="{{ env('ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD', App\Models\Vaccination::ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD) }}">
-                @error('pubkey') <p class="error">{{ $message }}</p>@enderror
+                @error('pubkey')
+                <p class="error">
+                    <span>{{ __('Error') }}:</span>
+                    {{ $message }}
+                </p>
+                @enderror
 
                 <input type="hidden" id="dossier_id" name="dossier_id" required />
                 <x-input-error for="dossier_id" id="dossier_id_error" />
 
                 <p class="error hidden" id="submitError" role="alert">
+                    <span>{{ __('Error') }}:</span>
                     {{ __('The registration of the vaccination failed, please check the information in the form') }}
                 </p>
 

@@ -28,9 +28,5 @@
         <server name="SESSION_DRIVER" value="database"/>
         <server name="TELESCOPE_ENABLED" value="false"/>
         <server name="LOGIN_STATS_ENABLED" value="false"/>
-        <server name="LOGIN_STATS_UZIPILOT_ENABLED" value="false"/>
-        <server name="LOGIN_STATS_UZIPILOT_AUTH_ENABLED" value="false"/>
-        <server name="LOGIN_STATS_UZIPILOT_AUTH_USER" value=""/>
-        <server name="LOGIN_STATS_UZIPILOT_AUTH_PASSWORD" value=""/>
     </php>
 </phpunit>

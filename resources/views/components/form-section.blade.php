@@ -10,6 +10,7 @@
     @endisset
 
     <form wire:submit.prevent="{{ $submit }}">
+        @csrf
         <fieldset>
             {{ $form }}
 

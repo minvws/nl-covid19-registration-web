@@ -3,17 +3,17 @@
     <fieldset id="repeat-vaccination-question-fieldset" class="grouped-choice-list">
         <legend>{{ __('Repeat vaccination') }}</legend>
         <div>
-            <div>
+            <div class="radio">
                 <input type="radio" name="repeat_vaccination" id="repeat-vaccination-yes" value="yes" required>
                 <label for="repeat-vaccination-yes">{{ __('Yes') }}</label>
             </div>
 
-            <div>
+            <div class="radio">
                 <input type="radio" name="repeat_vaccination" id="repeat-vaccination-no" value="no">
                 <label for="repeat-vaccination-no">{{ __('No') }}, {{ __('vaccination is part of basic series') }}</label>
             </div>
 
-            <div>
+            <div class="radio">
                 <input type="radio" name="repeat_vaccination" id="repeat-vaccination-unknown" value="unknown">
                 <label for="repeat-vaccination-unknown">{{ __('Unknown') }}</label>
             </div>

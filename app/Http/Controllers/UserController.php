@@ -27,8 +27,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Minvws\HorseBattery\PasswordGenerator;
-use MinVWS\Logging\Laravel\Events\Logging\AccountChangeLogEvent;
-use MinVWS\Logging\Laravel\Events\Logging\ActivateAccountLogEvent;
+use MinVWS\AuditLogger\Events\Logging\AccountChangeLogEvent;
+use MinVWS\AuditLogger\Events\Logging\ActivateAccountLogEvent;
 use MinVWS\Logging\Laravel\LogService;
 
 /**

@@ -127,6 +127,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Rijkshuisstijl
+    |--------------------------------------------------------------------------
+    |
+    | This value determines whether the application should try to apply the
+    | Rijkshuisstijl theme and logo.
+    |
+    */
+
+    'rijkshuisstijl' => env('RIJKSHUISSTIJL', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Debug Mode
     |--------------------------------------------------------------------------
     |
@@ -279,7 +291,6 @@ return [
         App\Providers\VaccinationServiceProvider::class,
         App\Providers\DossierServiceProvider::class,
         App\Providers\GuzzleHttpClientServiceProvider::class,
-        App\Providers\OidcServiceProvider::class,
         App\Providers\GeneralNotificationServiceProvider::class,
         App\Providers\TranslationServiceProvider::class,
         App\Providers\BladeServiceProvider::class,

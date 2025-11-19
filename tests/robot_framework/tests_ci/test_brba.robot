@@ -52,7 +52,7 @@ BRBA validate inputs
     ...   vacc_date=${vacc_date}
     Then I see validation error: ${validation_msg}
 
-| *Test Case*                                  |                      | *bsn*     | *byear* | *vacc_date* | *validation_msg*                                                                |
+| *Test Cases*                                 |                      | *bsn*     | *byear* | *vacc_date* | *validation_msg*                                                                |
 | BSN invalid when random number               | BRBA validate inputs | 12345678  | 2000    | 2022-01-01  | Voer een geldig BSN in                                                          |
 # | Birthyear invalid when < 12 years            | BRBA validate inputs | 999990007 | 2022    | 2022-01-01  | Persoon dient minstens 12 jaar oud te zijn                                      |
 | Vaccine date invalid when < birthday         | BRBA validate inputs | 999990007 | 2022    | 2021-01-20  | De toedieningsdatum kan niet vroeger zijn dan het geboortejaar                  |

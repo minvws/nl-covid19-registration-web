@@ -61,8 +61,13 @@ class H7Organisation extends Model
     public $incrementing = false;
     protected $guarded = [];
 
-    /** @var bool */
-    public $timestamps = false;
+    /**
+     * Indicates if the model should be timestamped for updated_at field.
+     * Set to null to disable the updated_at timestamp column for this model.
+     *
+     * @var string|null
+     */
+    public const UPDATED_AT = null;
 
     /** @var string */
     public $table = 'h7_organisations';
@@ -84,8 +89,6 @@ class H7Organisation extends Model
 
     /**
      * The attributes that are mass assignable.
-     *
-     * @var string[]
      */
     protected $fillable = [
         'company',
@@ -104,15 +107,6 @@ class H7Organisation extends Model
     ];
 
     /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var string[]
-     */
-    protected $dates = [
-        'created_at',
-    ];
-
-    /**
      * The attributes that should be cast to native types.
      *
      * @var array<string, string>
@@ -121,6 +115,7 @@ class H7Organisation extends Model
         'contact' => 'array',
         'kvk_info' => 'json',
         'bag_info' => 'json',
+        'created_at' => 'datetime',
     ];
 
     /**

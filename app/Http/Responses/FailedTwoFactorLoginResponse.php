@@ -7,7 +7,7 @@ namespace App\Http\Responses;
 use App\Models\User;
 use Laravel\Fortify\Http\Requests\TwoFactorLoginRequest;
 use MinVWS\Logging\Laravel\LogService;
-use MinVWS\Logging\Laravel\Events\Logging\UserLoginTwoFactorFailedEvent;
+use MinVWS\AuditLogger\Events\Logging\UserLoginTwoFactorFailedEvent;
 use Symfony\Component\HttpFoundation\Response;
 
 class FailedTwoFactorLoginResponse extends \Laravel\Fortify\Http\Responses\FailedTwoFactorLoginResponse

@@ -37,7 +37,7 @@ sail-install: ## Install development settings for local development in docker
 	${MAKE} sail-post-install
 
 sail-post-install: ## Post install development settings for local development in docker
-	container=`$(SAIL) ps | grep laravel.test`; \
+	container=`$(SAIL) ps | grep brba.test`; \
 	if [ -z "$${container}" ]; then \
 		echo "Sail is not up. Check for possible errors."; \
 		echo "After sail is up. Please run 'make sail-post-install'."; \

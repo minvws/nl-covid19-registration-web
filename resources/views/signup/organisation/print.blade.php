@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section class="form-view" id="print">
+    <section class="layout-form" id="print">
         <div>
             @if (count($organisation->getContacts()) == 1)
                 <p>

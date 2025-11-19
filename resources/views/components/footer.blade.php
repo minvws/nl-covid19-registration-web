@@ -7,10 +7,11 @@
         @endif
 
         @if(config('app.mode') !== 'ZKVI')
-        <nav aria-label="Juridische documentatie navigatie">
+        <nav aria-label="{{ __('Footer') }}">
             <ul>
                 <li><a href="{{ route('privacy') }}">@lang('Privacy statement')</a></li>
                 <li><a href="{{ route('accessibility') }}">@lang('Accessibility')</a></li>
+                <li><a href="{{ route('vulnerability-disclosure') }}">@lang('Vulnerability disclosure')</a></li>
             </ul>
 	    </nav>
         @endif

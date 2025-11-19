@@ -4,10 +4,10 @@ on:
 
 jobs:
   e2e-robot-tests:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v5
     - name: Install Robot Framework dependencies
       run: |
         sudo apt-get install --reinstall libpq-dev
@@ -25,7 +25,7 @@ jobs:
         source ci_venv/bin/activate
         python -m robot -d tests/robot_framework/results -x outputxunit.xml -i E2E -v headless:true tests/robot_framework
     - name: Upload RF test results
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v5
       if: always()
       with:
         name: reports

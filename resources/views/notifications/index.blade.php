@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section class="form-view">
+    <section class="layout-form">
         <div>
             <h1>{{ __('Notifications') }}</h1>
 
@@ -10,6 +10,7 @@
             <p>{{ __('If you do not know how to resolve an issue, please contact a supervisor.') }}</p>
 
             <div class="hidden explanation" id="loading">
+                <span>{{ __('Explanation') }}:</span>
                 <p>{{ __('Notifications loading') }}</p>
             </div>
 
@@ -17,6 +18,7 @@
             {{-- Content provided via JavaScript --}}
             <div id="myNotificationContainer">
                 <p class="hidden confirmation" role="group">
+                    <span>{{ __('Confirmation') }}:</span>
                     {{ __('No new notifications') }}
                 </p>
             </div>
@@ -25,6 +27,7 @@
             {{-- Content provided via JavaScript --}}
             <div id="notificationContainer">
                 <p class="hidden confirmation" role="group">
+                    <span>{{ __('Confirmation') }}:</span>
                     {{ __('No new notifications') }}
                 </p>
             </div>
@@ -40,6 +43,7 @@
 
     <template id="notification">
         <form method="POST" class="line-form" action="{{ route('notifications.markResolved') }}">
+            @csrf
             <div class="warning" role="group" aria-label="{{ __('warning') }}">
                 {{-- Content provided via JavaScript --}}
                 <h2 class="registered_at"></h2>
@@ -63,7 +67,7 @@
                     <p class="error">{{ $message }}</p>
                 @enderror
 
-                <div class="required">
+                <div class="required checkbox">
                     <x-required />
                     <input class="field_resolved" id="resolved-checkbox" type="checkbox" name="resolved">
                     <label class="field_resolved_label" for="resolved-checkbox">{{ __('The issues related to this registration have been solved') }}</label>
@@ -86,6 +90,7 @@
 
     <template id="notificationCsv">
         <form method="POST" class="line-form" action="{{ route('notifications.markResolved') }}">
+            @csrf
             <div class="warning" role="group" aria-label="{{ __('warning') }}">
                 {{-- Content provided via JavaScript --}}
                 <h2 class="registered_at"></h2>
@@ -112,11 +117,17 @@
 
                 <div class="horizontal-scroll">
                     <table>
+                        <caption>
+                            Notifications
+                            <span class="visually-hidden">, {{ __('checkbox in column 1 row 1 selects all rows') }}</span></caption>
                         <thead>
                             <tr>
-                                <th> <input type="checkbox" name="resolveAll" /></th>
-                                <th> {{ __('Row number') }}</th>
-                                <th> {{ __('Reason') }}</th>
+                                <th scope="col">
+                                    <span class="visually-hidden">{{ __('Resolved') }}</span>
+                                    <input type="checkbox" name="resolveAll" />
+                                </th>
+                                <th scope="col">{{ __('Row number') }}</th>
+                                <th scope="col">{{ __('Reason') }}</th>
                             </tr>
                         </thead>
                         {{-- Content provided via JavaScript --}}

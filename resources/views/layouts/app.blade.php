@@ -4,17 +4,15 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ config('app.name', '') }}</title>
-        <link rel="preload" href="{{ asset('img/ro-logo.svg') }}" as="image">
-        <link rel="preload" href="{{ asset('fonts/RO-SansWebText-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="{{ asset('fonts/RO-SansWebText-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="{{ asset('fonts/ro-icons-3.6.woff') }}" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-        <link rel="stylesheet" type="text/css" media="print" href="{{ asset('css/print.css') }}">
-        @if(config('app.mode') == 'ZKVI')
-        <link rel="shortcut icon" href="{{ asset('img/favicon-zkvi.ico') }}" type="image/x-icon"/>
+        @if(config('app.rijkshuisstijl'))
+        <link rel="shortcut icon" href="{{ asset('theme/favicon.ico') }}" type="image/x-icon"/>
+        <link rel="stylesheet" href="{{ asset('css/theme-rijkshuisstijl.css') }}">
         @else
         <link rel="shortcut icon" href="{{ asset('img/favicon.ico') }}" type="image/x-icon"/>
+        <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
         @endif
+        <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+        <link rel="stylesheet" type="text/css" media="print" href="{{ asset('css/print.css') }}">
         @if(config('app.mode') === 'BRBA-SIGNUP')
         <script defer src="{{ asset('js/signup/app.js') }}" nonce="{{ csp_nonce() }}" ></script>
         @else

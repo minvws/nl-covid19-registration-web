@@ -1,7 +1,9 @@
 <x-app-layout>
-    <section class="form-view">
+    <section class="layout-form">
         <div>
             <h1>{{ __('UZI Whitelist') }}</h1>
+
+            <h2>{{ __('Register user') }}</h2>
             <p>{{ __('Please enter the full name and UZI-number of a new registrator.')}}</p>
             <p>{{ __('A registrator can register vaccinations.')}}</p>
 
@@ -11,6 +13,7 @@
                 action="{{ route('uzi-whitelist.store') }}"
                 autocomplete="off"
             >
+                @csrf
                 <fieldset>
                     <legend>{{__('User information') }}</legend>
                     <div class="required">
@@ -49,12 +52,8 @@
 
                 <x-button>{{ __('Register') }}</x-button>
             </form>
-        </div>
-    </section>
 
-    <section class="form-view">
-        <div>
-            <h1>{{ __('Active UZI users') }}</h1>
+            <h2>{{ __('Active UZI users') }}</h2>
 
             <div>
                 @if(count($activeUsers))
@@ -65,6 +64,7 @@
                                 <td>{{ $uziWhitelist->name }}</td>
                                 <td>
                                     <form method="POST" action="{{ route('uzi-whitelist.toggle-active', $uziWhitelist->id) }}">
+                                        @csrf
                                         <x-button>{{ __('Deactivate') }}</x-button>
                                     </form>
                                 </td>
@@ -79,12 +79,8 @@
                     </p>
                 @endif
             </div>
-        </div>
-    </section>
 
-    <section class="form-view">
-        <div>
-            <h1>{{ __('Disabled UZI users') }}</h1>
+            <h2>{{ __('Disabled UZI users') }}</h2>
 
             <div>
                 @if(count($inactiveUsers))
@@ -95,6 +91,7 @@
                                     <td>{{ $uziWhitelist->name }}</td>
                                     <td>
                                         <form method="POST" action="{{ route('uzi-whitelist.toggle-active', $uziWhitelist->id) }}">
+                                            @csrf
                                             <x-button>{{ __('Activate') }}</x-button>
                                         </form>
                                     </td>

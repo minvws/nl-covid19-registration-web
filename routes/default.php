@@ -14,6 +14,10 @@ Route::get('/toegankelijkheid', function () {
     return view('accessibility');
 })->name('accessibility');
 
+Route::get('/kwetsbaarheid-melden', function () {
+    return view('vulnerability-disclosure');
+})->name('vulnerability-disclosure');
+
 // Change the language of the page
 Route::get('ChangeLanguage/{locale}', [LanguageController::class, 'changeLanguage'])->name('changelang');
 

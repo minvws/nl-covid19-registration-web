@@ -1,11 +1,11 @@
 <x-app-layout>
-    <section class="form-view">
+    <section class="layout-form">
         <div>
             <h1>{{ __('BRBA account request') }}</h1>
             <p>{{ __("Check your request") }}</p>
 
             <form id="account-request" method="POST" action="{{ route('signup.organisation.store') }}" autocomplete="off">
-                <h1>{{ __('BRBA account request') }}</h1>
+                <h2>{{ __('BRBA account request') }}</h2>
 
                 @csrf
                 @include("components.organisation_data")

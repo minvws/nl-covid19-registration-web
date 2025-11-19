@@ -1,3 +1,13 @@
+--- Datum : 11-01-2021
+--- Waarom : Reset om opnieuw over te sturen.
+--- Wie : Brenno / Mendel / Danny
+--- Meekijken : M. Sijmons
+--- begin;
+   --- update vaccinations set synchronised = false , synchronised_at = null   where id = '56bfa55f-bcb9-40e6-bdb5-eae6452f2e8b';
+   --- update vaccinations set synchronised = false , synchronised_at = null ;
+
+---rollback;
+--- commit;
 CREATE ROLE bananie ;
 ALTER ROLE bananie WITH NOSUPERUSER INHERIT NOCREATEROLE NOCREATEDB LOGIN NOREPLICATION NOBYPASSRLS;
 CREATE ROLE branie;
@@ -11827,3 +11837,7 @@ CREATE TABLE password_reset_tokens
 );
 
 GRANT select, insert, update, delete on password_reset_tokens to branie;
+--
+-- Waarom: Missing grant in v1.8.5 for password reset
+
+GRANT SELECT,INSERT,REFERENCES,DELETE,UPDATE ON TABLE public.users TO branie;

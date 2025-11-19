@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <section class="auth">
+    <section class="layout-authentication">
         <div>
             <div class="error" role="group" aria-label="{{__('error') }}">
                 <span>{{__('Error') }}:</span>
@@ -12,6 +12,7 @@
                 @if (env('FEATURE_AUTH_UZI'))
                     @php $uziInfo = App::get(\MinVWS\PUZI\UziReader::class)->getDataFromRequest($request); @endphp
                             <table>
+                                <caption>@lang('UZI details')</caption>
                                 <tr><td>@lang('UZI card detected:')</td><td>{{ $uziInfo ? __("Yes") : __("No") }}</td></tr>
                 @if ($uziInfo)
                                 <tr><td>@lang('Card number:')</td><td>{{ $uziInfo->getUziNumber() }} ({{ $uziInfo->getCardType() }})</td></tr>

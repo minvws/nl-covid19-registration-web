@@ -200,7 +200,7 @@ return [
     |
     */
 
-    'same_site' => null,
+    'same_site' => 'lax',
 
 
     // Allow the admin user to have multiple session instead of only a single session.

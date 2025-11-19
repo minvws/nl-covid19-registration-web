@@ -16,10 +16,6 @@ class LoginStatsControllerTest extends LoginStatsControllerTestCase
         $response = $this->get(route('api.login-stats'));
         $response->assertJson([
             'uzipas' => 0,
-            'uzipilot_digid' => 0,
-            'uzipilot_digid_mock' => 0,
-            'uzipilot_yivi' => 0,
-            'uzipilot_uzipas' => 0,
             'username_password' => 0,
         ]);
         $response->assertStatus(200);
@@ -34,23 +30,6 @@ class LoginStatsControllerTest extends LoginStatsControllerTestCase
         $response = $this->get(route('api.login-stats'));
         $response->assertJson([
             'uzipas' => 0,
-            'uzipilot_digid' => 0,
-            'uzipilot_digid_mock' => 0,
-            'uzipilot_yivi' => 0,
-            'uzipilot_uzipas' => 0,
-            'username_password' => 1,
-        ]);
-        $response->assertStatus(200);
-
-        LoginActivity::createForUser($user, LoginActivity::FROM_UZIPILOT_DIGID);
-
-        $response = $this->get(route('api.login-stats'));
-        $response->assertJson([
-            'uzipas' => 0,
-            'uzipilot_digid' => 1,
-            'uzipilot_digid_mock' => 0,
-            'uzipilot_yivi' => 0,
-            'uzipilot_uzipas' => 0,
             'username_password' => 1,
         ]);
         $response->assertStatus(200);
@@ -69,24 +48,6 @@ class LoginStatsControllerTest extends LoginStatsControllerTestCase
         $response = $this->get(route('api.login-stats', ['from' => '2022-09-20', 'to' => '2022-09-21']));
         $response->assertJson([
             'uzipas' => 0,
-            'uzipilot_digid' => 0,
-            'uzipilot_digid_mock' => 0,
-            'uzipilot_yivi' => 0,
-            'uzipilot_uzipas' => 0,
-            'username_password' => 2,
-        ]);
-        $response->assertStatus(200);
-
-        Carbon::setTestNow(Carbon::create(2022, 9, 22, 21, 0, 0, 'Europe/Amsterdam'));
-        LoginActivity::createForUser($user, LoginActivity::FROM_UZIPILOT_DIGID);
-
-        $response = $this->get(route('api.login-stats', ['from' => '2022-09-20', 'to' => '2022-09-21']));
-        $response->assertJson([
-            'uzipas' => 0,
-            'uzipilot_digid' => 0,
-            'uzipilot_digid_mock' => 0,
-            'uzipilot_yivi' => 0,
-            'uzipilot_uzipas' => 0,
             'username_password' => 2,
         ]);
         $response->assertStatus(200);
@@ -97,10 +58,6 @@ class LoginStatsControllerTest extends LoginStatsControllerTestCase
         $response = $this->get(route('api.login-stats', ['from' => '2022-09-20', 'to' => '2022-09-22']));
         $response->assertJson([
             'uzipas' => 0,
-            'uzipilot_digid' => 1,
-            'uzipilot_digid_mock' => 0,
-            'uzipilot_yivi' => 0,
-            'uzipilot_uzipas' => 0,
             'username_password' => 3,
         ]);
         $response->assertStatus(200);

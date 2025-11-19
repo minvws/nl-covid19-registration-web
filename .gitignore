@@ -1,4 +1,6 @@
+/secrets
 /node_modules
+/public/theme
 /public/hot
 /public/storage
 /public/version.json
@@ -8,10 +10,12 @@
 /dist/js
 /public/js
 /public/css
+/tmp
 /env
 .env
 .env.backup
 .env.testing
+.npmrc
 .idea
 .phpunit.result.cache
 .phpstorm.meta.php

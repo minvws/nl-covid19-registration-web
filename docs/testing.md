@@ -1,18 +1,24 @@
+# Test instructions
+
 ## Testing
+
 To run static analysis and tests:
-```
+
+```bash
 make test
 ```
 
-# Testing with sail
-If you run this project with laravel sail, run all laravel tests with:
-```
+## Testing with sail ( docker containers )
+
+### If you run this project with laravel sail, run all laravel tests with
+
+```bash
 make sail-test
 ```
 
-For more specific testing, see below.
+### For more specific testing, see below
 
-### Static Analysis
+#### Static Analysis
 
 Basic static analysis:
 
@@ -20,7 +26,7 @@ Basic static analysis:
 vendor/bin/phpstan anaylyse
 ```
 
-More advanced analysis:
+#### More advanced analysis
 
 ```bash
 vendor/bin/psalm

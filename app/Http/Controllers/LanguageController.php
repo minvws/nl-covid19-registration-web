@@ -41,7 +41,9 @@ class LanguageController extends BaseController
     {
         $host = parse_url($referer, PHP_URL_HOST);
         if (!empty($host)) {
-            $domains = explode(",", env('WHITELIST_DOMAINS_REFERERS', ''));
+            /** @var string $whitelistDomains */
+            $whitelistDomains = env('WHITELIST_DOMAINS', '');
+            $domains = explode(",", $whitelistDomains);
             foreach ($domains as $domain) {
                 $domain = trim($domain);
 

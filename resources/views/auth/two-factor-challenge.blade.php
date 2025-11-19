@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <section class="auth">
+    <section class="layout-authentication">
         <div>
             <h1>{{ __('Login to application') }} {{ config('app.mode') }}</h1>
 
@@ -14,6 +14,7 @@
                 action="/two-factor-challenge"
                 autocomplete="off"
             >
+                @csrf
                 <x-validation-errors />
 
                 <fieldset>

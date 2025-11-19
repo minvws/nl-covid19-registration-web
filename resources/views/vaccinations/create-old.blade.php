@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section class="form-view">
+    <section class="layout-form">
         <div>
             <h1>{{ __('Register vaccination') }}</h1>
             @if(config('app.feat_vaccination_import'))
@@ -18,6 +18,7 @@
                 data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
                 data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}"
             >
+                @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.frontend_pubkey') }}">
                 <input type="hidden" name="validate_agb_code_route" value="{{ route('vaccinations.validate') }}">
                 <input type="hidden" name="js_detected" id="js_detected" value="0">
@@ -27,9 +28,15 @@
                 <input type="hidden" name="vaccinationBatches" id="vaccinationBatches" value="{{ $vaccinationBatches->toJson() }}">
                 <input type="hidden" name="vaccineProductNames" id="vaccineProductNames" value="{{ $vaccineProductNames->toJson() }}">
                 <input type="hidden" name="selection_criterion" id="selection_criterion" value="">
-                @error('pubkey') <p class="error">{{ $message }}</p>@enderror
+                @error('pubkey')
+                <p class="error">
+                    <span>{{ __('Error') }}:</span>
+                    {{ $message }}
+                </p>
+                @enderror
 
                 <p class="error hidden" id="submitError">
+                    <span>{{ __('Error') }}:</span>
                     {{ __('The registration of the vaccination failed, please check the information in the form') }}
                 </p>
 
@@ -39,12 +46,12 @@
                     <fieldset class="grouped-choice-list">
                         <legend>{{ __('No opt-in') }}</legend>
                         <div>
-                            <div>
+                            <div class="radio">
                                 <input type="radio" name="type" id="type-no-opt-in" value="no-opt-in">
                                 <label for="type-no-opt-in">{{ __('No opt-in') }}</label>
                             </div>
 
-                            <div>
+                            <div class="radio">
                                 <input type="radio" name="type" id="type-bescas" value="bescas">
                                 <label for="type-bescas">{{ __('BES and CBA islands') }}</label>
                             </div>
@@ -54,12 +61,12 @@
                     <fieldset class="grouped-choice-list">
                         <legend>{{ __('Opt-in allowed') }}</legend>
                         <div>
-                            <div>
+                            <div class="radio">
                                 <input type="radio" name="type" checked id="type-bsn" value="bsn">
                                 <label for="type-bsn"> {{ __('BSN') }}</label>
                             </div>
 
-                            <div>
+                            <div class="radio">
                                 <input type="radio" name="type" id="type-zorgnummer" value="zorgnummer">
                                 <label for="type-zorgnummer">{{ __('COA healtcare number') }}</label>
                             </div>
@@ -73,6 +80,8 @@
                 </fieldset>
 
                 <fieldset>
+                    <legend>{{ __('Personal data') }}</legend>
+
                     <div class="bsn-field required" id="bsn-field">
                         <label for="bsn">{{ __('BSN') }}</label>
                         <div>
@@ -168,54 +177,56 @@
                     </div>
                 </fieldset>
 
-                <div class="required">
-                    <label for="date_of_vaccination" >{{ __('Date of vaccination') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="date_of_vaccination"
-                            name="date_of_vaccination"
-                            type="date"
-                            pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
-                            aria-describedby="date_of_vaccination_error"
-                        />
-                        <x-input-error for="date_of_vaccination" id="date_of_vaccination_error" />
-                    </div>
-                </div>
-
-                @include('vaccinations.fields.vaccine-name-field')
-
-                <div class="required">
-                    <label for="lot_number">{{  __('Lot number') }}</label>
-                    <div>
-                        <x-required />{{-- Hidden by JS when not applicable --}}
-                        <input
-                            id="lot_number"
-                            name="lot_number"
-                            type="text"
-                            data-error-element-id="lot_number_error"
-                            aria-describedby="lot_number_error lot_number_warning"
-                        />
-                        <x-input-error for="lot_number" id="lot_number_error" />
-                        <x-input-warning for="lot_number" id="lot_number_warning" />
-                    </div>
-                </div>
-
-                <fieldset class="grouped-choice-list">
-                    <legend for="vaccination_number">{{ __('Vaccination') }}</legend>
-                    <div>
-                        @foreach(range(1, config('vaccination-numbers.available')) as $vaccinationNumber)
-                            <x-vaccination-number-input :number="$vaccinationNumber" />
-                        @endforeach
-                        @foreach(range(1, config('vaccination-numbers.boosters_available')) as $vaccinationNumber)
-                            <x-vaccination-number-input :number="$vaccinationNumber" number-prefix="BS" :text="__('repeat vaccination after basic series')" :append-number-in-label="true" />
-                        @endforeach
-                        <x-vaccination-number-input :number="0" :text="__('Unknown')" :checked="true" />
-                        <x-input-error for="vaccination_number" id="vaccination_number_error" />
-                    </div>
-                </fieldset>
-
                 <fieldset>
+                    <legend>{{ __('Vaccination') }}</legend>
+
+                    <div class="required">
+                        <label for="date_of_vaccination" >{{ __('Date of vaccination') }}</label>
+                        <div>
+                            <x-required />{{-- Hidden by JS when not applicable --}}
+                            <input
+                                id="date_of_vaccination"
+                                name="date_of_vaccination"
+                                type="date"
+                                pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
+                                aria-describedby="date_of_vaccination_error"
+                            />
+                            <x-input-error for="date_of_vaccination" id="date_of_vaccination_error" />
+                        </div>
+                    </div>
+
+                    @include('vaccinations.fields.vaccine-name-field')
+
+                    <div class="required">
+                        <label for="lot_number">{{  __('Lot number') }}</label>
+                        <div>
+                            <x-required />{{-- Hidden by JS when not applicable --}}
+                            <input
+                                id="lot_number"
+                                name="lot_number"
+                                type="text"
+                                data-error-element-id="lot_number_error"
+                                aria-describedby="lot_number_error lot_number_warning"
+                            />
+                            <x-input-error for="lot_number" id="lot_number_error" />
+                            <x-input-warning for="lot_number" id="lot_number_warning" />
+                        </div>
+                    </div>
+
+                    <fieldset class="grouped-choice-list">
+                        <legend for="vaccination_number">{{ __('Vaccination') }}</legend>
+                        <div>
+                            @foreach(range(1, config('vaccination-numbers.available')) as $vaccinationNumber)
+                                <x-vaccination-number-input :number="$vaccinationNumber" />
+                            @endforeach
+                            @foreach(range(1, config('vaccination-numbers.boosters_available')) as $vaccinationNumber)
+                                <x-vaccination-number-input :number="$vaccinationNumber" number-prefix="BS" :text="__('repeat vaccination after basic series')" :append-number-in-label="true" />
+                            @endforeach
+                            <x-vaccination-number-input :number="0" :text="__('Unknown')" :checked="true" />
+                            <x-input-error for="vaccination_number" id="vaccination_number_error" />
+                        </div>
+                    </fieldset>
+
                     <div class="bsn-field coa-number-field">
                         <label for="agb_code">{{ __('AGB-code') }}</label>
                         <div>
@@ -230,13 +241,11 @@
                             <x-input-error for="agb_code" id="agb_code_error" />
                         </div>
                     </div>
-                    <div>
+                    <div class="checkbox">
                         <input type="checkbox" id="allow_agb_code" name="allow_agb_code">
                         <label for="allow_agb_code">{{ __('Yes, enter this AGB code') }} {{ config('app.name') }}</label>
                     </div>
-                </fieldset>
 
-                <fieldset>
                     <div>
                         <label for="note">{{ __('Note') }}</label>
                         <div>

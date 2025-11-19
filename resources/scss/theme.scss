@@ -1,0 +1,5 @@
+@use "manon";
+@use "@minvws/manon-themes/basic-bold" with (
+    $font-path: "../../node_modules/@minvws/manon-themes/basic-bold/fonts"
+);
+@use "manon-overrides";

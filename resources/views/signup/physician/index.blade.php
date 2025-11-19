@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section class="form-view">
+    <section class="layout-form">
         <div>
             <h1>{{ __('BRBA account request') }} - {{ __('Physician') }}</h1>
 
@@ -65,11 +65,11 @@
 
                     <fieldset class="grouped-choice-list" aria-labelledby="otp-legend">
                         <legend>{{ __('Invitation Code') }}</legend>
-                        <div>
+                        <div class="radio">
                             <input type="radio" id="type-no-otp" name="has_otp" value="0" class="ro-radio" @checked(old('has_otp') === "0") required>
                             <label for="type-no-otp" class="pl-2">{{ __('I do not have an invitation code') }}</label>
                         </div>
-                        <div>
+                        <div class="radio">
                             <input type="radio" id="type-otp" name="has_otp" value="1" class="ro-radio" @checked(old('has_otp') === "1")>
                             <label for="type-otp" class="pl-2">{{ __('I have one or multiple invitation codes') }}</label>
                         </div>
@@ -101,7 +101,7 @@
                                     <x-required />
                                     <div class="line-element">
                                         <input name="organisation_code" class="organisation_code" autocomplete="off" required />
-                                        <button type="button" class="secondary ro-icon ro-icon-close remove" disabled>
+                                        <button type="button" class="secondary icon icon-close remove" disabled>
                                             {{ __('Remove') }}
                                         </button>
                                         <p class="hidden error"></p>
@@ -169,7 +169,10 @@
                 <fieldset>
                     <legend>{{ __('Delivery location') }}</legend>
 
-                    <p class="explanation">{{ __('The login details will be delivered at the company headquarters or branch office, as registered at the chamber of commerce. Please indicate your preferred location. Once the application has been sent the address can not be changed.') }}</p>
+                    <p class="explanation">
+                        <span>{{ __('Explanation') }}:</span>
+                        {{ __('The login details will be delivered at the company headquarters or branch office, as registered at the chamber of commerce. Please indicate your preferred location. Once the application has been sent the address can not be changed.') }}
+                    </p>
 
                     <div class="required">
                         <label for="delivery_name">{{ __('Name') }}</label>

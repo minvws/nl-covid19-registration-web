@@ -53,8 +53,6 @@ class UserNotification extends Model
 
     /**
      * The attributes that are mass assignable.
-     *
-     * @var string[]
      */
     protected $fillable = [
         'user_id',
@@ -67,13 +65,13 @@ class UserNotification extends Model
     ];
 
     /**
-     * The attributes that should be mutated to dates.
+     * The attributes that should be cast to native types.
      *
-     * @var string[]
+     * @var array<string, string>
      */
-    protected $dates = [
-        'registered_at',
-        'resolved_at',
+    protected $casts = [
+        'registered_at' => 'datetime',
+        'resolved_at' => 'datetime',
     ];
 
     /**

@@ -16,22 +16,4 @@ class VerifyCsrfToken extends BaseVerifyCsrfToken
     protected $except = [
         //
     ];
-
-    /**
-     * We use the XSRF-TOKEN cookie as our default CSRF token response.
-     *
-     * @return string
-     */
-    protected function getTokenFromRequest($request)
-    {
-        $token = parent::getTokenFromRequest($request);
-        if (empty($token)) {
-            $token = $request->cookies->get('XSRF-TOKEN', '');
-            if (!is_string($token)) {
-                $token = '';
-            }
-        }
-
-        return $token;
-    }
 }

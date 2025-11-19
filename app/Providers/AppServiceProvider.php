@@ -33,7 +33,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        // Add specific module language files if possible
+        /** @var string $mode *
+         * Add specific module language files if possible
+         */
         $mode = env('APP_MODE', '');
         if ($mode != "") {
             // Prevent dir traversal issue caused by rogue APP_MODE setting

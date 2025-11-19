@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section class="form-view">
+    <section class="layout-form">
         <div>
             <h1>{{ __('BRBA account request') }}</h1>
             <p>{{ __("Check your request") }}</p>

@@ -4,14 +4,19 @@ import alias from "@rollup/plugin-alias";
 import resolve from "@rollup/plugin-node-resolve";
 import webWorkerLoader from "rollup-plugin-web-worker-loader";
 import analyze from "rollup-plugin-analyzer";
-import { terser } from "rollup-plugin-terser";
+import terser from "@rollup/plugin-terser";
+import { fileURLToPath } from "url";
+import { dirname, resolve as pathResolve } from "path";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 const production = process.env.NODE_ENV === "production";
 
 const polyfills = {
     path: "path-browserify",
     // NB: this is a *partial* polyfill, tailor-made to libsodium-wrappers.
-    crypto: require.resolve("./resources/js/crypto-polyfill.js"),
+    crypto: pathResolve(__dirname, "./resources/js/crypto-polyfill.js"),
 };
 
 export default [

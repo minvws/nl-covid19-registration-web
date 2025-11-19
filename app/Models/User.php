@@ -24,7 +24,7 @@ use Illuminate\Support\Str;
 use Kyslik\ColumnSortable\Sortable;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Laravel\Fortify\TwoFactorAuthenticatable;
-use MinVWS\Logging\Laravel\Contracts\LoggableUser;
+use MinVWS\AuditLogger\Contracts\LoggableUser;
 
 /**
  * App\Models\User
@@ -95,8 +95,6 @@ class User extends Authenticatable implements LoggableUser, CanResetPassword
 
     /**
      * The attributes that are mass assignable.
-     *
-     * @var string[]
      */
     protected $fillable = [
         'name',
@@ -243,7 +241,9 @@ class User extends Authenticatable implements LoggableUser, CanResetPassword
      */
     public function profileId(): string
     {
-        $sha = hash_hmac('sha256', $this->email, env('PROFILE_PASSPHRASE', ''));
+        /** @var string $profilePassphrase */
+        $profilePassphrase = env('PROFILE_PASSPHRASE', '');
+        $sha = hash_hmac('sha256', $this->email, $profilePassphrase);
 
         return substr($sha, 0, 8);
     }
@@ -300,5 +300,40 @@ class User extends Authenticatable implements LoggableUser, CanResetPassword
         }
 
         return Str::before($this->email, '@uzi.pas');
+    }
+
+    public function getAuditId(): string
+    {
+        return (string) $this->id;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    /**
+     * @return array<mixed|string>
+     */
+    public function getRoles(): array
+    {
+        $roles = [];
+
+        if ($this->is_admin) {
+            $roles[] = 'admin';
+        }
+
+        if ($this->isUziUser()) {
+            $roles[] = 'uzi_user';
+        }
+
+        $roles[] = 'user';
+
+        return $roles;
+    }
+
+    public function getEmail(): string
+    {
+        return $this->email;
     }
 }

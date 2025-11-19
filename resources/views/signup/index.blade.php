@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section class="form-view">
+    <section class="layout-form">
         <div>
             <h1>{{ __('BRBA account request') }}</h1>
 
@@ -9,16 +9,16 @@
 
             <ol>
                 <li>
-                    <h1>{{ __('Register the institution') }}</h1>
+                    <h2>{{ __('Register the institution') }}</h2>
                     <p>{{ __('The authorised signatory requests accesscodes for the responsible physician(s) on behalf of the institution. You give these invitation codes to the responsible physician(s).') }}</p>
                 </li>
                 <li>
-                    <h1>{{ __('Request account:') }}</h1>
+                    <h2>{{ __('Request account:') }}</h2>
                     <p>{{ __('With the accesscode the responsible physician requests an account for BRBA.nl. Please indicate to which headquarters or branch office of the institution the data should be delivered.') }}</p>
                 </li>
 
                 <li>
-                    <h1>{{ __('Application assessment:') }}</h1>
+                    <h2>{{ __('Application assessment:') }}</h2>
                     <p>{{ __('After approval the account information will be sent via courier. The account information will be handed to the addressee personally in the headquarters or branch office of the institution.') }}</p>
                 </li>
             </ol>

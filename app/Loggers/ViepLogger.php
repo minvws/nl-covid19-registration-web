@@ -8,8 +8,8 @@ use App\Models\ViepAuditLog;
 use Illuminate\Support\Carbon;
 use JsonException;
 use MinVWS\Crypto\Laravel\Factory;
-use MinVWS\Logging\Laravel\Loggers\LogEventInterface;
-use MinVWS\Logging\Laravel\Loggers\LoggerInterface;
+use MinVWS\AuditLogger\Loggers\LogEventInterface;
+use MinVWS\AuditLogger\Loggers\LoggerInterface;
 
 class ViepLogger implements LoggerInterface
 {

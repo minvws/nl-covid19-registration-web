@@ -25,16 +25,10 @@
         "type": "object",
         "properties": {
           "user_id": {
-            "type": "integer"
-          },
-          "uzi_number": {
             "type": "string"
           },
-          "organisation_id": {
+          "name": {
             "type": "string"
-          },
-          "created_by": {
-            "type": "integer"
           },
           "roles": {
             "type": "array",
@@ -53,9 +47,7 @@
         },
         "required": [
           "user_id",
-          "uzi_number",
-          "organisation_id",
-          "created_by",
+          "name",
           "roles",
           "ip"
         ]

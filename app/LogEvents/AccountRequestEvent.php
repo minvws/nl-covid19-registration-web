@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\LogEvents;
 
-use MinVWS\Logging\Laravel\Events\Logging\GeneralLogEvent;
+use MinVWS\AuditLogger\Events\Logging\GeneralLogEvent;
 
 class AccountRequestEvent extends GeneralLogEvent
 {

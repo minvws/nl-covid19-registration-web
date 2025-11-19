@@ -57,6 +57,7 @@ describe("encryptedFields", () => {
             "prefix_surname",
             "island_code",
             "street_name",
+            "sedula",
             "reason",
             "registrant",
             "health_declaration",

@@ -1,8 +1,8 @@
 <section>
     <div>
-        <h1>{{ __('Related websites')}}</h1>
+        <h2 id="related">{{ __('Related websites')}}</h2>
         <div>
-            <nav aria-label="{{ __('Related websites') }}">
+            <nav aria-labelledby="related">
                 <ul>
                     <li><a href="https://coronacheck.nl/" rel="external">CoronaCheck.nl</a></li>
                     <li><a href="https://coronacheck.nl/reizen" rel="external">CoronaCheck.nl/reizen</a></li>

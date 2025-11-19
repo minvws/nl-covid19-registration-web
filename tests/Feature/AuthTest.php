@@ -8,6 +8,7 @@ use App\Http\Controllers\AssetController;
 use App\Models\User;
 use App\Services\Google2FA;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -158,7 +159,7 @@ class AuthTest extends TestCase
                         'ip_address' => request()->ip()
                     ]
                 ) === [];
-            });
+            })->once();
         $this->post('/login', [
             'email'    => 'annejan@noprotocol.nl',
             'password' => 'badPass',
@@ -168,9 +169,14 @@ class AuthTest extends TestCase
     /**
      * @return void
      */
-    public function testFaileLoginAttemptsAreLoggedWithUser()
+    public function testFailedLoginAttemptsAreLoggedWithUser()
     {
-        $user = $this->setupUser();
+        $user = $this->setupUser([
+            'email' => 'annejan@noprotocol.nl'
+        ]);
+        // Logout because setupUser logs in the user
+        Auth::logout();
+
         Log::shouldReceive('alert')
             ->withArgs(function ($message, $args) use ($user) {
                 return $message === 'Failed login attempt' && array_diff(
@@ -181,9 +187,8 @@ class AuthTest extends TestCase
                             'ip_address' => request()->ip()
                     ]
                 ) === [];
-            });
-        $this->actingAs($user)
-            ->post('/login', [
+            })->once();
+        $this->post('/login', [
             'email'    => 'annejan@noprotocol.nl',
             'password' => 'badPass',
         ]);

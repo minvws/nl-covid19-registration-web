@@ -1,0 +1,24 @@
+name: JavaScript Tests
+
+on:
+  push:
+    branches: [main, develop, release/**, hotfix/**]
+  pull_request:
+    branches: [main, develop, release/**, hofix/**]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: npm run audit
+      - run: npm test
+
+

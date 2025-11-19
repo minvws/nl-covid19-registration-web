@@ -1,4 +1,7 @@
-# Vraagstelling
+# REQUIREMENTS
+
+## Vraagstelling
+
 Een app die competent veilig besteldata kan opslaan
 Het aantal velden en de validators zijn nog niet precies bekend maar dat zou niet al teveel mogen uitmaken.
 Meer velden toevoegen met controles moet efficieent kunnen.
@@ -6,18 +9,21 @@ Meer velden toevoegen met controles moet efficieent kunnen.
 Ook moet de data veilig opgeslagen worden waarbij
 de voorkant van de applicatie niet bij de opgestuurde data kan.
 
-# Concept
+## Concept
+
 - Data opsturen vanuit de webbrowser naar backend
 - Op de frontend veilig opslaan
 - Hidden URL's zijn geen security
 - Minimal knowledge: er is geen kennis van de data mogelijk tenzij expliciet nodig.
 
-# Definities
+## Definities
+
 **Backend**: Applicatie die de gegevens kan uitlezen
 **Frontend**: Applicatie die de website serveert
 **Portaal**: Applicatie die in de webbrowser draait
 
-# Eisen
+## Eisen
+
 - Paar velden met data met controle van soort inhoud bijvoorbeeld datum, nummertje, serienummer en opmerkingen.
 - In de browser encrypten tegen de public key van de backend aan waarbij de private key niet bekend is op de frontend en niet in de webbrowser.
 Gebruik hiervoor bij voorkeur libsodium seal boxes.
@@ -30,13 +36,15 @@ Het bestand .env levert de gegevens
 - Timestamps in data in ISO8601 formaat
 - Controle op het uiterlijk van encrypte data uit de browser (is het valide base64)
 
-# Software ontwikkeling
+## Software ontwikkeling
+
 - Gebruik unittests voor alles
 - Automatische deployment zodat ambachtelijk systeembeheer dit niet per ongeluk kan slopen
 
-# Website / Portaal
-- Login met 2FA. 
-- Doel van het product mag op geen enkele manier duidelijk zijn. 
+## Website / Portaal
+
+- Login met 2FA.
+- Doel van het product mag op geen enkele manier duidelijk zijn.
 - Niet voor nu  en later ook zo min mogelijk.
 - Verschillende user rollen, zodat later ook uit te breiden is dat meer mensen andere dingen mogen.
 - De frontend javascript en html moeten door de middleware geserveerd worden na login. Niet public.
@@ -46,20 +54,24 @@ Het bestand .env levert de gegevens
 - Velden die onthouden moeten worden (herhalend hetzelfde) staan in Local Storage
 - Client doet check
 
-## 2FA
+### 2FA
+
 - Eerst succesvolle login, daarna 2FA bevestigen, na foute 2FA opnieuw inloggen.
 
-# User management
-- Users die worden aangemaakt voor het bestellingen deel worden ge-onboard door wachtwoord uit te printen en 2FA token te syncen. 
+## User management
+
+- Users die worden aangemaakt voor het bestellingen deel worden ge-onboard door wachtwoord uit te printen en 2FA token te syncen.
 - Onboarding pas geslaagd na succesvolle 2FA controle.
 - Management users die andere users kunnen aanmaken kunnen geen bestellingen doen
 
-# Keyrolover support
+## Keyrolover support
+
 - Bij elk bericht wordt opgeslagen voor welke public key het bericht bedoeld is
 - Bij keyrolover wordt er in de applicatie een nieuwe public key gepubliceerd
 - Frontend controleert of de public key supported is
 
-# Systeem maatregelen
+## Systeem maatregelen
+
 - SSL configuratie met TLS 1.3 en alleen de beste (niet weak op ssllabs.com) cipher suites
 - A+ op ssllabs
 - DNS CAA
@@ -72,9 +84,10 @@ Het bestand .env levert de gegevens
 - sudo met logging
 - Database user mag bijna niks (b.v. geen delete / update of zelfs select van aangemaakte velden met data)
 
-# Gebruikte Techniek
+## Gebruikte Techniek
+
 - Lavaral (PHP)
-- PHP 7.3
+- PHP 8.2
 - Bootstrap + TailwindCSS (HTML / CSS)
 - GnuPG
 - Libsodium (php-sodium, sodium-plus)

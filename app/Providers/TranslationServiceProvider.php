@@ -19,8 +19,8 @@ class TranslationServiceProvider extends \Illuminate\Translation\TranslationServ
             return new class ($app['files'], $app['path.lang']) extends FileLoader {
                 protected function loadJsonPaths($locale)
                 {
-                    // First load default path, THEN the json files
-                    return collect(array_merge([$this->path], $this->jsonPaths))
+                    // First load default paths, THEN the json files
+                    return collect(array_merge($this->paths, $this->jsonPaths))
                         ->reduce(function ($output, $path) use ($locale) {
                             if ($this->files->exists($full = "{$path}/{$locale}.json")) {
                                 $decoded = json_decode($this->files->get($full), true);

@@ -1,4 +1,6 @@
-# Logging - login
+# Signing events
+
+## Logging - login
 
 The login event is used in the following ways.
 
@@ -60,7 +62,7 @@ $this->logService->log(new UserLoginLogEvent(
 
 This is the visual representation of what is logged for this event. The `request` field is always stored encrypted, but
 for representational purpose the content after decryption is shown here. You can read about
-this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Database Logger).
+this [here](<https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Database> Logger).
 
 ```json
 {
@@ -85,7 +87,7 @@ this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/
   <summary>Syslog Logger</summary>
 
 This is the visual representation of what is logged for this event. The logged data could optionally be encrypted but
-will always base64 encoded. You can read about this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Syslog Logger).
+will always base64 encoded. You can read about this [here](<https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Syslog> Logger).
 
 ```txt
 AuditLog: {
@@ -159,13 +161,12 @@ $this->logService->log(new UserLoginLogEvent(
 
 </details>
 
-
 <details>
   <summary>DB Logger - json representation of the database row</summary>
 
 This is the visual representation of what is logged for this event. The `request` field is always stored encrypted, but
 for representational purpose the content after decryption is shown here. You can read about
-this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Database Logger).
+this [here](<https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Database> Logger).
 
 ```json
 {
@@ -191,7 +192,7 @@ this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/
   <summary>Syslog Logger</summary>
 
 This is the visual representation of what is logged for this event. The logged data could optionally be encrypted but
-will always base64 encoded. You can read about this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Syslog Logger).
+will always base64 encoded. You can read about this [here](<https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Syslog> Logger).
 
 ```txt
 AuditLog: {
@@ -213,7 +214,6 @@ AuditLog: {
 ```
 
 </details>
-
 
 ### Failed login
 
@@ -272,7 +272,7 @@ $this->logService->log(new UserLoginLogEvent(
 
 This is the visual representation of what is logged for this event. The `request` field is always stored encrypted, but
 for representational purpose the content after decryption is shown here. You can read about
-this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Database Logger).
+this [here](<https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Database> Logger).
 
 ```json
 {
@@ -299,7 +299,7 @@ this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/
   <summary>Syslog Logger</summary>
 
 This is the visual representation of what is logged for this event. The logged data could optionally be encrypted but
-will always base64 encoded. You can read about this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Syslog Logger).
+will always base64 encoded. You can read about this [here](<https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Syslog> Logger).
 
 ```txt
 AuditLog: {
@@ -378,7 +378,7 @@ $this->logService->log(new UserLoginLogEvent(
 
 This is the visual representation of what is logged for this event. The `request` field is always stored encrypted, but
 for representational purpose the content after decryption is shown here. You can read about
-this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Database Logger).
+this [here](<https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Database> Logger).
 
 ```json
 {
@@ -405,7 +405,7 @@ this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/
   <summary>Syslog Logger</summary>
 
 This is the visual representation of what is logged for this event. The logged data could optionally be encrypted but
-will always base64 encoded. You can read about this [here](https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Syslog Logger).
+will always base64 encoded. You can read about this [here](<https://github.com/minvws/nl-covid19-coronacheck-hkvi-web/blob/main/docs/logging/start.md#Syslog> Logger).
 
 ```txt
 AuditLog: {

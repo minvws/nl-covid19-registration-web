@@ -1,11 +1,12 @@
 <x-guest-layout>
     @if (session('status'))
         <section class="confirmation">
+            <span>{{ __('Confirmation') }}:</span>
             <div>{{ session('status') }}</div>
         </section>
     @endif
 
-    <section class="auth">
+    <section class="layout-authentication">
         <div>
             <h1>{{ __('Login with UZI card') }}</h1>
             <p>{{ __('Follow the instructions to login with your UZI card') }}</p>

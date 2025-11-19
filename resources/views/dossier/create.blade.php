@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section id="create" class="form-view">
+    <section id="create" class="layout-form">
         <div>
             <h1>{{ __('Create medical dossier') }}</h1>
 
@@ -18,6 +18,7 @@
                 autocomplete="off"
                 data-vaccination-numbers-available="{{ implode(',', range(0, config('vaccination-numbers.available'))) }}"
                 data-vaccination-booster-numbers-available="{{ implode(',', range(1, config('vaccination-numbers.boosters_available'))) }}">
+                @csrf
                 <input type="hidden" name="pubkey" id="pubkey" value="{{ config('crypto.frontend_pubkey') }}">
                 <input type="hidden" name="zkviPubKey" id="zkviPubkey" value="{{ config('crypto.zkvi_pubkey_client') }}">
                 <input type="hidden" name="type" id="type" value="dossier">
@@ -31,7 +32,12 @@
                 <input type="hidden" name="date_of_vaccination_max_days_old" id="date_of_vaccination_max_days_old" value="{{ env('ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD', App\Models\Vaccination::ZKVI_DATE_OF_VACCINATION_MAX_DAYS_OLD) }}">
                 <input type="hidden" name="bsn_external" id="bsn_external" value="">
                 <input type="hidden" name="selection_criterion" id="selection_criterion" value="">
-                @error('pubkey')<p class="error">{{ $message }}</p>@enderror
+                @error('pubkey')
+                <p class="error">
+                    <span>{{ __('Error') }}:</span>
+                    {{ $message }}
+                </p>
+                @enderror
 
                 <p id="submitError" class="error hidden" role="alert" aria-label="{{__('error') }}">
                     <span>{{__('Error') }}:</span>
@@ -45,23 +51,25 @@
                         <label for="bsn">{{ __('BSN') }}</label>
                         <div>
                             <x-required />
-                            <input
-                                id="bsn"
-                                name="bsn"
-                                type="text"
-                                inputmode="numeric"
-                                minlength="8"
-                                maxlength="9"
-                                pattern="[0-9]{8,9}"
-                                title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
-                                autofocus
-                                required
-                                aria-describedby="bsn_error"
-                            />
-                            <x-collapsed-explanation label="{{ __('BSN') }}">
-                                {{ __('Fill in the personal number that is listed on the identification. On new Dutch passports and ID cards, the BSN can be found on the back.') }}
-                            </x-collapsed-explanation>
-                            <x-input-error for="bsn" id="bsn_error" />
+                            <div>
+                                <input
+                                    id="bsn"
+                                    name="bsn"
+                                    type="text"
+                                    inputmode="numeric"
+                                    minlength="8"
+                                    maxlength="9"
+                                    pattern="[0-9]{8,9}"
+                                    title="{{ __('Numeric BSN, 8 or 9 digits, no spaces or dots.') }}"
+                                    autofocus
+                                    required
+                                    aria-describedby="bsn_error"
+                                />
+                                <x-collapsed-explanation label="{{ __('BSN') }}">
+                                    {{ __('Fill in the personal number that is listed on the identification. On new Dutch passports and ID cards, the BSN can be found on the back.') }}
+                                </x-collapsed-explanation>
+                                <x-input-error for="bsn" id="bsn_error" />
+                            </div>
                         </div>
                     </div>
 
@@ -69,15 +77,17 @@
                         <label for="date_of_birth">{{ __('Date of birth') }}</label>
                         <div>
                             <x-required />
-                            <input
-                                id="date_of_birth"
-                                name="date_of_birth"
-                                type="date"
-                                pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
-                                required
-                                aria-describedby="date_of_birth_error"
-                            />
-                            <x-input-error for="date_of_birth" id="date_of_birth_error" />
+                            <div>
+                                <input
+                                    id="date_of_birth"
+                                    name="date_of_birth"
+                                    type="date"
+                                    pattern="^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
+                                    required
+                                    aria-describedby="date_of_birth_error"
+                                />
+                                <x-input-error for="date_of_birth" id="date_of_birth_error" />
+                            </div>
                         </div>
                     </div>
 
@@ -139,7 +149,7 @@
                     </div>
 
                     <div class="hidden manual-input required">
-                        <label for="manual-location">{{  __('Location') }}</label>
+                        <label for="location">{{  __('Location') }}</label>
                         <div>
                             <x-required />
                             <input
@@ -187,19 +197,21 @@
                         </template>
                     </div>
 
-                    <div class="required">
+                    <div class="required checkbox">
                         <x-required />
-                        <input
-                            type="checkbox"
-                            id="checked_bsn"
-                            name="checked_bsn"
-                            aria-describedby="checked_bsn_error"
-                        >
-                        <label for="checked_bsn">{{ __('Yes, I have checked above data') }}</label>
-                        <x-collapsed-explanation label="{{ __('Yes, I have checked above data') }}">
-                            {{ __('Check whether these details match those on the identification. This helps ensure the correct details are registered.') }}
-                        </x-collapsed-explanation>
-                        <x-input-error for="checked_bsn" id="checked_bsn_error" />
+                        <div>
+                            <input
+                                type="checkbox"
+                                id="checked_bsn"
+                                name="checked_bsn"
+                                aria-describedby="checked_bsn_error"
+                                >
+                                <label for="checked_bsn">{{ __('Yes, I have checked above data') }}</label>
+                                <x-collapsed-explanation label="{{ __('Yes, I have checked above data') }}">
+                                    {{ __('Check whether these details match those on the identification. This helps ensure the correct details are registered.') }}
+                                </x-collapsed-explanation>
+                                <x-input-error for="checked_bsn" id="checked_bsn_error" />
+                        </div>
                     </div>
 
                 </fieldset>
@@ -207,19 +219,21 @@
                 <fieldset>
                     <legend>{{ __('Health declaration') }}</legend>
 
-                    <div class="required">
+                    <div class="required checkbox">
                         <x-required />
-                        <input
-                            type="checkbox"
-                            id="health_declaration"
-                            name="health_declaration"
-                            aria-describedby="health_declaration_error"
-                        >
-                        <label for="health_declaration">{{ __('Health declaration check') }}</label>
-                        <x-collapsed-explanation label="{{ __('Health declaration check') }}">
-                            {{ __('Verify whether the health declaration is filled out correctly and this person cleared to be vaccinated.') }}
-                        </x-collapsed-explanation>
-                        <x-input-error for="health_declaration" id="health_declaration_error" />
+                        <div>
+                            <input
+                                type="checkbox"
+                                id="health_declaration"
+                                name="health_declaration"
+                                aria-describedby="health_declaration_error"
+                            >
+                            <label for="health_declaration">{{ __('Health declaration check') }}</label>
+                            <x-collapsed-explanation label="{{ __('Health declaration check') }}">
+                                {{ __('Verify whether the health declaration is filled out correctly and this person cleared to be vaccinated.') }}
+                            </x-collapsed-explanation>
+                            <x-input-error for="health_declaration" id="health_declaration_error" />
+                        </div>
                     </div>
 
                     <div>
@@ -231,7 +245,7 @@
                         <x-input-error for="health_declaration_notes" />
                     </div>
 
-                    <div>
+                    <div class="checkbox">
                         <input type="checkbox" id="rivm_opt_in" name="rivm_opt_in" aria-describedby="rivm_opt_in_error">
                         <label for="rivm_opt_in">{{ __('RIVM opt-in') }}</label>
                         <x-collapsed-explanation label="{{ __('RIVM opt-in') }}">
@@ -240,7 +254,7 @@
                         <x-input-error for="rivm_opt_in" id="rivm_opt_in_error" />
                     </div>
 
-                    <div>
+                    <div class="checkbox">
                         <input type="checkbox" id="doctor_opt_in" name="doctor_opt_in" aria-describedby="doctor_opt_in_error">
                         <label for="doctor_opt_in">{{ __('doctor opt-in') }}</label>
                         <x-collapsed-explanation label="{{ __('doctor opt-in') }}">
@@ -309,7 +323,7 @@
                     @if($user->organisation && $user->organisation->agb_code)
                         <input type="hidden" id="allow_agb_code" name="allow_agb_code" value="on">
                     @else
-                        <div>
+                        <div class="checkbox">
                             <input type="checkbox" id="allow_agb_code" name="allow_agb_code">
                             <label for="allow_agb_code">{{ __('Yes, enter this AGB code') }} {{ config('app.name') }}</label>
                         </div>
@@ -324,25 +338,27 @@
     <article id="print" class="hidden print">
         <div>
             <div class="dossier-header">
-                <div id="qr-wrapper">
-                    <canvas id="qr" role="img" aria-label="{{ __('QR code') }}"></canvas>
-                </div>
                 <div>
-                    <h1>
+                    <h2>
                         {{ __('Medical dossier') }}
                         <strong id="confirm_dossier_id"></strong>
-                    </h1>
+                    </h2>
                     <p class="warning">
+                        <span>{{ __('Warning') }}:</span>
                         {{ __('This QR code contains personal information! Do not share or photograph this document.') }}
                     </p>
+                </div>
+                <div id="qr-wrapper">
+                    <canvas id="qr" role="img" aria-label="{{ __('QR code') }}"></canvas>
                 </div>
             </div>
 
             <div class="horizontal-scroll">
                 <table>
+                    <caption>{{ __('Dossier details') }}:</caption>
                     <tbody>
                         <tr>
-                            <th colspan="2">{{ __('Personal data') }}</th>
+                            <th colspan="2" scope="rowgroup">{{ __('Personal data') }}</th>
                         </tr>
                         <tr>
                             <td width="50%">{{ __('Date of birth') }}</td>
@@ -375,7 +391,7 @@
                     </tbody>
                     <tbody>
                         <tr>
-                            <th colspan="2">{{ __('Health declaration') }}</th>
+                            <th colspan="2" scope="rowgroup">{{ __('Health declaration') }}</th>
                         </tr>
                         <tr>
                             <td>{{ __('Health declaration') }}</td>
@@ -388,7 +404,7 @@
                     </tbody>
                     <tbody>
                         <tr>
-                            <th colspan="2">{{ __('Vaccination') }}</th>
+                            <th colspan="2" scope="rowgroup">{{ __('Vaccination') }}</th>
                         </tr>
                         <tr>
                             <td>{{ __('Date of vaccination') }}</td>

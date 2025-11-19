@@ -7,7 +7,7 @@ namespace App\Listeners;
 use App\Models\User;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Contracts\Auth\Authenticatable;
-use MinVWS\Logging\Laravel\Events\Logging\UserLogoutLogEvent;
+use MinVWS\AuditLogger\Events\Logging\UserLogoutLogEvent;
 use MinVWS\Logging\Laravel\LogService;
 
 /**

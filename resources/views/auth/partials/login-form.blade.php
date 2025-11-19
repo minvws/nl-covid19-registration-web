@@ -4,6 +4,7 @@
     action="{{ route('login') }}"
     autocomplete="off"
 >
+    @csrf
     <x-validation-errors />
 
     @if (session('status'))
@@ -23,21 +24,26 @@
         </div>
 
         @if (Route::has('password.request'))
-            <a href="{{ route('password.request') }}">
-                {{ __('Forgot your password?') }}
-            </a>
+            <div>
+                <a href="{{ route('password.request') }}">
+                    {{ __('Forgot your password?') }}
+                </a>
+            </div>
         @endif
 
         @if(config('registration.enabled'))
-            <a href="https://aanmelden.brba.nl">
-                {{ __("Don't have an account for BRBA?") }}
-            </a>
+            <div>
+                <a href="https://aanmelden.brba.nl">
+                    {{ __("Don't have an account for BRBA?") }}
+                </a>
+            </div>
         @endif
 
         <x-button id="submitLogin">{{ __('Login') }}</x-button>
 
-        @if(config('app.mode') === 'BRBA')
-            <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
-        @endif
     </fieldset>
+
+    @if(config('app.mode') === 'BRBA')
+        <a href="{{ route('uzi.login') }}">{{ __('Login with UZI card') }}</a>
+    @endif
 </form>

@@ -1,5 +1,8 @@
 @props(['for'])
 
 @error($for)
-<p class="error">{{ __($message) }}</p>
+<p class="error">
+    <span>{{ __('Error') }}:</span>
+    {{ __($message) }}
+</p>
 @enderror

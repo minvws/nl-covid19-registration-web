@@ -73,18 +73,11 @@ PROFILE_PASSPHRASE=
 # Domains that are allowed in the referer check when changing language
 WHITELIST_DOMAINS_REFERERS=
 
-# Uzi pilot config / oidc config
-OIDC_LOGIN_ROUTE_ENABLED=false
-
 # Notification config, here you can specify multiple email adresses of users, delimited by a comma. That will be able to create general notifications.
 NOTIFICATION_USERS=
 
-# Uzi pilot stats when in BRBA mode
+# Login stats when in BRBA mode
 LOGIN_STATS_ENABLED=true
-LOGIN_STATS_UZIPILOT_ENABLED=false
-LOGIN_STATS_UZIPILOT_AUTH_ENABLED=false
-LOGIN_STATS_UZIPILOT_AUTH_USER=
-LOGIN_STATS_UZIPILOT_AUTH_PASSWORD=     # Here you can specify a bcrypt hash
 
 # Following env vars are used for the 'BRBA-SIGNUP' mode
 BAG_MOCK=true

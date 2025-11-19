@@ -1,5 +1,5 @@
 includes:
-    - ./vendor/nunomaduro/larastan/extension.neon
+    - ./vendor/larastan/larastan/extension.neon
 parameters:
     paths:
         - app
@@ -8,13 +8,15 @@ parameters:
         - public
         - routes
     level: 8
+    generalizeEnvReturnType: true
     inferPrivatePropertyTypeFromConstructor: true
-    checkMissingIterableValueType: false
-    checkGenericClassInNonGenericObjectType: false
+    disableSchemaScan: true
     excludePaths:
         - public/index.php
         - routes/console.php
     ignoreErrors:
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
         - '#PHPDoc tag @return with type Illuminate\\Http\\RedirectResponse\|Illuminate\\Routing\\Redirector is not subtype of native type Illuminate\\Http\\RedirectResponse.#'
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Query\\Builder::whereActive\(\).#'
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Query\\Builder::findOrFail\(\).#'

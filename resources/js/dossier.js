@@ -76,7 +76,7 @@ export const parseQrCodeOrDossierId = (event) => {
 
 function generateDossierResults(dossiers) {
     const dossiersResults = document.getElementById("result_dossiers");
-    dossiersResults.innerHTML = "";
+    dossiersResults.textContent = "";
     dossiers.forEach((dossier) => {
         const dossierTemplate = document.getElementById(
             "result_dossiers_template",
@@ -92,11 +92,11 @@ function generateDossierResults(dossiers) {
         const vaccine_name_text =
             newDossier.querySelector(".vaccine_name_text");
         const notes_text = newDossier.querySelector(".notes_text");
-        first_vaccination_date.innerHTML = dossier.first_vaccination;
-        second_vaccination_date.innerHTML = dossier.second_vaccination;
-        lot_number_text.innerHTML = dossier.lot_number;
-        vaccine_name_text.innerHTML = dossier.vaccine_name;
-        notes_text.innerHTML = dossier.note;
+        first_vaccination_date.textContent = dossier.first_vaccination;
+        second_vaccination_date.textContent = dossier.second_vaccination;
+        lot_number_text.textContent = dossier.lot_number;
+        vaccine_name_text.textContent = dossier.vaccine_name;
+        notes_text.textContent = dossier.note;
 
         dossiersResults.appendChild(newDossier);
     });
@@ -211,7 +211,7 @@ export const requestNameData = async (form, bsn, date_of_birth, pubkey) => {
                     generateDossierResults(dossiers);
                 }
             } else {
-                item.innerHTML = decryptedName;
+                item.textContent = decryptedName;
             }
         }
 
@@ -289,7 +289,7 @@ export const submitDossier = async (
             if (previousValue == "on") {
                 previousValue = __("Yes");
             }
-            element.innerHTML = previousValue;
+            element.textContent = previousValue;
         }
     });
 
