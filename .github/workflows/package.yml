@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Set env
         run: echo "RELEASE_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -49,7 +49,7 @@ jobs:
       - name: Create tar
         run: tar -czf harrie3_${{ env.RELEASE_VERSION }}.tar.gz ./app ./bootstrap ./config ./database ./dist ./public ./resources ./routes ./storage ./vendor ./composer.json ./.db_requirements
       - name: Upload release tar
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: harrie3_${{ env.RELEASE_VERSION }}
           path: harrie3_${{ env.RELEASE_VERSION }}.tar.gz

@@ -29,7 +29,7 @@ I create a new user: ${user_type}
     Run Process         ${command}      shell=True          alias=create_user
     ${stdout}           ${stderr}       Get Process Result  create_user  stdout=True  stderr=True
     Should Be Empty     ${stderr}       Error creating user: ${USER["user_email"]} in Robot Framework: ${stderr}
-    ${OTP_CODE}         Get Regexp Matches  ${stdout}   [A-Z0-9]{16}
+    ${OTP_CODE}         Get Regexp Matches  ${stdout}   [A-Z0-9]{32}
     Should Not Be Empty  ${OTP_CODE}       Error creating user: ${USER["user_email"]}, no OTP code found!
     Set To Dictionary   ${USER_DICT["${user_type}"]}  OTP_CODE  ${OTP_CODE[0]}
 
