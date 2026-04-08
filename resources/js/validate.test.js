@@ -332,9 +332,14 @@ describe("validateRecord", () => {
     });
 
     test("invalid date_of_vaccination", () => {
+        const futureDate = new Date();
+        futureDate.setFullYear(futureDate.getFullYear() + 1);
+
+        // phpcs:ignore
+        const formattedDate = `${futureDate.getFullYear()}/${String(futureDate.getMonth() + 1).padStart(2, "0")}/${String(futureDate.getDate()).padStart(2, "0")}`;
         const record = {
             type: "no-opt-in",
-            date_of_vaccination: "01/01/2026",
+            date_of_vaccination: formattedDate,
         };
         const errors = validateRecord(record, "[]", "[]");
         expect(errors).toEqual([

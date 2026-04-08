@@ -49,7 +49,7 @@ jobs:
       - name: Create tar
         run: tar -czf harrie3_${{ env.RELEASE_VERSION }}.tar.gz ./app ./bootstrap ./config ./database ./dist ./public ./resources ./routes ./storage ./vendor ./composer.json ./.db_requirements
       - name: Upload release tar
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: harrie3_${{ env.RELEASE_VERSION }}
           path: harrie3_${{ env.RELEASE_VERSION }}.tar.gz

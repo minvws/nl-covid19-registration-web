@@ -9,8 +9,6 @@ I decrypt the CMS message
     ${DECRYPTED_JSON}   Decrypt CMS Message to JSON    ${ENCRYPTED_CMS}    secrets/hsm.key
 
     Log Dictionary      ${DECRYPTED_JSON}
-    Log List            ${DECRYPTED_JSON.keys()}
-    Log List            ${DECRYPTED_JSON.values()}
     Set Suite Variable  ${DECRYPTED_JSON}   ${DECRYPTED_JSON}
 
 I decrypt and validate all CMS values
