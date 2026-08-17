@@ -1,3 +1,3 @@
 <x-app-layout>
-    @includeFirst(['page.welcome-' . strtolower(config('app.mode')), 'page.welcome'])
+    @includeFirst(['page.welcome-' . strtolower(config('app.mode'))])
 </x-app-layout>

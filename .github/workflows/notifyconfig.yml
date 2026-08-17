@@ -9,13 +9,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Diff configfiles
         run: git diff main~1:.env.example .env.example > env.conf.diff
       - name: Send mail
-        uses: dawidd6/action-send-mail@v16
+        uses: dawidd6/action-send-mail@v18
         with:
           server_address: smtp.prolocation.net
           server_port: 587

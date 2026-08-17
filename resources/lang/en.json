@@ -339,7 +339,6 @@
     "Access denied: Your account has been disabled. Please contact your :app_name admin.": "Access denied: Your account has been disabled. Please contact your :app_name admin.",
     "Access denied: Your account has been disabled. Please contact your new :app_name admin. If you can't find your new admin, please contact :helpdesk_mail and explain that your account was disabled together with an admin.": "Access denied: Your account has been disabled. Please contact your new :app_name admin. If you can't find your new admin, please contact :helpdesk_mail and explain that your account was disabled together with an admin.",
     "Get started": "Get started",
-    "Related websites": "Related websites",
     "BRBA welcome page explanation": "The web application BRBA offers a simple way of registering vaccinations for analysis by the RIVM as part of the COVID19-campaign. The registration is to be conducted as per the <a href='https://lci.rivm.nl/richtlijnen/covid-19-vaccinatie'>COVID-19-vaccination guideline of the RIVM</a>.",
     "ZKVI welcome page explanation": "ZKVI is a simple registration system and data safe for entering vaccinations. It is a flexible system that requires minimal handling. ZKVI is made available as a working system and as open source under the <a href='https://ec.europa.eu/info/european-union-public-licence_en'>EUPL</a> license.",
     "The provided email does not match your email": "The provided email does not match your email",

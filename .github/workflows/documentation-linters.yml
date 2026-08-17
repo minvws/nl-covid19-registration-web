@@ -12,8 +12,8 @@ jobs:
     name: lint markDown file
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
-    - uses: DavidAnson/markdownlint-cli2-action@v23
+    - uses: actions/checkout@v7
+    - uses: DavidAnson/markdownlint-cli2-action@v24.2.0
       with:
         globs: '**/*.md'
         config: .markdownlint.json
@@ -21,8 +21,8 @@ jobs:
     name: reStructuredText linter
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
-    - uses: actions/setup-python@v6
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
       with:
         python-version: '3.x'
     - name: Install dependencies
