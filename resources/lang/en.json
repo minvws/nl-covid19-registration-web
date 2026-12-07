@@ -362,6 +362,8 @@
     "Agb code is for a caretaker": "The specified AGB code is a caretaker. Fill in the AGB code of the organisation",
     "Session expired!": "Session expired!",
     "Don't have an account for BRBA?": "Don't have an account for BRBA?",
+    "BRBA available until 31 December 2026": "BRBA ends 31 December 2026",
+    "BRBA remains available until and including 31 December 2026 to register vaccinations of the current campaign. Please enter all open registrations as soon as possible, and no later than 31 December 2026.": "BRBA remains available until and including 31 December 2026 to register vaccinations of the current campaign. Please enter all open registrations as soon as possible, and no later than 31 December 2026.",
     "Sign up for BRBA":  "Sign up for BRBA",
     "From :date and on, it is no longer possible to sign up for a new BRBA account using a username and password. However, the existing accounts with username and password can still be used to log in.": "From :date and on, it is no longer possible to sign up for a new BRBA account using a username and password. However, the existing accounts with username and password can still be used to log in.",
     "To use BRBA without an existing account, you can use a UZI card with a physician's profile.": "To use BRBA without an existing account, you can use a UZI card with a physician's profile.",
