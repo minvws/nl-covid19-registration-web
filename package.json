@@ -26,8 +26,8 @@
     },
     "dependencies": {
         "@caneara/iodine": "^8.5.0",
-        "@minvws/manon": "^17.1.0",
-        "@minvws/manon-themes": "^17.1.0",
+        "@minvws/manon": "^19.0.1",
+        "@minvws/manon-themes": "^19.0.1",
         "base-64": "^1.0.0",
         "fast-text-encoding": "^1.0.6",
         "libsodium-wrappers": "^0.8.4",
